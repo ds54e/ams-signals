@@ -534,6 +534,7 @@ export function catalogIndexTests(fixture: Awaited<ReturnType<typeof catalogFixt
     await expect(search).toBeFocused();
     expect(await search.evaluate((el) => getComputedStyle(el).outlineStyle)).not.toBe('none');
     await page.keyboard.press('Tab'); await expect(page.getByRole('combobox', { name: 'Scope', exact: true })).toBeFocused();
+    await page.keyboard.press('Tab'); await expect(page.getByRole('combobox', { name: 'Development', exact: true })).toBeFocused();
     await page.keyboard.press('Tab');
     const actions = rows(page).locator('[data-provenance-toggle], h2 a, .catalog-quicklinks a');
     await expect(actions.first()).toBeFocused();
