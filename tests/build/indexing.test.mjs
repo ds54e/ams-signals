@@ -143,3 +143,64 @@ for (const siteBase of ['/', '/a+b/']) {
     assert.deepEqual((await auditIndexing(f.options)).errors, []);
   });
 }
+
+test('an unregistered page is rejected as outside the expected route table even when indexable', async (t) => {
+  const f = await fixture(t, '/');
+  await f.page('extra/');
+  await f.write('dist/sitemap.xml', f.sitemap([...f.routes, 'extra/']));
+  const result = await auditIndexing(f.options);
+  assert(result.errors.includes('/extra/ is not a registered route'));
+  assert(result.errors.includes('indexable page(s) outside the expected route table: https://example.com/extra/'));
+});
+
+test('a registered indexable route that was not built is rejected', async (t) => {
+  const f = await fixture(t, '/');
+  await rm(path.join(f.options.outputRoot, 'lab', 'index.html'));
+  const result = await auditIndexing(f.options);
+  assert(result.errors.includes('/lab/ is missing its generated indexable page'));
+});
+
+test('a registered route omitted from the sitemap is rejected', async (t) => {
+  const f = await fixture(t, '/');
+  await f.write('dist/sitemap.xml', f.sitemap(f.routes.filter((route) => route !== 'digital/')));
+  const result = await auditIndexing(f.options);
+  assert(result.errors.includes('sitemap.xml contents or ordering differ from the indexable route set'));
+  assert(result.errors.some((error) => error.startsWith('sitemap.xml is missing indexable page(s):') && error.includes('/digital/')));
+});
+
+for (const siteBase of ['/', '/a+b/']) {
+  test(`a declared noindex route is accepted only as noindex and stays out of the sitemap at ${siteBase}`, async (t) => {
+    const f = await fixture(t, siteBase);
+    const options = { ...f.options, noindexRoutes: [{ route: 'search/' }] };
+
+    // Declared but not built.
+    assert((await auditIndexing(options)).errors.includes(`${siteBase}search/ is missing its declared noindex page`));
+    assert.deepEqual((await auditIndexing({ ...options, noindexRoutes: [{ route: 'search/', required: false }] })).errors, []);
+
+    // Declared, built as noindex and absent from the sitemap.
+    await f.page('search/', f.html('search/', 'noindex, follow'));
+    const accepted = await auditIndexing(options);
+    assert.deepEqual(accepted.errors, []);
+    assert.equal(accepted.stats.pages, f.routes.length + 1);
+    assert.equal(accepted.stats.indexable, f.routes.length);
+
+    // The same page without the declaration remains an error.
+    const undeclared = await auditIndexing(f.options);
+    assert(undeclared.errors.some((error) => error.startsWith(`${siteBase}search/ robots`)));
+    assert(undeclared.errors.includes(`${siteBase}search/ is not a registered route`));
+
+    // Declared noindex pages must not be indexable or advertised.
+    await f.page('search/');
+    assert((await auditIndexing(options)).errors.some((error) => error.startsWith(`${siteBase}search/ robots is "index, follow", expected "noindex, follow"`)));
+    await f.page('search/', f.html('search/', 'noindex, follow'));
+    await f.write('dist/sitemap.xml', f.sitemap([...f.routes, 'search/']));
+    const advertised = await auditIndexing(options);
+    assert(advertised.errors.includes('sitemap.xml contents or ordering differ from the indexable route set'));
+    assert(advertised.errors.some((error) => error.startsWith('sitemap.xml advertises non-indexable page(s):')));
+  });
+}
+
+test('a route cannot be both indexable and declared noindex', async (t) => {
+  const f = await fixture(t, '/');
+  await assert.rejects(auditIndexing({ ...f.options, noindexRoutes: [{ route: 'lab/' }] }), /declared both indexable and noindex/);
+});

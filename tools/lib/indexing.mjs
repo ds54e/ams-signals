@@ -15,11 +15,66 @@ function compareIds(left, right) {
   return left < right ? -1 : left > right ? 1 : 0;
 }
 
+const ENTITY_COLLECTIONS = [
+  ['companies', 'companies'],
+  ['people', 'people'],
+];
+
+/**
+ * Pages that are deliberately built with `noindex, follow` and kept out of the
+ * sitemap, besides empty entity pages (which are derived from the corpus).
+ * Declare a future utility route here (for example `{ route: 'search/' }`);
+ * `required: false` tolerates the page being absent from the build. Anything
+ * not declared here must be indexable, so a stray `noindex` cannot hide a page.
+ */
+export const DECLARED_NOINDEX_ROUTES = [];
+
+/**
+ * Expected public routes derived from source. `indexable` is the ordered
+ * sitemap route list (by route kind); `noindex` maps every page allowed to
+ * carry `noindex, follow` to why it is allowed and whether it must be built.
+ */
+export function buildRouteTable({ siteBase, events, companies, people, noindexRoutes = DECLARED_NOINDEX_ROUTES }) {
+  const ids = (records) => records.map((record) => record.id).sort(compareIds);
+  const active = {
+    companies: new Set(events.flatMap((event) => event.companies)),
+    people: new Set(events.flatMap((event) => event.people)),
+  };
+  const entityIds = { companies: ids(companies), people: ids(people) };
+  const at = (route) => `${siteBase}${route}`;
+
+  const indexable = [
+    at(''),
+    at('timeline/'),
+    at('events/'),
+    ...ids(events).map((id) => at(`events/${id}/`)),
+    at('analog/'),
+    at('digital/'),
+    at('lab/'),
+    ...ENTITY_COLLECTIONS.flatMap(([kind, segment]) => entityIds[kind]
+      .filter((id) => active[kind].has(id)).map((id) => at(`${segment}/${id}/`))),
+  ];
+
+  const noindex = new Map();
+  for (const [kind, segment] of ENTITY_COLLECTIONS) {
+    for (const id of entityIds[kind].filter((entityId) => !active[kind].has(entityId))) {
+      noindex.set(at(`${segment}/${id}/`), { reason: 'empty-entity', required: true });
+    }
+  }
+  for (const { route, required = true } of noindexRoutes) {
+    noindex.set(at(route), { reason: 'declared', required });
+  }
+  for (const route of indexable) {
+    if (noindex.has(route)) throw new Error(`Route ${route} is declared both indexable and noindex`);
+  }
+  return { indexable, noindex };
+}
+
 /**
  * Audits one built output tree. Pure with respect to the filesystem: it only
  * reads, so contract tests can point it at disposable fixtures.
  */
-export async function auditIndexing({ projectRoot, outputRoot, origin, siteBase }) {
+export async function auditIndexing({ projectRoot, outputRoot, origin, siteBase, noindexRoutes }) {
   const errors = [];
   const expect = (condition, message) => {
     if (!condition) errors.push(message);
@@ -37,16 +92,11 @@ export async function auditIndexing({ projectRoot, outputRoot, origin, siteBase 
     readRecords(path.join(projectRoot, 'src/data/companies')),
     readRecords(path.join(projectRoot, 'src/data/people')),
   ]);
-  const ids = (records) => records.map((record) => record.id).sort(compareIds);
-  const eventIds = ids(events);
-  const companyIds = ids(companies);
-  const peopleIds = ids(people);
-  const activeCompanies = new Set(events.flatMap((event) => event.companies));
-  const activePeople = new Set(events.flatMap((event) => event.people));
-  const emptyEntityPaths = new Set([
-    ...companyIds.filter((id) => !activeCompanies.has(id)).map((id) => `${siteBase}companies/${id}/`),
-    ...peopleIds.filter((id) => !activePeople.has(id)).map((id) => `${siteBase}people/${id}/`),
-  ]);
+  const routeTable = buildRouteTable({ siteBase, events, companies, people, noindexRoutes });
+  const expectedIndexable = new Set(routeTable.indexable);
+  const emptyEntityPaths = new Set(
+    [...routeTable.noindex].filter(([, entry]) => entry.reason === 'empty-entity').map(([route]) => route),
+  );
 
   // --- Built HTML: robots + canonical -------------------------------------
   const builtPaths = new Set();
@@ -62,7 +112,9 @@ export async function auditIndexing({ projectRoot, outputRoot, origin, siteBase 
     expect(robotsCount === 1, `${pagePath} emits ${robotsCount} robots directives, expected exactly 1`);
 
     const robotsValue = html.match(/<meta\b[^>]*\bname="robots"[^>]*\bcontent="([^"]*)"/i)?.[1];
-    const expectedRobots = emptyEntityPaths.has(pagePath) ? 'noindex, follow' : INDEXABLE;
+    const registered = expectedIndexable.has(pagePath) || routeTable.noindex.has(pagePath);
+    expect(registered, `${pagePath} is not a registered route`);
+    const expectedRobots = routeTable.noindex.has(pagePath) ? 'noindex, follow' : INDEXABLE;
     expect(
       robotsValue === expectedRobots,
       `${pagePath} robots is ${JSON.stringify(robotsValue)}, expected ${JSON.stringify(expectedRobots)}`,
@@ -96,6 +148,12 @@ export async function auditIndexing({ projectRoot, outputRoot, origin, siteBase 
   for (const emptyPath of emptyEntityPaths) {
     expect(builtPaths.has(emptyPath), `${emptyPath} is missing its generated empty entity page`);
   }
+  for (const [route, { reason, required }] of routeTable.noindex) {
+    if (reason === 'declared' && required) expect(builtPaths.has(route), `${route} is missing its declared noindex page`);
+  }
+  for (const route of routeTable.indexable) {
+    expect(builtPaths.has(route), `${route} is missing its generated indexable page`);
+  }
 
   expect(navReports.length > 0, 'no page rendered the primary navigation');
 
@@ -113,17 +171,7 @@ export async function auditIndexing({ projectRoot, outputRoot, origin, siteBase 
   }
 
   // --- sitemap.xml --------------------------------------------------------
-  const expectedLocations = [
-    siteBase,
-    `${siteBase}timeline/`,
-    `${siteBase}events/`,
-    ...eventIds.map((id) => `${siteBase}events/${id}/`),
-    `${siteBase}analog/`,
-    `${siteBase}digital/`,
-    `${siteBase}lab/`,
-    ...companyIds.filter((id) => activeCompanies.has(id)).map((id) => `${siteBase}companies/${id}/`),
-    ...peopleIds.filter((id) => activePeople.has(id)).map((id) => `${siteBase}people/${id}/`),
-  ].map((entry) => `${origin}${entry}`);
+  const expectedLocations = routeTable.indexable.map((entry) => `${origin}${entry}`);
 
   const sitemapFile = path.join(outputRoot, 'sitemap.xml');
   let sitemapLocations = null;
@@ -168,9 +216,11 @@ export async function auditIndexing({ projectRoot, outputRoot, origin, siteBase 
     );
   }
 
+  const expectedCanonicals = new Set(routeTable.indexable.map((route) => `${origin}${route}`));
+  const unexpectedIndexable = [...indexableCanonicals].filter((url) => !expectedCanonicals.has(url)).sort(compareIds);
   expect(
-    indexableCanonicals.size === htmlFiles.length - emptyEntityPaths.size,
-    `indexable canonical count ${indexableCanonicals.size} differs from the expected nonempty route count ${htmlFiles.length - emptyEntityPaths.size}`,
+    unexpectedIndexable.length === 0,
+    `indexable page(s) outside the expected route table: ${unexpectedIndexable.join(', ')}`,
   );
 
   return {

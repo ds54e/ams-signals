@@ -8,6 +8,13 @@ interface Props {
   description?: string;
   lang?: string;
   indexable?: boolean;
+  // Reserved for per-page metadata (Open Graph type, JSON-LD, feed alternates
+  // and breadcrumbs). Accepted so pages can adopt them ahead of the markup;
+  // none of them is emitted yet, so omitting them leaves the output unchanged.
+  ogType?: string;
+  jsonLd?: unknown | readonly unknown[];
+  alternates?: readonly { href: string; type: string; title: string }[];
+  breadcrumbs?: readonly { name: string; href?: string }[];
 }
 
 const {
