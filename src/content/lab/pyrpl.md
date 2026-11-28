@@ -37,10 +37,10 @@ sources:
     url: "https://github.com/pyrpl-fpga/pyrpl/blob/68e700ee39f2f1b442f295fc60dc360cd771d7b6/LICENSE"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The instrument modules control FPGA acquisition and signal processing, with a baseband cross-spectrum calculated from two acquired traces and a separate IQ-centered spectrum path. The network analyzer measures a configured transfer function; the IIR and PID modules provide programmable feedback. These are distinct from the general Red Pitaya software stack: PyRPL supplies a user-facing DSP instrument and feedback workflow. The cross-spectrum is not by itself a calibrated cross-correlation phase-noise measurement system, and the code does not establish a noise floor or oscillator jitter accuracy. Analysis covers the exposed windowed spectra, complex cross-spectrum and spectral-density results computed from acquired traces; it is distinct from returning or exporting raw samples. [Spectrum](#source-spectrum) · [Spectrum tests](#source-spectrum-tests) · [Transfer function](#source-network).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 September corrects IIR coefficient calculations and retains numerical and fixed-point tests. November integrates scope, spectrum and network-analyzer improvements including spectrum widget regressions. The later version update supplies the raw latest date; the integrated feature and test changes are the substantive checkpoint. The root license states MIT but the reviewed spectrum and IIR source headers retain GPL language, so the listing does not infer uniform permissive licensing. No FPGA bitstream, hardware measurement or regression was independently run. [Coefficient correction](#source-iir-fix) · [IIR tests](#source-iir-tests) · [November integration](#source-activity) · [Spectrum tests](#source-spectrum-tests) · [Repository license](#source-license).

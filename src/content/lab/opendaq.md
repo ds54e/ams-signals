@@ -69,18 +69,20 @@ sources:
     url: "https://github.com/openDAQ/openDAQ/blob/0da5c6d3109381f11288c4c7e926009b6d5f8141/shared/libraries/native_streaming_protocol/tests/test_streaming_protocol.cpp"
 ---
 
-### Scope and operating boundaries
+### Scope and limits
 
 The SDK implements remote property changes and native signal subscriptions, with sample readers preserving domain ticks and timestamps. This establishes Control and Acquisition independently of its synthetic reference devices. It supplies a shared device and signal model rather than another VISA transport backend. Hardware support depends on the loaded device modules; timestamps and software alignment do not establish synchronized or calibrated hardware performance. [Configuration](#source-control); [Streaming](#source-streaming); [Native client](#source-native-client).
 
 The optional audio module reads recorded WAV samples into typed signal packets, and the bundled FFT block processes signal packets through a deterministic transform. Those separately usable file-reading and processing operations establish Analysis. The WAV reader initializes a miniaudio playback device, so this path is not a backend-free batch file parser. A custom function-block API or a streaming loop alone is not counted as Test. [WAV reader](#source-wav-reader); [FFT implementation](#source-fft).
 
-### Selection and development provenance
+### Selection boundary
 
 Separate substantive changes correct packet-cache reuse in July 2026 and configuration deadlocks, event handling and streaming-device lifetime in November 2026. These are retained implementation and regression-test changes, not activity inferred from dependency updates. No physical DAQ or synchronization experiment was reproduced for this review. [Earlier maintenance](#source-earlier-maintenance); [Current maintenance](#source-activity).
 
+### Development provenance
+
 The September discovery-shutdown commit explicitly co-credits Claude, changes executable lifetime management and is an ancestor of the reviewed default branch. The current instance destructor clears the discovery servers' root-device references before releasing the device, and the mDNS implementation stops its service thread in that path. This establishes AI-ASSISTED development for that repair; the reviewed runtime operations remain conventional. [Attributed repair](#source-development); [Retained instance logic](#source-instance); [Retained service stop](#source-discovery).
 
-### November 28, 2026 source review
+### Maintenance evidence
 
-The November 24 native-streaming integration collects packets on the transport thread and transfers bursts to the processing thread, resolving each signal once per burst and forwarding packets in arrival order. It also introduces shared ownership for external packet memory. This is an implemented acquisition-path efficiency improvement, not independently measured throughput, losslessness or timing accuracy. The later November 25 commits remain in the raw activity capture; the reviewed streaming implementation is the meaningful checkpoint. Existing Scope and development attribution are unchanged. [Integration](#source-review-20261128-activity) · [Queue interface](#source-review-20261128-stream) · [Protocol tests](#source-review-20261128-stream-tests).
+Reviewed November 28, 2026. The November 24 native-streaming integration collects packets on the transport thread and transfers bursts to the processing thread, resolving each signal once per burst and forwarding packets in arrival order. It also introduces shared ownership for external packet memory. This is an implemented acquisition-path efficiency improvement, not independently measured throughput, losslessness or timing accuracy. The later November 25 commits remain in the raw activity capture; the reviewed streaming implementation is the meaningful checkpoint. Existing Scope and development attribution are unchanged. [Integration](#source-review-20261128-activity) · [Queue interface](#source-review-20261128-stream) · [Protocol tests](#source-review-20261128-stream-tests).

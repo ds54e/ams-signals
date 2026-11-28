@@ -63,20 +63,22 @@ sources:
     url: "https://github.com/fvutils/pyucis/blob/11c39fd03a983fa602eb8967b3640a0fcc532458/src/ucis/share/SKILL.md"
 ---
 
-### Implementation context
+### Implementation
 
 PyUCIS imports supported coverage data, merges UCIS models and provides reports, CLI/TUI analysis, regression comparisons, test history and testplan closure. SQLite and NCDB retain richer data than restricted interchange/export formats. This adds longitudinal coverage/testplan analysis alongside simulators, stimulus frameworks and read-only evidence summaries. [Reviewed feature and format matrix](#source-readme); [retained implementation](#source-history-code).
 
 Conversion is format-specific. Recognized unsupported constructs produce warnings, with `--strict` promoting these to errors. XML/YAML and reporting exports do not preserve every feature; UCIS support does not establish direct, lossless access to every proprietary simulator coverage database. [Conversion implementation](#source-conversion); [format matrix](#source-readme).
 
-### Release and authority boundary
+### Maintenance evidence
 
 The reviewed PyPI 0.2.2 release was published November 5, 2026. The canonical Git revision `e57f3816e3903577c7b6fb95157acd0737f9fe73` includes coverage-group option handling during merge and associated SQLite and XML updates. The PyPI wheel digest was verified and the two merge files, XML writer and version file matched the canonical Git tree byte for byte; this does not establish lossless interchange. [PyPI distribution](#source-release).
 
 The project's Git host, GitHub mirror, and documentation publication are distinct from package release authority. No stable primary-host repository ID was established for this capture, so the activity record uses the verified PyPI release date rather than borrowing mirror activity counts. [Hosting policy](#source-hosting) · [Publishing workflow](#source-publishing) · [Release switch](#source-release-authority).
 
-### Scope and development provenance
+### Scope and limits
 
 Verification covers implemented coverage and testplan analysis. The packaged skill is a command/data-model reference, with deterministic query examples rather than a substantive model-hosted decision procedure. The separate tutorial supplies example prompts and desired analysis outcomes; it does not establish a released agent control loop or an explicit evaluated AI benchmark. Generic MCP/CLI access and an agent-readable reference alone therefore do not justify the internal AI flag for Verification. [Packaged skill](#source-agent-skill); [agent workflow tutorial](#source-agent-example).
+
+### Development provenance
 
 Rechecked 2026-10-01: AI-ASSISTED is supported by the maintainer's account and the substantial Copilot-attributed history storage/query, testplan, report and CLI/TUI implementation. These code paths remain integrated; current NCDB code retains the attributed history-query, per-test statistics, binary serialization and testplan integration. The earlier release comparison established matching sampled implementation files in the wheel. The attribution concerns these retained extensions, not unrelated library code. [Maintainer account](#source-maintainer); [implementation diff](#source-implementation); [current integration](#source-history-code).

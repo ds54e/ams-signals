@@ -26,10 +26,10 @@ sources:
   url: https://github.com/nekomona/analog-layout-diff/blob/5a5deded1be31657a4fcc6d62eb63bccb7c6aa22/layoutdiff/eda/virtuoso/adapter.py
 ---
 
-### Implementation and selection
+### Implementation
 
 This is a distinct history/diff/merge layer above the already cataloged bridge, not another bridge entry. PCell property-datatype replay fixes and tests demonstrate continued correctness work. [Workflow](#source-readme) · [Implementation change](#source-implementation) · [Retained code](#source-retained).
 
-### Review boundary
+### Scope and limits
 
 Canonical default-branch history was checked, including first-parent integration of the reviewed implementation. Activity capture is separate from this substantive review. Code and tests were inspected; upstream EDA runs, benchmark results and numerical accuracy were not independently reproduced. [Integration](#source-activity).

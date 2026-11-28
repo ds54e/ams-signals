@@ -59,20 +59,22 @@ sources:
     url: "https://github.com/DI-PASSIONATE/ORCA/blob/976689605aabdee1df8fe4cae63570530eed6e00/tests/test_postprocessing.py"
 ---
 
-### Implementation and selection
+### Implementation
 
 ORCA is a public implementation, not just a paper or dataset: its pipeline draws parameterized layouts, orchestrates EM simulation, fits models, exports ONNX and evaluates held-out networks. Its canonical repository differs from all existing catalog Code identities; using cataloged gdsfactory, Palace and scikit-rf as dependencies does not duplicate those tools. COBRA is a separate circuit optimizer and is not folded into ORCA's contribution. [Pipeline](#source-readme) · [Training loop](#source-training) · [Prediction](#source-prediction) · [Geometry](#source-geometry)
 
 Distinct recent changes include the October 12 correction that removes each port's own parasitic inductance with two/three-port regression coverage, and the October 19 expansion of supported transformer diameters with updated pipeline examples. The October 19 change was the earlier meaningful first-parent checkpoint; the November 6 packaging fix supplied the later raw activity date at that review. The November 23 termination implementation below supersedes it. The earlier review found main and release v2.3.0 identical. [De-embedding diff](#source-deembedding) · [Geometry change](#source-activity) · [Release](#source-release)
 
-### Scope, provenance and limits
+### Scope and limits
 
 AI Simulation is established by actual electrical prediction: Torch inference normalizes geometry and frequency, evaluates the trained model and decodes an S-matrix; ONNX inference similarly returns a scikit-rf network. Held-out evaluation compares predicted S-parameters and derived electrical quantities against simulation. This is a distinct learned electrical-response estimator, rather than merely a model ranking design candidates. Conventional Palace solves remain conventional. [Prediction code](#source-prediction) · [Training](#source-training) · [Evaluation](#source-model-test)
 
-Layout covers implemented parametric transformer/inductor GDS generation and associated DRC orchestration; it has no model-driven geometry decision in this reviewed pipeline. No Design stage is borrowed from COBRA. AI-assisted development is separately unestablished: model training, AI wording and assistant instruction files alone do not attribute a retained code contribution, so no development badge is assigned. [Geometry implementation](#source-geometry) · [Project boundary](#source-readme)
-
 Apache-2.0 applies to ORCA's source, not automatically to every dependency, PDK or model. EM requires Palace and an appropriate stackup/configuration; training and ONNX paths require the optional training dependencies and relevant simulation data. Prediction accuracy is conditional on the trained geometry/frequency domain and held-out validation; no universal accuracy, fabrication signoff or independently reproduced result is claimed. [License](#source-license) · [Dependencies](#source-dependencies) · [Evaluation](#source-model-test)
 
-### November 25 source review
+### Development provenance
 
-The November 23 integration extends differential-impedance reduction to finite complex shunt terminations on otherwise unused ports, including transformer center taps. It distinguishes a shorted port from a finite nonzero load and an open port, and the retained tests compare the asymmetric multiport reduction with an independently expressed Schur-complement reference and approach-to-open/short limits. This is conventional network postprocessing, not a new AI capability or a device-noise solver. The later v2.4.0 version integration does not itself replace the reviewed meaningful checkpoint. No RF simulation or regression was independently run. [Integration](#source-review-20261123-center-tap) · [Retained calculation](#source-review-20261125-postprocessing) · [Regression cases](#source-review-20261125-tests).
+Layout covers implemented parametric transformer/inductor GDS generation and associated DRC orchestration; it has no model-driven geometry decision in this reviewed pipeline. No Design stage is borrowed from COBRA. AI-assisted development is separately unestablished: model training, AI wording and assistant instruction files alone do not attribute a retained code contribution, so no development badge is assigned. [Geometry implementation](#source-geometry) · [Project boundary](#source-readme)
+
+### Maintenance evidence
+
+Reviewed November 25. The November 23 integration extends differential-impedance reduction to finite complex shunt terminations on otherwise unused ports, including transformer center taps. It distinguishes a shorted port from a finite nonzero load and an open port, and the retained tests compare the asymmetric multiport reduction with an independently expressed Schur-complement reference and approach-to-open/short limits. This is conventional network postprocessing, not a new AI capability or a device-noise solver. The later v2.4.0 version integration does not itself replace the reviewed meaningful checkpoint. No RF simulation or regression was independently run. [Integration](#source-review-20261123-center-tap) · [Retained calculation](#source-review-20261125-postprocessing) · [Regression cases](#source-review-20261125-tests).

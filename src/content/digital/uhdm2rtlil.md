@@ -53,30 +53,28 @@ sources:
     url: "https://github.com/chipsalliance/uhdm2rtlil/blob/a990fdda52344e57096319197901969d52bb209d/test/core_sweep.py"
 ---
 
-### Implementation context
+### Implementation
 
 Canonical development now lives under CHIPS Alliance. The former personal-account URL now resolves to a fork; the catalog follows the transferred upstream repository and preserves its earlier activity history. [Canonical source](#source-code); [Former location](#source-former-location).
 
 The frontend registers `read_sv` for in-process Surelog elaboration and `read_uhdm` for an existing database. It translates elaborated modules, processes, expressions and other supported constructs into Yosys RTLIL; Yosys then supplies optimization and mapping. The maintainer documents Claude-driven implementation of the translation handlers. Reported comparison campaigns validate exercised constructs and do not establish complete SystemVerilog support. [Usage and development account](#source-readme); [translation implementation](#source-implementation).
 
-### Release boundary
+### Maintenance evidence
 
 Reviewed October 1, 2026 at `254630189f33a046fe416779b02118d6a6b164d7`. The October 1 head corrects generated co-simulation wrappers, including port-name parsing and duplicate configuration parameters. These are frontend-validation harness repairs; reported sweep results remain author-reported and include explicitly unmeasured or divergent cases. [Current project source](#source-readme); [meaningful activity](#source-activity-refresh).
-
-### Scope classification
-
-UHDM-to-RTLIL lowering explicitly enables Yosys synthesis. Equivalence/co-simulation campaigns test the frontend itself and do not add a user-facing Verification stage. The intermediate representation does not warrant a second Design mark by itself. [Reviewed source](#source-readme).
-
-UHDM-to-RTLIL compilation and translation-validation campaigns execute conventionally. The author documents Claude-driven core translation-handler development, supporting AI-assisted development without turning synthesis into AI Synthesis. [AI/stage evidence](#source-readme).
-
-### Development provenance review
-
-The earlier reviewed implementation supports **AI-ASSISTED**. The initial vibe-coding implementation and maintainer’s iterative Claude handler-development account concern the actual C++ translation core. The account attributes executable frontend development. [Current maintainer development account](#source-development-1); [Initial implementation](#source-development-2).
-
-### Current implementation and operating boundaries
 
 The reviewed lowering path handles unpacked-array function arguments/outputs, function-local loop lifetime and NBA driver cases. The captured head additionally repairs dropped writes to nested struct members in function-local variables, with an equivalence regression. Scope remains phase-specific lowering rather than a language-completeness guarantee. [Reviewed implementation integration](#source-review-20261011-1)
 
 The implementation review preserves functional Scope. Source and regression evidence was inspected; external EDA/model/conformance experiments were not rerun.
 
 The project documents iterative Claude implementation of SystemVerilog-to-RTLIL handlers, with credited executable harness corrections retained in the canonical project. [AI-credited executable implementation](#source-development-implementation-20261018) · [Retained executable code at the reviewed canonical head](#source-development-retained-20261018).
+
+### Scope and limits
+
+UHDM-to-RTLIL lowering explicitly enables Yosys synthesis. Equivalence/co-simulation campaigns test the frontend itself and do not add a user-facing Verification stage. The intermediate representation does not warrant a second Design mark by itself. [Reviewed source](#source-readme).
+
+UHDM-to-RTLIL compilation and translation-validation campaigns execute conventionally. The author documents Claude-driven core translation-handler development, supporting AI-assisted development without turning synthesis into AI Synthesis. [AI/stage evidence](#source-readme).
+
+### Development provenance
+
+The earlier reviewed implementation supports **AI-ASSISTED**. The initial vibe-coding implementation and maintainer’s iterative Claude handler-development account concern the actual C++ translation core. The account attributes executable frontend development. [Current maintainer development account](#source-development-1); [Initial implementation](#source-development-2).

@@ -35,7 +35,7 @@ sources:
     url: "https://github.com/chili-chips/openSERDES_BFM/blob/14c4fef849de8f2faa9f46dbb77e3a77ebc41855/1.gatemate/2.formal/fv_8b10b_exhaustive.sv"
 ---
 
-### Implementation and selection
+### Implementation
 
 The GateMate model substitutes the vendor ccfpga_serdes simulation wrapper while keeping the interface for the design's synthesis wrapper. It provides protocol-facing behavioral checks with selectable CDR models, modeled PLL clock and lock sequencing, transmitter and receiver coding, PRBS and receive-buffer behavior. The November 23 implementation corrects behavior following reported lab observations; the November 24 revision adds configurable RX polarity latency and corresponding executable tests. This is reusable verification IP rather than an incidental RTL tutorial. [Target contract](#source-target) · [Prior correction](#source-prior-fix) · [Model](#source-model) · [Regression](#source-regression).
 

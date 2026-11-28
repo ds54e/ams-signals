@@ -53,22 +53,20 @@ sources:
     url: "https://github.com/neveltyc/RTLDebugDBKit/blob/3b62e10cf0cbefb11fbef9845a31997270a8bd65/scripts/verify-designdb.py"
 ---
 
-### Implementation and scope
+### Implementation
 
 Slang elaboration exports instance-level hierarchy, connections, source statements, control conditions and static dependencies into SQLite. The extractor and its public schema are the independently useful operation retained here: consumers can query stable views and inspect recorded analysis gaps without embedding a SystemVerilog frontend. These are conventional Verification/debug operations; the database is a structural record, not generated RTL or a runtime waveform store. [Current schema](#source-review-20261124-schema) · [Extractor](#source-review-20261124-extractor).
 
 RTLTracer is a separately installed downstream CLI for drivers, loads and bit-level path queries over this database. Its query operations and repository history are not attributed to RTLDebugDBKit; matching schema versions are required. [Companion consumer](#source-rtltracer).
 
-### Reviewed activity and limits
+### Maintenance evidence
 
 The September 29 implementation correctly treats -v inputs as library files, preserves source-definition precedence and reports duplicate source definitions. VCS-compatible parsing and single-compilation-unit support improve acceptance of existing RTL without changing the schema's static semantics. Database analysis can be complete, partial or hierarchy-only; successful export alone does not remove recorded analysis gaps. Only RTLDebugDBKit history supplies activity for this entry. [Reviewed change](#source-activity); [reviewed loading implementation](#source-implementation).
+
+Reviewed November 25, 2026. November 16 corrects static extraction and view edge cases across calls, ports and packages. The implementation distinguishes call outputs from reads in assertion/wait conditions, records system-call writes and excludes a spurious self-connection from view mapping. Construct fixtures and database checks accompany the changes. The database remains a static structural representation, not a complete behavioral model or waveform store. [Correction](#source-november-extraction-fix) · [Checks](#source-extraction-regression).
+
+The reviewed meaningful checkpoint within the existing capture is 2026-11-16 UTC. The source and retained tests were inspected, not independently executed.
 
 ### Development provenance
 
 The PR explicitly identifies Claude Code and its inspected implementation adds a normalized branching context, per-arm labels, statement/reference linkage and loop-index handling across schema and extraction. This supports AI-assisted development of these retained modules, with attribution grounded in the PR and actual integrated diff rather than its branch name. [Attribution](#source-development-audit-attribution) · [Implementation](#source-development-audit-implementation) · [Retained code](#source-development-audit-retained)
-
-### Reviewed implementation update, November 25, 2026
-
-November 16 corrects static extraction and view edge cases across calls, ports and packages. The implementation distinguishes call outputs from reads in assertion/wait conditions, records system-call writes and excludes a spurious self-connection from view mapping. Construct fixtures and database checks accompany the changes. The database remains a static structural representation, not a complete behavioral model or waveform store. [Correction](#source-november-extraction-fix) · [Checks](#source-extraction-regression).
-
-The reviewed meaningful checkpoint within the existing capture is 2026-11-16 UTC. The source and retained tests were inspected, not independently executed.

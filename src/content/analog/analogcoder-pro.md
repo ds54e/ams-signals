@@ -42,13 +42,13 @@ sources:
     url: "https://github.com/laiyao1/AnalogCoderPro/blob/5db764d33889c3ed7a25dfa73ab7db900d33f8e4/optimize/circuit_optimizer_helper.py"
 ---
 
-### Inputs and implemented workflow
+### Implementation
 
 Tasks specify a circuit request and input/output ports and span amplifiers, mixers, comparators, oscillators, filters and related circuits. Multimodal generation, waveform-guided diagnosis and netlist repair remain the AI-facing workflow. The October 30 implementation additionally releases fixed-topology device sizing, 45nm models and two parameterized examples. Optuna's TPE sampler searches transistor widths, bias voltages, resistances and compensation capacitances; it is not a Gaussian-process optimizer. Each candidate receives DC bias search and AC evaluation through PySpice/ngspice. [Task table](#source-tasks) · [Released workflow](#source-review) · [Sizing implementation](#source-sizing-code) · [Models and examples](#source-sizing-added).
 
 Standalone sizing runs without an LLM or API key. The generation-to-sizing runner requests a parameterized module after a generated optimization task passes its function check, then invokes the same optimizer. Generation and multimodal diagnosis still require a configured model endpoint. Trials use fork-based isolation on macOS/Linux, so native Windows is unsupported. [Guide and outputs](#source-sizing-guide) · [Runner integration](#source-runner-integration).
 
-### Scope and evidence limits
+### Scope and limits
 
 AI Design covers model-generated and repaired netlists; the conventional TPE sizing path is an additional implemented Design mechanism. AI Simulation remains justified by separate model interpretation of waveform/simulation feedback, not by calling ngspice or by the optimizer alone. The released sizing stage supersedes the older unfinished-BO warning without establishing every research claim as reproducible. [Model-facing workflow](#source-review) · [Sizing path](#source-sizing-code).
 

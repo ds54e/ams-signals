@@ -71,30 +71,26 @@ sources:
     url: "https://github.com/chipsalliance/Surelog/releases/tag/v1.87"
 ---
 
-### Implementation and scope
+### Implementation
 
 Preprocessing, parsing, elaboration, serialized UHDM models and public design-model APIs supply conventional Design infrastructure. Separate synthesis, simulation and formal consumers do not make those complete downstream operations part of this frontend. Only Surelog history supplies monthly activity; UHDM counts are not added. [Frontend uses and APIs](#source-readme); [UHDM project](#source-uhdm).
 
-### Reviewed activity
+### Maintenance evidence
 
 The September 29 change preserves packed dimensions when evaluating anonymous logic/bit/reg types through $bits, with scalar, typedef and multidimensional regression cases. This corrects elaborated widths rather than only updating a dependency or documentation. [Reviewed change](#source-activity-refresh); [current expression implementation](#source-implementation).
-
-### Development provenance review
-
-Reviewed 2026-10-01: **AI-ASSISTED**. A cross-cutting September frontend-correctness campaign explicitly credits Claude Code in integrated implementation changes. Reviewed diffs modify preprocessing grammar and macro/include handling, preserve instance-specific complex parameter overrides, and recursively expand multidimensional parameter defaults with corresponding UHDM integration and regression fixtures. These paths remain present in the reviewed head. These retained executable corrections support AI-assisted development, independently of runtime AI. [Preprocessing changes](#source-development-preprocessor); [parameter resolution](#source-development-parameters); [array-default implementation](#source-development-arrays).
-
-Reported Caliptra, CVA6 and regression outcomes are upstream evidence, not catalog-reproduced experiments. The badge concerns the attributable implementation contribution; it does not assert that every recent change or upstream UHDM feature was AI-written.
-
-### Current implementation and operating boundaries
 
 The reviewed elaboration changes resolve cross-file $unit constants, packed widths on grouped typed ports and non-ANSI function initializers. Matching cases establish targeted frontend corrections, not complete SystemVerilog compatibility. [Reviewed implementation integration](#source-review-20261011-1)
 
 The review preserves existing Scope and development-provenance classifications. Source and regression evidence was inspected; external EDA/model/conformance experiments were not rerun.
-
-### Current development and release boundary
 
 The November 14 default-branch repair preserves the packed range and signedness of non-ANSI subroutine ports such as `input signed [7:0] a`, and represents `input signed b` as a signed scalar. Previously, the leading signing keyword bypassed typespec construction. The matching input and checked-in expected UHDM output cover the two declarations; the regression configuration requests parsing, AST output and UHDM elaboration, rather than downstream simulation. This retained repair is the meaningful first-parent checkpoint at `00bdd1d1925ac7565f422be77c07e5667c99aae8`. [Integrated repair and expected output](#source-activity-review-20261115) · [Retained implementation](#source-implementation-review-20261115) · [Regression input](#source-tests-review-20261115) · [Test configuration](#source-test-config-review-20261115).
 
 The November 13 integration also represents tagged unions, wildcard/named patterns and guarded matches in UHDM, retaining conditional branches and case-pattern items that were previously dropped. Its fixture covers conditional, if and case matches with `&&&` guards and pattern variables. This is frontend representation work for consumers, not evidence that Surelog itself simulates or synthesizes these constructs. [Integrated representation changes](#source-patterns-review-20261115) · [Retained regression input](#source-pattern-tests-review-20261115).
 
 The latest published release reviewed is v1.87 from August 24; these November master changes are not attributed to it. Conventional Design and the existing AI-ASSISTED provenance are retained, without attributing these new changes to AI or adding UHDM repository counts. Source, expected outputs and release metadata were inspected without executing upstream code or reproducing conformance results. [Published release](#source-release-review-20261115).
+
+### Development provenance
+
+Reviewed 2026-10-01: **AI-ASSISTED**. A cross-cutting September frontend-correctness campaign explicitly credits Claude Code in integrated implementation changes. Reviewed diffs modify preprocessing grammar and macro/include handling, preserve instance-specific complex parameter overrides, and recursively expand multidimensional parameter defaults with corresponding UHDM integration and regression fixtures. These paths remain present in the reviewed head. These retained executable corrections support AI-assisted development, independently of runtime AI. [Preprocessing changes](#source-development-preprocessor); [parameter resolution](#source-development-parameters); [array-default implementation](#source-development-arrays).
+
+Reported Caliptra, CVA6 and regression outcomes are upstream evidence, not catalog-reproduced experiments. The badge concerns the attributable implementation contribution; it does not assert that every recent change or upstream UHDM feature was AI-written.

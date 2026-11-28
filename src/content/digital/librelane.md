@@ -37,7 +37,7 @@ sources:
   purpose: official
 ---
 
-### Flow implementation and selection
+### Implementation
 
 Classic explicitly orders synthesis, timing/checker, placement/routing and physical-verification steps. The Yosys and Verilator step implementations support conventional Synthesis and Verification; physical implementation and DRC/LVS serve Layout. Internal RTL lowering is not independently exposed circuit Design. No runtime AI or credited executable AI-development contribution was established in this review. [Flow](#source-flow) · [Synthesis adapter](#source-synthesis) · [Lint adapter](#source-lint).
 

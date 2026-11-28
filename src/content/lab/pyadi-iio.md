@@ -40,12 +40,12 @@ sources:
     url: "https://github.com/analogdevicesinc/pyadi-iio/blob/4870d1f43c195e8483ac11a47cb8e51a3a1fafff/README.md"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The library adds part-specific operations to the generic libiio context and buffer interface. The HMC7044 class exposes channel frequency and phase settings and SYSREF-related controls; the ADF4377 class exposes synthesizer frequency and output settings. These are device controls, not independently measured output frequency, phase or jitter. Buffered readout is supported by the converter and transceiver interfaces. [Clock-device code](#source-clock-device) · [Synthesizer code](#source-synthesizer) · [IIO interface](#source-overview).
 
 The ADI license limits software use to ADI components. Confirm compatible IIO drivers and bindings for the chosen board and library revision; this entry is not a generic open-source replacement for the hardware or a calibrated instrument. [License](#source-license).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 August 2026 restores the CN0540 offset calibration sequence. October adds exclusive/nonexclusive DDS tone configuration and AD9088 device support, including an emulation mapping. These are distinct device-specific implementation changes, not just updates to the common IIO transport. No separate Test scope is inferred from the internal calibration or repository regression fixtures. [Calibration sequence](#source-calibration) · [DDS change](#source-dds) · [AD9088 integration](#source-activity).

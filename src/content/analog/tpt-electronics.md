@@ -49,16 +49,16 @@ sources:
     url: "https://github.com/Tomer-Harari/pdn-toolkit/commit/c398f0d81b4c531a54eb7df903c11a51bd92da6b"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The native Rust libraries expose electrical and electrothermal models and filter synthesis separately from external EDA orchestration. PDN analysis combines lumped regulator and capacitor models and searches decoupling configurations; the mounting helper uses an order-of-magnitude loop-length approximation. The Joule-heating implementation iterates a voxel-grid conduction solve, heat dissipation and temperature-dependent resistivity with a reported convergence flag. Unlike PCB Power Integrity Lab, these are reusable native numerical components rather than an Elmer/ngspice pipeline. [PDN](#source-pdn) · [Mounting model](#source-decoupling) · [Joule solver](#source-joule).
 
 The filter crate implements elliptic prototype synthesis with vendored SciPy reference values used by a regression. These limited model and test paths do not establish general SPICE equivalence, distributed package extraction or signoff accuracy across the full workspace. [Filter algorithm](#source-elliptic).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 September 15 publishes the initial solver libraries; September 25 integrates new executable CLI and WASM paths, including PDN analysis; September 26 adds elliptic prototype synthesis and reference checks. Later CI and build changes remain raw history. Public engineering follow-through is concentrated in September and longer-term maintenance remains unestablished. No tests were independently run; no qualifying AI-development attribution was established from the reviewed changes. [Initial code](#source-initial) · [Interface expansion](#source-earlier) · [Retained WASM](#source-wasm) · [Synthesis change](#source-activity).
 
-## Related PDN implementation
+### Selection boundary
 
 The separate Python pdn-toolkit project implements lumped impedance modeling and cost-aware capacitor selection with bias derating, pruning, part-number merging and sampled target-band checks. Its public first-parent history consists of the August 5 initial implementation and two August 19 follow-up changes; the November 25 review found no other public branch, GitHub Release or pull request. Because its main workflow overlaps this broader library's lumped PDN and decoupling search, retain it as a related implementation rather than an independent active listing. This is not a claim that tpt-electronics implements pdn-toolkit's cost-specific methods, that the projects depend on one another, or that development has permanently ended. No numerical or hardware comparison was independently performed. [Related workflow](#source-related-pdn-toolkit) · [Search](#source-related-pdn-search) · [Tests](#source-related-pdn-tests) · [Last technical correction](#source-related-pdn-fix).

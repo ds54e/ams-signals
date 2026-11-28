@@ -51,16 +51,14 @@ sources:
     url: "https://github.com/dekajoule/openSciLab/blob/49bf5ad6e3b8e5103138dfae6e62ac1b279991ec/README.md"
 ---
 
-## Scope and limits
+### Scope and limits
 
 OOS replaces instrument-side software rather than operating a stock instrument through a host application. Its implemented waveform, trigger and remote-control paths support Control and Acquisition. Saved waveform reference processing and eye/jitter algorithms support Analysis; an MCP interface alone is not evidence of model-driven analysis or control. It is not a source of new oscilloscope board manufacturing files. [Overview](#source-overview) · [Saved waveform references](#source-waveform-reference).
 
 The reviewed README explicitly warns that measurements are not calibrated to a standard and that changing the instrument software can damage hardware or lose data. It reports specific hardware trials and unverified features separately. Do not interpret the analysis algorithms or regression tests as calibrated jitter or phase-noise results, or use the software for safety, compliance or commercial measurements. [Hardware status and disclaimer](#source-overview).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 The November 14 correction separates real hardware settings from trigger demonstration presets and adds interaction regressions following a reported issue. November 23 bounds clock recovery and TIE trend processing after a reported on-unit memory failure, with regression code. These are corrections following the early releases and external feedback, not just initial features or commit volume. The entire reviewed public repository history is from November 2026, so sustained maintenance over longer periods remains unestablished. [Trigger correction](#source-development-code) · [Retained regressions](#source-development-retained) · [Clock recovery correction](#source-activity).
 
-## November 28, 2026 implementation review
-
-The November 27 acquisition correction disables advance arming when a live view reads only part of the stored record, and gives an in-progress deep capture additional completion time on STOP. The retained code avoids overwriting the record needed for later zoomed views. The maintainer reports that the DHO924S test recovered whole records at 10 M, 50 M and 125 M samples in twelve of twelve runs; those are reported observations, not independently verified timing or accuracy. This work follows earlier user-reported problems and is released as v0.2.3. The reviewed source is newer than the captured activity snapshot; its raw counts and checkpoint require a separate recapture. OOS and openSciLab remain separate instrument-side and host-side workflows. [Correction](#source-deep-record-fix) · [Retained code](#source-deep-record-retained) · [Reported tests](#source-deep-record-evidence) · [Release](#source-release-023) · [Related host application](#source-related-openscilab).
+Reviewed November 28, 2026. The November 27 acquisition correction disables advance arming when a live view reads only part of the stored record, and gives an in-progress deep capture additional completion time on STOP. The retained code avoids overwriting the record needed for later zoomed views. The maintainer reports that the DHO924S test recovered whole records at 10 M, 50 M and 125 M samples in twelve of twelve runs; those are reported observations, not independently verified timing or accuracy. This work follows earlier user-reported problems and is released as v0.2.3. The reviewed source is newer than the captured activity snapshot; its raw counts and checkpoint require a separate recapture. OOS and openSciLab remain separate instrument-side and host-side workflows. [Correction](#source-deep-record-fix) · [Retained code](#source-deep-record-retained) · [Reported tests](#source-deep-record-evidence) · [Release](#source-release-023) · [Related host application](#source-related-openscilab).

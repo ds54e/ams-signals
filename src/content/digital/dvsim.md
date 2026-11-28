@@ -35,7 +35,7 @@ sources:
     url: "https://github.com/lowRISC/dvsim/blob/68dd2724785c9c302a5bd85263e392604e16d47c/src/dvsim/job/deploy.py"
 ---
 
-### Implemented operations and review
+### Implementation
 
 Verification orchestration is distinct from the FuseSoC dependency and file-list operations it can invoke. The standalone repository has a Verilator plugin from September, nested regression targets from October and resource requests on builds and tests from November. Backend availability does not imply all commercial and open flows are equivalent. [Implementation](#source-activity) · [Reviewed evidence](#source-evidence).
 

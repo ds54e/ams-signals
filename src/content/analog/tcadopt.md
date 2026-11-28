@@ -40,12 +40,12 @@ sources:
     url: "https://github.com/rskrishna2004/tcad-optimization-engine/blob/ad6db019492d0caeb56259a78ecbb10369562daa/CHANGELOG.md"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Device design uses a learned Gaussian-process surrogate and acquisition policy to choose TCAD evaluations, supporting Design with AI-backed search. Compact-model extraction runs electrical sweeps, freezes parameters across fitting stages, and measures local parameter identifiability. Its simulator evaluation remains conventional. Unlike Compyct's general simulator-backed fitting interface, this workflow adds staged parameter freezing and model-specific dependency and curve-level checks. [Optimizer](#source-optimizer) · [Extraction](#source-fit) · [Identifiability](#source-identifiability).
 
 The documented GAA BSIM-CMG workflow uses Sentaurus-generated reference curves and PrimeSim HSPICE. It is not independently calibrated against planar silicon. The current guard checks per-curve deterioration and the trade-off scan measures competing objectives when a shared parameter affects both drain current and charge. These tools do not establish global identifiability, parameter transferability or model qualification. [Simulator interface](#source-spice) · [Curve guard](#source-guard) · [Trade-off scan](#source-trade).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 September 11 integrated staged extraction, curve scoring, HSPICE evaluation and model-card generation. November 19 integrated v1.2.0 with per-curve guards, model dependency analysis and shared-parameter trade-off machinery. The release records a specific GAA extraction and its remaining limitations; no reported fit or simulator run was independently reproduced. No qualifying AI-development attribution was established from the reviewed changes. [September integration](#source-earlier) · [November integration](#source-activity) · [Changelog](#source-changelog).

@@ -48,16 +48,16 @@ sources:
     url: "https://github.com/analogdevicesinc/libiio/commit/4603df532c8a5bfba18e2e874c6063b6241348c4"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The reviewed Zephyr ADC scale repair follows v1.0.0. The v1 API and ABI have migration requirements, while separate legacy compatibility remains available. Correct scale formatting is not device calibration.
 
 [Reviewed upstream implementation](#source-activity).
 
-## Related workflow
+### Selection boundary
 
 The related [pyadi-iio](#source-pyadi-iio) provides device-specific settings and acquisition interfaces above libiio. The generic transport and the part-specific operations are separate workflows; neither the coverage nor compatibility of every device class with a particular libiio revision is established by the shared dependency.
 
-### November 28, 2026 source review
+### Maintenance evidence
 
-November 27 adds enumeration, image handoff, waiting, status and cancellation for IIO devices exposing kernel firmware upload instances, along with local, remote protocol and emulation paths. Python, C++ and C# bindings expose the operation. The EMU regression fixture checks enumeration, XML, invalid arguments, waiting, cancellation and device error mapping. This is a substantive Control extension, not generic flashing support for every IIO device or proof of hardware programming reliability. The change is on reviewed main, not a tagged-release claim; tests and hardware were not independently exercised. [C API](#source-review-20261128-fwu) · [Tests](#source-review-20261128-fwu-tests) · [Python](#source-review-20261128-python) · [C++](#source-review-20261128-cpp) · [C#](#source-review-20261128-activity).
+Reviewed November 28, 2026. November 27 adds enumeration, image handoff, waiting, status and cancellation for IIO devices exposing kernel firmware upload instances, along with local, remote protocol and emulation paths. Python, C++ and C# bindings expose the operation. The EMU regression fixture checks enumeration, XML, invalid arguments, waiting, cancellation and device error mapping. This is a substantive Control extension, not generic flashing support for every IIO device or proof of hardware programming reliability. The change is on reviewed main, not a tagged-release claim; tests and hardware were not independently exercised. [C API](#source-review-20261128-fwu) · [Tests](#source-review-20261128-fwu-tests) · [Python](#source-review-20261128-python) · [C++](#source-review-20261128-cpp) · [C#](#source-review-20261128-activity).

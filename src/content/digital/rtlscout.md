@@ -73,34 +73,28 @@ sources:
     url: "https://github.com/huawei-csl/rtlscout/blob/1fc8afeb887e33294f452766a70056fc2966066a/.devcontainer/Dockerfile"
 ---
 
-### Agent loop
+### Implementation
 
 RTLScout can start from a specification or an existing design, compile supported HDL forms, run Verilator-based correctness evaluation and optimize a chosen implementation cost. Multi-run flows retain elite designs and can build Pareto fronts rather than relying on one agent trajectory. [Reviewed source](#source-readme).
 
-### Tool verdicts
-
 The model changes the design, giving AI Design. Verilator and synthesis/PPA tools provide deterministic checks and metrics. The separate design-DB stimulus-authoring agent adds AI Verification; synthesis/PPA grading stays conventional. The OpenROAD PPA template reads libraries and the synthesized netlist, applies clock/I/O constraints and reports timing, area and optional VCD-derived power. It performs no floorplanning, placement, routing or parasitic extraction, so no Layout scope is assigned. [PPA implementation](#source-ppa-template).
 
-### Integrity boundary
+### Scope and limits
 
 The external OpenCode mode can run with a shell, but the framework re-evaluates candidates against benchmark-owned inputs before authoritative results enter the elite pool. The September 17 merge refreshes the RTLRewriter evaluation artifacts and corrects lint/build timeout handling for larger gate-level candidates; it was an earlier meaningful-activity checkpoint. [Reviewed update](#source-activity-review).
 
-### Current-source review
+### Maintenance evidence
 
 Reviewed 2026-10-01. The main optimization loop is AI Design with deterministic synthesis/PPA measurements. The optional OpenCode design-DB integration additionally provisions rtl-dv-prep to write stimulus, dry-run it and deliver it for a one-shot oracle freeze; this is substantive AI Verification even though golden simulation supplies expected outputs. Synthesis stays conventional; the inspected OpenROAD path is post-synthesis STA/power rather than physical implementation. [Verification skill](#source-dv-skill); [Provisioning and subagent](#source-agent-integration).
-
-### Current implementation and operating boundaries
 
 The reviewed technology-evaluation path controls FA/HA mapping and runs opt_clean -purge before techmapping, so unused $fa cells do not inflate area estimates. Area results depend on that corrected measurement path; numerical author-reported gains were not reproduced. [Reviewed implementation integration](#source-review-20261011-1)
 
 Runtime Scope classifications are preserved. Source and regression evidence was inspected; external EDA/model/conformance experiments were not rerun.
 
+Reviewed November 25, 2026. October 21 packages RTLScout as an installable Python distribution, moves core execution modules into the rtlscout package and updates the environment and benchmark entry points. October 26 enables Verilator object caching in the Docker environment with an explicit cache-size bound and opt-out for build timing. These are reproducibility and build-performance maintenance; the November 3 README change does not establish new benchmark implementation in this repository. The measured speed or PPA improvement was not reproduced. [Package integration](#source-package-integration) · [Metadata](#source-package-config) · [Cache integration](#source-verilator-ccache) · [Configuration](#source-ccache-config).
+
+The selected meaningful checkpoint within the saved capture is 2026-10-26 UTC. Source inspection only; no EDA or model experiment was independently reproduced.
+
 ### Development provenance
 
 The patches implement an execution backend, sandbox protocol, independent re-evaluation and persisted evaluation artifacts, rather than merely configuring an agent. These are executable orchestration and evaluation implementations in RTLScout; provenance remains separate from its runtime model-driven RTL transformations. The current package retains the backend and advisory-evaluation storage after moving them from `core/` into `rtlscout/`. [Implementation](#source-development-audit-implementation) · [Implementation](#source-development-audit-extension) · [Retained backend](#source-development-audit-retained) · [Retained evaluation contract](#source-development-retained-eval).
-
-### Reviewed implementation and retention, November 25, 2026
-
-October 21 packages RTLScout as an installable Python distribution, moves core execution modules into the rtlscout package and updates the environment and benchmark entry points. October 26 enables Verilator object caching in the Docker environment with an explicit cache-size bound and opt-out for build timing. These are reproducibility and build-performance maintenance; the November 3 README change does not establish new benchmark implementation in this repository. The measured speed or PPA improvement was not reproduced. [Package integration](#source-package-integration) · [Metadata](#source-package-config) · [Cache integration](#source-verilator-ccache) · [Configuration](#source-ccache-config).
-
-The selected meaningful checkpoint within the saved capture is 2026-10-26 UTC. Source inspection only; no EDA or model experiment was independently reproduced.

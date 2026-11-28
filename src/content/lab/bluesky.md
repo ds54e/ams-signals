@@ -46,7 +46,7 @@ sources:
     url: "https://github.com/bluesky/ophyd-async/blob/e9ddd98799f619c8c5fb0a0cb8a1c4d9aeff7dee/README.md"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The reviewed thread error handling follows v1.16.0. A stopped plan does not necessarily stop a background function, and a successful plan exit does not establish DUT pass.
 

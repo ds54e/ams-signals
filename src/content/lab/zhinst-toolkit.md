@@ -30,10 +30,10 @@ sources:
     url: "https://github.com/zhinst/zhinst-toolkit/blob/48162020bb99b1d5bd3a442de124cf97d7037b69/src/zhinst/toolkit/nodetree/nodetree.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 This device-specific high-level interface adds LabOne node trees and instrument modules rather than only a generic transport or SCPI wrapper. The acquisition module retrieves and formats returned data, while instrument settings and node access implement Control. The reviewed package depends on the native LabOne stack. Formatting acquired data does not establish separate recorded-data Analysis, and device sweeper configuration is not a general test runner. Instrument-specific bandwidth, timebase, synchronization and calibration must be established separately. [DAQ implementation](#source-daq) · [Node lookup](#source-nodes).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 January 2026 introduces the data streaming module. April corrects the DAQ read path for empty returned nodes and adds a regression. November optimizes exact node lookup to avoid pattern matching across the full node tree, with exact-path and wildcard regression cases. Both the empty-data guard and direct lookup implementation remain in the reviewed revision. [Streaming integration](#source-streaming) · [Empty data regression](#source-daq-fix) · [Lookup correction](#source-activity).

@@ -28,10 +28,10 @@ sources:
   url: https://github.com/Scouren/GmIdW/blob/69ee7a9cec2e24dacd72603403f975ff563afe75/src/lut.rs
 ---
 
-### Implementation and selection
+### Implementation
 
 Id/W inversion and sizing implementation extends earlier corner/voltage and PMOS fixes. The reviewed code and executable tests support active development, without treating documentation updates as meaningful activity. [Workflow](#source-readme) · [Implementation change](#source-implementation) · [Retained code](#source-retained).
 
-### Review boundary
+### Scope and limits
 
 Canonical default-branch history was checked, including first-parent integration of the reviewed implementation. Activity capture is separate from this substantive review. Code and tests were inspected; upstream EDA runs, benchmark results and numerical accuracy were not independently reproduced. [Integration](#source-activity).

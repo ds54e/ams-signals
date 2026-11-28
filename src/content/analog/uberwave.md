@@ -57,11 +57,11 @@ sources:
     url: https://gitlab.symbioticeda.com/Juan_25/uberwave/-/blob/b6d23971e025eb64e9b65e46fdd2c8c0ec8036c2/wp5-viewer/session/Session.cpp
 ---
 
-### Analog / Mixed-Signal Waveform Visualization
+### Implementation
 
 The viewer inspects simulator results rather than executing a circuit solver. Multi-pane plots, shared axes, A/B cursors and per-pane measurements support electrical-result inspection, giving conventional Simulation coverage. Analog and mixed-signal design is the stated audience; the latest release still lists mixed-signal acceptance as pending. [Official introduction](#source-site) · [Released features and limits](#source-release).
 
-### Released implementation
+### Maintenance evidence
 
 The reviewed WP5 Alpha 1 tag resolves to `53480275199affda8d86dba6a60110dc37bb3b5a`. NGspice ASCII and binary RAW and the internal UwRaw format are implemented. WP5 additionally resolves Spectre result directories and imports ASCII/binary PSF and PSF-XL through the data engine into UwRaw-backed sessions. The regression code exercises concrete Spectre and PSF-XL fixtures; this is not a claim of universal Spectre-format compatibility. No VCD or FST reader was established by this review. [Viewer dispatch and sessions](#source-session) · [Parsers and converters](#source-engine) · [Format checks](#source-psf-tests).
 
@@ -69,12 +69,10 @@ The reviewed WP5 Alpha 1 tag resolves to `53480275199affda8d86dba6a60110dc37bb3b
 
 Progressive preview displays partial data while an existing file is converted. It does not by itself establish automatic updates while a simulator is writing new results; live simulation viewing was not verified. [WP4 conversion preview](#source-wp4-report) · [WP5 sessions](#source-session).
 
-### Release and access boundary
-
 The latest published release at review is WP5 Alpha 1, dated October 22, 2026. It follows the September WP5 preview and the July 17 WP4 v1.1 Windows demonstrator, which superseded the broken WP4 v1.0 build. The alpha supplies Windows 10/11 x64 and WebAssembly bundles and Linux source-build instructions. Upstream reports Ubuntu verification; current Windows instructions use MinGW, with MSVC unvalidated. Browser operation requires WebGL2 and cross-origin isolation, and large Spectre-folder browser memory use is not yet validated. Docking/custom layouts, mixed-signal acceptance, automated rise/fall and waveform-frequency measurements, and the demo/user review remain pending. [Latest release](#source-release) · [Earlier demonstrator](#source-wp4-release) · [Build guide](#source-building).
 
 The repository ships GNU GPL version 2 license text and separately documents third-party terms. This review inspected source and release metadata without executing the viewer, its tests or its bundled binaries. The activity strip uses the October 22 evaluation release as one reviewed public signal, not synthetic monthly commit history or the catalog addition date. [License file](#source-license) · [Project status](#source-readme) · [Dated release](#source-release).
 
-### Development-provenance review
+### Development provenance
 
 The canonical GitLab commit explicitly credits GLM-5.3 via OpenCode for multi-source sessions, source-bound panes, measurements and browser support. The current session implementation retains the credited source identity and lifecycle behavior. The credited commit is an ancestor of current canonical main and its session code remains present after integration. This supports AI-ASSISTED software development without making waveform viewing a runtime AI operation. The separate public-update activity record is unchanged. [Attributed implementation](#source-development-20261124-code) · [Retained session code](#source-development-20261124-retained).

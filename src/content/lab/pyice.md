@@ -29,10 +29,10 @@ sources:
     url: "https://github.com/PyICe-ADI/PyICe/commit/c5a8f230d4a05b5c8c364901aca9a576dac275a4"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The channel abstraction covers bench equipment and physical IC register access in a shared test workflow. Unlike a generic instrument transport, register values can be read, written and recorded alongside external conditions. The test framework evaluates measurement results against declared limits. Logging and in-procedure limit checks are part of Test and do not alone establish a separate Analysis operation. Host-side coordination does not guarantee hardware-timed alignment, calibrated accuracy or a particular register-map format's complete support.
 
-## Reviewed maintenance
+### Maintenance evidence
 
 The October 16, 2026 integration implements signed preset encoding and range checks for integer channels, including regression cases and register-map import handling. October 20 integrates test-result summary changes. November 20 repairs the Python 3.9 CI runner configuration rather than dropping that tested version. [Register presets](#source-register-presets) · [Test-result integration](#source-activity) · [Compatibility maintenance](#source-compatibility).

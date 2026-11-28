@@ -69,33 +69,28 @@ sources:
     url: https://github.com/facebookexperimental/coresmith/blob/06dc6d8acc69eae04ea8f9dc8a63a51fe07de1d3/orchestrator/langgraph/contract_conformance.py#L810-L860
 ---
 
-
-### Implementation context
+### Implementation
 
 LangGraph orchestrates LLM design, verification and debug agents at runtime, with explicit interrupt and human-review paths. [Reviewed source](#source-readme).
 
-### Release boundary
+### Maintenance evidence
 
 PPABench outcomes are author-reported and include waivers and a blocked design. The description does not imply fabricated silicon or universally autonomous signoff. [Public update](#source-activity).
 
 [Implementation inspected](#source-implementation).
 
-### Scope classification
+Reviewed 2026-10-01. The current SoC path adds generated bus fabrics, timed interface contracts, per-block VIP, incremental shell integration and agent-authored SystemC evaluation harnesses. The documented remaining work includes real-versus-real assembled-shell VIP stimulus and using the SystemC model as the block golden; these are not treated as delivered cross-block verification. [SoC stages](#source-soc-stages).
+
+Module build admission checks readiness and binds source/specification/model/tool/worker identities before dispatch. Persisted build state is shared by CLI, daemon and MCP paths. Resume checks reject changed inputs as BUILD_STALE; operation locking, recovery and final publication keep build provenance tied to the admitted inputs. [Module-build implementation checkpoint](#source-review-20261011-1) · [Build orchestration](#source-review-20261011-2) · [Input-contract tests](#source-review-20261011-3) · [Release v1.0.0](#source-review-20261011-4)
+
+This is orchestration integrity evidence, not proof of physical signoff or silicon correctness. No EDA run or resume/recovery test was executed in this research. The four AI stages are retained from their existing evidence; this one patch does not independently re-establish all of them.
+
+### Scope and limits
 
 The public pipeline explicitly generates RTL, runs testbenches, synthesizes with Yosys and drives OpenROAD/Magic backend stages. These are user-facing workflow deliverables, not marks inferred from installed dependencies. [Reviewed source](#source-readme).
 
 Runtime LLMs generate RTL and testbenches, diagnose failures and drive backend script/fix loops. The pipeline has an LLM repair loop for synthesizability, and the documented backend agents adapt and execute synthesis, placement/routing and physical-check scripts. These specific operations justify AI on all four stages; this is not inferred from calling Yosys/OpenROAD alone, nor does it guarantee signoff. [AI/stage evidence](#source-readme).
 
-### Development provenance review
+### Development provenance
 
 Reviewed 2026-09-07: **AI-ASSISTED**. Claude-credited implementation added interface-contract checking and integrated it into the per-block RTL flow before testbench generation. The current pipeline retains checking and failure handling; the earlier automatic port-repair path has been removed. The attribution remains separate from runtime AI functionality. [Conformance implementation merge](#source-development-1); [Per-block conformance integration](#source-development-2); [Retained conformance stage](#source-development-retained).
-
-### Current-source review
-
-Reviewed 2026-10-01. The current SoC path adds generated bus fabrics, timed interface contracts, per-block VIP, incremental shell integration and agent-authored SystemC evaluation harnesses. The documented remaining work includes real-versus-real assembled-shell VIP stimulus and using the SystemC model as the block golden; these are not treated as delivered cross-block verification. [SoC stages](#source-soc-stages).
-
-### Current implementation and operating boundaries
-
-Module build admission checks readiness and binds source/specification/model/tool/worker identities before dispatch. Persisted build state is shared by CLI, daemon and MCP paths. Resume checks reject changed inputs as BUILD_STALE; operation locking, recovery and final publication keep build provenance tied to the admitted inputs. [Module-build implementation checkpoint](#source-review-20261011-1) · [Build orchestration](#source-review-20261011-2) · [Input-contract tests](#source-review-20261011-3) · [Release v1.0.0](#source-review-20261011-4)
-
-This is orchestration integrity evidence, not proof of physical signoff or silicon correctness. No EDA run or resume/recovery test was executed in this research. The four AI stages are retained from their existing evidence; this one patch does not independently re-establish all of them.

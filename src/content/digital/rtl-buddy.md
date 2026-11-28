@@ -61,13 +61,13 @@ sources:
     url: "https://github.com/rtl-buddy/rtl_buddy/commit/185507eaac1df019cddf88d3ce58cc95b3c3289b"
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 Current main includes the v7 synthesis and OpenROAD implementation workflows as well as regression and SBY dispatch. The manager orchestrates external engines rather than replacing them; the documented Yosys fork, simulators, solver versions and platform data are command-specific dependencies. No separate Design stage or runtime AI is inferred from agent-facing interfaces.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Synthesis, Verification, Layout. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 
@@ -79,8 +79,8 @@ Review was static: public implementation and published tests/documentation were 
 
 Claude is co-credited for repairing SDC clock resolution and unresolved-clock reporting. The canonical Tcl reader retains structured read results and detection of clock commands inside unevaluated script bodies. This supports AI-ASSISTED. [Credited change](#source-development-code-20261022) · [Retained implementation](#source-development-retained-20261022).
 
-### November 25 source review
+### Maintenance evidence
 
-The retained mutation runner supports generated xeno mutants and user-supplied patches, materializing independent source copies and invoking configured simulation/assertion or formal oracles. The score is killed divided by killed plus survived; unscorable build or formal tool errors are excluded. This is not formal equivalence classification of surviving mutants. The implementation warns about non-PASS unmutated baselines but continues execution, so a valid passing baseline must be checked separately before interpreting the score. The FPV oracle compares verdicts with the baseline and treats some incomplete proof outcomes as errors; users must distinguish a real counterexample from inconclusive proof behavior. [Runner](#source-review-20261125-mutation) · [Scoring](#source-review-20261125-score) · [FPV regression cases](#source-review-20261125-fpv-test).
+Reviewed November 25. The retained mutation runner supports generated xeno mutants and user-supplied patches, materializing independent source copies and invoking configured simulation/assertion or formal oracles. The score is killed divided by killed plus survived; unscorable build or formal tool errors are excluded. This is not formal equivalence classification of surviving mutants. The implementation warns about non-PASS unmutated baselines but continues execution, so a valid passing baseline must be checked separately before interpreting the score. The FPV oracle compares verdicts with the baseline and treats some incomplete proof outcomes as errors; users must distinguish a real counterexample from inconclusive proof behavior. [Runner](#source-review-20261125-mutation) · [Scoring](#source-review-20261125-score) · [FPV regression cases](#source-review-20261125-fpv-test).
 
 November 24 integrates SAIF naming corrections and explicit instance mapping for the power workflow, and separately adds latch-borrow margin reporting from OpenSTA timing reports, distinguishing rising and falling checks across corners. The latter is the current meaningful default-branch checkpoint. These changes improve interpretation of existing external-engine results, not independent physical signoff. The source and regression cases were reviewed without independently running the tools. [SAIF integration](#source-review-20261125-saif) · [Latch report integration](#source-review-20261125-latch).

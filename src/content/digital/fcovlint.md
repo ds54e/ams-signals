@@ -31,13 +31,13 @@ sources:
     purpose: official
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 Covergroup naming and coverage-pattern rules execute on Verible syntax trees. This is coverage-source lint; it cannot establish achieved coverage, specification completeness or verification closure.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Verification. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 

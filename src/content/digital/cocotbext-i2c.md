@@ -39,16 +39,18 @@ sources:
     url: https://github.com/alexforencich/cocotbext-i2c/commit/a1a4d5da1cffe7b317a0ca2f3aff15e72df35bea
 ---
 
-### Implemented workflow and boundaries
+### Implementation
 
 The master drives bit-level I2C transfers; the device dispatches address matches and start, write, read and stop callbacks. The memory subclass supplies a small EEPROM-style target. The included Verilog-backed test writes bytes, changes the memory pointer, reads them through a repeated start and asserts the result. These are reusable simulation components for controller/target and register-access tests. [API](#source-overview) · [Master](#source-master) · [Device](#source-device) · [Memory](#source-memory) · [Testbench](#source-testbench).
 
 High-level `read()` and `write()` log NACKs rather than raising an assertion or returning an ACK verdict. They leave the transaction active until `send_stop()` is called; low-level `send_byte()` exposes the sampled ACK bit for custom checks. A project still needs its own expected register behavior and protocol assertions. The reviewed operations exercise digital SDA/SCL signals and do not characterize physical pad voltage, rise time or bus loading. [Transaction implementation](#source-master).
 
-### Scope, activity and development provenance
+### Scope and limits
 
 Verification is conventional. This listing covers the I2C-specific simulation models, a distinct operation from cocotb's general simulator coroutine framework and from physical instrument control.
 
 The March 2026 changes added configurable address matching and repeated-start callbacks, both retained in the reviewed checkout. The August 24 change replaced the test runner with explicit cocotb build/test calls and removed the old runner dependency. These separate periods of functional extension and simulator compatibility work support selection. The August change is the reviewed meaningful first-parent checkpoint, `a1a4d5da1cffe7b317a0ca2f3aff15e72df35bea`, at `2026-08-24T23:13:22Z`. The linked development checkout is the reviewed capability baseline. [Address extension](#source-address-extension) · [Repeated-start extension](#source-repeated-start-extension) · [Runner implementation](#source-activity).
+
+### Development provenance
 
 The reviewed public code and commit history did not establish a qualifying credited AI implementation contribution. Source and test logic were inspected; no upstream HDL simulation or electrical experiment was rerun.

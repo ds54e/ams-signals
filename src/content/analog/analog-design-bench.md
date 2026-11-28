@@ -57,31 +57,28 @@ sources:
     title: "Corrected reference-result record"
     url: "https://github.com/Arcadia-1/analog-design-bench/blob/972f7cd7c95381134387b250edf18f3bd23bdd25/tasks/sky130-telescopic-cascode-ota-pvt-fix/results/reference.json"
 ---
-### Task contract
+
+### Implementation
 
 Agents edit the declared DUT and use supplied development benches. Model libraries and evaluation fixtures are protected. The bandgap task, for example, targets a high-impedance reference core; precision trimming and DC load drive are excluded. [Task contract](#source-contract)
 
-### Evaluation
-
 On timeout, the evaluator uses the deliverable as it stands; missing or empty files receive zero reward. The September 27 paper evaluates 15 agent configurations over 2,250 two-hour attempts using full-specification electrical acceptance. These are author-reported experiments, not a reproduction by the catalog. [Task contract](#source-contract) · [Paper](#source-paper)
 
-### Coverage and results
+### Scope and limits
 
 The frozen V2 manifest and public task tree both contain 50 tasks; the previous 16-directory public-subset limitation is no longer current. Software and benchmark-content licenses differ. Task circuits span references, LDOs, amplifiers, ADCs, DACs, oscillators, RF blocks and mixed-signal circuits. [Manifest](#source-manifest) · [Release](#source-release)
 
 Some tasks include PVT or fixed-seed Monte Carlo checks, with task-specific limits. The bandgap robustness screen is not a production-yield claim. Website scores are author-reported evaluations; the catalog has not reproduced them. [Public tasks](#source-tasks) · [Results](#source-site)
 
-### Scope classification
-
 Tasks explicitly evaluate AI agents that edit circuit netlists to meet electrical specifications, supporting AI Design for this benchmark. The tag describes the evaluated design operation, not an autonomous designer inside the task package. [Task contract](#source-contract) · [Benchmark purpose](#source-paper)
 
 Runnable ngspice benches and isolated verifiers provide conventional electrical evaluation, including task-specific PVT checks. Their support for AI design does not itself establish AI Simulation. [Task contract](#source-contract)
 
-### November 28, 2026 source review
+### Maintenance evidence
 
-The separate example repository describes four Harbor task packages across SKY130, IHP SG13G2 and GF180MCU using ngspice, Xyce and VACASK. Its README reserves use to authorized people; it is not a freely licensed addition to the original 50-task release. The companion toolchain repository supplies pinned simulator/PDK environments, while the Code-a-Chip notebook reports later benchmark evaluations. These are related artifacts rather than separate catalog implementations or evidence of activity in the original benchmark's default branch. The original public release task count and meaningful checkpoint remain unchanged. [Example tasks](#source-related-example-tasks) · [Toolchains](#source-related-toolchains) · [Companion notebook](#source-related-code-a-chip).
+Reviewed November 28, 2026. The separate example repository describes four Harbor task packages across SKY130, IHP SG13G2 and GF180MCU using ngspice, Xyce and VACASK. Its README reserves use to authorized people; it is not a freely licensed addition to the original 50-task release. The companion toolchain repository supplies pinned simulator/PDK environments, while the Code-a-Chip notebook reports later benchmark evaluations. These are related artifacts rather than separate catalog implementations or evidence of activity in the original benchmark's default branch. The original public release task count and meaningful checkpoint remain unchanged. [Example tasks](#source-related-example-tasks) · [Toolchains](#source-related-toolchains) · [Companion notebook](#source-related-code-a-chip).
 
-### Selection and checkpoint review
+### Selection boundary
 
 The September 15 full V2 package is the substantive public implementation checkpoint: the retained frozen manifest lists 50 SKY130 tasks with executable task collateral, following the earlier August release. The September 26 telescopic OTA edit corrects only a reference-result power-limit label from 600 uW to below 1 mW; the task already specifies the latter and the recorded reference passes both. The grading rule and score did not change. Retain the correction as factual result evidence, but not a later executable implementation milestone. [Full release](#source-review-20261128-full-release) · [Manifest](#source-manifest) · [Task contract](#source-review-20261128-ota-contract) · [Reference correction](#source-activity-refresh) · [Reference record](#source-review-20261128-ota-reference).
 

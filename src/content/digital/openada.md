@@ -63,8 +63,7 @@ sources:
     url: "https://github.com/simra-tech/OpenADA/commit/a0128406e23be22a2734fac77523f3dd5a5d7b0a"
 ---
 
-
-### Implemented workflow and scope
+### Implementation
 
 The synthesis skill interprets mapping and inference results and chooses controlled experiments; the RTL-review skill diagnoses lint and structural results. The Yosys driver performs actual Liberty mapping, validates the emitted netlist and preserves its input lineage. These independently usable digital operations justify retaining this entry alongside the same repository's Analog workflows. Both entries share one canonical identity and repository history. [Synthesis skill](#source-synthesis-skill); [RTL review](#source-rtl-skill); [Mapped implementation](#source-synthesis-implementation).
 
@@ -76,6 +75,6 @@ The stage AI flags refer to these packaged model-hosted decisions. Native tools 
 
 Follow-up after the July public implementation includes the July 28 correction of captured PDK inputs and experiment-result integrity, followed by the August 3 repair of Verilator context lifetime and per-instance co-simulation state. These are implemented responses to concrete correctness problems and remain on the reviewed default branch. The public implementation history inspected on November 24 ends on August 12; the other published branches and release/tag evidence did not establish later implementation. Retention rests on this observed follow-through, with a short maintenance record and no claim of continuing frequent updates. This is shared repository evidence, not a separate Digital development history. [Experiment fixes](#source-maintenance-experiment); [Co-simulation fix](#source-maintenance-cosim); [August integration](#source-activity).
 
-### Development provenance and validation limits
+### Development provenance
 
 The maintainer explicitly credits Codex for the experiment operation and conformance campaign. The retained code supplies orchestration, artifact validation and execution-record verification, supporting AI-ASSISTED independently of runtime classification. Source and test logic were inspected; no external EDA or model campaign was rerun for this catalog review. [Credited experiment](#source-development-1); [Credited conformance work](#source-development-2); [Retained operation](#source-development-3).

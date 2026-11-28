@@ -31,7 +31,7 @@ sources:
     url: https://github.com/capn-freako/PyAMI/blob/34cd1603132407d310f05c4e082e1fce5dae78d9/src/pyibisami/ibis/iv.py
 ---
 
-## Scope and limits
+### Scope and limits
 
 The v10.1.0 code handles selected rail-relative and discontinuous I-V tables. Min and max current choices still use the typical reference voltage in the reviewed implementation; local slope is not a full nonlinear transient model.
 

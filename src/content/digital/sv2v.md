@@ -26,10 +26,10 @@ sources:
   url: https://github.com/zachjs/sv2v/blob/493a88f930802da68f592c192ec86991eaf95c49/src/Convert/Struct.hs
 ---
 
-### Implementation and boundaries
+### Implementation
 
 Language lowering is a user-facing Design transformation. The selected struct-member/field-bound correction changes conversion semantics and adds paired input/output regression fixtures. Synthesis is left to downstream tools, and conversion alone does not establish Verification. The older release label does not override the substantive August 2026 implementation change. [Project workflow](#source-readme) · [Implementation](#source-implementation-1).
 
-### Reviewed activity
+### Maintenance evidence
 
 The meaningful checkpoint is `493a88f930802da68f592c192ec86991eaf95c49` (2026-08-18 UTC), verified in the captured canonical default branch's first-parent history. Latest activity and twelve UTC monthly buckets are recorded separately; the current month is partial. [Meaningful change](#source-activity).

@@ -38,7 +38,7 @@ sources:
     url: "https://github.com/PyMoDAQ/PyMoDAQ/blob/2c95157fb9018c96d28fb1cafe979ede4329ee03/packages/pymodaq_data/src/pymodaq_data/data.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The reviewed 5.3 branch changes array-shape comparison to avoid suppressing actuator operations. Software regression behavior does not verify timing or settling in a physical measurement setup.
 

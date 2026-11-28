@@ -46,20 +46,18 @@ sources:
   url: "https://github.com/olofk/fusesoc/blob/7b7fa28c58d2825412080c62606e422022933fb8/tests/test_provider.py"
 ---
 
-### Selection and implementation
+### Selection boundary
 
 CAPI core descriptions, dependency resolution, target selection and generators provide a reusable RTL composition/build workflow. The canonical project shows continued feature and correctness work, including semantic version ranges, generator-cache invalidation and hook-name collision handling, rather than only documentation or release-number updates. The October 23 fix excludes the next version's prereleases from caret/tilde dependency ranges and includes solver-facing regression cases. [Core workflow](#source-readme) · [Generator tests](#source-generator-tests) · [Version-range correction](#source-activity).
 
-### Scope and dependencies
+### Scope and limits
 
 Dependency/source composition and invoking external generators do not by themselves establish a Design transformation. Synthesis, Verification and Layout refer to implemented, user-invoked configure/build/run flows through Edalize: the runner actually calls backend operations, the simulation flow invokes the chosen simulator, and the IceStorm graph connects Yosys synthesis to nextpnr placement/routing and bitstream generation. These are explicit project workflows rather than stages inferred from dependency names or emitted file lists. All stages are conventional; this review found no qualifying runtime AI or verified AI-development attribution. Edalize is a dependency, not a separate new catalog entry. [Runner](#source-runner) · [Simulation](#source-sim-flow) · [FPGA flow](#source-fpga-flow).
 
-### Validation and activity limits
-
 The reviewed tests exercise dependency ranges, generated EDAM configuration, generator caching and hook collisions. Configuration comparison is not evidence that a complete external simulator or FPGA toolchain was run successfully, and no upstream EDA execution was performed for this review. The October 23 version-range correctness change remains earlier implementation evidence; the November 9 provider correction supersedes it within the saved capture. Canonical first-parent counts and individual capture time are recorded in the activity snapshot. [Regression evidence](#source-generator-tests) · [Meaningful change](#source-activity).
 
-### Reviewed implementation update, November 25, 2026
+### Maintenance evidence
 
-November 9 fixes provider configuration serialization so the configured user-agent reaches the URL download provider. The regression intercepts the download call and verifies its forwarded value, rather than contacting an external server. This is concrete source/IP acquisition compatibility maintenance after the October dependency-range fixes. Later test-discovery and CI cleanup remain raw activity. [Correction](#source-url-provider-fix) · [Regression](#source-url-provider-regression).
+Reviewed November 25, 2026. November 9 fixes provider configuration serialization so the configured user-agent reaches the URL download provider. The regression intercepts the download call and verifies its forwarded value, rather than contacting an external server. This is concrete source/IP acquisition compatibility maintenance after the October dependency-range fixes. Later test-discovery and CI cleanup remain raw activity. [Correction](#source-url-provider-fix) · [Regression](#source-url-provider-regression).
 
 The selected meaningful checkpoint in the existing capture is 2026-11-09 UTC. Source and retained test code were inspected; no EDA, solver or regression run was independently performed.

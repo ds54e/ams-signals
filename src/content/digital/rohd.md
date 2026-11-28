@@ -49,11 +49,11 @@ sources:
   purpose: official
 ---
 
-### Implementation and boundaries
+### Implementation
 
 The module and simulator classes implement Design and Verification. SystemVerilog generation is not logic Synthesis. The selected debugger/logic-array change contains implementation and regression work, not just a version bump. Runtime simulation and code generation are conventional; no project-wide AI development claim is inferred from individual assistant-associated changes. [Project workflow](#source-readme) · [Implementation](#source-implementation-1).
 
-### Reviewed activity
+### Maintenance evidence
 
 The meaningful checkpoint is `a2b439e8dccfa2e260862184c99f2a2484c26e20` (2026-10-17 UTC), verified in the captured canonical default branch's first-parent history. Latest activity and twelve UTC monthly buckets are recorded separately; the current month is partial. [Meaningful change](#source-activity).
 

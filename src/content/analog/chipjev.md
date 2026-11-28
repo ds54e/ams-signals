@@ -67,19 +67,19 @@ sources:
     url: https://github.com/lab-emi/ChipJev/pull/10
 ---
 
-## Implementation and Scope
+### Implementation
 
 Typed model decisions select a prior over a finite topology grammar; GPU Bayesian search sizes candidates; ngspice supplies electrical acceptance. A separate model-guided Magic layout loop ranks physical actions using measured feedback. The reviewed implementation is described in the [README](#source-readme) and [Typed decisions](#source-typed-decisions), [Layout decisions](#source-layout-decisions), [Physical boundaries](#source-physical-boundaries).
 
 It adds a concrete alternative to token-by-token netlist generation: constrained decisions plus numerical search. Public topology, simulator, model-decision and layout code supports a catalog entry; the repository is not just a paper or results archive.
 
-## Evidence and operating boundaries
+### Scope and limits
 
 SKY130 layout and PTM 45 nm schematic studies have separate boundaries. Layout demonstrations are development examples; the flash ADC encoder is behavioral. Reported speed/quality ratios are author results under specific budgets and hardware, not independently reproduced findings. The surrogate helps candidate selection and does not by itself make Simulation an AI stage.
 
 Apache-2.0 project code, with separate MIT notices for derived model layers and separate checkpoint/model terms. Python 3.13, numerical/model packages, ngspice and the selected model/PDK are required; physical work adds Magic and SKY130. PDK-dependent integration tests can be skipped when the environment is absent. See the [README](#source-readme) for setup and the linked source materials for their own terms.
 
-## Reviewed public activity
+### Maintenance evidence
 
 The meaningful checkpoint is 6389189d8cc40393eca97e8776638aaba5038b95 (2026-10-01 UTC), verified on the captured default branch's first-parent chain. The [implementation update](#source-activity) supports the meaningful date; the latest head is separately retained for activity ordering.
 

@@ -28,7 +28,7 @@ sources:
     url: "https://github.com/SuperHouse/testomatic-runner/blob/a45170a754cc2a04f9071649acfc11b1911abbf9/testomatic/runner.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 In the reviewed v0.7.0 switching module, intended pin state can update before a failed hardware write. The same request can then be skipped. Define independent readback and reinitialization for physical fixtures.
 
@@ -40,6 +40,6 @@ Relay and multiplexer routing is fixture Control; the framework provides runnabl
 
 Acquisition follows the bundled DMM driver's `measurement`, `measurements` and live SCPI readout methods, rather than a capability assumed from external test code. [Instrument readout](#source-acquisition-driver).
 
-## Selection boundary
+### Selection boundary
 
 The VirtualMux and relay-matrix abstractions map requested fixture signals to pin sets and route them through switching callbacks. Testomatic Runner instead dispatches predefined step types from a packaged PCB test suite against its fixture interface. Both support production-oriented test, but the reusable fixture-routing model and the packaged-suite runner solve different integration tasks. [Switching implementation](#source-switching) · [Testomatic runner](#source-related-testomatic-runner).

@@ -53,13 +53,11 @@ sources:
   url: "https://github.com/SunCherry/agentic-AI_analog_IC_auto-designer/blob/bfc0fd5e006c05d13472080fe9a3254eba3321e7/.claude/skills/device-shaper/script/shape_devices.py"
 ---
 
-### Released implementation and scope
+### Maintenance evidence
 
 The released schematic agent chooses device sizes within a supplied topology, supported by a Python iteration runner that invokes ngspice and records measurements. That is AI Design, not automatic topology invention. It separately analyzes specification observability, audits the user-supplied testbench and writes results-processing logic, establishing AI Simulation beyond sizing feedback alone. The agent must ask rather than invent unspecified measurement conditions. [Schematic agent](#source-schematic-agent) · [Iteration runner](#source-sizing-runner)
 
 The layout agent controls device placement, orientation and routing against a frozen netlist, with a separate layout-fixer role handling DRC/LVS. The verify agent gates extraction and pre/post-layout measurement on a clean, matched layout. These are released model-hosted physical-design workflows, supporting AI Layout; deterministic tools still produce geometry checks and electrical results. [Layout agent](#source-layout-agent) · [Verification agent](#source-verify-agent)
-
-### Release and result limits
 
 Four of six roles are released. The analysis and knowledge-graph co-optimization roles remain planned, and GF180 is listed but unverified; SKY130 is the documented default. Inputs include the user's netlist, testbench and target specification, rather than an unconstrained natural-language design request. [Release status](#source-readme)
 

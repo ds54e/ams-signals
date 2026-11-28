@@ -65,26 +65,24 @@ sources:
     url: "https://github.com/lazyverilog/LazyVerilog/commit/906e44e443d86a567568ce8b5e52c058d4f70490"
 ---
 
-## Implementation and Scope
+### Implementation
 
 C++/slang-based SystemVerilog LSP with classes/packages/UVM editor support, completion/navigation, formatting, semantic/parse/lint diagnostics and deterministic RTL code actions. The reviewed implementation is described in the [README](#source-readme) and [Release](#source-release), [Lint implementation](#source-lint-implementation), [Instantiation implementation](#source-instantiation-implementation).
 
 The class/UVM-aware editor workflow complements general frontend and lint tools. Auto-instantiation and wiring actions materially serve Design, while parse, semantic and lint diagnostics serve Verification.
 
-## Evidence and operating boundaries
+### Scope and limits
 
 UVM editor support is not UVM simulation. Completion and generated wiring are conventional code actions; no runtime AI prefix is supported by the inspected code. No simulator, synthesis or layout stage is proposed.
 
 MIT. The public C++/slang-based language server and editor tooling need the documented build environment. UVM editing support does not supply a UVM simulator. Test fixtures and the CTest workflow were inspected; they were not executed here. See the [README](#source-readme) for setup and the linked source materials for their own terms.
 
-## Reviewed public activity
+### Maintenance evidence
 
 The earlier meaningful checkpoint is b92801a05c653cc6df1ad5d6005a62c36375b471 (2026-10-02 UTC). November 15 verification maintenance supersedes it in the saved capture. The [implementation update](#source-activity) supports the meaningful date; the latest head is separately retained for activity ordering.
+
+November 3 integrates diagnostic fixes for the language server and standalone linter. The CLI distinguishes `--fix`, `--fix-unsafe` and `--fix-interactive`. These are deterministic edits; a safe classification is the tool's own assessment, not an independent proof of equivalence. November 15 streams fuzz sessions instead of keeping them entirely in memory, preserves the command timeout for queued requests and adds resource heartbeats and watchdog regression coverage. The saved meaningful checkpoint is the November 15 test-maintenance integration. November 18 primarily refactors existing code and simplifies the background compiler to one worker, including lifecycle cleanup; no new language capability is inferred from that refactor. No LSP, lint or simulator test was independently executed. [Autofix integration](#source-lint-autofix) · [CLI](#source-autofix-cli) · [Fuzzer maintenance](#source-fuzz-maintenance) · [Cleanup](#source-compiler-cleanup).
 
 ### Development provenance
 
 The changes replace one combined compilation context with per-project inputs, snapshots and background compilation, then route the Connect feature through that identity boundary. This is substantial language-server architecture and resolution work; the label is not based on the number of credited formatting fixes. [Implementation](#source-development-audit-implementation) · [Implementation](#source-development-audit-extension) · [Retained code](#source-development-audit-retained)
-
-## November implementation review
-
-November 3 integrates diagnostic fixes for the language server and standalone linter. The CLI distinguishes `--fix`, `--fix-unsafe` and `--fix-interactive`. These are deterministic edits; a safe classification is the tool's own assessment, not an independent proof of equivalence. November 15 streams fuzz sessions instead of keeping them entirely in memory, preserves the command timeout for queued requests and adds resource heartbeats and watchdog regression coverage. The saved meaningful checkpoint is the November 15 test-maintenance integration. November 18 primarily refactors existing code and simplifies the background compiler to one worker, including lifecycle cleanup; no new language capability is inferred from that refactor. No LSP, lint or simulator test was independently executed. [Autofix integration](#source-lint-autofix) · [CLI](#source-autofix-cli) · [Fuzzer maintenance](#source-fuzz-maintenance) · [Cleanup](#source-compiler-cleanup).

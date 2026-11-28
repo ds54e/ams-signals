@@ -28,7 +28,7 @@ sources:
     url: "https://gitlab.com/Chips4Makers/PDKMaster/-/blob/99d3e6b4f0ca82019a8899fd252fae2d7786d770/LICENSE.md"
 ---
 
-### Scope and maintenance
+### Scope and limits
 
 The core exposes technology objects, circuit factories and device geometry builders. Design covers user-authored connectivity using PDK primitives; Layout covers physical geometry creation informed by technology rules. A technology description is not a foundry PDK, and a companion exporter is not evidence the core performs signoff or simulation. [Factories](#source-factories).
 

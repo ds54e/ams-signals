@@ -75,13 +75,15 @@ sources:
     url: "https://github.com/gdsfactory/gsim/blob/17326e9f659681fecc57fe159eecabe87d78c059/tests/palace/test_complex_mode_impedance.py"
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 The current source declares version 0.10.0, Python `~=3.12.0`, `gdsfactory>=9,<10` and `gdsfactoryplus>=1.8.20,<3`. Its supported dependency range must be checked against the chosen GDSFactory installation; the catalog's separate GDSFactory listing does not guarantee cross-version compatibility. [Current package requirements](#source-runtime-dependencies).
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2).
 
-### Scope and activity review
+Palace runtime resolution accepts a user-supplied executable, then supported packaged or cached paths; on Linux x86_64 it can download and cache a prebuilt CPU runtime when enabled. The resolver and launcher expose failures instead of making the cloud service a prerequisite for all Palace work. Local Meep writes a configuration, layout and runner script, executes them with a Python environment containing Meep, and reads S-parameter results; MPI execution additionally needs its launcher. Authenticated cloud submission remains a separate path. [Palace runtime](#source-palace-runtime) · [Local Meep execution](#source-meep-local).
+
+### Scope and limits
 
 The exposed operations support Simulation. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 
@@ -97,10 +99,6 @@ The opt-in PDK-authoritative stack preserves layer elevation, thickness, materia
 
 The optional FEMwell adapter and DEVSIM-based traveling-wave modulator examples add mode solving, carrier-dependent material transfer and electro-optic response calculations. These are implementation and example workflows, not independent validation against silicon. The current TCAD extra requires DEVSIM plus a BLAS/LAPACK provider, with platform constraints documented in the package declaration. [Electro-optic workflow](#source-review-20261031-electrooptic) · [Current dependencies](#source-runtime-dependencies).
 
-### Local and cloud execution
-
-Palace runtime resolution accepts a user-supplied executable, then supported packaged or cached paths; on Linux x86_64 it can download and cache a prebuilt CPU runtime when enabled. The resolver and launcher expose failures instead of making the cloud service a prerequisite for all Palace work. Local Meep writes a configuration, layout and runner script, executes them with a Python environment containing Meep, and reads S-parameter results; MPI execution additionally needs its launcher. Authenticated cloud submission remains a separate path. [Palace runtime](#source-palace-runtime) · [Local Meep execution](#source-meep-local).
-
-### November implementation
+### Maintenance evidence
 
 November 11 adds a Palace magnetostatic workflow with current-source setup, inductance matrix loading, self/mutual inductance, coupling and convergence/physical-consistency checks. These are magnetostatic results, not frequency-dependent winding resistance or independently calibrated inductor models. November 17 corrects complex boundary-mode impedance parsing and calculation, retaining legacy scalar input without inventing its missing phase. Tests cover indices, complex values and unavailable-data behavior. November 17 supersedes the earlier checkpoint within the saved capture. The project remains a general simulation interface rather than an independent solver. No Palace run or numerical comparison was independently performed. [Magnetostatic integration](#source-magnetostatic-integration) · [Inductance results](#source-inductance-results) · [Impedance correction](#source-complex-mode-integration) · [Regression cases](#source-complex-mode-tests).

@@ -34,10 +34,10 @@ sources:
   url: https://github.com/tub-msc/ordec/blob/897a2635ea661c2c35bf2c4de8d4d5b481a08dd8/src/ordec/lsp/analysis/parser_pass.py
 ---
 
-### Implementation and selection
+### Implementation
 
 Compiler diagnostics and LSP regression improvements continue substantive development. Layout flow code and documented oscillator/resistor examples justify Layout independently of schematic drawing. [Workflow](#source-readme) · [Implementation change](#source-implementation) · [Retained code](#source-retained).
 
-### Review boundary
+### Scope and limits
 
 Canonical default-branch history was checked, including first-parent integration of the reviewed implementation. Activity capture is separate from this substantive review. Code and tests were inspected; upstream EDA runs, benchmark results and numerical accuracy were not independently reproduced. [Integration](#source-activity).

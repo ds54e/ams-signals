@@ -37,10 +37,10 @@ sources:
     url: "https://github.com/rtl-buddy/rtl-buddy-xeno/blob/19c9f54d9e6a58a4f691652c54b31ab74b062c52/README.md"
 ---
 
-### Implemented operation and limits
+### Implementation
 
 The library has independent candidate enumeration and seeded source generation, distinct from RTL Buddy's campaign execution and rtl-buddy-cdc's structural checks. Its fourteen implemented operators include expression, port-binding, assignment and reset mutations, synchronizer depth changes and inter-stage combinational logic. Operators use source ranges from regex, Verible CST and optional pyslang analysis according to the operator; output is a source edit rather than synthesized gate-level mutation. Predictions are deliberately conservative annotations, not equivalence proofs or guaranteed findings. External oracles determine observability and detection; equivalent or invalid mutants and failing baselines require separate treatment. [Mutator API](#source-mutator) · [Operator boundaries](#source-overview).
 
-### Reviewed maintenance and provenance
+### Development provenance
 
 May 26 implements expression operators. September 16 adds recognition of a restricted asynchronous-reset synchronizer shape, including preservation of the reset condition and literal reset value for stage insertion. The depth-perturb operator still limits itself to reset-free stages. The integrated change credits Claude and retains the executable recognition and regression code, supporting AI-assisted development without assigning runtime AI. No generated mutants, HDL builds, proof campaign or coverage result were independently executed. [Earlier operators](#source-earlier) · [Credited integration](#source-activity) · [Retained recognizer](#source-chain-helpers) · [Regression cases](#source-structural-tests).

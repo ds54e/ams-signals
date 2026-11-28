@@ -27,7 +27,7 @@ sources:
     url: "https://github.com/leoleovich/oscillatord/releases/tag/v3.10.5"
 ---
 
-## Scope and limits
+### Scope and limits
 
 This entry tracks the maintained fork, not an assertion that the origin is discontinued. The reviewed RAWX implementation checks frame length and separates unknown signal IDs. Not a general oscillator design tool and not all advertised receivers were tested on hardware.
 

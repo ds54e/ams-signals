@@ -58,31 +58,26 @@ sources:
     url: "https://github.com/stanford-centaur/pono/blob/2bdce7576b871dde7732ed8ee89424ec99d096fb/tests/encoders/test_btor2.cpp"
 ---
 
-
-### Implementation context
+### Implementation
 
 Pono exposes C++ transition-system and model-checking APIs through Smt-Switch. Safety and liveness engines include bounded, induction-based and IC3-style procedures; frontend and solver requirements vary by algorithm. Proof and counterexample outcomes concern the supplied transition system and properties. [Project overview](#source-readme); [liveness implementation](#source-implementation).
 
-### Release boundary
+### Maintenance evidence
 
 Reviewed October 1, 2026 at `8f2aa66583e91db400928be1620864938f0448e1`. The September 21 meaningful change replaces assert-only/unchecked lookup paths with runtime checks, handles empty unroller variable sets and fixes option-parser assumptions. Later warning/style cleanups are not the basis for freshness. [Current project source](#source-readme); [meaningful activity](#source-activity-refresh).
-
-### Scope classification
-
-Model checking, safety/liveness algorithms and counterexamples establish Verification. Input-model preparation is not a separate RTL-authoring stage. Algorithms execute conventionally, so the stage AI flag remains false. The earlier reviewed lookup and warning repairs alone do not establish substantial development provenance; the separately reviewed liveness implementation campaign below supplies that evidence. [Functional evidence](#source-readme); [attributed repair](#source-activity-refresh).
-
-### Current implementation and operating boundaries
 
 The k-induction base case now returns UNKNOWN when its solver result is unknown, rather than proceeding toward a proof. The reviewed implementation changes proof-result handling; it does not establish a broader verification language or AI stage. [Reviewed implementation integration](#source-review-20261011-1)
 
 Runtime Scope classifications are preserved. Source and regression evidence was inspected; external EDA/model/conformance experiments were not rerun.
 
+Reviewed November 25, 2026. November 10 corrects the BTOR2 usubo encoder by inverting the subtrahend before widened addition. The previous formula could evaluate the overflow predicate incorrectly. The retained regression checks unsigned subtraction and addition overflow against a four-bit combinational model using SMT. This specific encoding correction does not establish full BTOR2 or proof-engine correctness. [Correction](#source-unsigned-overflow-fix) · [Regression](#source-overflow-regression).
+
+The reviewed meaningful checkpoint within the existing capture is 2026-11-10 UTC. The source and retained tests were inspected, not independently executed.
+
+### Scope and limits
+
+Model checking, safety/liveness algorithms and counterexamples establish Verification. Input-model preparation is not a separate RTL-authoring stage. Algorithms execute conventionally, so the stage AI flag remains false. The earlier reviewed lookup and warning repairs alone do not establish substantial development provenance; the separately reviewed liveness implementation campaign below supplies that evidence. [Functional evidence](#source-readme); [attributed repair](#source-activity-refresh).
+
 ### Development provenance
 
 The reviewed changes connect fairness conditions to both liveness dispatch paths and implement the missing Python property/prover hierarchy with backward-compatible safety aliases. This establishes a meaningful liveness integration and API campaign beyond the previously reviewed isolated lookup and warning repairs; it does not attribute Pono's original proof engines to AI. [Implementation](#source-development-audit-implementation) · [Implementation](#source-development-audit-extension) · [Retained code](#source-development-audit-retained)
-
-### Reviewed implementation update, November 25, 2026
-
-November 10 corrects the BTOR2 usubo encoder by inverting the subtrahend before widened addition. The previous formula could evaluate the overflow predicate incorrectly. The retained regression checks unsigned subtraction and addition overflow against a four-bit combinational model using SMT. This specific encoding correction does not establish full BTOR2 or proof-engine correctness. [Correction](#source-unsigned-overflow-fix) · [Regression](#source-overflow-regression).
-
-The reviewed meaningful checkpoint within the existing capture is 2026-11-10 UTC. The source and retained tests were inspected, not independently executed.

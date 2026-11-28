@@ -40,7 +40,7 @@ sources:
     url: "https://github.com/jankae/LibreVNA/blob/e21e2fe218b7cc61dca85f3897a945711118389d/Software/VNA_embedded/Application/VNA.cpp"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Calibration and fixture reference planes matter. S-parameter measurements are not measurements of phase noise or jitter. [LibreCAL](#source-librecal) has its own catalog entry for calibration hardware, firmware and coefficient-characterization scripts; its capabilities are evaluated independently of this analyzer.
 

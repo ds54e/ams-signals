@@ -36,15 +36,15 @@ sources:
     purpose: official
 ---
 
-### Verification scope
+### Implementation
 
 pyuvm implements common UVM objects/components, factory, phasing, TLM, sequences and register-model functionality in Python, using cocotb for simulator interaction and event scheduling. These are conventional Verification operations. [Current implementation overview](#source-readme).
 
-### Coverage boundary
+### Scope and limits
 
 The current IEEE 1800.2 coverage table still marks UVM Memory unimplemented and describes backdoor, byte-access and field-access gaps in register support. The project is a practical Python UVM implementation, not a claim of complete standards parity. [Coverage table](#source-readme).
 
-### Reviewed activity
+### Maintenance evidence
 
 The August 31 packaging change moves the implementation into a src layout and adjusts build, documentation and tooling paths. The subsequent reviewed first-parent history through September 28 consists of release/dependency/pre-commit maintenance; it does not replace this substantive checkpoint. [Meaningful update](#source-activity).
 

@@ -31,6 +31,6 @@ sources:
     url: "https://github.com/idanzaguri/ovip/blob/e1e18903bf874e032e4054d6a6a39f7cafac506b/verif/ovip_ace/src/ovip_ace_monitor.sv"
 ---
 
-### Implemented operations and review
+### Implementation
 
 The release series has integrated implementations for different bus protocols since June. The November release repairs monitor behavior and returns incomplete master transactions on reset. The development repository supplies regression sources, separate from the canonical reusable package. Commercial simulator targets are not proof of identical coverage; the reviewed Verilator path does not qualify X/Z checks. [Implementation](#source-activity) · [Reviewed evidence](#source-evidence).

@@ -29,14 +29,12 @@ sources:
     url: "https://github.com/DailyDana/process-capability-analyzer/blob/b71d69e126454484aba5a1ed89125449e94a26a1/app/capability/nonnormal.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The library analyzes recorded measurements using time and subgroup structure rather than only pooled distributions. A lab or production-test pipeline can supply ordered data and factors such as site or lot for appropriate studies. The capability implementation distinguishes overall and residual-based variation estimators, with separate reporting of window-specific variation. It is not an STDF parser, a semiconductor-specific disposition system or a substitute for a measurement system study. Control limits are not specification limits, and capability indices do not establish stable processes or yield without appropriate statistical assumptions. [Signal detection](#source-signals) · [Capability implementation](#source-capability).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 October 2026 corrects subgroup labels and counts in Xbar/S tables so the displayed count corresponds to the aggregation used for limits. November corrects signal-rule definitions and adds regressions for points beyond the limits and rule lengths. The revised detector remains in the reviewed tree. These are technical changes after an existing analysis implementation rather than documentation-only updates. [Subgroup correction](#source-subgroups) · [Rule correction](#source-activity).
 
-## November 28, 2026 implementation review
-
-The capability window is an observation subset, not a new fitted study: its current statistics and potential centering use the selected time interval, but its potential capability continues to use the full study's R2 residual variation. The code also reports the window's own residual variation separately when available. Potential capability requires the corresponding factorial/time study residuals; the implementation rejects windows with fewer than eight observations and warns below thirty. These details distinguish the structured study workflow from the separate capability application's distribution-fitted Pp/Ppk and expected-tail estimates. [Capability implementation](#source-capability) · [Related distribution methods](#source-related-capability-app).
+Reviewed November 28, 2026. The capability window is an observation subset, not a new fitted study: its current statistics and potential centering use the selected time interval, but its potential capability continues to use the full study's R2 residual variation. The code also reports the window's own residual variation separately when available. Potential capability requires the corresponding factorial/time study residuals; the implementation rejects windows with fewer than eight observations and warns below thirty. These details distinguish the structured study workflow from the separate capability application's distribution-fitted Pp/Ppk and expected-tail estimates. [Capability implementation](#source-capability) · [Related distribution methods](#source-related-capability-app).

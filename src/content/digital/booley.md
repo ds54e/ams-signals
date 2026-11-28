@@ -59,22 +59,20 @@ sources:
   url: "https://github.com/boldaxolotl/booley/blob/dd7167c56dba6af6c41653d0169dc98053c88321/src/booley/flows/endpoint_session.py"
 ---
 
-### Implementation and boundaries
+### Implementation
 
 The sandboxed developer agent authors RTL and investigates test/waveform evidence, supporting AI Design and AI Verification. Fixed synthesis measurements are ordinary Synthesis; changing RTL to meet an area bound does not itself establish AI synthesis-script optimization. The Edalize/Vivado flow provides conventional Layout through actual implementation runs and report/bitstream handling. [Physical flow](#source-fpga-implementation) · [Project workflow](#source-readme) · [Waveform implementation](#source-implementation-1).
 
 Current configuration uses `metrics.toml` tables keyed by Target and Flow, with explicit bounds and tracked metrics. This replaces the retired Goal Mode in the older article. Input specifications, supported tools and metric selection remain project requirements; a measured result is not tapeout qualification. [Current metric contract](#source-implementation-2).
 
-### Reviewed activity
+### Maintenance evidence
 
 Earlier Goal Mode maintenance is historical. The November 18 integration corrects executable validators for current Simulation Record schemas, identifiers and artifacts and tests that the setup prompt supplies the exact SDC fixture. The change is integrated in both the stored activity-capture head and the current reviewed head; monthly counts remain a separately captured signal. [Earlier checkpoint](#source-activity) · [Current implementation change](#source-activity-review-20261124).
+
+Reviewed November 25, 2026. November 19 follows the November 18 Simulation Record validator update with a correction to Flow Job refusal handling. Refused outcomes are explicitly marked across flow endpoints and no longer receive misleading memory-admission warnings; the integration includes regression changes for simulation, elaboration, target omission and endpoint admission. This is execution-status and evidence maintenance, not a new verification engine or a measured memory reduction. [Integration](#source-refused-admission) · [Retained endpoint logic](#source-refused-admission-retained).
+
+The selected meaningful checkpoint within the saved capture is 2026-11-19 UTC. Source inspection only; no EDA or model experiment was independently reproduced.
 
 ### Development provenance
 
 The previously cited mutation-scope test was removed with Goal Mode, so it no longer supports a retained-code claim. The November 18 validator and SDC regression changes explicitly credit Claude Opus 5.5 and remain in the current code, supporting AI-ASSISTED for that bounded contribution. [Attributed change](#source-activity-review-20261124) · [Retained regression](#source-development-retained-20261124) · [Retained validators](#source-development-validator-20261124).
-
-### Reviewed implementation and retention, November 25, 2026
-
-November 19 follows the November 18 Simulation Record validator update with a correction to Flow Job refusal handling. Refused outcomes are explicitly marked across flow endpoints and no longer receive misleading memory-admission warnings; the integration includes regression changes for simulation, elaboration, target omission and endpoint admission. This is execution-status and evidence maintenance, not a new verification engine or a measured memory reduction. [Integration](#source-refused-admission) · [Retained endpoint logic](#source-refused-admission-retained).
-
-The selected meaningful checkpoint within the saved capture is 2026-11-19 UTC. Source inspection only; no EDA or model experiment was independently reproduced.

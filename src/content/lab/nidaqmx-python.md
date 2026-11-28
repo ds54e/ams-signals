@@ -46,12 +46,12 @@ sources:
     url: "https://github.com/adamreeve/npTDMS"
 ---
 
-### Scope and operating boundaries
+### Scope and limits
 
 Task operations reach the NI-DAQmx interpreter for channel reads, waveform transfers, output writes and lifecycle control. The timing API configures device sample and reference clocks; the examples implement a shared AI/AO start trigger and an AI sample clock routed to a counter task. These are Control and Acquisition operations. Their availability and actual timing depend on the device, terminal routes and installed driver version. The examples were inspected, not executed on NI hardware. [Task implementation](#source-task); [Timing](#source-timing); [Start trigger](#source-synchronization); [Shared sample clock](#source-shared-clock).
 
 This entry supplies a hardware-specific DAQ task API, separately from VISA instrument messaging. The shared-clock example assumes one synchronized device and explains the extra routing needed across devices. Its TDMS persistence uses npTDMS, which has its own saved-record Analysis listing. Routine task loops and package tests do not establish a separate Test workflow here. [Dependencies and logging](#source-readme); [Shared-clock example](#source-shared-clock); [npTDMS](#source-recorded-data).
 
-### Selection
+### Selection boundary
 
 The reviewed history includes released waveform support and executable acquisition-example updates in December 2025, followed by a concrete frozen-executable import repair and regression test in November 2026. The activity checkpoint uses that repair rather than later package and workflow updates. The open Python wrapper does not include the separately installed NI-DAQmx driver. [Earlier implementation](#source-earlier-maintenance); [Current maintenance](#source-activity); [License](#source-license).

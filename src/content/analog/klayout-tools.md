@@ -54,16 +54,16 @@ developmentEvidence:
   reviewedAt: "2026-11-07"
 ---
 
-### Implementation and selection
+### Implementation
 
 Inspected Python simulation/sizing code, executable tests and integrated HBT-generation and batch-preflight corrections demonstrate substantive continued implementation since the initial release. This Analog entry covers circuit sizing, electrical evaluation and physical implementation; digital adapters do not justify a duplicate Digital article. The current SG13G2 bjt_array path instantiates the PDK's own GDS cells and reports missing resources; it does not claim an extraction round trip. Broad end-to-end autonomy in the README is a target, not a reproduced result. [Overview](#source-readme) · [Sizing code](#source-sizing) · [Simulation code](#source-simulation) · [Integrated implementation/tests](#source-activity).
 
-### AI and release boundaries
+### Scope and limits
 
 The shipped-in-source topology skill explicitly makes the model select a topology against the block specification; the layout skill requires physical parameter/placement choices tied to implemented generation and checking operations. Those substantive model-hosted operations support AI Design and AI Layout. The sizing numerical search and ngspice runner themselves are conventional; sizing feedback alone does not add AI Simulation. Generic MCP access and bot-authored merge counts supply neither stage AI nor software-development attribution. Those facts alone do not establish development provenance; separately reviewed credited implementation is recorded below. [Topology decisions](#source-topology) · [Physical layout procedure](#source-layout-skill).
 
 The November 3 source review must not be read as a feature list for v0.5.0. Some pipeline artifact schemas and a purpose-built circuit reasoning module remain proposed, and native yield/MoM features have packaging requirements. No cloud compute, EDA campaign or author-reported accuracy/signoff result was independently reproduced. [Access/release boundaries](#source-readme).
 
-### November implementation review
+### Maintenance evidence
 
-Claude Sonnet 5.5 is explicitly credited on executable changes implementing and testing citation, recorded-hash and metric checks in attestation report rendering. The refactored canonical module retains those handlers. This establishes AI-ASSISTED for these code contributions, not an additional runtime-AI stage. Source version bumps alone do not establish a published release or independently verified signoff result. [Credited implementation and tests](#source-development-20261107-implementation) · [Refactoring](#source-development-20261107-refactor) · [Retained handlers](#source-development-20261107-retained).
+Reviewed in November. Claude Sonnet 5.5 is explicitly credited on executable changes implementing and testing citation, recorded-hash and metric checks in attestation report rendering. The refactored canonical module retains those handlers. This establishes AI-ASSISTED for these code contributions, not an additional runtime-AI stage. Source version bumps alone do not establish a published release or independently verified signoff result. [Credited implementation and tests](#source-development-20261107-implementation) · [Refactoring](#source-development-20261107-refactor) · [Retained handlers](#source-development-20261107-retained).

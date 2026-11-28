@@ -32,7 +32,7 @@ sources:
     url: "https://github.com/2AMLogic/fasterhenry"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Version 6.4.0 improves boundary handling and numerical checks. Small residuals do not establish physical accuracy; a nonzero exit can accompany an emitted matrix. Keep the solver version, geometry and convergence settings with results.
 

@@ -37,7 +37,7 @@ sources:
     url: "https://github.com/QuTech-Delft/QMI/blob/d3ecd5c01609528fabbc6801996fd1eb562c38ff/tests/instruments/signal_hound/test_bb60c.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The BB60C driver adds frequency, bandwidth and trace operations; mock transport checks are not measured instrument performance. Check the tested driver, firmware and library version for each instrument.
 
@@ -49,6 +49,6 @@ Test is grounded in the bundled calibration client: it configures the meter, swe
 
 The generic task lifecycle and periodic scheduler provide application infrastructure. Their measurement callbacks are supplied by the application, so those abstractions alone do not establish Test. [Task implementation](#source-task-execution).
 
-## November 28, 2026 implementation review
+### Maintenance evidence
 
-Analysis is grounded narrowly in the published calibration client: it selects measured powers above 2 mW, fits a first-order current-to-power relation, reports its slope and intercept-derived current offset, and draws the fitted curve over measured points. This is a user-facing calibration result distinct from RPC transport or acquisition; it does not establish general offline analysis, fit uncertainty, optical calibration traceability or automatic application of the fitted coefficients. The example does not define a fit-quality acceptance gate. [Calibration procedure](#source-calibration-procedure).
+Reviewed November 28, 2026. Analysis is grounded narrowly in the published calibration client: it selects measured powers above 2 mW, fits a first-order current-to-power relation, reports its slope and intercept-derived current offset, and draws the fitted curve over measured points. This is a user-facing calibration result distinct from RPC transport or acquisition; it does not establish general offline analysis, fit uncertainty, optical calibration traceability or automatic application of the fitted coefficients. The example does not define a fit-quality acceptance gate. [Calibration procedure](#source-calibration-procedure).

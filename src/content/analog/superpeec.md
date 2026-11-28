@@ -35,13 +35,13 @@ sources:
     url: https://github.com/trschell/SuperPEEC/blob/c61c703f862fdbf4ff589836762fa6a07bab340a/src/port_impedance.py
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 The CLI reads declarative geometry and frequency/solver controls. Its dedicated geometry-to-port-impedance workflow supports parasitic extraction; it does not require a direct GDS importer. Reported example performance and accuracy remain author results, and were not independently reproduced.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2).
 
-### Scope and activity review
+### Scope and limits
 
 The primary operation is dedicated parasitic extraction, supporting Layout under the same boundary as FasterCap and fasterhenry. Exported currents and frequency-dependent port quantities are outputs of that extraction workflow; no independently exposed general scattering/field-analysis workflow was established. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 

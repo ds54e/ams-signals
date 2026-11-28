@@ -90,53 +90,38 @@ sources:
     url: "https://github.com/RTimothyEdwards/magic/commit/1d42dfcdf6cd91df7a59198477324c2ca78ba439"
 ---
 
-### Scope
+### Scope and limits
 
 Provides interactive and scripted layout editing, design-rule checks and extraction into circuit representations. These are Layout operations. Tcl support is part of the layout tool rather than a separate agent or EDA-session integration claim. [Maintainer documentation](#source-readme).
-
-### Release boundary
-
-The September 1 implementation lets select command options operate without a layout-window cursor, including configuration-file settings. The later September 17 LEF writer correction includes contact types in its reverse layer map so via-layer ports and obstructions can be exported. The following version-number-only commit does not establish meaningful freshness. [Select-command update](#source-activity); [LEF correction](#source-activity-refresh).
-
-### Scope classification
 
 Geometry editing, design-rule checking and circuit/parasitic extraction belong to the custom-layout flow. Extracting a netlist from geometry does not imply circuit-topology generation. [Reviewed source](#source-readme).
 
 Interactive/scripted layout, DRC and extraction are conventional Layout. No reviewed model inference is involved in these operations. [AI/stage evidence](#source-readme).
 
-### Current implementation and operating boundaries
+### Maintenance evidence
+
+The September 1 implementation lets select command options operate without a layout-window cursor, including configuration-file settings. The later September 17 LEF writer correction includes contact types in its reverse layer map so via-layer ports and obstructions can be exported. The following version-number-only commit does not establish meaningful freshness. [Select-command update](#source-activity); [LEF correction](#source-activity-refresh).
 
 The WebAssembly build uses a single-threaded Tcl notifier and a correctly typed idle callback for event-loop operations used by DRC and extraction commands. This is build-specific correctness within the existing layout flow. [Reviewed implementation integration](#source-review-20261011-1)
 
 Runtime Scope classifications are preserved. Source and regression evidence was inspected; external EDA/model/conformance experiments were not rerun.
 
-### Development provenance
-
-The reviewed implementation adds convex/concave corner calculations and integration into the existing extractor, with an optional model scale factor. This retained extraction implementation supports AI-assisted development; it does not establish the electrical calibration of that factor. [Implementation](#source-development-audit-implementation) · [Retained code](#source-development-audit-retained)
-
-### Review of exposed operations and limits, October 22, 2026
-
 Extraction needs review by version, technology deck, hierarchy mode and resistance/coupling options. Issues 557 and 550 were open at the October 22 observation and report sidewall, hierarchy, resistor-network and coupling-capacitance concerns in specified configurations. Those issue reports and the regression suite are not an independent rerun on the latest head, and open status alone does not establish that every reported case is still unfixed. [Reported defects](#source-review-20261022-557); [coupling report](#source-review-20261022-550); [regression context](#source-review-20261022-bench).
 
 This was a static source and documentation review. External EDA, numerical-accuracy and model/API experiments were not rerun. Existing activity freshness checkpoints and development-provenance labels are preserved.
 
-### November implementation review
-
 The November implementation series corrects extresist endpoints and capacitance, resistor coupling and tee lengths, technology-version-dependent fringehalo handling, and extraction output stability. Earlier issue discussions should not be read as an unchanged description of the current tree. The maintainer reports reproducibility improvements; those experiments were not independently repeated. Existing Layout and AI-assisted development classifications remain unchanged. [Current extraction maintenance](#source-review-20261107-implementation).
 
+Reviewed November 12, 2026. Version 8.3.698 adds star-mesh elimination of internal resistor nodes while retaining terminal and port nodes, and exposes extresist prune with a default threshold of 0.01 and zero to disable it. Exact network reduction and optional approximate path pruning are distinct; neither establishes arbitrary RC or frequency-response preservation. The source and operating limits were inspected, not executed, and the commit adds no regression files. Conventional Layout and existing development provenance remain unchanged. [Integrated activity](#source-review-20261112-activity). [Star-mesh resistor-network reduction](#source-review-20261112-implementation) · [User-facing extresist pruning controls and limits](#source-review-20261112-limits).
 
-### November 12, 2026 implementation review
-
-Version 8.3.698 adds star-mesh elimination of internal resistor nodes while retaining terminal and port nodes, and exposes extresist prune with a default threshold of 0.01 and zero to disable it. Exact network reduction and optional approximate path pruning are distinct; neither establishes arbitrary RC or frequency-response preservation. The source and operating limits were inspected, not executed, and the commit adds no regression files. Conventional Layout and existing development provenance remain unchanged. [Integrated activity](#source-review-20261112-activity). [Star-mesh resistor-network reduction](#source-review-20261112-implementation) · [User-facing extresist pruning controls and limits](#source-review-20261112-limits).
-
-### November 15, 2026 connectivity and provenance review
-
-The November 13 change (version 8.3.701) aligns getnode and select net with extraction's same-name label policy. Shared virtual-connectivity code first traces drawn material, then expands to otherwise disconnected labeled areas in the same cell instance and reports name-only connections. With extract do unique, ordinary cells use drawn connections; notopports permits same-name top-cell ports; extract no unique permits same-name labels within any cell. LEF abstract views retain name connections regardless of this setting. [Integrated behavior change](#source-review-20261115-activity); [retained connectivity engine](#source-review-20261115-retained); [mode mapping](#source-review-20261115-modes); [user-facing modes](#source-review-20261115-select).
+Reviewed November 15, 2026. The November 13 change (version 8.3.701) aligns getnode and select net with extraction's same-name label policy. Shared virtual-connectivity code first traces drawn material, then expands to otherwise disconnected labeled areas in the same cell instance and reports name-only connections. With extract do unique, ordinary cells use drawn connections; notopports permits same-name top-cell ports; extract no unique permits same-name labels within any cell. LEF abstract views retain name connections regardless of this setting. [Integrated behavior change](#source-review-20261115-activity); [retained connectivity engine](#source-review-20261115-retained); [mode mapping](#source-review-20261115-modes); [user-facing modes](#source-review-20261115-select).
 
 This does not make every extraction operation follow virtual connections. Undrawn substrate connections are not traced, and resistance extraction explicitly uses physical-only connectivity because its network grows from a physical starting point. getnode stops at a top-cell port name unless alias reporting is enabled; alias on returns a per-node list beginning with the canonical name. These are behavior and output changes relevant to existing scripts, not a new layout stage or runtime AI. [Substrate limits](#source-review-20261115-select); [resistance extraction boundary](#source-review-20261115-resistance); [getnode output contract](#source-review-20261115-getnode).
 
+Reviewed November 23. The maintainer applied credited patches to extraction, including overlap-area handling for rectangular and split-tile geometry. The catalog makes no quantitative extraction-accuracy claim. [Reviewed implementation](#source-review-20261123).
+
+### Development provenance
+
+The reviewed implementation adds convex/concave corner calculations and integration into the existing extractor, with an optional model scale factor. This retained extraction implementation supports AI-assisted development; it does not establish the electrical calibration of that factor. [Implementation](#source-development-audit-implementation) · [Retained code](#source-development-audit-retained)
+
 The maintainer explicitly states that Claude Opus 5.5 did the coding while he specified the behavior and accepts responsibility for it. The current master head `b3d80234a93bbe3fea95f64ea96a338bd81e398c` retains that code. The preceding November 12 netmenu repair separately credits Claude for using the searched side of split tiles in connectivity/verification and preserving the triangle side when erasing. Both changes support the existing AI-ASSISTED label without attributing all Magic code to AI. Neither commit adds regression files; source inspection is not an independent execution or proof of extraction equivalence. The meaningful first-parent checkpoint is the November 13 connectivity change rather than the later revision housekeeping. [Maintainer attribution](#source-review-20261115-activity); [retained code](#source-review-20261115-retained); [split-tile repair](#source-review-20261115-split); [retained netmenu implementation](#source-review-20261115-split-retained).
-
-### November 23 source review
-
-The maintainer applied credited patches to extraction, including overlap-area handling for rectangular and split-tile geometry. The catalog makes no quantitative extraction-accuracy claim. [Reviewed implementation](#source-review-20261123).

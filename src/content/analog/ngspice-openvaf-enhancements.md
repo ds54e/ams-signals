@@ -77,21 +77,11 @@ sources:
     url: "https://github.com/javaNoviceProgrammer/Ngspice_OpenVAF_Enhancements/commit/2a1ec83239b11c3c8d7a1e36f70b0112cfea088c"
 ---
 
-### Scope
+### Scope and limits
 
 The repository carries simulator and Verilog-A compiler source plus a built-in parameter optimizer. SPICE execution and compiler-to-simulator OSDI integration serve Simulation; fitting instance, model and netlist parameters against measured objectives serves Design. [Project documentation](#source-readme); [optimizer implementation](#source-optimizer).
 
-### Classification
-
 The author explicitly presents the development effort as Claude-assisted; core compiler fixes also carry Claude co-authorship. [Reviewed source](#source-readme).
-
-### Release boundary
-
-These enhancements belong to this combined development tree and are not automatically upstream ngspice/OpenVAF features. Automated binary publishing is excluded from the meaningful-activity decision. [Public update](#source-activity).
-
-[Handbook and verification guidance](#source-implementation).
-
-### Scope classification
 
 The implemented `optimize -method bayes` path fits a Matérn Gaussian-process surrogate to evaluated costs and uses expected improvement to select the next circuit-parameter candidate. This model-driven sizing loop supports AI Design independently of development provenance. Conventional local and population optimizers are also available. [Implementation](#source-optimizer); [method and limitations](#source-bayesian-search).
 
@@ -99,11 +89,11 @@ SPICE still executes the requested electrical analyses for candidates; the surro
 
 The September 30 update adds a bounded trust-region optimizer and preserves the optimized netlist parameter across a subsequent reset on large-deck fast paths. Its regression results are author-reported, not independently reproduced here. Automated binary publication is not the meaningful activity signal. [Reviewed update](#source-activity-refresh).
 
-### Development provenance review
+### Maintenance evidence
 
-**AI-ASSISTED** applies to the credited compiler lowering and OSDI callback enhancements retained in this combined tree. The attribution concerns these enhancements, not the inherited simulator/compiler codebases. [Owner’s development account](#source-development-1); [Compiler and simulator implementation](#source-development-2).
+These enhancements belong to this combined development tree and are not automatically upstream ngspice/OpenVAF features. Automated binary publishing is excluded from the meaningful-activity decision. [Public update](#source-activity).
 
-### Current activity review
+[Handbook and verification guidance](#source-implementation).
 
 Reviewed 2026-10-05. The reviewed diagnostics/numeric-cast change updates the Verilog-A casting macro implementation. Activity and development attribution remain specific to the enhancement fork, not upstream ngspice or OpenVAF. [Reviewed change](#source-activity-current).
 
@@ -111,12 +101,14 @@ The owner identifies Claude Code use, and a Claude-credited commit implements co
 
 Current-head review confirms that the credited discipline-attribute evaluation remains in the canonical compiler. This compiler contribution is software-development provenance, separate from runtime circuit-optimization classification. [Retained implementation](#source-development-20261124-retained).
 
-### Statistical simulation review
-
-The retained frontend implements ordinary Monte Carlo, scaled-sigma importance sampling in `highsigma` with likelihood-ratio weighting, and `wcd` with a first-order reliability approximation and optional mean-shift importance sampling near the design point. The commands use supported statistical parameters and execute SPICE for sampled points. The September 4 audit records corrections for unresolved expressions, model-declared statistical dimensions in WCD and seed reporting. A nonlinear or multimodal failure boundary can limit a local first-order reliability approximation; neither algorithm validates the underlying process distributions or foundry yield. The reported analytical and regression checks were not rerun here. These conventional statistical operations retain Simulation without an AI flag. This statistical review added evidence at the already captured head without recapturing activity. [Retained statistical commands](#source-statistical-implementation) · [Correctness audit](#source-statistical-audit).
-
-### Later correctness and maintenance
-
 The October 22 integration corrects nominal-temperature and geometry-scale propagation to supported compiled models, separates a subcircuit multiplier from device parameters named m, and addresses non-finite steps in the compiled-MOSFET limiter. November 7 corrects NSGA-II objective handling: a failed electrical solve or unreadable objective receives a penalty across every objective after sign conversion, and failed candidates are filtered out of the reported front. The retained regressions exercise failed solves, invalid objectives and maximization. This is a correction to the optimization workflow, not evidence that all candidates or electrical models are valid. [Compiled-model fixes](#source-osdi-option-fixes) · [Pareto correction](#source-pareto-fix) · [Retained evaluator](#source-optimizer-current) · [Regression cases](#source-pareto-tests).
 
 The same day also repairs a hang in the interactive GNU Readline/X11 input path at end of piped input, with an added regression. The change is specific to the supported input path, not a general GUI guarantee. This first-parent implementation is the updated meaningful checkpoint within the saved capture; later binary publishing remains raw activity. Upstream test results were not independently reproduced. [Meaningful checkpoint](#source-november-activity).
+
+### Development provenance
+
+**AI-ASSISTED** applies to the credited compiler lowering and OSDI callback enhancements retained in this combined tree. The attribution concerns these enhancements, not the inherited simulator/compiler codebases. [Owner’s development account](#source-development-1); [Compiler and simulator implementation](#source-development-2).
+
+### Implementation
+
+The retained frontend implements ordinary Monte Carlo, scaled-sigma importance sampling in `highsigma` with likelihood-ratio weighting, and `wcd` with a first-order reliability approximation and optional mean-shift importance sampling near the design point. The commands use supported statistical parameters and execute SPICE for sampled points. The September 4 audit records corrections for unresolved expressions, model-declared statistical dimensions in WCD and seed reporting. A nonlinear or multimodal failure boundary can limit a local first-order reliability approximation; neither algorithm validates the underlying process distributions or foundry yield. The reported analytical and regression checks were not rerun here. These conventional statistical operations retain Simulation without an AI flag. This statistical review added evidence at the already captured head without recapturing activity. [Retained statistical commands](#source-statistical-implementation) · [Correctness audit](#source-statistical-audit).

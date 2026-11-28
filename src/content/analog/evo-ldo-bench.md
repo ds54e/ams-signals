@@ -28,19 +28,18 @@ sources:
     title: "Separate ASAP7 mismatch-aware sizing evaluator"
     url: "https://github.com/jialinlu/opensource-analog-circuits/blob/e8308aa273c1a6737a5dee89178c4d48270ff87e/benchmark/mc_benchmark.py"
 ---
-### Reasoning track
+
+### Implementation
 
 Models submit structured calculations, evidence classifications, constraints, and operation sequences. Grading permits local partial credit but caps scores for critical physical errors. Knowledge context is retrieved and frozen by the runner; the answering model receives no web or execution tools. [v0.7 contract](#source-review)
 
-### Tool tracks
-
 Six EDA tool-agent tasks supplement the earlier circuit-design tasks. The model edits the DUT and run configuration, then calls controlled ngspice interfaces. Grading separates circuit closure, EDA operations, evidence integrity, and tool efficiency. Final qualification is hidden from the model. [Tool contract](#source-tools)
 
-### Reported status
+### Maintenance evidence
 
 Developers report native ngspice 46 replay of reference candidates; this is not an LLM performance result. The public repository contains evaluator-side artifacts that must not be mounted into official model workspaces. Expert review and release qualification remain distinct from implementation and reference replay. This is a public development benchmark: formal rankings still require hidden isomorphic variants and independent expert review. The reviewed implementation checkpoint adds scoped formal benchmark reports. [Status and trust boundary](#source-tools)
 
-### Scope classification
+### Scope and limits
 
 LDO reasoning, diagnosis and sizing/planning are the main tasks. Simulation covers the separate SKY130/ngspice tool track, which explicitly tests circuit closure and simulator operation; the reasoning track remains tool-free. [Reviewed source](#source-review).
 

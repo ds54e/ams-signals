@@ -31,7 +31,7 @@ sources:
     url: https://github.com/samueljamesbader/compyct/blob/eeb200596083045145fa2fa243912bdadf152a72/pyproject.toml
 ---
 
-### Scope and maintenance
+### Scope and limits
 
 Simulation covers generating and calibrating a device model via electrical analysis; the fitted variables are model parameters, not a circuit sizing or topology design recommendation. Unlike PyOPUS circuit optimization, this workflow targets model extraction across chosen reference measurements or curves. It does not control lab instruments. [Optimizer](#source-optimizer) · [Example](#source-docs).
 

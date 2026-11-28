@@ -57,13 +57,13 @@ sources:
     purpose: official
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 SVA support is encoding-specific. The September 28 Buechi fixes change ranged always to G rather than F and preserve the zero-delay branch of ##[*]; corresponding regressions became CORE tests. Bounded outcomes do not establish unbounded proof, and the fixes should not be attributed to every engine path.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2); [Source 3](#source-implementation-3); [Source 4](#source-implementation-4); [Source 5](#source-implementation-5); [Source 7](#source-buechi-always).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Verification. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 

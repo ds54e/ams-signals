@@ -44,12 +44,12 @@ sources:
     url: "https://github.com/eez-open/modular-psu"
 ---
 
-### Scope and maturity
+### Scope and limits
 
 The repository supplies actual schematic and PCB sources plus fabrication and mechanical artifacts for the chassis, mainboard, display, DIB2 adapter and BIO2210 I/O module. The reference-clock schematic includes a 10 MHz TCXO and fanout to the module slots. These artifacts establish Design independently of the controller firmware or a working acquisition application. [Design sources](#source-designs); [Fabrication outputs](#source-fabrication); [Clock schematic](#source-clock-fanout); [I/O schematic](#source-io-board); [Adapter PCB](#source-adapter-pcb).
 
 The project describes itself as work in progress. The listing does not treat planned integration, electrical specifications, clock jitter or a certification target as independently verified hardware performance. Controller and module dependencies must be assessed for the chosen build. No board was fabricated, assembled or electrically tested for this review. [Project status and dependencies](#source-readme); [Hardware license](#source-license).
 
-### Selection
+### Selection boundary
 
 July 2026 work added physical test points with corresponding schematic, PCB and manufacturing-output updates. November work corrected the TCXO symbol and enable wiring and regenerated the associated board outputs. These separate design revisions support inclusion beyond an initial CAD upload. Activity belongs to the BB3+ repository; the predecessor BB3 design is linked for lineage and is not combined with its history. [Earlier hardware revision](#source-earlier-maintenance); [Current hardware revision](#source-activity); [Predecessor](#source-predecessor).

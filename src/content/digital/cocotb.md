@@ -78,21 +78,17 @@ sources:
     url: "https://github.com/alexforencich/cocotbext-axi"
 ---
 
-### Implementation and scope
+### Implementation
 
 Coroutine scheduling, triggers and simulator bindings drive and observe HDL through an existing simulator. This is conventional Verification; externally AI-authored testbenches do not turn cocotb itself into a model-driven stage. It is neither an HDL execution engine nor DUT-generation software. [Project overview](#source-readme); [bridge implementation](#source-implementation).
 
-### Reviewed activity
+### Maintenance evidence
 
 The September 30 change propagates cancellation to a waiting bridge thread and re-raises it in the wrapper task, with tests for explicit cancellation and end-of-test cleanup. This is a runtime-correctness checkpoint, distinct from nearby automated dependency/workflow updates. [Reviewed change](#source-activity-refresh).
-
-### Released regression management
 
 The October 15, 2026 release/source review did not recapture repository history. The November 15 review below uses a separate, later repository capture.
 
 Version 2.1.0 was published August 30, 2026. Its TaskManager runs child awaitables concurrently, waits for cleanup and propagates grouped errors; failure normally cancels sibling tasks unless continuation is configured. The opt-in pytest plugin provides HDL build/run fixtures, test collection and selection, and regression reporting. Its API is explicitly experimental and expected to change. These released operations support conventional Verification. [Release notes](#source-release-2-1) · [TaskManager implementation](#source-task-manager) · [Plugin implementation](#source-pytest-plugin) · [Setup and limits](#source-pytest-guide)
-
-### Development-branch correctness and compatibility
 
 The reviewed development delta separates bootstrap/GPI initialization and changes implementation-library naming and removed configuration APIs, alongside signedness and LogicArrayObject maintenance. Adoption needs version-specific build/API compatibility review. [Reviewed implementation integration](#source-review-20261011-1)
 
@@ -104,12 +100,10 @@ The November 15 review reconfirmed v2.1.0 as the latest release and inspected th
 
 The repository license is BSD-3-Clause. External simulators retain their own installation, compatibility and licensing requirements. [License](#source-license)
 
-### Development provenance
-
-A Claude-credited correction changes the executable nox release backport tool to find consumed newsfragments from the release branch fork point. The correction remains in current code. This supports AI-assisted development. [AI-credited executable implementation](#source-development-implementation-20261018) · [Retained executable code at the reviewed canonical head](#source-development-retained-20261018).
-
-### November 19, 2026 review
-
 The November 19 development-branch fix distinguishes an interface-array reference's index range from that of the concrete object to avoid selecting the wrong element when port ranges differ. It also replaces `get_concrete_path()` with `get_actual()`, which returns the concrete object. This is not attributed to the existing 2.1.0 release. [Implementation and regression](#source-review-20261119-activity).
 
 cocotb provides the coroutine test interface; cocotbext-axi separately implements bus-functional stimulus and models. [AXI/APB extension](#source-axi-extension).
+
+### Development provenance
+
+A Claude-credited correction changes the executable nox release backport tool to find consumed newsfragments from the release branch fork point. The correction remains in current code. This supports AI-assisted development. [AI-credited executable implementation](#source-development-implementation-20261018) · [Retained executable code at the reviewed canonical head](#source-development-retained-20261018).

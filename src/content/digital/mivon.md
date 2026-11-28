@@ -61,11 +61,11 @@ sources:
     url: "https://github.com/mivonsim/mivon/blob/ae67f17c7b57906c3b09fa4d93b51c3e6e06b09a/crates/mivon-tests/src/tests/core_types.rs"
 ---
 
-## Implementation and selection
+### Implementation
 
 The simulator exposes a native CLI and independent frontend/IR/event-execution pipeline. The October 24 change corrects an implication antecedent containing multiple cycles that had vacuously passed when evaluated only at elapsed zero. The retained tests distinguish a matched antecedent followed by a failure from a nonmatching antecedent. November 23 expands runtime bus checks from APB, AXI4-Lite and AHB to selected USB, PCIe, DDR and Ethernet rules. The CLI installs checkers and the simulation loop invokes them; the implementation is distinct from a parser-only project or an offline protocol demonstration. [Assertion correction](#source-sva-repair) · [Retained evaluation](#source-sva-engine) · [Regressions](#source-sva-tests) · [Runtime integration](#source-activity) · [Checker](#source-vip) · [Engine](#source-vip-engine) · [CLI](#source-vip-cli).
 
-## Limits
+### Scope and limits
 
 The built-in UVM dispatch and tests establish selected simulator-specific behavior, not execution of the complete Accellera reference UVM library. The constraint solver narrows domains, generates assignments and checks constraints with a finite attempt bound; exhaustion is not a general proof of unsatisfiability. Runtime checks are tied to expected signal names and selected rules; missing signals can bypass checks, and USB sequence/handshake checks are explicitly stubs. Some checks do not condition on ready. They are not complete protocol VIP or a compliance verdict. [UVM methods](#source-uvm) · [Tests](#source-sva-tests) · [Solver](#source-constraint-solver) · [Checker](#source-vip).
 

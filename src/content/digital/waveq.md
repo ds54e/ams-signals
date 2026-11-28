@@ -35,7 +35,7 @@ sources:
     url: "https://github.com/IshaanDugar/waveq/blob/eeb88e9045244e4816d18b0aa3d4ca1688baf0a1/skills/waveq/SKILL.md"
 ---
 
-### Implementation and selection
+### Implementation
 
 The SQLite cache can retain selected signals and a time interval, supports clock-indexed signal predicates, and evaluates a limited implication/delay or stability contract against stored samples. The property engine distinguishes unresolved windows from completed checks. The November 13 run comparison and November 24 signal-condition/property/coverage work add a reusable operation beyond individual value extraction or a generic MCP adapter. This provides a distinct bounded trace-check workflow alongside wavepeek, wave-mcp and wavetools. [Engine](#source-engine) · [Conditions](#source-conditions) · [Scenario tests](#source-scenarios) · [Earlier implementation](#source-earlier).
 

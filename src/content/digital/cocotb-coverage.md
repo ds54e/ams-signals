@@ -32,10 +32,10 @@ sources:
     url: "https://github.com/mciepluc/cocotb-coverage/blob/6bae4f629b0edde5169d20ca792627495ab7a38e/tests/test_coverage/test_xml_bin_names.py"
 ---
 
-### Implemented operation and limits
+### Implementation
 
 Python coverage decorators support functional coverage sampling, cross coverage and pass/fail checks. The independently useful operation is executable sampling and merging of its own report formats, not the HDL simulator binding provided by cocotb or the UCIS interchange/storage workflow of PyUCIS. In contrast to the separately listed PyVSC coverage and constraint model API, this package exposes its own decorators and CoverCheck failure semantics. Neither merged coverage nor a passed CoverCheck proves complete verification. [Implementation](#source-coverage).
 
-### Reviewed maintenance
+### Maintenance evidence
 
 April's test-seed repair was integrated in September, together with fixes that recognize XML bins by attributes rather than names and preserve live CoverCheck semantics during report merging. A failed sample must prevent full check coverage even if enough passing samples are present in other files. The retained tests include older XML exports and YAML. These are substantive corrections in a mature but low-frequency project; the later version bump and example-only correction do not replace the meaningful checkpoint. The default branch is reviewed, not a claim of inclusion in the earlier 2.0 release. No simulation or regression was independently run. [Seed correction](#source-seed-fix) · [Bin correction](#source-bin-fix) · [Check correction](#source-activity) · [Check tests](#source-covercheck-test) · [Bin tests](#source-bin-test).

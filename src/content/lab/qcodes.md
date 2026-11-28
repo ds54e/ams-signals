@@ -59,7 +59,7 @@ sources:
     url: "https://github.com/pymeasure/pymeasure/blob/02da8edb7d7a22d3662911f842dfe4c433631b4c/pymeasure/display/windows/managed_window.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Instrument configuration, cached state and measured readback are different. A driver does not establish the actual aperture, settling or calibration of an instrument.
 
@@ -69,10 +69,10 @@ The measurement context can record an exception and still mark a dataset complet
 
 Test follows the reusable doNd procedure: it coordinates multiple parameter sweeps, settling delays, measurements, dataset writes, entry/exit actions and interruption handling. Analysis follows `plot_by_id`, which reloads a saved run and supports real/imaginary or magnitude/phase inspection. These are distinct implemented operations, beyond a scriptable driver or an internal read loop. [Sweep procedure](#source-sweep-procedure) · [Saved-run analysis](#source-saved-run-analysis).
 
-### November 28, 2026 source review
+### Maintenance evidence
 
-The November 27 integration adds specific diagnostic notes for a VISA interface number not configured on the host and an instrument resource not found, preserving the underlying error code. Mocked tests check both notes. This is Control reliability/diagnostics, not an additional acquisition or measurement capability, and does not imply real instrument validation. The upstream tests were inspected, not executed; functional Scope and development attribution remain unchanged. [Integration](#source-review-20261128-activity) · [Implementation](#source-review-20261128-visa) · [Tests](#source-review-20261128-visa-tests).
+Reviewed November 28, 2026. The November 27 integration adds specific diagnostic notes for a VISA interface number not configured on the host and an instrument resource not found, preserving the underlying error code. Mocked tests check both notes. This is Control reliability/diagnostics, not an additional acquisition or measurement capability, and does not imply real instrument validation. The upstream tests were inspected, not executed; functional Scope and development attribution remain unchanged. [Integration](#source-review-20261128-activity) · [Implementation](#source-review-20261128-visa) · [Tests](#source-review-20261128-visa-tests).
 
-## Selection boundary
+### Selection boundary
 
 QCoDeS doNd builds sweeps from Parameter objects and records their setpoints and results in its dataset model. PyMeasure's managed experiment interface instead works with Procedure and Results objects, an experiment manager and saved-experiment plots. Retain the distinct parameter/dataset and procedure/experiment entry points; neither framework's instrument coverage is inherited by the other. [Sweep procedure](#source-sweep-procedure) · [PyMeasure interface](#source-related-pymeasure-window).

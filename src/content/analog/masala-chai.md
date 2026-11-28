@@ -43,19 +43,17 @@ sources:
     url: "https://github.com/jitendra-bhandari/Masala-CHAI/commit/c112eda98baa5c5fdfa6dbbed0c3f27a48765c1b"
 ---
 
-### Scope
+### Scope and limits
 
 The current V2 code corrects component detections, infers connectivity, generates netlists and revises them using judge feedback, including simulation logs when ngspice is installed. It emits netlists and structured processing records suitable for dataset construction. This is schematic reconstruction, distinct from EEschematic's reverse netlist-to-diagram direction. [Workflow](#source-agents-v2-workflow-py) · [Netlist agent](#source-agents-v2-agents-netlist-agent-py)
-
-### Version and simulation boundaries
-
-The paper's 7,500-schematic corpus and downstream model results predate V2; the current README still says the updated dataset will be available later. Do not claim that the complete refreshed corpus is downloadable. The V2 netlist runner marks a missing-ngspice path successful while logging that simulation was skipped. Simulation is retained for the implemented V2 log/diagnosis loop when ngspice runs; a skipped run is not electrical verification. [Paper](#source-paper) · [Release state](#source-readme-md) · [Runner](#source-agents-v2-agents-netlist-agent-py)
-
-### Scope classification
 
 Schematic-image interpretation and SPICE reconstruction are central. Optional ngspice logs provide feedback to the V2 revision loop; a skipped simulator path is not a successful electrical check. [Reviewed source](#source-readme-md).
 
 Multimodal agents reconstruct connectivity and netlists, giving AI Design. The V2 LLM judge explicitly consumes optional simulation logs and returns diagnosis/revision feedback, giving AI Simulation; missing-ngspice runs still do not establish electrical validation. [V2 judge and simulation feedback](#source-agents-v2-workflow-py).
+
+### Maintenance evidence
+
+The paper's 7,500-schematic corpus and downstream model results predate V2; the current README still says the updated dataset will be available later. Do not claim that the complete refreshed corpus is downloadable. The V2 netlist runner marks a missing-ngspice path successful while logging that simulation was skipped. Simulation is retained for the implemented V2 log/diagnosis loop when ngspice runs; a skipped run is not electrical verification. [Paper](#source-paper) · [Release state](#source-readme-md) · [Runner](#source-agents-v2-agents-netlist-agent-py)
 
 ### Development provenance
 

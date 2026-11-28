@@ -38,7 +38,7 @@ sources:
     url: "https://github.com/RedPitaya/RedPitaya/blob/0e46d64396a57752bf97315789d6cc6c9fbddad8/rp-api/api-dsp/src/rp_dsp.cpp"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The spectrum application exposes FFT-window, DC-removal, buffer-length, impedance and probe-factor controls. Its DSP implementation applies those settings during spectral and amplitude/power conversion, establishing Analysis beyond streaming acquired samples. A spectral result must be interpreted with those settings and the corresponding board/input calibration. [Spectrum application](#source-spectrum-app); [DSP implementation](#source-spectrum-dsp).
 

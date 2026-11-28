@@ -39,19 +39,17 @@ sources:
     url: "https://sourceforge.net/p/ngspice/ngspice/ci/a80f6e3e95d51534905b1f23410a951802666656/tree/src/spicelib/devices/dio/dionoise.c"
 ---
 
-### Scope
+### Scope and limits
 
 Takes circuit netlists and device models into numerical circuit analyses, returning voltages, currents, noise and other measurements. These are Simulation operations. Schematic entry and optimization are separate tools. [Project overview](#source-site).
-
-### Release boundary
-
-The canonical distribution and source history are on SourceForge. The source-backed public update is the August 11 ngspice 47 release, with device-model, code-model noise and periodic-state changes. It is not a GitHub mirror's timestamp or a version-number-only commit. No synthetic GitHub strip is shown. [Substantive release](#source-release) and [upstream access](#source-development).
-
-### Scope classification
 
 DC, transient, AC, noise and compact-model analysis are the simulator's central operations. Upstream releases remain source-backed activity, not inferred repository history. [Reviewed source](#source-site).
 
 Numerical circuit analysis is conventional Simulation. The source-backed release date remains separate from repository history, and no runtime AI is inferred. [AI/stage evidence](#source-site).
+
+### Maintenance evidence
+
+The canonical distribution and source history are on SourceForge. The source-backed public update is the August 11 ngspice 47 release, with device-model, code-model noise and periodic-state changes. It is not a GitHub mirror's timestamp or a version-number-only commit. No synthetic GitHub strip is shown. [Substantive release](#source-release) and [upstream access](#source-development).
 
 ### Development provenance
 

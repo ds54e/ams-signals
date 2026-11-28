@@ -67,7 +67,7 @@ sources:
     url: https://codeberg.org/spade-lang/spade/commit/14016f476f6868881b045611fe06cff54665bcb4
 ---
 
-### Implementation context
+### Implementation
 
 Spade draws on Rust and Clash while retaining low-level hardware control. Its units distinguish combinational functions, stateful entities and pipelines whose latency is checked by the compiler. Generics, algebraic data types and linear handling of inverted signals support reusable hardware abstractions; pipeline stage boundaries determine inserted registers. [Reviewed goals](#source-readme); [language overview](#source-official); [unit semantics](#source-units).
 
@@ -75,22 +75,18 @@ Swim manages project dependencies and compiler versions, compiles Spade into `bu
 
 The synthesis path assembles sources and include paths, generates Yosys commands for the chosen top and target, tracks rebuild dependencies, produces a JSON netlist and parses synthesis statistics. The physical path consumes that netlist with device/package and pin constraints, handles failed runs before publishing routed output, and presents detailed critical-path, frequency and utilization reports. Packing then converts supported routed configurations into programming files. These are implemented project workflows, with Yosys and nextpnr supplying the synthesis and physical algorithms. [Synthesis](#source-synthesis); [place-and-route](#source-implementation); [packing](#source-packing).
 
-### Release boundary
+### Maintenance evidence
 
 Reviewed October 1, 2026 at `9b427c8728c3c2992978f349c8dd4dd6ec9deda0`. The September 30 head fixes range diagnostics that incorrectly printed uint as int and adds regression snapshots. The review uses the canonical Codeberg project 2600806, branch main; the former September pin is not reused as first-parent activity evidence. [Current project source](#source-readme); [meaningful activity](#source-activity).
 
 The reviewed changelog still lists **0.20.0**, August 20, as its latest release entry and warns that 0.x releases may break compatibility. Swim was independently reopened at `d1bb5ee1a1643aa82681819d24b07491e8d792a4`; its simulation, Yosys synthesis, place-and-route and packing integrations remain present. Its separate history does not contribute to the compiler activity counts. [Release history](#source-changelog).
 
-### Scope classification
+Reviewed 2026-10-05. Dereference lowering now preserves a black-box alias and avoids panics, with compiler regressions. The preceding change also removes an invalid trailing comma in emitted memory initialization. These are concrete compiler/Synthesis corrections. [Reviewed change](#source-activity-current).
+
+The October 18 code-generation repair emits signed left and right arithmetic shifts through the signed operator path and updates the corresponding executable regression assertions. Later standard-library and Clippy changes move the repository tip; the arithmetic-shift repair is the new reviewed meaningful checkpoint. [Reviewed implementation change](#source-activity-reviewed-20261022).
+
+### Scope and limits
 
 Design covers typed RTL authoring and compilation. Verification covers the integrated testbench and simulation workflow. Synthesis covers the configured Yosys flow and netlist/statistics outputs. Layout covers supported FPGA implementation with constraints, routed artifacts, timing analysis and packing. The last two stages reflect meaningful integration in Swim, without attributing Yosys or nextpnr algorithms to the language compiler.
 
 All stage AI booleans are false. The reviewed sources do not establish qualifying AI-assisted implementation; the compiler's reviewed contribution policy explicitly excludes LLM-generated submissions. [Evidence boundary](#source-readme).
-
-### Current activity review
-
-Reviewed 2026-10-05. Dereference lowering now preserves a black-box alias and avoids panics, with compiler regressions. The preceding change also removes an invalid trailing comma in emitted memory initialization. These are concrete compiler/Synthesis corrections. [Reviewed change](#source-activity-current).
-
-### Current implementation and activity
-
-The October 18 code-generation repair emits signed left and right arithmetic shifts through the signed operator path and updates the corresponding executable regression assertions. Later standard-library and Clippy changes move the repository tip; the arithmetic-shift repair is the new reviewed meaningful checkpoint. [Reviewed implementation change](#source-activity-reviewed-20261022).

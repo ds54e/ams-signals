@@ -30,7 +30,7 @@ sources:
     url: "https://github.com/GlasgowEmbedded/glasgow/blob/aca0361b770297ab606442bf972c230fd2176711/software/glasgow/applet/internal/selftest/__init__.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Observe the board and applet voltage and timing limits. Protocol bring-up is not a substitute for high-bandwidth analog waveform acquisition.
 

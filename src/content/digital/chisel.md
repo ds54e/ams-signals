@@ -65,17 +65,23 @@ sources:
     url: "https://github.com/chipsalliance/chisel/blob/8de081e1fa7d9c0d6131841e2409c8cfe0490183/src/main/scala/chiseltest/formal/package.scala"
 ---
 
-### Implementation context
+### Implementation
 
 Chisel adds hardware primitives to Scala so generators can build parameterized RTL with typed interfaces and reusable libraries. Its frontend elaborates hardware structures before CIRCT's FIRRTL flow emits SystemVerilog. This is RTL construction and compilation, not technology mapping or physical implementation. [Project overview](#source-readme)
 
 The repository's svsim library compiles and controls generated SystemVerilog with supported external simulators. This establishes a user-facing verification path without attributing the simulators' engines to Chisel. [Simulation library](#source-svsim)
 
-### Release boundary
+### Maintenance evidence
 
 Reviewed October 1, 2026 at `8de081e1fa7d9c0d6131841e2409c8cfe0490183`. The October 1 head improves the Bool-resizing error and adds a regression test. A separate October 1 change implements bounded formal checking through CIRCT BTOR2 emission and the external btormc backend; this is current-branch functionality, not a claim about every released artifact. [Current project source](#source-readme); [meaningful activity](#source-activity-refresh).
 
-### Scope classification
+Reviewed November 15. The canonical `main` head is `2a75ff9465fd5bcc258f9e90fff5b80dfae3218d` (November 13 UTC). Three first-parent commits reconnect to the saved November 5 head. The latest repair checks a wire's direct binding, rejecting subfield associations that previously disappeared during emission; its regressions cover rejection and successful whole-aggregate association. The suffix also adds Verilator FST waveform control and Scala 3.10.1 plugin publication. These are substantive Design/Verification maintenance, with no new Scope stage or runtime AI involvement. [Repair](#source-activity-20261115); [implementation](#source-domain-20261115); [regressions](#source-tests-20261115); [FST control](#source-fst-20261115).
+
+The latest verified stable release is v7.16.0, whose tag resolves to the earlier October 1 reviewed head. Its source already implements BTOR2 emission and bounded btormc invocation, despite outdated introductory comments in that file; this does not establish unbounded proof or support for the remaining unsupported APIs. The November suffix follows that tag and is reviewed as development, without assigning it to a stable artifact. [Stable release](#source-release-20261115); [stable-tag formal implementation](#source-release-formal-20261115).
+
+The earlier Claude Code credit for executable DomainSpec changes is integrated into the canonical history, and the new head retains the `-strip-domain=false` test options. The latest repair also credits Claude Code, but development attribution does not make the hardware workflow AI-driven. Existing AI-assisted provenance and both false runtime stage flags remain appropriate. [Credited test change](#source-development-implementation-20261018); [retained tests](#source-tests-20261115); [new repair credit](#source-activity-20261115).
+
+### Scope and limits
 
 Design covers hardware construction, elaboration and RTL emission. Verification covers svsim simulation control and the current bounded-checking implementation, which emits BTOR2 through CIRCT and invokes btormc at a selected depth. A bounded result is not an unbounded proof; other compatibility API methods remain placeholders. Synthesis and Layout are omitted because downstream tools supply those operations. [Simulation library](#source-svsim); [formal implementation](#source-formal).
 
@@ -84,11 +90,3 @@ Both runtime flags remain false. The Bool diagnostic repair explicitly credits C
 ### Development provenance
 
 Claude Code is credited for updating executable Scala domain tests to preserve domains with the new firtool option. The canonical commit and current tests retain the changes. This supports AI-assisted development. [AI-credited executable implementation](#source-development-implementation-20261018) · [Retained executable code at the reviewed canonical head](#source-development-retained-20261018).
-
-### November 15 review
-
-The canonical `main` head is `2a75ff9465fd5bcc258f9e90fff5b80dfae3218d` (November 13 UTC). Three first-parent commits reconnect to the saved November 5 head. The latest repair checks a wire's direct binding, rejecting subfield associations that previously disappeared during emission; its regressions cover rejection and successful whole-aggregate association. The suffix also adds Verilator FST waveform control and Scala 3.10.1 plugin publication. These are substantive Design/Verification maintenance, with no new Scope stage or runtime AI involvement. [Repair](#source-activity-20261115); [implementation](#source-domain-20261115); [regressions](#source-tests-20261115); [FST control](#source-fst-20261115).
-
-The latest verified stable release is v7.16.0, whose tag resolves to the earlier October 1 reviewed head. Its source already implements BTOR2 emission and bounded btormc invocation, despite outdated introductory comments in that file; this does not establish unbounded proof or support for the remaining unsupported APIs. The November suffix follows that tag and is reviewed as development, without assigning it to a stable artifact. [Stable release](#source-release-20261115); [stable-tag formal implementation](#source-release-formal-20261115).
-
-The earlier Claude Code credit for executable DomainSpec changes is integrated into the canonical history, and the new head retains the `-strip-domain=false` test options. The latest repair also credits Claude Code, but development attribution does not make the hardware workflow AI-driven. Existing AI-assisted provenance and both false runtime stage flags remain appropriate. [Credited test change](#source-development-implementation-20261018); [retained tests](#source-tests-20261115); [new repair credit](#source-activity-20261115).

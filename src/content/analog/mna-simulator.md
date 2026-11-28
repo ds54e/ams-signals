@@ -49,12 +49,14 @@ sources:
     url: "https://github.com/miracleNico/MNA-Simulator/blob/cf0668083b5f1d8906cabcb9daa2cd9d242b5b40/pyproject.toml"
 ---
 
-### Implemented operation and limits
+### Implementation
 
 The simulator assembles circuit equations and executes optional selected-output reduction. The linear path constructs an input- and output-aware rational Krylov basis and projects the conductance and capacitance matrices; the nonlinear path obtains a full-order training trajectory, derives a POD basis and local linearized models, and caches the resulting TPWL representation for reduced transient evaluation. These are numerical approximation methods, not runtime AI. The result is an internal reduced solve, not a standalone reduced SPICE netlist or a demonstrated passive macromodel synthesis workflow. Model fidelity depends on selected outputs, model order, operating region and the training trajectory; full-order validation or fallback is not proof of accuracy at arbitrary stimuli. [Linear reduction](#source-linear) · [Nonlinear reduction](#source-tpwl) · [Reference regressions](#source-mor-tests).
 
-### Reviewed maintenance and provenance
-
-May adds sparse Krylov execution and tests. October 11 introduces native MOR kernels and corrects nearly dependent basis directions using two passes of classical Gram-Schmidt; the associated change explicitly credits Claude Fable and its implementation remains in the current C++ kernel. October 13 integrates table-based transient stimuli and breakpoint handling. This supports conventional Simulation and AI-assisted development, not independent accuracy or performance certification. The project also includes limited SPICE model-card parsing and physical device equations; it is not a general Verilog-A or foundry compact-model simulator. [May change](#source-earlier) · [Native kernels](#source-native-mor) · [Attributed correction](#source-basis-fix) · [Retained basis](#source-basis) · [October stimulus integration](#source-activity).
+### Maintenance evidence
 
 The reviewed repository exposes its source, but the project metadata and root tree do not declare a project-wide license. The packaging file lists third-party license notices only; no permission to redistribute the project's own code is inferred. No solver, reduction benchmark, or regression was independently executed. [Packaging](#source-packaging) · [Workflow](#source-overview).
+
+### Development provenance
+
+May adds sparse Krylov execution and tests. October 11 introduces native MOR kernels and corrects nearly dependent basis directions using two passes of classical Gram-Schmidt; the associated change explicitly credits Claude Fable and its implementation remains in the current C++ kernel. October 13 integrates table-based transient stimuli and breakpoint handling. This supports conventional Simulation and AI-assisted development, not independent accuracy or performance certification. The project also includes limited SPICE model-card parsing and physical device equations; it is not a general Verilog-A or foundry compact-model simulator. [May change](#source-earlier) · [Native kernels](#source-native-mor) · [Attributed correction](#source-basis-fix) · [Retained basis](#source-basis) · [October stimulus integration](#source-activity).

@@ -27,10 +27,10 @@ sources:
     url: "https://github.com/esl-epfl/3d-ice/blob/a9875356a636ea0a06691a7abb2a68c0a6b35818/sources/thermal_grid.c"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The compact thermal solver consumes physical layer descriptions and power distributions to calculate temperature fields and histories. It provides a complementary IC-stack modeling route to detailed PCB finite-element workflows. Temperature accuracy depends on the spatial discretization, material and interface properties, power inputs and cooling conditions. It does not solve circuit electrical behavior, thermal stress, ageing or foundry signoff. [Project overview](#source-website) · [Conductance implementation](#source-conductance).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 May 2026 extends floorplan temperature output to request minima and maxima. November corrects the nonuniform bottom heat-sink path by using cell-specific conductivity and the half-cell conduction in series with the configured ambient heat-transfer coefficient, consistently in the thermal matrix and power-grid path. The reviewed tree contains the boundary conductance helper. These are distinct technical updates after established releases. The numerical results were not independently reproduced. [Output change](#source-earlier) · [Boundary correction](#source-activity).

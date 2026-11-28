@@ -41,7 +41,7 @@ sources:
     url: "https://github.com/Hagtronics/tinySA-Ultra-Phase-Noise/blob/45b3e6edad5cda34381014a1c6d9548ca63e4444/src/tinysa_ultra_phase_noise_app.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The application configures analyzer sweeps over offset bands from 1 kHz to 1 MHz and uses per-band equivalent-noise-bandwidth corrections and measured carrier amplitude to express spectral results in dBc/Hz. This narrow oscillator-characterization procedure is distinct from a generic spectrum display or frequency-stability estimator. [Measurement](#source-measurement) · [Instrument interface](#source-transport).
 
@@ -49,10 +49,10 @@ A September 2025 GUI dependency migration and a February 2026 replacement of the
 
 The spectrum-analyzer method cannot distinguish phase noise from all amplitude-noise contributions and cannot measure below the instrument's own oscillator noise floor. The documented carrier-frequency band transition, drift, AM/FM and calibration limitations matter; smoothing does not improve physical sensitivity. No hardware measurements or numerical comparisons were independently reproduced. [Measurement limits](#source-readme).
 
-## Selection boundary
+### Selection boundary
 
 Retain the specialized instrument procedure alongside rf-bench rather than consolidate it into the latter. The tinySA implementation joins swept offset bands using documented measured equivalent-noise-bandwidth factors; rf-bench implements a separate Siglent zero-span procedure using nominal RBW. Device compatibility and numerical/physical assumptions differ, so a shared category is not a duplicate implementation. The reviewed low-frequency compatibility maintenance supports retention without implying frequent active development. [tinySA procedure](#source-measurement) · [RF bench procedure](#source-related-rf-bench).
 
-## November 28, 2026 implementation review
+### Maintenance evidence
 
-Test covers the repeatable characterization sequence, which measures a carrier reference, orchestrates six offset bands, optionally recenters on the carrier between bands and combines normalized results for optional CSV export. This is more than an incidental driver read loop and does not imply an automated pass/fail verdict. The reviewed source sets automatic RBW and applies fixed per-band corrections, so check the actual instrument bandwidth against the assumed factors. The output is a carrier-relative noise estimate limited by the analyzer and setup, not a separately validated DUT-only phase-noise result. [Measurement sequence](#source-measurement) · [Result export](#source-result-export).
+Reviewed November 28, 2026. Test covers the repeatable characterization sequence, which measures a carrier reference, orchestrates six offset bands, optionally recenters on the carrier between bands and combines normalized results for optional CSV export. This is more than an incidental driver read loop and does not imply an automated pass/fail verdict. The reviewed source sets automatic RBW and applies fixed per-band corrections, so check the actual instrument bandwidth against the assumed factors. The output is a carrier-relative noise estimate limited by the analyzer and setup, not a separately validated DUT-only phase-noise result. [Measurement sequence](#source-measurement) · [Result export](#source-result-export).

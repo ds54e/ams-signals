@@ -42,13 +42,13 @@ sources:
     purpose: official
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 The comparator confirms structural refinement with an explicit bijection. Device parameters are compared only when present on both sides, with supported primitive/engineering-suffix handling and stated tolerance; omitted values are not proven equivalent. Layout extraction is a separate or limited front-end operation.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Layout. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 

@@ -54,11 +54,11 @@ sources:
     url: "https://github.com/celox-sim/celox/blob/d4e1d96204fd8d50c4b57ac3cdb32253595e63ff/crates/celox-test-suite/LIMITATIONS.md"
 ---
 
-### Implementation and scope
+### Implementation
 
 Celox is an independent simulator, not Veryl's built-in simulator. Its compiled kernels execute RTL for verification. The Vite/Vitest workflow exposes Veryl using typed TypeScript ports and hierarchy; the Rust API and CLI also run supported SystemVerilog designs and timed testbenches. The native executable can run cocotb testbenches via VPI. Internal elaboration, compiler IR and executable code generation do not provide separate RTL Design or logic Synthesis stages. The supported SystemVerilog subset is not full IEEE 1800 conformance; gate-level timing and AMS simulation are outside the reviewed workflow. [Project and implementation](#source-code)
 
-### Selection and release boundary
+### Selection boundary
 
 The November 2, 2026 v0.13.0 release records executable SystemVerilog and VPI fixes, including native cocotb clock handling. The November 19 master correction keeps disjoint flip-flop array-element writes out of sparse next-state lowering and adds a SystemVerilog regression. This is a later default-branch implementation, not a v0.13.0 feature. Public code and test diffs were inspected; simulator conformance and performance were not independently reproduced. [Release](#source-release) · [Reviewed integration](#source-activity)
 
@@ -66,10 +66,8 @@ The November 2, 2026 v0.13.0 release records executable SystemVerilog and VPI fi
 
 A credited Claude Opus contribution added executable clock/reset option plumbing and reset-polarity handling, including TypeScript tests. The credited commit is an ancestor of the reviewed canonical revision, where the option plumbing remains present. This is development provenance, not AI-driven simulation. [Credited implementation](#source-development-implementation) · [Retained source](#source-development-retained)
 
-### November 23 source review
+### Maintenance evidence
 
-The native simulator groups state updates by event and distinguishes transition, sample and publish work. This is an internal simulation change after v0.13.0, not added HDL coverage or an independently measured speedup. [Reviewed implementation](#source-review-20261123).
+Reviewed November 23. The native simulator groups state updates by event and distinguishes transition, sample and publish work. This is an internal simulation change after v0.13.0, not added HDL coverage or an independently measured speedup. [Reviewed implementation](#source-review-20261123).
 
-### November 28, 2026 source review
-
-November 27 integrates covergroups declared in interfaces with instance-specific bindings, sampling and explicit restrictions on references outside the interface. The native CLI also writes JSON covergroup coverage through --coverage-report, with regressions for successful and failed simulation runs. The implemented report and selected language cases are concrete verification functionality; they do not establish full clause 19 or UVM conformance, UCIS interoperability or AMS support. These are reviewed default-branch changes, not claims about a tagged release. The source and tests were inspected, not run. [Interface implementation](#source-review-20261128-activity) · [Coverage execution tests](#source-review-20261128-coverage-tests) · [CLI integration](#source-review-20261128-cli) · [CLI regression](#source-review-20261128-cli-tests) · [Limitations](#source-review-20261128-limits).
+Reviewed November 28, 2026. November 27 integrates covergroups declared in interfaces with instance-specific bindings, sampling and explicit restrictions on references outside the interface. The native CLI also writes JSON covergroup coverage through --coverage-report, with regressions for successful and failed simulation runs. The implemented report and selected language cases are concrete verification functionality; they do not establish full clause 19 or UVM conformance, UCIS interoperability or AMS support. These are reviewed default-branch changes, not claims about a tagged release. The source and tests were inspected, not run. [Interface implementation](#source-review-20261128-activity) · [Coverage execution tests](#source-review-20261128-coverage-tests) · [CLI integration](#source-review-20261128-cli) · [CLI regression](#source-review-20261128-cli-tests) · [Limitations](#source-review-20261128-limits).

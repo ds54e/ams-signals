@@ -73,30 +73,24 @@ sources:
     url: "https://github.com/dsellerbrock/iverilog-uvm/blob/cac9bbf29b9de3479abb97d2f100356fdfbbaa94/ivtest/ivltests/issue3791.sv"
 ---
 
-### Implementation and scope
+### Implementation
 
 Simulation, UVM behavior, assertions, constrained randomization and coverage are conventional Verification. Z3 solves randomization constraints; it is not a hardware formal proof engine. The fork also retains the documented vlog95 source translator and includes it in the default build: that exposed source transformation supports conventional Design. Parser work and the native-code feasibility experiment do not establish logic Synthesis. [Current features and limits](#source-readme); [translation contract](#source-translation); [source generator](#source-translation-code); [build integration](#source-build-targets).
 
-### Release boundary and reviewed activity
+### Maintenance evidence
 
 The fork is experimental, has not been endorsed by upstream Icarus and is explicitly unsuitable for production/tapeout decisions. Passing selected OpenTitan/UVM workloads does not establish full standards or application compatibility. The September 29 merge integrates VVP hot-path changes, four-state bitwise regressions and parallel regression execution; its separately stored native-code spike is not an enabled backend. [Reviewed merge](#source-activity-refresh); [runtime implementation](#source-implementation).
 
-### Development provenance review
-
-Reviewed 2026-10-01: **AI-ASSISTED**. The maintainer credits Claude-assisted implementation of the fork's SystemVerilog/UVM extensions under human direction and review. The attribution concerns these extensions, not upstream Icarus, and does not imply runtime AI. [Current maintainer account](#source-development-1); [historical extension account](#source-development-2).
-
-### Current activity review
-
 Reviewed 2026-10-05. The elaborator adds two-dimensional dynamic-array randomization handling and preserves scoped class-method resolution, with technical regression evidence. Existing UVM compatibility remains workload-specific rather than complete language compliance. [Reviewed change](#source-activity-current).
-
-### Selection and current source review
-
-The November 3 first-parent train integrates numeric clocking-input skew initialization, recursive array-pattern defaults, object naming and string-property indexing corrections, plus executable regression fixtures. These are sustained correctness/verification improvements rather than evidence of complete IEEE/UVM compliance. No simulator or production qualification campaign was independently run. The experimental-use warning, exposed vlog95 Design operation and independently attributed AI-assisted fork extensions remain unchanged. [Implementation and regression evidence](#source-review-20261103-implementation).
-
-### November implementation review
 
 The November 7 integration adds nested rand-object dynamic-array constraint lowering and runtime size/element handling, with paired 2017/2023 regression fixtures checking direct references, foreach constraints, contradictory constraints and null handles. This supports continued technical maintenance, not complete SystemVerilog/UVM compliance. The experimental/tapeout warning, conventional Design/Verification classification and separately attributed AI-assisted development remain unchanged. No simulator runs were performed. [Implementation and regression evidence](#source-review-20261107-implementation) · [Retained fixture](#source-review-20261107-retained).
 
-### November 19 implementation
-
 The integrated train adds executable elaboration/runtime corrections and regression fixtures for tagged-union `if ... matches` expression evaluation, binding scope and short circuiting; trireg charge retention under force/release across tran connections; and multidimensional unpacked array ports with disjoint word drivers. The November 19 integration supersedes the November 7 checkpoint in the saved first-parent capture. These targeted cases do not certify the entire language, UVM, timing or mixed-signal behavior. The experimental-use warning and existing scope and provenance classifications are retained. No simulator or reference workload was independently executed. [Integration](#source-november19-integration) · [Pattern matching](#source-match-regression) · [Charge semantics](#source-trireg-regression) · [Array ports](#source-array-port-regression).
+
+### Development provenance
+
+Reviewed 2026-10-01: **AI-ASSISTED**. The maintainer credits Claude-assisted implementation of the fork's SystemVerilog/UVM extensions under human direction and review. The attribution concerns these extensions, not upstream Icarus, and does not imply runtime AI. [Current maintainer account](#source-development-1); [historical extension account](#source-development-2).
+
+### Selection boundary
+
+The November 3 first-parent train integrates numeric clocking-input skew initialization, recursive array-pattern defaults, object naming and string-property indexing corrections, plus executable regression fixtures. These are sustained correctness/verification improvements rather than evidence of complete IEEE/UVM compliance. No simulator or production qualification campaign was independently run. The experimental-use warning, exposed vlog95 Design operation and independently attributed AI-assisted fork extensions remain unchanged. [Implementation and regression evidence](#source-review-20261103-implementation).

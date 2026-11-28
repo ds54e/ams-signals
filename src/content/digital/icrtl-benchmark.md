@@ -37,7 +37,7 @@ sources:
     url: "https://github.com/weiber2002/ICRTL-Benchmark/blob/d87c7cfe58ae4af79a4aecf13720b0c6f73df7ae/VCS/eval/eval.py"
 ---
 
-### Benchmark surface and scope
+### Implementation
 
 Ten challenge directories provide problem specifications, testbenches and reference implementations for accelerator, control, compression, geometry and matrix-processing designs. The repository also includes prompts intended for code-generation and PPA experiments. [Reviewed source](#source-readme)
 
@@ -47,8 +47,8 @@ The released prompts explicitly evaluate model-generated and optimized RTL again
 
 The task prompt separates model-side RTL optimization and executable-reference comparisons from later HDL-tool evaluation. [Task contract](#source-task-contract).
 
-### Reviewed implementation and retention, November 25, 2026
+### Maintenance evidence
 
-The public history includes January evaluator work, then June expansion of the design problems and June 25 single-run Icarus-compatible testbench corrections for Q6–Q9. July 3 adds WNS reporting to the commercial evaluator, followed by the retained reset/clock naming corrections. The benchmark's contest-scale RTL problems and paired open/commercial PPA-oriented evaluation paths distinguish it from broader comprehension and agentic task corpora. The canonical public history was quiet after July 3; no additional branch, release or pull request established later implementation in this review. Retention rests on these separate technical periods, not on an assumption of ongoing frequent development. [Testbench changes](#source-open-testbench-update) · [WNS change](#source-commercial-wns-update) · [Evaluator](#source-commercial-eval-retained).
+Reviewed November 25, 2026. The public history includes January evaluator work, then June expansion of the design problems and June 25 single-run Icarus-compatible testbench corrections for Q6–Q9. July 3 adds WNS reporting to the commercial evaluator, followed by the retained reset/clock naming corrections. The benchmark's contest-scale RTL problems and paired open/commercial PPA-oriented evaluation paths distinguish it from broader comprehension and agentic task corpora. The canonical public history was quiet after July 3; no additional branch, release or pull request established later implementation in this review. Retention rests on these separate technical periods, not on an assumption of ongoing frequent development. [Testbench changes](#source-open-testbench-update) · [WNS change](#source-commercial-wns-update) · [Evaluator](#source-commercial-eval-retained).
 
 Source inspection only; no EDA or model experiment was independently reproduced.

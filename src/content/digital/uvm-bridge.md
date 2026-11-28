@@ -50,20 +50,16 @@ sources:
   url: "https://github.com/Dragon-Git/uvm_bridge/commit/28cd000450689f551e83483cdd8994c4cc0e5d37"
 ---
 
-### Implementation and boundaries
+### Implementation
 
 The binding implements reusable interaction with UVM rather than a single protocol verification example. The selected compatibility-matrix tests exercise real simulator/library combinations and qualify as technical maintenance. Later CI-only build dispatches are not the freshness basis. Foreign-language interoperability is conventional Verification, not runtime AI. [Project workflow](#source-readme) · [Implementation](#source-implementation-1).
 
-### Reviewed activity
+### Maintenance evidence
 
 The earlier meaningful checkpoint was `2ac3b4656f6cab28b7bcc9781b64e7c89c3a6dca` (2026-10-16 UTC), verified in the captured canonical default branch's first-parent history. Latest activity and twelve UTC monthly buckets are recorded separately; the current month is partial. [Meaningful change](#source-activity).
-
-### Reviewed implementation update, November 25, 2026
 
 November 13 restores time-consuming exported UVM operations on sufficiently recent Verilator builds using suspendable DPI tasks. The bridge separates function-phase and task entry points and releases the Python GIL across potentially suspending exported calls. Function-phase callbacks still cannot invoke time-consuming exports. November 19 extends VPI tests for control, callbacks, assertions and covergroup objects, probing or skipping unsupported simulator operations. The tests do not establish universal VPI compatibility. [DPI integration](#source-suspendable-dpi) · [Retained bridge](#source-dpi-retained) · [VPI tests](#source-vpi-tests) · [Probe behavior](#source-vpi-probes).
 
 At the November 25 review the saved meaningful checkpoint was 2026-11-19 UTC. The source and retained tests were inspected, not independently executed.
 
-### November 28, 2026 source review
-
-November 24 extends value-format, NULL-handle global-time and callback checks, with backend-specific unsupported cases kept explicit. November 25 corrects native data-buffer handling, adds a simulator symbol capability observation layer and dispatches supported time APIs according to available symbols. Observation of a symbol alone does not establish correct simulator semantics. November 26 wires selected cocotb backends and a vendored Xezim runner contract test into CI. This maintains Python/UVM and VPI interoperability; it does not demonstrate complete VPI support or identical results across simulators. No upstream test run was independently reproduced. [VPI regression integration](#source-review-20261128-vpi) · [Bridge implementation](#source-review-20261128-activity) · [Retained probing](#source-review-20261128-capabilities) · [CI integration](#source-review-20261128-ci).
+Reviewed November 28, 2026. November 24 extends value-format, NULL-handle global-time and callback checks, with backend-specific unsupported cases kept explicit. November 25 corrects native data-buffer handling, adds a simulator symbol capability observation layer and dispatches supported time APIs according to available symbols. Observation of a symbol alone does not establish correct simulator semantics. November 26 wires selected cocotb backends and a vendored Xezim runner contract test into CI. This maintains Python/UVM and VPI interoperability; it does not demonstrate complete VPI support or identical results across simulators. No upstream test run was independently reproduced. [VPI regression integration](#source-review-20261128-vpi) · [Bridge implementation](#source-review-20261128-activity) · [Retained probing](#source-review-20261128-capabilities) · [CI integration](#source-review-20261128-ci).

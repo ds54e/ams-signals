@@ -57,16 +57,18 @@ sources:
     url: "https://github.com/striderZA/Tiny-RF-Simulator/blob/eb01d80220ef840a51a6820a842b257db74ca3db/LICENSE"
 ---
 
-### Implementation and selection
+### Implementation
 
 The canonical repository implements modular RF-chain editing and electrical signal/noise evaluation, rather than only illustrative spectra. It is distinct from the catalog's RF libraries and field solvers. Separate integrated changes add out-of-band suppression checks and SNR limits with persistence, validation and executable regression coverage. The October coherent-tone correction is another substantive correctness change. These support ongoing implementation and maintenance rather than a one-off release. [Overview](#source-readme) · [Out-of-band feature](#source-oob-change) · [SNR integration](#source-activity) · [Tone correction](#source-credited-code)
 
 The meaningful first-parent checkpoint is the November 12 SNR merge. The later raw tip is release preparation; reviewed master is identical to v0.31.1. SNR is computed as input level minus thermal noise at the configured bandwidth minus cumulative noise figure. Gain cancels; missing input level produces an incomplete result. The measured Requirements view has no SNR series, so a configured SNR limit leaves that view's overall result incomplete. Upstream test reports were reviewed but not rerun. The history predates GitHub repository creation, so committer dates are not verified public landing times. [Merged PR and boundary](#source-snr-limits) · [Retained calculation](#source-budget-code) · [Release](#source-release)
 
-### Scope, provenance and limits
+### Scope and limits
 
 Design covers chain construction and parameter configuration; Simulation covers spectra, electrical measurements and budget calculations. Model-based here means conventional component equations, not learned inference. The MCP skill describes state-safe tool use and how to verify a budget prediction; it supplies API workflow rather than a substantive model-driven RF-design policy. Neither the bridge nor the word prediction establishes AI Simulation or AI Design. [Calculation](#source-budget-code) · [Agent workflow](#source-agent-skill)
 
-The October 22 integrated commit directly credits Claude Code, including the Anthropic noreply identity, for executable duplicate-tone corrections and tests. It adds coherent RMS phasor summation and cancellation handling, shared by the analyzer and meter. The helper and meter call remain in current master. This supports AI-assisted development for that contribution; ambiguous generic agent names are not needed as evidence. [Attributed diff](#source-credited-code) · [Retained helper](#source-retained-code) · [Current caller](#source-meter-code)
-
 The project is Apache-2.0; dependencies retain separate terms. Source builds need C++20, CMake, OpenGL and GUI/DSP libraries. RF budgets are component-model predictions, not electromagnetic extraction, transistor-level signoff or measured receiver verification. Noise bandwidth is a requirement field rather than analyzer RBW, and SNR requires a specified input level. [License](#source-license) · [Build inputs](#source-build) · [SNR constraints](#source-snr-limits)
+
+### Development provenance
+
+The October 22 integrated commit directly credits Claude Code, including the Anthropic noreply identity, for executable duplicate-tone corrections and tests. It adds coherent RMS phasor summation and cancellation handling, shared by the analyzer and meter. The helper and meter call remain in current master. This supports AI-assisted development for that contribution; ambiguous generic agent names are not needed as evidence. [Attributed diff](#source-credited-code) · [Retained helper](#source-retained-code) · [Current caller](#source-meter-code)

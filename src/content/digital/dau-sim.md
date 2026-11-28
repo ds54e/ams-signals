@@ -47,10 +47,10 @@ sources:
     url: "https://github.com/dau-dev/dau-sim/blob/445092d91404652136ea5f45db8cb1ddecf69dad/pyproject.toml"
 ---
 
-## Implementation and selection
+### Implementation
 
 The pyslang frontend lowers supported RTL into the simulator's IR; the compiler maps clocked and combinational computations onto CSP streams. The retained frontend tests include port, expression and clock-domain extraction. A separate Python cocotb backend implements the supported handle and trigger interfaces against the IR evaluation engine. October's integrated signed-arithmetic and code-generation corrections, November compiler metadata changes, and the November 23 launcher waveform and testcase-selection integration demonstrate continued executable development. [Frontend](#source-frontend) · [Frontend tests](#source-frontend-tests) · [Backend](#source-backend) · [Earlier correction](#source-earlier) · [Metadata integration](#source-metadata) · [Latest implementation](#source-activity).
 
-## Limits
+### Scope and limits
 
 The external launcher builds RTL with Verilator; its tests verify that launch path, not the native CSP engine. The pure-Python backend is distinct and documents restrictions on simulator-specific VPI access and force/release. The pyslang frontend rejects unsupported expressions/statements and unknown-bit parameter constants; a general four-state event-driven SystemVerilog or UVM implementation is not established. Package metadata identifies an alpha implementation and notes CSP dependency availability on Linux ARM. Upstream tests were inspected but not independently run. [Backend limitations](#source-backend-docs) · [External launcher](#source-launcher) · [Launcher regressions](#source-launcher-tests) · [Package metadata](#source-package).

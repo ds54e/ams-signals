@@ -36,10 +36,10 @@ sources:
     purpose: official
 ---
 
-### Implemented operation and limits
+### Implementation
 
 The transformation rewrites the Verilated simulation model using Clang analysis, exposes injectable targets and generates an API for injection and differential observation. Unlike rtl-buddy-xeno's source-level structural mutants, this approach changes selected state during execution without regenerating the HDL mutant for each injection. The November scheduling test exercises held state, reset, derived clocks and independent clocks with injection counters and expected state. These are targeted runtime fault models rather than transistor-level defects or a general timing-fault simulator. [Rewrite](#source-rewrite) · [Scheduling regression](#source-scheduling) · [API](#source-api).
 
-### Reviewed maintenance
+### Maintenance evidence
 
 March adds configurable Clang standard-library selection. November 6 integrates support for Verilator 5 generated C++/SystemC model layouts, clocked injection and additional regression cases; the later documentation merge is recorded as raw activity. Upstream reports tests against Verilator 4.228 and 5.054 with LLVM 18 and SystemC 2.3.4. Build against the version that generated the model; arbitrary future Verilator layouts are not guaranteed. No build, injection campaign or differential comparison was independently run. [March change](#source-earlier) · [November integration](#source-activity) · [Requirements](#source-overview).

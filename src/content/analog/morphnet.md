@@ -39,7 +39,7 @@ sources:
   url: https://github.com/das-dias/morphnet/blob/63c7868826fe0c2ac7b9112aaa1ff7b6847694f8/src/morphnet/netlist/vams/preprocess.py
 ---
 
-### Implementation and boundaries
+### Implementation
 
 Circuit/module construction and dialect conversion materially serve Design. The VAMS writer emits source rather than compiling or executing an electrical model, so Simulation is not assigned. The schema/model update and executable examples are substantive technical maintenance. This is the circuit-netlist project, not the unrelated neural-network MorphNet project. [Project workflow](#source-readme) · [Implementation](#source-implementation-1).
 
@@ -47,6 +47,6 @@ The Verilog-AMS grammar accepts a structural subset. Analog blocks are removed i
 
 More concretely, `pvalue_ident` and `pvalue_string` return empty `ParameterValue` objects, and the writer formats an empty value as `0`. Symbolic or string parameter declarations can therefore change during a parse/write round trip. The public numeric examples and structural schema remain useful for controlled inputs, but they do not establish general lossless conversion or simulator equivalence. No converter execution was reproduced in this review. [Parameter transformation](#source-vams-transformer) · [Writer fallback](#source-implementation-2).
 
-### Reviewed activity
+### Maintenance evidence
 
 The meaningful checkpoint is `63c7868826fe0c2ac7b9112aaa1ff7b6847694f8` (2026-10-14 UTC), verified in the captured canonical default branch's first-parent history. It is the manually reviewed merge of pull request #8 (update-schema); raw commit counts include cosmetic, automated and bulk-import commits and do not independently establish freshness. Latest activity and twelve UTC monthly buckets are recorded separately; the current month is partial. [Meaningful change](#source-activity).

@@ -137,64 +137,11 @@ sources:
     url: "https://github.com/aionhw/xezim/blob/a9782f6f7176ba3d45d7f89ef0fce70b6324470c/tests/lrm/ch07_aggregates.rs"
 ---
 
-### Implementation context
+### Implementation
 
 xezim 0.11.0 documents built-in UVM DPI, broader constrained-random solving, functional and assertion coverage, opt-in statement/branch/toggle code coverage, specify timing checks and SDF `TIMINGCHECK` annotation. These are simulator features rather than separate design or synthesis stages. [0.11.0 release](#source-release-0-11-0); [Coverage guide](#source-coverage-0-11-0).
 
 The authors explicitly describe AI agents as first-class contributors to the simulator implementation. This describes the development process, independently of whether a user runs an AI agent. [Reviewed source](#source-readme).
-
-### RNM boundary
-
-The 0.11.0 tree includes a Verilog-AMS `wreal` compliance test covering fractional real values, summed multi-driver resolution, signed contributions and module-port propagation. The README also documents user-defined nettypes with resolution functions. These are useful real-number-modeling primitives, but they do not establish a general Verilog-AMS analog solver. [wreal test](#source-wreal-0-11-0); [Reviewed source](#source-readme).
-
-### Release boundary
-
-Release 0.11.0 and the subsequent October 5 main-branch implementation were reviewed. At that earlier checkpoint, subsequent correctness/performance changes were marked unreleased; the November review below records the later 0.11.4 release. UVM and language conformance reports describe tested cases and workloads, not complete IEEE compliance. The xezim-core dependency is not a second activity repository. [0.11.0 release](#source-release-0-11-0); [Current notes](#source-notes-current); [Current implementation update](#source-activity-current).
-
-[Implementation inspected](#source-implementation).
-
-### Scope classification
-
-SystemVerilog execution, UVM, randomization, coverage, timing checks and RNM-oriented net semantics remain Verification capabilities. Internal bytecode/native compilation and elaboration serve verification, not a separate Design or Synthesis stage. [Reviewed source](#source-readme).
-
-SystemVerilog execution is conventional Verification. The maintainer’s development account supports AI-assisted provenance independently of conventional Verification. [AI/stage evidence](#source-readme).
-
-### Development provenance review
-
-Reviewed 2026-09-07: **AI-ASSISTED**. The maintainer credits AI-assisted parser, elaboration and event-driven/four-state simulator implementation. These are development contributions, independently of runtime Verification behavior. [Project premise](#source-development-1); [Maintainer account](#source-development-2).
-
-### Power-aware and post-release verification
-
-The current UPF path models supply states/voltage, switches, powered-down domain corruption, output isolation and retained values. It is explicitly a subset: level shifters are transparent, power-state-table legality and retention save/restore timing are not modeled, and several parsed commands have no runtime effect. These are Verification semantics, not physical power-grid design or a continuous electrical solver. [UPF guide](#source-upf-current).
-
-The reviewed main branch also documents cocotb integration, FST output, cache/native/JIT execution and post-release fixes for DPI failures, class/struct access, virtual interfaces, memory sensitivity and two-state JIT stores. Performance comparisons remain maintainer-reported, workload-specific results; the catalog does not claim blanket speed superiority. [Current README](#source-readme-current); [Post-release notes](#source-notes-current); [JIT correctness commit](#source-activity-october).
-
-### Current implementation and operating boundaries
-
-The reviewed randomization integration jointly solves random object arrays and wide subobject members. The sampled later history also changes DPI export/formal handling, automatic task storage, block shadowing and fork-child wake-up handling. [Joint randomization](#source-review-20261011-1) · [Captured development history](#source-review-20261011-2)
-
-No new general analog solver or expanded RNM coverage is established by these commits. Existing resolved-real/wreal notes should be retained on their original evidence. This research did not rerun simulator conformance or UVM workloads.
-
-### Selection and current source review
-
-Current main repairs scalarized resolver handling when a returned struct has member defaults or an actual argument has side effects, with dedicated executable regressions. This adds correctness evidence for resolved-net execution without asserting broader RNM coverage or an analog solver. The inspected 0.11.4 release precedes these November changes; earlier 0.11.0-only release wording is historical. SystemVerilog/UVM coverage remains workload-specific. The adequate description, ordinary Verification and separately sourced AI-assisted maintainer account are retained. [Implementation and regression evidence](#source-review-20261103-implementation). [Related correction](#source-review-20261103-resolver).
-
-### November implementation review
-
-New executable regressions distinguish packages in library files from separately compiled package sources and check diagnostic locations. This maintains SystemVerilog verification behavior without establishing a general analog solver or broader RNM support. The upstream regressions were inspected, not executed. [Reviewed regressions](#source-review-20261107-implementation).
-
-
-### November 12, 2026 implementation review
-
-The November 12 implementation distinguishes adopted descendants from immediate fork children so wait fork waits only for immediate children while disable fork can still reach inherited descendants. The following test checkpoint adds joined/join_none, descendant, task and disable-fork coverage, plus a DPI exported-task timing case. That DPI case uses standard-derived expected timing because the reference simulator rejects the timing-control form; cross-simulator reproduction is not claimed. Conventional Verification and existing development provenance remain unchanged. [Integrated activity](#source-review-20261112-activity). [Separate adopted descendants from immediate fork children](#source-review-20261112-implementation) · [Immediate-child wait-fork scheduling regressions](#source-review-20261112-tests).
-
-### Waveform-selection correctness
-
-The waveform path now combines every `$dumpvars` selection made at the time dumping starts, preserving each call's own depth and deduplicating selected signals. Regressions cover repeated calls in one block, calls in separate blocks at that same time, independent depth limits and an argument-free whole-design selection. Calls at later simulation times remain checkpoints of the running dump. [Implementation](#source-review-20261115-implementation) · [Retained handling](#source-review-20261115-retained) · [Regression checkpoint](#source-review-20261115-activity) · [Executable cases](#source-review-20261115-tests).
-
-The canonical 0.11.6 release precedes these November 14 development commits; its publication does not establish inclusion of these fixes. The later tip only synchronizes a core revision and is not promoted to the meaningful checkpoint. This review inspected source and tests without running conformance workloads. Conventional Verification, the existing AI-development evidence and the real-number-modeling/analog-solver boundary remain unchanged. [Release boundary](#source-review-20261115-release) · [Integrated waveform correction](#source-review-20261115-implementation).
-
-### Integrated language and waveform corrections
 
 Source review and targeted activity capture: November 18, 2026. Earlier meaningful-activity checkpoints are retained separately from the newer implementation evidence below.
 
@@ -202,14 +149,46 @@ Six pull requests merged on November 17, 2026 UTC cover four related correctness
 
 The prototype parser still rejects default arguments and does not establish interface-signature matching. The real-comparison correction retains integral X/Z behavior; continuous/nonblocking struct-concatenation assignments and other alias forms remain separate boundaries. These merged changes do not establish full IEEE conformance, release inclusion, broader RNM support or a general analog solver. Upstream regressions were inspected, not executed. Conventional Verification, existing AI-development evidence and the single canonical activity repository remain unchanged.
 
-### November 19, 2026 review
+### Scope and limits
 
-The reviewed simulator regression covers real-valued source expressions including variables, literals, package and struct members passed to a user-defined nettype input. These source-to-sink assignments keep a separately resolved input net unless both ends are compatible nets of the same user-defined nettype. The implementation lives in xezim-core; only xezim itself counts for the activity series. This fixes RNM elaboration semantics and does not add an analog solver or establish tagged release inclusion. [Core implementation](#source-review-20261119-real-udn-core) · [Simulator regression](#source-review-20261119-activity).
+The 0.11.0 tree includes a Verilog-AMS `wreal` compliance test covering fractional real values, summed multi-driver resolution, signed contributions and module-port propagation. The README also documents user-defined nettypes with resolution functions. These are useful real-number-modeling primitives, but they do not establish a general Verilog-AMS analog solver. [wreal test](#source-wreal-0-11-0); [Reviewed source](#source-readme).
 
-### November 23 source review
+SystemVerilog execution, UVM, randomization, coverage, timing checks and RNM-oriented net semantics remain Verification capabilities. Internal bytecode/native compilation and elaboration serve verification, not a separate Design or Synthesis stage. [Reviewed source](#source-readme).
 
-The interpreter changes reference lookup, integer-expression fast paths and short-circuit evaluation. These upstream changes do not establish broader SystemVerilog conformance or independently measured performance. [Reviewed implementation](#source-review-20261123).
+SystemVerilog execution is conventional Verification. The maintainer’s development account supports AI-assisted provenance independently of conventional Verification. [AI/stage evidence](#source-readme).
 
-### November 28, 2026 source review
+### Maintenance evidence
+
+Release 0.11.0 and the subsequent October 5 main-branch implementation were reviewed. At that earlier checkpoint, subsequent correctness/performance changes were marked unreleased; the November review below records the later 0.11.4 release. UVM and language conformance reports describe tested cases and workloads, not complete IEEE compliance. The xezim-core dependency is not a second activity repository. [0.11.0 release](#source-release-0-11-0); [Current notes](#source-notes-current); [Current implementation update](#source-activity-current).
+
+[Implementation inspected](#source-implementation).
+
+The current UPF path models supply states/voltage, switches, powered-down domain corruption, output isolation and retained values. It is explicitly a subset: level shifters are transparent, power-state-table legality and retention save/restore timing are not modeled, and several parsed commands have no runtime effect. These are Verification semantics, not physical power-grid design or a continuous electrical solver. [UPF guide](#source-upf-current).
+
+The reviewed main branch also documents cocotb integration, FST output, cache/native/JIT execution and post-release fixes for DPI failures, class/struct access, virtual interfaces, memory sensitivity and two-state JIT stores. Performance comparisons remain maintainer-reported, workload-specific results; the catalog does not claim blanket speed superiority. [Current README](#source-readme-current); [Post-release notes](#source-notes-current); [JIT correctness commit](#source-activity-october).
+
+The reviewed randomization integration jointly solves random object arrays and wide subobject members. The sampled later history also changes DPI export/formal handling, automatic task storage, block shadowing and fork-child wake-up handling. [Joint randomization](#source-review-20261011-1) · [Captured development history](#source-review-20261011-2)
+
+No new general analog solver or expanded RNM coverage is established by these commits. Existing resolved-real/wreal notes should be retained on their original evidence. This research did not rerun simulator conformance or UVM workloads.
+
+Reviewed in November. New executable regressions distinguish packages in library files from separately compiled package sources and check diagnostic locations. This maintains SystemVerilog verification behavior without establishing a general analog solver or broader RNM support. The upstream regressions were inspected, not executed. [Reviewed regressions](#source-review-20261107-implementation).
+
+The November 12 implementation distinguishes adopted descendants from immediate fork children so wait fork waits only for immediate children while disable fork can still reach inherited descendants. The following test checkpoint adds joined/join_none, descendant, task and disable-fork coverage, plus a DPI exported-task timing case. That DPI case uses standard-derived expected timing because the reference simulator rejects the timing-control form; cross-simulator reproduction is not claimed. Conventional Verification and existing development provenance remain unchanged. [Integrated activity](#source-review-20261112-activity). [Separate adopted descendants from immediate fork children](#source-review-20261112-implementation) · [Immediate-child wait-fork scheduling regressions](#source-review-20261112-tests).
+
+Reviewed November 19, 2026. The reviewed simulator regression covers real-valued source expressions including variables, literals, package and struct members passed to a user-defined nettype input. These source-to-sink assignments keep a separately resolved input net unless both ends are compatible nets of the same user-defined nettype. The implementation lives in xezim-core; only xezim itself counts for the activity series. This fixes RNM elaboration semantics and does not add an analog solver or establish tagged release inclusion. [Core implementation](#source-review-20261119-real-udn-core) · [Simulator regression](#source-review-20261119-activity).
+
+Reviewed November 23. The interpreter changes reference lookup, integer-expression fast paths and short-circuit evaluation. These upstream changes do not establish broader SystemVerilog conformance or independently measured performance. [Reviewed implementation](#source-review-20261123).
 
 The November 28 implementation recognizes additional fixed multidimensional array storage, corrects traversal and reduction dispatch, and handles omitted parentheses for applicable reduction iterator methods. The following regression commit restores previously omitted Chapter 7 aggregate expectations. This is specific SystemVerilog array-semantics correctness work, not proof of complete Chapter 7 or IEEE 1800 conformance. The reviewed main integration is not a release claim; upstream tests were inspected without independent execution. Scope and development provenance remain unchanged. [Implementation](#source-review-20261128-collections) · [Regression integration](#source-review-20261128-activity) · [Retained tests](#source-review-20261128-tests).
+
+### Development provenance
+
+Reviewed 2026-09-07: **AI-ASSISTED**. The maintainer credits AI-assisted parser, elaboration and event-driven/four-state simulator implementation. These are development contributions, independently of runtime Verification behavior. [Project premise](#source-development-1); [Maintainer account](#source-development-2).
+
+### Selection boundary
+
+Current main repairs scalarized resolver handling when a returned struct has member defaults or an actual argument has side effects, with dedicated executable regressions. This adds correctness evidence for resolved-net execution without asserting broader RNM coverage or an analog solver. The inspected 0.11.4 release precedes these November changes; earlier 0.11.0-only release wording is historical. SystemVerilog/UVM coverage remains workload-specific. The adequate description, ordinary Verification and separately sourced AI-assisted maintainer account are retained. [Implementation and regression evidence](#source-review-20261103-implementation). [Related correction](#source-review-20261103-resolver).
+
+The waveform path now combines every `$dumpvars` selection made at the time dumping starts, preserving each call's own depth and deduplicating selected signals. Regressions cover repeated calls in one block, calls in separate blocks at that same time, independent depth limits and an argument-free whole-design selection. Calls at later simulation times remain checkpoints of the running dump. [Implementation](#source-review-20261115-implementation) · [Retained handling](#source-review-20261115-retained) · [Regression checkpoint](#source-review-20261115-activity) · [Executable cases](#source-review-20261115-tests).
+
+The canonical 0.11.6 release precedes these November 14 development commits; its publication does not establish inclusion of these fixes. The later tip only synchronizes a core revision and is not promoted to the meaningful checkpoint. This review inspected source and tests without running conformance workloads. Conventional Verification, the existing AI-development evidence and the real-number-modeling/analog-solver boundary remain unchanged. [Release boundary](#source-review-20261115-release) · [Integrated waveform correction](#source-review-20261115-implementation).

@@ -32,7 +32,7 @@ sources:
     url: "https://github.com/dekajoule/oos/blob/fdf8833594292d121eba3ff032c13aaec203e6ca/README.md"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Reference selection and instrument bandwidth govern timing measurements. [scopehal](#source-scopehal) is shared implementation, not independent validation.
 
@@ -40,6 +40,6 @@ The [implementation checkpoint](#source-activity) records a substantive upstream
 
 The trigger dialog controls instrument settings, rather than merely viewing previously captured waveforms. [Implemented controls](#source-trigger-controls).
 
-## Related workflow
+### Selection boundary
 
 The related [OOS project](#source-oos) replaces the instrument-side application on specific Rigol hardware. ngscopeclient is a host-side frontend for supported instruments. OOS's experimental hardware status and measurement limitations do not establish the behavior of stock instruments connected to this frontend.

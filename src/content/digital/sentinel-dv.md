@@ -34,21 +34,18 @@ sources:
     url: "https://github.com/kiranreddi/sentinel-dv/blob/0915256a8eda99ad2a5a5a2529d658e1bba8b6cc/skills/sentinel-dv-coverage-closure/SKILL.md"
 ---
 
-
-### Implementation context
+### Implementation
 
 MCP tools expose verification evidence to the shipped host-agent debugging, regression-triage and coverage-planning skills. [Reviewed source](#source-readme).
 
-### Release boundary
+### Maintenance evidence
 
 Run submission and replay return commands for review; they do not execute simulations. Waveform summaries and bounded VCD analysis are not unrestricted native FSDB/WLF streaming. [Public update](#source-activity).
 
 [Implementation inspected](#source-implementation).
 
-### Scope classification
+Reviewed 2026-10-01. The documented skills are shipped for Codex, Claude Code and GitHub Copilot and call the implemented query tools. Coverage-advisor snippets are reviewable candidates; only a later indexed run can demonstrate closure. [README](#source-readme); [Coverage skill](#source-coverage-skill).
+
+### Scope and limits
 
 The released failure-debugging skill builds causal timelines and tests hypotheses using bounded evidence; the coverage skill prioritizes reachable gaps and proposes specific follow-up tests or constraints. These model-hosted diagnostic decisions justify AI Verification beyond generic MCP access. The server remains read-only and its indexed evidence is not a model verdict. [Failure debugging](#source-debug-skill); [Coverage planning](#source-coverage-skill).
-
-### Current-source review
-
-Reviewed 2026-10-01. The documented skills are shipped for Codex, Claude Code and GitHub Copilot and call the implemented query tools. Coverage-advisor snippets are reviewable candidates; only a later indexed run can demonstrate closure. [README](#source-readme); [Coverage skill](#source-coverage-skill).

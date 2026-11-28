@@ -45,7 +45,7 @@ sources:
     url: "https://github.com/Arcadia-1/netlist-crawler/blob/73dfdd49a51b86dd1822af91811f756ded05d8e2/src/netlist_crawler/parasitics/inject.py"
 ---
 
-### Implementation and selection
+### Implementation
 
 The independent project extends the analog-netlist-crawl implementation from analog-agents with persistent circuit IR, hierarchy and path queries, semantic device/net annotation, and deterministic dialect conversion. The CLI returns evidence to an agent or engineer without relying on a model to perform graph algorithms. This is a distinct reusable operation rather than an EDA session bridge or schematic renderer. [Overview](#source-readme) · [CLI](#source-cli).
 
@@ -55,7 +55,7 @@ The June parser maintenance and August translation implementation, including exe
 
 Structural circuit understanding and netlist transformations support conventional Design. The parasitic prescription computes per-pin driving-point resistance and coupling distributions from already extracted data, supporting conventional electrical model evaluation in Simulation. It does not run SPICE or extract parasitics from layout geometry. The presence of agent-readable JSON does not establish model-driven operations in the tool itself. [Prescription](#source-prescription). Source and tests were reviewed without running the upstream suite; no qualifying AI development attribution was established.
 
-### Selection and reduction boundary
+### Selection boundary
 
 The canonical Netlist Crawler README explicitly identifies the earlier analog-netlist-crawl foundation; the older CLI is retained as a related source from the analog-agents repository, not a separate catalog row or a function of the Virtuoso transport. This listing retains the expanded structural and translation operations and its own repository activity. [Predecessor](#source-predecessor-crawl) · [Current overview](#source-readme).
 

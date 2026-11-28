@@ -32,10 +32,10 @@ sources:
     url: "https://github.com/RasmusGOlsen/cocotbext-interface/commit/05ab6211813b5cac876a0553087dc3cd565d2c6b"
 ---
 
-## Implementation and selection
+### Implementation
 
 The extension groups handles using typed declarations, exposes role-specific signal access and imported methods through modport views, and wraps synchronous captures and drives with cocotb triggers and a shared ReadOnly manager. The March repair handles default capture values for unconnected signals; November fixes modport method-name collisions and extends the cocotb compatibility test matrix. It provides reusable protocol-independent verification structure rather than duplicating an AXI or I2C-specific bus driver. [Implementation](#source-implementation) · [Earlier correction](#source-earlier) · [Modport fix](#source-activity) · [Compatibility](#source-compatibility).
 
-## Limits
+### Scope and limits
 
 The Python wrappers are not the SystemVerilog language constructs themselves, and the tests mock scheduler and handle behavior. They do not prove race-free operation across real HDL simulators or the complete semantics of SystemVerilog clocking-block regions and input skew. No upstream tests or simulator runs were independently executed. [Tests](#source-tests).

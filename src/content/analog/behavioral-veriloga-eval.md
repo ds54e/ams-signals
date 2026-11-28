@@ -49,22 +49,22 @@ sources:
     url: "https://github.com/Arcadia-1/behavioral-veriloga-eval/commit/7b5616dc52195ec275ec6d21c71d7763613702cd"
 ---
 
-### Current tasks
+### Maintenance evidence
 
 The captured v4/r53 manifest and task index contain 400 families in three forms: DUT generation, bugfix and testbench construction, 1,200 tasks total. Examples include capacitive SAR feedback DACs, comparators, pipeline ADC stages, filters and clock/control logic. These are behavioral model and verification artifacts, not transistor-level sizing. [Manifest](#source-benchmark-vabench-release-v4-release-benchmarkv4-r53-manifest-json) · [SAR DAC contract](#source-benchmark-vabench-release-v4-release-benchmarkv4-r53-tasks-002-capacitive-sar-feedback-dac-public-contract-json)
 
-### Simulation and release surfaces
+### Implementation
 
 The public runtime gives an agent Bash and EVAS for visible tests; a matched no-EVAS arm also exists. Simulation is therefore a user-facing tool-track operation, not merely an evaluator-only assumption. EVAS is a separately maintained simulator/package and receives its own catalog entry. [Runtime](#source-benchmark-vabench-release-v4-public-agent-runtime-readme-md)
 
 The root README and legacy dashboard describe older releases; the dashboard's 300 rows must not replace r53's task counts. r53 reuses source-bound certification and does not claim a fresh full-suite simulation or Spectre gate. No current r53 model leaderboard was verified, so the catalog does not expose legacy dashboard data as current Results. The reviewed implementation, task and result checkpoint is the r53 promotion on EVAS 0.8.7 (#507, `7b5616dc52195ec275ec6d21c71d7763613702cd`); cosmetic and automated commits do not establish freshness. [Release note](#source-benchmark-vabench-release-v4-r53-release-certification-md) · [Legacy dashboard](#source-docs-data-site-summary-json)
 
-### Scope classification
+### Scope and limits
 
 Behavioral model generation and bug repair explicitly benchmark AI Design. The separate testbench tasks require agents to author stimulus, bounded transient analysis and observable traces that distinguish correct behavior from semantic faults, supporting AI Simulation for that evaluated setup operation. [Agent runtime](#source-benchmark-vabench-release-v4-public-agent-runtime-readme-md) · [Testbench contract](#source-ai-testbench-task)
 
 EVAS execution and hidden grading remain conventional. Tool availability is track-specific; these tags neither attribute AI to the standalone EVAS engine nor imply that every model track has simulator access.
 
-### Development provenance review
+### Development provenance
 
 Reviewed 2026-09-07: **AI-ASSISTED**. The explicitly autonomous Codex branch supplies substantive runner software: bridge preflight, paired execution and EVAS evaluation, with retained integration. Generated benchmark inputs are excluded from the qualifying contribution. [Codex implementation campaign](#source-development-1); [Current implementation](#source-development-2).

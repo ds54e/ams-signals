@@ -40,14 +40,14 @@ sources:
     url: "https://github.com/vibeic/cvc/blob/bed5a1b1956dcdcba5a75ff750e4f508a9c9c4f3/FORK_PROVENANCE.md"
 ---
 
-## Scope and limits
+### Scope and limits
 
 CVC evaluates electrical constraints in a configured CDL transistor network. The retained implementation checks MOS terminal voltage limits, forward-biased diodes, possible leakage, floating inputs and expected voltage values. Its multi-mode driver processes configured verification modes. This is a static electrical evaluation, distinct from transient circuit simulation and from LVS's topological comparison. It cannot by itself establish time-dependent stress or parasitic thyristor latch-up behavior. Device and supply definitions determine which conditions are analyzed. [Electrical checks](#source-checks) · [Multi-mode entry point](#source-modes).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 December 25, 2025 integrates corrected inverter-loop detection and interactive port display. April 9, 2026 updates the Autoconf lexer check to request yywrap explicitly. This is a build compatibility correction, not an expansion of ERC coverage. [Loop correction](#source-earlier) · [Port correction](#source-ports) · [Build correction](#source-activity).
 
-## Related implementation
+### Selection boundary
 
 The Vibe-IC derivative declares that it mirrors this upstream history. Its separate November 12 integration adds isolated native cell-mode refinement and regressions for settled latch and cascode findings. These changes are not represented as upstream functionality or upstream activity. The listing uses the original CVC repository as canonical and retains the derivative as related evidence rather than counting the same inherited history twice. No qualifying AI attribution was established for the reviewed upstream changes. No build or electrical check was independently reproduced. [Derivative lineage](#source-fork-provenance) · [Derivative integration](#source-fork) · [Regression](#source-fork-regression).

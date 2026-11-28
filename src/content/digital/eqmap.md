@@ -49,18 +49,18 @@ sources:
     url: https://github.com/cornell-zhang/eqmap/blob/d3144c45d3441530cd8d240c5fc6ea6645b8a2fb/LICENSE
 ---
 
-### Implemented mapping workflow
+### Implementation
 
 EqMap imports supported Verilog netlists, builds alternative equivalent logic representations through e-graph rewrites and extracts a remapped implementation. The FPGA command supports LUT-count/register-cost and logic-depth objectives, with a default maximum LUT fan-in of six. Optional CBC or HiGHS features enable exact extraction. Output includes Verilog and per-module reports of circuit statistics and search limits. This is a Synthesis workflow for exploring FPGA technology mapping; equality saturation itself does not imply runtime AI. [Mapping command](#source-cli) · [Driver](#source-driver) · [Cost functions](#source-extraction) · [Build features](#source-build)
 
 The supplied wrapper prepares input with Yosys, flattening the design and splitting nets before invoking EqMap. The README documents a constrained input subset with flat hierarchy and one-bit top-level ports. The current multiple-module implementation processes several supported netlists; it does not establish general hierarchical RTL elaboration. [Supported input](#source-overview) · [Preparation flow](#source-frontend) · [Current multi-module implementation](#source-cli)
 
-### Correctness and operating limits
+### Scope and limits
 
 Register-to-register and arc-set partitioning are implemented. The CLI also exposes a `delay-paths` value whose dispatch panics as unimplemented; it is not a supported partitioning workflow at the reviewed revision. Optional `--verify` checks functionality, but the driver warns and continues when the result is inconclusive. A successful command exit therefore does not always prove equivalence. The repository separately supplies mapping/report regressions and Yosys-based output-equivalence cases. [Partition dispatch](#source-cli) · [Verification result handling](#source-driver) · [Report regression](#source-report-test) · [Equivalence regression](#source-equivalence-test)
 
 LUT count and logic depth are implementation-search objectives. The reviewed flow does not perform placement, routing or signoff timing, and published area comparisons are not treated as independently reproduced PPA guarantees. The embedded checks support this mapping workflow without adding a general-purpose Verification stage. [Reported metrics](#source-driver) · [Project scope](#source-overview)
 
-### Reviewed activity
+### Maintenance evidence
 
 The August 28 first-parent checkpoint extends FPGA and ASIC command paths to compile multiple modules, emit each result and associate reports with module names. The reviewed head retains the multi-module implementation. Source, commit diffs and executable regression definitions were inspected; external solvers, Yosys and the paper's benchmarks were not rerun. [Integrated implementation](#source-activity) · [Retained command](#source-cli)

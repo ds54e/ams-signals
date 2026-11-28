@@ -65,37 +65,32 @@ sources:
     url: "https://github.com/keplertech/naja/blob/f1db5dd29cea5343c036d2c4413d6ccbdfd40557/test/nl/formats/vhdl/VHDLConstructorTest.cpp"
 ---
 
-### Implementation and scope
+### Implementation
 
 The reusable SNL representation and Python/C++ APIs support direct netlist edits, distinct from read-only simulator internals. The CLI runs dead-logic elimination, constant propagation and primitive reductions before export. Those user-facing transformations establish Design and bounded Synthesis coverage; this is not a complete technology-mapping or physical implementation flow. [Framework architecture](#source-readme); [implemented CLI](#source-implementation).
 
 VHDL loading is beta. Formal equivalence belongs to Kepler-Formal, and model-hosted inspection belongs to naja-scope; their verification and AI classifications are not inherited by this conventional core framework. The separate credited code contribution supports AI-assisted development. [Frontend and companion boundaries](#source-readme).
 
-### Related agent interface
+### Selection boundary
 
 naja-scope provides a separately installed MCP interface to Naja's elaborated design. Its logic-cone path uses native Naja traversal and adds bounded, source-linked summaries for external assistants. It remains a useful companion reference, rather than a second listing for the same core structural-analysis choice. Its CVA6 agent-comparison harness has its own task contract and preliminary-result limits; neither those model experiments nor the companion's development history are attributed to Naja. [Adapter](#source-companion-scope) · [Native-cone adapter](#source-companion-scope-cone) · [Separate benchmark](#source-companion-scope-benchmark).
 
-### Reviewed public activity
+### Maintenance evidence
 
 The canonical main branch history was captured in full. The October 4 UTC frontend change prevents memory inference when multiple always blocks write the same array, avoiding conflicting lowered drivers. [Reviewed change](#source-activity).
 
 The later implementation adds canonical assignment primitives for VHDL wiring and optional packed-signal splitting annotations in Verilog dumps, with Python bindings and structural regressions. Expanded PULP tests exercise elaborated/dumped designs through external tools; reported workload outcomes are not independent catalog reproduction. [Current implementation checkpoint](#source-activity-tip).
 
-### Current implementation and operating boundaries
-
 The reviewed implementation repairs VHDL full-adder behavior and adds parameterized flip-flop modeling. These are targeted representation and semantic fixes within the current synthesis/design workflow. [Reviewed implementation integration](#source-review-20261011-1)
 
 The implementation review preserves functional Scope. Source and regression evidence was inspected; external EDA/model/conformance experiments were not rerun.
+
+Reviewed November 25, 2026. November 13 repairs SystemVerilog asynchronous reset lowering for mixed reset bit values, clock-edge handling and supported constant aliases. November 19 corrects VHDL scalar type/subtype conversion and logic-vector visibility, with tests covering conversions without numeric_std and preservation of values in supported conversions. These are targeted HDL-to-netlist semantic repairs. They do not establish full VHDL, SystemVerilog or sequential-equivalence conformance. The distinct companion verification and agent interfaces retain their existing boundaries. [Reset correction](#source-async-reset-fix) · [Reset regression](#source-async-reset-test) · [VHDL correction](#source-vhdl-conversions) · [Conversion tests](#source-vhdl-conversion-test).
+
+The selected meaningful checkpoint in the existing capture is 2026-11-19 UTC. Source and retained test code were inspected; no EDA, solver or regression run was independently performed.
 
 ### Development provenance
 
 Claude is credited in a canonical implementation change that releases parameter properties before destruction, including Python-wrapper invalidation. Current Naja code retains these cleanup calls. This supports AI-assisted development. [AI-credited executable implementation](#source-activity) · [Retained executable code at the reviewed canonical head](#source-development-retained-20261018).
 
-
 The canonical repository moved from `najaeda/naja` to `keplertech/naja` with GitHub repository ID 414906187 unchanged. Source links now use that canonical owner; the move does not independently establish new implementation activity.
-
-### Reviewed implementation update, November 25, 2026
-
-November 13 repairs SystemVerilog asynchronous reset lowering for mixed reset bit values, clock-edge handling and supported constant aliases. November 19 corrects VHDL scalar type/subtype conversion and logic-vector visibility, with tests covering conversions without numeric_std and preservation of values in supported conversions. These are targeted HDL-to-netlist semantic repairs. They do not establish full VHDL, SystemVerilog or sequential-equivalence conformance. The distinct companion verification and agent interfaces retain their existing boundaries. [Reset correction](#source-async-reset-fix) · [Reset regression](#source-async-reset-test) · [VHDL correction](#source-vhdl-conversions) · [Conversion tests](#source-vhdl-conversion-test).
-
-The selected meaningful checkpoint in the existing capture is 2026-11-19 UTC. Source and retained test code were inspected; no EDA, solver or regression run was independently performed.

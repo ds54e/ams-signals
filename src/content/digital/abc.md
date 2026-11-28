@@ -41,13 +41,13 @@ sources:
     purpose: official
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 The independent command system exposes synthesis/mapping and formal operations. Supported logic-model inputs and selected engines determine semantics; ABC is not a direct full-SVA elaborator merely because Yosys uses it.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Synthesis, Verification. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 

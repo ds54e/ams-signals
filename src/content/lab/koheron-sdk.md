@@ -56,7 +56,7 @@ sources:
     url: "https://github.com/Koheron/koheron-sdk/blob/199b8abb1388a41018c113a6877f713ab5e0d3d0/examples/alpha250-4/phase-noise-analyzer/README.md"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The V1 phase-noise instruments expose acquisition and numerical analysis through supported FPGA/server/client combinations. Their shared estimator computes Hann-windowed auto spectra and signed complex cross density; overlapping segment counts do not represent independent averages. The ALPHA250-4 Python workflow also reopens saved phase-noise segments for plotting, providing an offline Analysis entry point. [Processing guide](#source-phase-noise); [Estimator](#source-cross-spectrum); [Saved-record analysis](#source-saved-analysis).
 

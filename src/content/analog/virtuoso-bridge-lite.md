@@ -129,23 +129,22 @@ sources:
     title: "Independent continuation of the parasitic netlist crawler"
     url: "https://github.com/Arcadia-1/netlist-crawler/blob/73dfdd49a51b86dd1822af91811f756ded05d8e2/README.md"
 ---
-### Implemented interfaces
+
+### Implementation
 
 Interfaces cover SKILL expressions and files, explicit-connectivity schematic planning, layout generation, and Maestro setup. Local and SSH-based operation support multiple connection profiles. [Interfaces](#source-review)
 
 The September 30 API configures process/mismatch variation, seeds, sampling and DUT filters, executes the selected Maestro session, protects result histories and exports CSV results. Shared-CIW protection separately inspects dialogs and blocks uncertain operations rather than dismissing user dialogs automatically. These are conventional orchestration and reliability features, not new AI stages. [Monte Carlo API](#source-monte-carlo) · [Dialog guard](#source-activity-refresh)
 
-### Simulator boundary
-
 Standalone Spectre execution and PSF parsing are also provided. Spectre and the SKILL bridge can operate independently; neither includes the commercial simulator or a PDK. Optional optimizer guides and external workflows add higher-level procedures, whose design results must be assessed separately. [Setup and workflow boundaries](#source-review)
 
-### Scope classification
+### Scope and limits
 
 The bundled netlist skill explicitly makes model semantic reasoning the primary cleanup engine: it identifies circuit boundaries, separates DUT/testbench/run decks and selects meaningful node names, with scripts checking the result. These model-driven circuit-understanding and editing operations support AI Design. [Released netlist skill](#source-runtime-netlist) · [Skill installation](#source-review)
 
 Generic CLI/Python/MCP access alone would not qualify. Maestro/Spectre execution, PSF parsing and layout primitives remain conventional Simulation and Layout. The tag describes the bundled model-hosted workflow, not inference inside every bridge call. [Interfaces](#source-review)
 
-### Current implementation and operating boundaries
+### Maintenance evidence
 
 MaestroJobManager persists job identity and request/completion evidence. A later Python process can reattach and observe completion markers without sending additional SKILL to the CIW. The patch includes recovery logic and tests; a separate native-grid/power-rail import fix improves schematic interoperability. [Job implementation and tests](#source-review-20261011-1) · [Maestro operating contract](#source-review-20261011-2) · [Reviewed substantive first-parent implementation checkpoint](#source-activity-reviewed-20261011)
 
@@ -153,19 +152,17 @@ The licensed Virtuoso process and Maestro GUI session are still required for sta
 
 The October 20 optional MCP adapter exposes existing bridge operations to MCP clients; it does not add model-driven simulation or replace licensed Virtuoso, Spectre or a PDK. The separately opt-in PSF ASCII parser adds faster result reading with RMS regressions, without changing the simulation engine. The persistent job contract still avoids resending a timed-out request and recovers through receipts and history rather than assuming a second execution. [MCP adapter](#source-mcp-adapter) · [PSF parser](#source-psf-fast-parser) · [Job contract](#source-review-20261011-2)
 
+Reviewed in November. Recent reliability changes avoid bridge-generated save dialogs, repaint edited views and preserve process-wide netlister state. Connected-PID inspection uses the authenticated handshake without sending SKILL. Unit tests were inspected; licensed live EDA behavior was not independently reproduced. [Implementation and regression evidence](#source-review-20261107-implementation).
+
+Reviewed November 28, 2026. The November 26 integrations harden remote Paramiko I/O, scratch path handling and downloads, including changes to the transport, transfer and wrapper regression suites. A separate same-day integration addresses Maestro lifecycle, history and result-handling edge cases. These are reliability improvements to existing operations; the functional Scope and development attribution remain unchanged. Source changes were inspected without executing licensed EDA tests. [Transport integration](#source-review-20261128-activity) · [Retained transport](#source-review-20261128-transport) · [Maestro integration](#source-review-20261128-maestro).
+
 ### Development provenance
 
 The Claude-attributed doctor feature implements a user-facing diagnostic subsystem with shared observation state, guarded read-only queries, connection and ownership checks, session-blocker handling and structured findings. Its retained diagnosis logic is substantial implementation beyond setup instructions or thin command forwarding; attribution does not extend to separate Maestro features or the whole bridge. [Attributed implementation](#source-development-doctor-implementation) · [Retained diagnosis](#source-development-doctor-retained).
 
-### Selection and current source review
+### Selection boundary
 
 The November 2 integrations add checked OA group/figGroup builders, bounding-box diagnosis/recomputation and Maestro Spectre engine/X-preset configuration, each with unit and opt-in live tests. Explicit engine/preset validation avoids inferring a valid preset from a generic simulator name. The later traffic-statistics commits count only in raw activity; the meaningful checkpoint is the engine implementation. These deterministic operations retain ordinary Simulation/Layout and the separately evidenced AI Design netlist skill. They are development changes beyond the reviewed v1.0.0 tag; no licensed live EDA tests were run for the catalog. [Engine implementation and tests](#source-review-20261103-engine) · [Bounding-box operations](#source-review-20261103-bbox) · [Checked groups](#source-review-20261103-groups).
-
-### November implementation review
-
-Recent reliability changes avoid bridge-generated save dialogs, repaint edited views and preserve process-wide netlister state. Connected-PID inspection uses the authenticated handshake without sending SKILL. Unit tests were inspected; licensed live EDA behavior was not independently reproduced. [Implementation and regression evidence](#source-review-20261107-implementation).
-
-### Catalog consolidation and related integrations
 
 The bridge remains a separate listing because it provides reusable, structured circuit/database operations, Maestro setup and result handling, and persistent session/job behavior. These interfaces give applications more than arbitrary remote command transport. The current schematic reader and Maestro facade retain those operations. [Structured schematic API](#source-review-20261124-schematic) · [Maestro operations](#source-review-20261124-maestro).
 
@@ -174,7 +171,3 @@ EDA Agent is a related application over this bridge: it retrieves API/design con
 Analog_MCP is a separate alternative integration, not a component of this repository. It exposes Virtuoso SKILL/shell transport, Eldo batch/interactive execution and waveform plotting. Those implemented adapter operations remain discoverable as related sources, while their additional catalog value does not justify a separate entry in this review. This consolidation does not add Eldo or Calibre support, runtime AI, development attribution or repository activity to virtuoso-bridge-lite. [Analog_MCP interfaces](#source-related-analog-mcp) · [Eldo execution](#source-related-analog-mcp-eldo).
 
 analog-agents is a separate role-oriented analog design and verification skill framework from the same organization, with this bridge and ADCToolbox declared as submodules. Its earlier parasitic-netlist crawl CLI reads Calibre and Spectre extractions, ranks coupling, and computes resistive paths. The separately listed Netlist Crawler explicitly extends that implementation; the bridge remains the EDA session and execution layer, not a second owner of the crawler operation. [Independent continuation](#source-related-netlist-crawler). The May 2, 2026 model-order-reduction simplification is its last reviewed substantive change; the July 2 integration adds an installation link, not further numerical or agent implementation. Under the stricter retention review, consolidate its discovery reference here instead of keeping a separate catalog row. Its workflow, AI stages, attribution and repository activity are not inherited by the bridge. [Related project](#source-related-analog-agents) · [Dependencies](#source-related-analog-agents-submodules) · [Pipeline](#source-related-analog-agents-pipeline) · [Analysis CLI](#source-related-analog-agents-crawl) · [Resistance kernel](#source-related-analog-agents-resistance) · [Maintenance](#source-related-analog-agents-maintenance).
-
-### November 28, 2026 source review
-
-The November 26 integrations harden remote Paramiko I/O, scratch path handling and downloads, including changes to the transport, transfer and wrapper regression suites. A separate same-day integration addresses Maestro lifecycle, history and result-handling edge cases. These are reliability improvements to existing operations; the functional Scope and development attribution remain unchanged. Source changes were inspected without executing licensed EDA tests. [Transport integration](#source-review-20261128-activity) · [Retained transport](#source-review-20261128-transport) · [Maestro integration](#source-review-20261128-maestro).

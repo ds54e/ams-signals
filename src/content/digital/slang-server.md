@@ -73,15 +73,15 @@
 }
 ---
 
-### Implementation and scope
+### Implementation
 
 Completion and rename materially support conventional Design editing. Diagnostics, references, elaborated-hierarchy inspection and source/waveform navigation support conventional Verification and debug. Active instances select concrete parameter values, dependent types, widths and generate context. This server is distinct from the slang frontend library and from a waveform viewer: it does not run simulation or formal proof. [Language features](#source-features) · [Active-instance semantics](#source-hierarchy) · [Viewer integration](#source-waveform-client).
 
-### Selection and reviewed activity
+### Selection boundary
 
 Select for sustained editor implementation and recent substantive correctness and feature work. The November 6 main change adds named-port, parameter and call-argument completions, preserving already-bound values and handling incomplete elaboration contexts. Retained MemberCompletions/ShallowAnalysis changes and extensive completion regressions support the claim beyond documentation. The canonical main first-parent history supplies activity, not the downstream slang or viewer repositories. [Reviewed change and tests](#source-activity) · [Retained implementation](#source-implementation).
 
-### Access and limitations
+### Scope and limits
 
 The MIT-licensed server has editor-specific clients. Correct build/filelist, includes and defines are needed for full-design elaboration; shallow analysis can miss parameter or preprocessor context, and some UVM patterns remain limited. References and rename can be expensive on large repositories. Advanced hierarchy/waveform operations depend on client and viewer configuration. No upstream editor, simulator or model experiments were run. [License](#source-license) · [Documented limits](#source-limitations) · [References/rename cost](#source-features) · [Client operations](#source-waveform-client).
 

@@ -32,7 +32,7 @@ sources:
     url: "https://github.com/ranaumarnadeem/warptap/releases/tag/v0.0.7"
 ---
 
-### Implementation and scope
+### Implementation
 
 The insertion pipeline returns modified RTL and an IEEE 1687 connection model. PDL and exported network-integrity patterns, including expected TDO, support Verification separately from Design. It retargets existing ATPG patterns rather than generating new fault-targeted vectors. The dedicated IJTAG access change includes executable RTL and cross-simulator regressions.
 

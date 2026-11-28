@@ -47,11 +47,11 @@ sources:
     url: "https://github.com/Arcadia-1/analog-circuit-skills/blob/cf1066edb0dc8a7eb78914ecf29b081261e91421/README.md"
 ---
 
-### Implementation and selection
+### Implementation
 
 Formerly sar-adc-skills, the repository provides separately installable circuit-domain skills with Verilog-A models, replaceable DUT and model includes, testbench decks and PSF analyzers. It is distinct from gmoverid-skill's device-characterization/sizing workflow and from virtuoso-bridge-lite's EDA transport. The PLL skill specifies architecture and loop/noise-budget choices and staged electrical checks; the oscillator skill adds Pierce XO and RC oscillator workflows. The PSS/PNOISE deck retains the unscaled BVD resonator. [Overview](#source-readme) · [PLL](#source-pll-skill) · [Oscillator](#source-oscillator-skill) · [XO deck](#source-xo-deck).
 
-### Scope and technical follow-through
+### Scope and limits
 
 The released agent instructions choose architectures, sizing and verification phases and guide circuit-specific analysis selection, supporting AI Design and AI Simulation; Spectre and Python analysis remain conventional. The November 24 oscillator integration extends the earlier skill collection, followed on November 27 by new OTA stability, settling and noise decks and executable Monte Carlo pooling. These are substantive public implementations rather than only prompt templates. The credited Monte Carlo implementation remains at the reviewed head. [Oscillator integration](#source-oscillator-integration) · [OTA deck](#source-ota-deck) · [Monte Carlo analyzer](#source-mc-analyzer) · [Activity](#source-activity).
 

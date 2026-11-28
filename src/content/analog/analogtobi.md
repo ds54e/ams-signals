@@ -50,16 +50,14 @@ sources:
     url: https://github.com/Seungmin0825/AnalogToBi/blob/89446afdcbe4c5601c83855b61e8bbfffebf81d7/UNPACK_DATASET.py
 ---
 
-### Generation and structural checks
+### Implementation
 
 The trained language model generates device-net bipartite graphs with grammar constraints. Connectivity/ERC and novelty checks assess the resulting topology; their scores remain separate from electrical-performance success. These learned generation operations support AI Design. [Generator](#source-gpt-inference-grammar-py) · [Connectivity checks](#source-erc-py) · [Novelty](#source-metric-novelty-py).
 
-### Released electrical evaluation
+### Maintenance evidence
 
 The current SPICE_translation flow supplies category-specific testbenches and a shared Spectre runner. The reviewed amplifier implementation writes operating-point and AC decks and extracts gain, bandwidth, gain-bandwidth and power from simulator results. This independently executable conventional evaluation path adds Simulation; it does not establish that all generated circuits meet specifications or that sizing is part of the learned generation loop. [Amplifier evaluation](#source-simulation-opamp) · [Runner and model dependencies](#source-simulation-runner).
 
 The runner expects configured Spectre, a Cadence license server and GPDK045 models. Review covered the public implementation and source history; licensed simulations and reported model performance were not independently reproduced. [Implementation activity](#source-meaningful-implementation).
-
-### Continued research implementation
 
 Following the May preprocessing and evaluation changes, October 27 releases the camera-ready topology generation, metrics and SPICE evaluation code. November 7 replaces the GAT type classifier checkpoint and training recipe with a circuit-level train/validation split and inverse-frequency class weighting; the unpacker reconstructs the classifier arrays from stored row indices and verifies their SHA-256 hashes. This is substantive reproducibility and evaluation maintenance beyond the initial release. It does not independently establish absence of overlap with every external dataset or demonstrate electrical design closure. The reported type-classification result is not a simulator success rate and was not reproduced here. November 7 is the meaningful checkpoint within the saved main capture. [October release](#source-camera-ready-code) · [Classifier change](#source-classifier-update) · [Training](#source-classifier-training) · [Reconstruction](#source-split-reconstruction).

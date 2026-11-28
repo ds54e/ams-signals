@@ -150,43 +150,11 @@ sources:
     url: https://github.com/iic-jku/kpex/blob/d48653b8cf465a2e33a40bd6f4e1da316bcae05b/README.md
 ---
 
-### Implementation context
+### Implementation
 
 KPEX combines layout/LVS connectivity and technology-stack information with Magic, FasterCap and internal extraction paths. It produces backend-specific parasitic results and interconnect artifacts, adding dedicated extraction orchestration beyond KLayout's general editor, PCells and DRC/LVS. [Overview and status](#source-site); [reviewed README](#source-readme).
 
 `kpex pex25d` builds an interconnect description from layout connectivity and the process stack, then stops before invoking an extraction engine. The independent `pex25d` CLI validates, re-encodes and resolves artifacts and exports FasterCap input files. Artifact generation, standalone conversion and engine execution are distinct implemented paths; an exchange format is not itself a completed solver. [Extraction dispatch](#source-extraction-cli); [layout builder](#source-layout-builder); [standalone CLI](#source-exchange-cli).
-
-### Release boundary
-
-Stable v0.5.3 was published September 30, 2026, including SKY130 fixes, device-to-SPICE mapping and RC-netlist correctness work. The substantive implementation reconnects device terminals to extracted resistor-network nodes, preserves multi-label ports and checks the emitted netlist against LVS connectivity. Its following version bump remains release metadata rather than that implementation checkpoint. [Earlier release](#source-release) · [RC corrections](#source-activity-refresh).
-
-Stable v0.6.1 was published October 2 UTC. It includes substrate/well-capacitance corrections, white-box/black-box capacitor handling and expanded netlist/device checks. The snapshot retains the reviewed substrate-capacitance implementation rather than promoting the later version bump to meaningful activity. [Current release](#source-release-current); [implementation](#source-activity-current).
-
-The website status still labels combined internal RC/RCC extraction planned, while current code and regression tests already exercise emitted RC netlists. Prefer that concrete implementation evidence for current operations without treating it as completed backend qualification; the README continues to call the internal 2.5D engine under development. No process-independent accuracy or signoff readiness is claimed. [Backend status](#source-site) · [RC corrections](#source-activity-refresh) · [Current README](#source-current-readme).
-
-### Scope and development provenance
-
-Layout covers parasitic extraction and layout-to-solver/model preparation. A field solver does not establish circuit Simulation. The reviewed extraction operations are conventional; their runtime stage classification is separate from the AI-assisted implementation evidence below. [Reviewed implementation](#source-readme).
-
-### Current implementation and operating boundaries
-
-RCX25 preserves capacitance geometry and distributes capacitance to nodes along resistor networks, using area/edge intersections and nearest-node regions. Very small capacitances merge without changing the total between the same nets. Follow-up fixes connect label-only nodes, distinguish via identifiers, use the correct shapes when stack layers share GDS pairs and repair IHP/GF180 MIM terminal/dielectric handling. [Distributed-capacitance integration](#source-review-20261011-1) · [Distributor implementation](#source-review-20261011-2) · [MIM terminal regression](#source-review-20261011-3) · [MIM dielectric checkpoint](#source-review-20261011-4) · [Release v0.6.5](#source-review-20261011-5)
-
-The reviewed tests were not run, and source coverage is not independent process/signoff accuracy validation. RC netlist output is a Layout artifact; it does not alone add Simulation. Process and backend boundaries remain explicit.
-
-### Development provenance
-
-The contribution changes terminal/node identity propagation through extraction summaries and netlist expansion, then checks device connectivity, net isolation, ports and capacitance accounting against the LVS reference. This is a coherent electrical-correctness implementation campaign, not a label inferred from extraction being useful to agents. [Implementation](#source-development-audit-implementation) · [Implementation](#source-development-audit-extension) · [Retained code](#source-development-audit-retained)
-
-### Review of exposed operations and limits, October 22, 2026
-
-Process availability and accuracy are separate questions. The SG13CMOS5L bench records missing included LVS decks through 0.4.4, an executable path from 0.4.5, and pinned results at 0.6.3. The GF180 bench records a top-metal technology-file failure through 0.5.1 and its correction in 0.5.2. The October 22 review examined upstream 0.6.10; those historical results do not qualify later development commits. The current IHP generator and the bench still require coefficient-by-coefficient review for the CMOS5L variant; no old defect count is promoted to a current universal claim. [Technology generator](#source-review-20261022-generator); [CMOS5L](#source-review-20261022-cmos5l); [GF180](#source-review-20261022-gf180); [SKY130](#source-review-20261022-sky130).
-
-KPEX driving Magic and Magic run directly are not independent numerical references. Deck arithmetic, internal 2.5D models and FasterCap results use different assumptions and boundary/mesh choices; agreement with a PDK deck is distinct from agreement with measured silicon. A disagreement need not mean that exactly one engine is wrong. [Comparison setup](#source-review-20261022-ihp).
-
-This was a static source and documentation review. External EDA, numerical-accuracy and model/API experiments were not rerun. Development-provenance labels are preserved.
-
-### Device terminals and process-specific well coupling
 
 The reviewed development changes model device contacts as vias and place source/drain terminals on their contacts, with IHP, SKY130 and GF180 device-terminal regressions. Diffusion provides an empty geometric anchor at the contact end, not a complete semiconductor geometry or device-physics model. The SKY130 diffusion-resistor change attaches terminals to their licons and applies process-specific contact resistance. [Device contacts](#source-review-20261024-device-contacts) · [Diffusion-resistor correction](#source-review-20261024-diffusion-resistance).
 
@@ -194,17 +162,34 @@ GF180 now distinguishes an isolated LVPWELL within DNWELL from an LVPWELL outsid
 
 The individual changes are side-branch commits integrated on October 23 UTC. The meaningful activity checkpoint is first-parent merge `43f6bb0989fd6e392a150f90a93f8bead01eb53e`, which includes the diffusion-resistor correction; later version and dependency maintenance are not substituted for this implementation evidence. These are default-branch development updates, with tagged-release inclusion and external extraction tests unverified. At that review the project was GPL-3.0-or-later and Pre-Alpha; Layout and its existing runtime-AI/development-provenance classification are unchanged. [Integration](#source-review-20261024-integration) · [Project status and license](#source-review-20261024-status).
 
-### November implementation review
-
-Recent extraction work adds exclusion markers, model-cell cutouts and external-coupling preservation while partitioning extracted RC networks. CLI, extractor, netlist and regression changes were inspected. A later diagnostic reports missing side-overlap data rather than implying complete coverage. These implemented mechanisms retain conventional Layout coverage; they do not establish backend-independent extraction accuracy, and no extraction or EDA campaign was reproduced. [Exclusions](#source-review-20261107-exclusion) · [Model cutouts](#source-review-20261107-cutouts) · [External coupling](#source-review-20261107-coupling) · [Diagnostics and regressions](#source-review-20261107-implementation).
-
-
-### November 12, 2026 implementation review
-
-The November 11 first-parent integration corrects duplicate halving in directed-edge sidewall capacitance accounting and enforces a minimum Magic backend version, with explicit overrides. Analytical geometry and process fixtures cover the correction, but do not establish calibrated accuracy or signoff readiness. The subsequent 0.9.0 metadata declares Beta rather than Pre-Alpha; that status change is not substituted for implementation freshness. Layout and existing AI-development provenance remain unchanged. [Integrated activity](#source-review-20261112-activity). [Project-declared Beta status in version 0.9.0](#source-review-20261112-status) · [Analytical sidewall, rotation and clamp-boundary regressions](#source-review-20261112-geometry-tests).
-
-### Calibration workflow and project identity
-
 The November 18 and 19 first-parent integrations add `kpex calibrate prepare`, `solve` and `collect`. The workflow constructs finite substrate, parallel-plate, parallel-wire and directional-fringe geometries from the process stack, runs bounded FasterCap field solves and collects typed raw capacitance matrices with explicit incomplete or failed cases. The saved-capture checkpoint is `2a7c8ed75d0c7c2a0a51212cb0300dbe805a62f8` (2026-11-19T21:36:25Z); the following parallel-regression synchronization remains in that capture. These operations prepare physical extraction models and do not independently establish circuit Simulation, numerical qualification, coefficient fitting or updates to installed technology tables. No solver or regression was rerun here. [Pattern integration](#source-calibration-prepare) · [Solve/collect integration](#source-calibration-execution) · [Command boundaries](#source-calibration-cli) · [Retained tests](#source-calibration-tests).
 
 The November 24 project rename is separate from the saved activity capture. The canonical repository remains `iic-jku/kpex` with the same repository identity; the README identifies version 0.12.0 as the transition to the `kpex` distribution and Python imports, replacing `klayout-pex`, and requires FasterCap 6.4.0 or later for new calibration runs. Preserve the existing catalog ID and legacy name as an alias. Tagged-release installation and subsequent activity recapture are not claimed by this source review. [Rename integration](#source-rename) · [Migration and solver requirements](#source-renamed-readme).
+
+### Maintenance evidence
+
+Stable v0.5.3 was published September 30, 2026, including SKY130 fixes, device-to-SPICE mapping and RC-netlist correctness work. The substantive implementation reconnects device terminals to extracted resistor-network nodes, preserves multi-label ports and checks the emitted netlist against LVS connectivity. Its following version bump remains release metadata rather than that implementation checkpoint. [Earlier release](#source-release) · [RC corrections](#source-activity-refresh).
+
+Stable v0.6.1 was published October 2 UTC. It includes substrate/well-capacitance corrections, white-box/black-box capacitor handling and expanded netlist/device checks. The snapshot retains the reviewed substrate-capacitance implementation rather than promoting the later version bump to meaningful activity. [Current release](#source-release-current); [implementation](#source-activity-current).
+
+The website status still labels combined internal RC/RCC extraction planned, while current code and regression tests already exercise emitted RC netlists. Prefer that concrete implementation evidence for current operations without treating it as completed backend qualification; the README continues to call the internal 2.5D engine under development. No process-independent accuracy or signoff readiness is claimed. [Backend status](#source-site) · [RC corrections](#source-activity-refresh) · [Current README](#source-current-readme).
+
+RCX25 preserves capacitance geometry and distributes capacitance to nodes along resistor networks, using area/edge intersections and nearest-node regions. Very small capacitances merge without changing the total between the same nets. Follow-up fixes connect label-only nodes, distinguish via identifiers, use the correct shapes when stack layers share GDS pairs and repair IHP/GF180 MIM terminal/dielectric handling. [Distributed-capacitance integration](#source-review-20261011-1) · [Distributor implementation](#source-review-20261011-2) · [MIM terminal regression](#source-review-20261011-3) · [MIM dielectric checkpoint](#source-review-20261011-4) · [Release v0.6.5](#source-review-20261011-5)
+
+The reviewed tests were not run, and source coverage is not independent process/signoff accuracy validation. RC netlist output is a Layout artifact; it does not alone add Simulation. Process and backend boundaries remain explicit.
+
+Process availability and accuracy are separate questions. The SG13CMOS5L bench records missing included LVS decks through 0.4.4, an executable path from 0.4.5, and pinned results at 0.6.3. The GF180 bench records a top-metal technology-file failure through 0.5.1 and its correction in 0.5.2. The October 22 review examined upstream 0.6.10; those historical results do not qualify later development commits. The current IHP generator and the bench still require coefficient-by-coefficient review for the CMOS5L variant; no old defect count is promoted to a current universal claim. [Technology generator](#source-review-20261022-generator); [CMOS5L](#source-review-20261022-cmos5l); [GF180](#source-review-20261022-gf180); [SKY130](#source-review-20261022-sky130).
+
+KPEX driving Magic and Magic run directly are not independent numerical references. Deck arithmetic, internal 2.5D models and FasterCap results use different assumptions and boundary/mesh choices; agreement with a PDK deck is distinct from agreement with measured silicon. A disagreement need not mean that exactly one engine is wrong. [Comparison setup](#source-review-20261022-ihp).
+
+This was a static source and documentation review. External EDA, numerical-accuracy and model/API experiments were not rerun. Development-provenance labels are preserved.
+
+Reviewed in November. Recent extraction work adds exclusion markers, model-cell cutouts and external-coupling preservation while partitioning extracted RC networks. CLI, extractor, netlist and regression changes were inspected. A later diagnostic reports missing side-overlap data rather than implying complete coverage. These implemented mechanisms retain conventional Layout coverage; they do not establish backend-independent extraction accuracy, and no extraction or EDA campaign was reproduced. [Exclusions](#source-review-20261107-exclusion) · [Model cutouts](#source-review-20261107-cutouts) · [External coupling](#source-review-20261107-coupling) · [Diagnostics and regressions](#source-review-20261107-implementation).
+
+Reviewed November 12, 2026. The November 11 first-parent integration corrects duplicate halving in directed-edge sidewall capacitance accounting and enforces a minimum Magic backend version, with explicit overrides. Analytical geometry and process fixtures cover the correction, but do not establish calibrated accuracy or signoff readiness. The subsequent 0.9.0 metadata declares Beta rather than Pre-Alpha; that status change is not substituted for implementation freshness. Layout and existing AI-development provenance remain unchanged. [Integrated activity](#source-review-20261112-activity). [Project-declared Beta status in version 0.9.0](#source-review-20261112-status) · [Analytical sidewall, rotation and clamp-boundary regressions](#source-review-20261112-geometry-tests).
+
+### Development provenance
+
+Layout covers parasitic extraction and layout-to-solver/model preparation. A field solver does not establish circuit Simulation. The reviewed extraction operations are conventional; their runtime stage classification is separate from the AI-assisted implementation evidence below. [Reviewed implementation](#source-readme).
+
+The contribution changes terminal/node identity propagation through extraction summaries and netlist expansion, then checks device connectivity, net isolation, ports and capacitance accounting against the LVS reference. This is a coherent electrical-correctness implementation campaign, not a label inferred from extraction being useful to agents. [Implementation](#source-development-audit-implementation) · [Implementation](#source-development-audit-extension) · [Retained code](#source-development-audit-retained)

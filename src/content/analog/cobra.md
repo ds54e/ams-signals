@@ -50,7 +50,7 @@ sources:
     url: "https://github.com/DI-PASSIONATE/COBRA/blob/94a9fa1e86d7c847588e3dd7700268ff2d6b2282/src/cobra/spice_sim/run_command.py"
 ---
 
-### Scope and evidence
+### Scope and limits
 
 The optimization loop consumes learned S-parameters as numerical predictions that materially drive response evaluation and design trials. The circuit solver, vector fitting and fixed-EM retuning are numerical operations; the learned path does not make those engines model-driven. Unlike ORCA, COBRA optimizes a circuit from supplied component models rather than generating or training those models from geometry scans. No Layout label or development attribution is borrowed.
 
@@ -58,6 +58,6 @@ The reviewed source includes retuning and a DC-pin override with tests after v3.
 
 The reviewed VACASK vector-fitting path enables `force_dc_pin` by default. When an input includes a 0 Hz point, it can reinstate a DC pin that snp2le skipped because of a below-band passivity excursion; the subsequent singular-operating-point check still applies. Check the final model's passivity and low-frequency behavior when interpreting its DC resistance. [DC-pin override](#source-dc-pin-override).
 
-### November 25 source review
+### Maintenance evidence
 
-November 24 integrates linked parameters spanning model inputs and netlist variables, with regressions for both master directions and Optuna/gradient optimizers. The retained Optuna path resolves masters across both parameter lists and samples shared trial variables once. Another integration treats NaN goal values as failed rather than accepting a partially undefined sweep, and rejects nonpositive noise factors when converting to dB. The simulator runner also adds a configurable timeout for Xyce and VACASK, including process cleanup and mocked-executable regression tests. The default timeout is zero (unlimited). These are concrete improvements to design-space execution and failure handling, not new oscillator PNOISE support. They were reviewed in default-branch code after the earlier DC-pin review; no optimizer, EDA run or regression was independently executed. [Cross-type links](#source-review-20261124-linked) · [Goal correction](#source-review-20261124-nan) · [Timeout](#source-review-20261124-timeout) · [Optimizer](#source-review-20261125-optimizer) · [Goal scoring](#source-review-20261125-goal) · [Runner](#source-review-20261125-run).
+Reviewed November 25. November 24 integrates linked parameters spanning model inputs and netlist variables, with regressions for both master directions and Optuna/gradient optimizers. The retained Optuna path resolves masters across both parameter lists and samples shared trial variables once. Another integration treats NaN goal values as failed rather than accepting a partially undefined sweep, and rejects nonpositive noise factors when converting to dB. The simulator runner also adds a configurable timeout for Xyce and VACASK, including process cleanup and mocked-executable regression tests. The default timeout is zero (unlimited). These are concrete improvements to design-space execution and failure handling, not new oscillator PNOISE support. They were reviewed in default-branch code after the earlier DC-pin review; no optimizer, EDA run or regression was independently executed. [Cross-type links](#source-review-20261124-linked) · [Goal correction](#source-review-20261124-nan) · [Timeout](#source-review-20261124-timeout) · [Optimizer](#source-review-20261125-optimizer) · [Goal scoring](#source-review-20261125-goal) · [Runner](#source-review-20261125-run).

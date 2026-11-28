@@ -30,11 +30,9 @@ sources:
   url: https://github.com/fvutils/pyvsc/blob/40576bb4b451aa01ad1a4880c6f1ddeb4743774f/doc/source/solver_backends.rst
 ---
 
-### Implementation and selection
+### Implementation
 
 Constraint-based stimulus generation and coverage-model authoring complement the separately cataloged PyUCIS storage and coverage-analysis library. October object-array solver correctness, sampler and seed-stream compatibility work establishes substantive development; the November package publication supplies the reviewed activity point. [Implementation](#source-implementation) · [Release](#source-release).
-
-### Hosting and scope
 
 The maintainer identifies git.dvkit.org as the publishing location and GitHub as a mirror. The activity record therefore uses the verified PyPI release, not borrowed GitHub monthly counts or an invented host repository ID. Mirror links are explicitly identified as implementation evidence. [Hosting](#source-hosting).
 

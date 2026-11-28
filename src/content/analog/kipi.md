@@ -40,10 +40,10 @@ sources:
     url: "https://github.com/drewsum/KiPI/blob/9cf1fcc126c19c9331ed9e31cc9d4f80cd482c5c/kipi/noise/parasitics.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The board-specific power-tree, conduction, AC sweep and coupled-noise paths expose electrical evaluation, not PCB placement or routing. KiPI complements PCB EM Lab's port-based field simulation and PCB Thermal Lab's explicit heat-conduction workflow: its central operation is rail integrity with load, ground, regulator and decoupling definitions. The switching-noise path uses geometry-derived parasitic approximations; it is not a general oscillator PNOISE solver or a substitute for package parameters, measured supply spectra or an IC supply-to-phase transfer function. [AC solver](#source-ac) · [DC power tree](#source-dc) · [Coupling extraction](#source-noise).
 
-## Reviewed maintenance and provenance
+### Development provenance
 
 The October 31 integration includes executable KiCad geometry and plugin corrections. November 12 fixes degenerate hole seeds, carves holes when the fallback triangulation would otherwise lose them, retains local-ground regulation and changes the switching-loop image-plane selection. The canonical integrated code and mesh regression cases retain the credited Claude contribution. Public development started in October 2026; source and tests were inspected but numerical accuracy, reported performance and hardware correlation were not independently reproduced. [October integration](#source-earlier) · [November integration](#source-activity) · [Mesher](#source-mesher) · [Regressions](#source-mesher-tests).

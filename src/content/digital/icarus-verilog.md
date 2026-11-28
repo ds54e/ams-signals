@@ -77,30 +77,24 @@ sources:
     url: "https://github.com/steveicarus/iverilog/releases/tag/v13_0"
 ---
 
-### Implementation and scope
+### Implementation
 
 The compiler and VVP event runtime provide conventional HDL Verification, with VPI connecting external testbench infrastructure. Separately, the exposed vlog95 target converts supported newer Verilog constructs into Verilog-1995 source; this implemented user-facing source transformation supports conventional Design. The classification does not follow merely from the simulator's internal parser or elaborator. [Project overview](#source-readme); [translation contract](#source-translation); [source generator](#source-translation-code).
 
-### Language and project boundary
-
 SystemVerilog support remains a growing subset, and this upstream project is distinct from the UVM-focused derivative. The source translator has explicit unsupported constructs and known conversion limitations; it is not a general lossless conversion or full SystemVerilog frontend claim. [Translation limits](#source-translation).
 
-### Reviewed activity
+### Maintenance evidence
 
 The September 28 UTC change makes indexed signal expressions own their word-index expressions and duplicates them correctly, repairing lifetime/ownership handling across elaboration. [Reviewed change](#source-activity-refresh); [current expression representation](#source-implementation).
 
-### Current activity review
-
 Reviewed 2026-10-05. Nonblocking assignments now own their event-control and count expressions through managed pointers. The inspected implementation repairs elaboration lifetime handling; it does not claim new language conformance. [Reviewed change](#source-activity-current).
-
-### Development provenance
-
-Claude is credited for implemented constant-function unpacked-array handling across elaboration and compile-time evaluation. The canonical project retains the code. This supports AI-assisted development. [AI-credited executable implementation](#source-development-implementation-20261018) · [Retained executable code at the reviewed canonical head](#source-development-retained-20261018).
-
-### Current development and release boundary
 
 The November 15 default-branch merge adds parameterized classes with value and type parameters, positional/named overrides and specialization reuse. Its regressions cover value, type and string parameters, inheritance and rejected declarations. Class parameters without defaults remain unsupported. These are additions to the SystemVerilog subset, not complete language support or class translation through vlog95. [Integrated implementation and regressions](#source-classes-review-20261115) · [Retained specialization implementation](#source-class-implementation-review-20261115) · [Default-value limit](#source-class-limits-review-20261115) · [Translation test boundary](#source-test-targets-review-20261115).
 
 The subsequent merge preserves calls to empty virtual methods so a base-class handle can dispatch to a derived override. The regression exercises virtual functions, tasks, an intermediate empty override and an empty nonvirtual method. This implementation repair is the meaningful first-parent checkpoint at `e77e9ef21b8e747692bf2ffd97dbd91a5c52a100`. [Integrated repair](#source-activity-review-20261115) · [Retained code](#source-implementation-review-20261115) · [Regression](#source-tests-review-20261115).
 
 Stable 13.0 was published on March 2; the reviewed November master changes are separate development work and are not attributed to that release. Existing Design, Verification and development-provenance classifications remain supported. Review was static: source, regression fixtures and release metadata were inspected without compiling or running upstream code. [Stable release](#source-release-review-20261115).
+
+### Development provenance
+
+Claude is credited for implemented constant-function unpacked-array handling across elaboration and compile-time evaluation. The canonical project retains the code. This supports AI-assisted development. [AI-credited executable implementation](#source-development-implementation-20261018) · [Retained executable code at the reviewed canonical head](#source-development-retained-20261018).

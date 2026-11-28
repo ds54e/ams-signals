@@ -44,11 +44,11 @@ developmentEvidence:
   reviewedAt: '2026-11-16'
 ---
 
-### Implementation and selection
+### Implementation
 
 Completed research experiments do not imply abandoned software: later connection-gating corrections and tests establish substantive maintenance. Learned candidate selection is AI Design; conventional electrical evaluation remains Simulation. [Workflow](#source-readme) · [Implementation change](#source-implementation) · [Retained code](#source-retained).
 
-### Review boundary
+### Scope and limits
 
 Canonical default-branch history was checked, including first-parent integration of the reviewed implementation. Activity capture is separate from this substantive review. Code and tests were inspected; upstream EDA runs, benchmark results and numerical accuracy were not independently reproduced. [Integration](#source-activity).
 
@@ -56,7 +56,7 @@ Canonical default-branch history was checked, including first-parent integration
 
 The credited Claude identity, executable diff, canonical integration and retained implementation were checked together. This is development assistance, separate from runtime stage classification. [Attributed change](#source-implementation) · [Current code](#source-retained).
 
-### Continued verification maintenance
+### Maintenance evidence
 
 The November 12 first-parent integration adds fresh-checkout CI that installs ngspice, builds the browser workbench and runs its Python tests, with a serial retry of initially failed tests and a warning when a retry is needed. Tests requiring absent recorded evidence remain skipped; this does not qualify learned sizing performance, PDK coverage or a full Spectre workflow. The same integration repairs a filesystem fixture's dependence on an existing local path. This is substantive test maintenance after the November 6 connection-gating repair and supersedes that earlier checkpoint within the saved capture. [Integrated changes](#source-november-test-integration) · [Retained workflow](#source-checkout-tests).
 

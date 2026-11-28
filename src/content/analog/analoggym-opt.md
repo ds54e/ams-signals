@@ -56,19 +56,19 @@ sources:
     url: "https://github.com/FengyanWong/gator/blob/3157d5373e074e022816b4e079a4984ad8493b7b/README.md"
 ---
 
-## Implementation and Scope
+### Implementation
 
 A relational-GNN GRPO policy selects transistor-sizing actions using multi-objective rewards and Pareto tracking. ngspice evaluates SKY130 circuits; optional PVT surrogates guide candidate selection before full corner checks. The learned sizing policy is sufficient runtime AI evidence even without the optional LLM integration. The reviewed implementation is described in the [README](#source-readme) and [GRPO implementation](#source-grpo-implementation), [Simulation environment](#source-simulation-environment), [Design evaluator](#source-design-evaluator).
 
 Adds a public learned optimization implementation with CLI, skills and MCP access. The released GRPO suite integrates 16 amplifier configurations and one LDO; six sensors and two voltage references are simulation-only paths.
 
-## Evidence and operating boundaries
+### Scope and limits
 
 Topologies are fixed. The surrogate assists design selection; the numerical simulator and acceptance checks remain conventional. No Layout or separate AI Simulation tag is justified by the reviewed path. The imported 358,234-record dataset from 18 historical 22/180 nm topologies is not a SKY130 optimization success count. Published paper results were not reproduced.
 
 MIT. Python 3.10+, PyTorch, torch-geometric and ngspice; bundled SKY130 model resources and the documented environment must be configured. Claude skills and MCP wrappers are optional integration paths, not substitutes for the numerical engine. See the [README](#source-readme) for setup and the linked source materials for their own terms.
 
-## Reviewed public activity
+### Maintenance evidence
 
 The meaningful checkpoint is 860c3e4996ff28d30205ecca433846313941341a (2026-09-16 UTC), verified on the captured default branch's first-parent chain. The [implementation update](#source-integration-checkpoint) supports the meaningful date; the latest head is separately retained for activity ordering. Raw activity counts use the actual default branch's committer history in UTC.
 
@@ -76,6 +76,6 @@ The meaningful checkpoint is 860c3e4996ff28d30205ecca433846313941341a (2026-09-1
 
 The inspected patch contains executable category-specific evaluation and environment integration in addition to imported circuits and documentation. Attribution is bounded to this implemented expansion, including LDO transient/load/regulation measurements, rather than inferred from the optional MCP interface or restored upstream RL sources. [Implementation](#source-development-audit-implementation) · [Retained code](#source-development-audit-retained)
 
-## Selection boundary
+### Selection boundary
 
 The GRPO entry point selects TT, proxy or full PVT operation and constructs circuit-specific environments from AnalogGym-derived configurations. The upstream README identifies the circuit lineage rather than claiming independently generated topology tasks. GATOR instead supplies a separate graph-policy SAC workbench with nominal Spectre/ngspice evaluation. Preserve both listings for their distinct training/evaluation and simulator workflows; do not treat imported topologies, historical datasets or upstream model results as independent SKY130 design successes. [Project and circuit lineage](#source-readme) · [Training entry point](#source-review-20261128-grpo-entry) · [Related SAC workflow](#source-related-gator).

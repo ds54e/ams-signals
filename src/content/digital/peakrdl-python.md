@@ -33,7 +33,7 @@ sources:
     url: "https://github.com/SystemRDL/PeakRDL-regblock"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Version 4.0.0 adds explicit write paths without implicit reads. The initial state supplied by a caller is not hardware readback; read-clear and write-to-clear semantics need intentional handling. Its development simulator does not verify RTL or bus electrical timing.
 

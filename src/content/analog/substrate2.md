@@ -38,12 +38,12 @@ sources:
     url: "https://github.com/ucb-substrate/substrate2/commit/0ffdd4b284af6a56f18b630e6c51ae3c1c4e9067"
 ---
 
-### Engineering workflow
+### Implementation
 
 Substrate supplies reusable typed schematic and layout generators rather than only a file parser or simulator binding. The public inverter example sweeps PMOS width, runs transient simulation, measures transition times, and selects a size, and it targets SKY130. Its extracted path writes GDS and invokes the supported Magic/Netgen extraction flow before simulating the resulting circuit. These executable workflows establish Design, Simulation and Layout. [Sizing and extracted simulation](#source-testbench); [Layout, DRC and LVS](#source-layout).
 
 This offers a Rust circuit-generator and PDK-integration route alongside Python layout generators and standalone simulators. The selected PDK, simulator and physical-verification tools remain external dependencies. The review inspected implementation and regression sources without running the PDK-dependent examples or claiming foundry-qualified results. APIs are explicitly under development. [Setup and tutorial](#source-official); [Project boundaries](#source-readme).
 
-### Identity and maintenance
+### Maintenance evidence
 
 The former `substrate-labs/substrate2` namespace redirects to the same GitHub repository identity, now `ucb-substrate/substrate2`; it is one project and one activity history. October work changed GDS buffering and unique-name allocation. November work preserves junction area/perimeter and other imported MOS parameters and keeps device multiplicity distinct from finger count, with conversion regressions. The later dependency-integration head is not substituted for this meaningful checkpoint. [GDS maintenance](#source-earlier-maintenance); [MOS correction](#source-activity); [Retained tests](#source-mos-tests).

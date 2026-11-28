@@ -46,7 +46,7 @@ sources:
     url: "https://github.com/steffendybvik/sindr-rs/blob/2205aa6d923d98f7bf834dadf782e6ffde4d7f04/docs/ACCURACY.md"
 ---
 
-### Implementation and selection
+### Implementation
 
 The independent value is an embeddable, typed circuit and result interface with a persistent transient session. The caller can advance the analog solver to a specified time, change sources or parameters and return early at a threshold event, without constructing a separate SPICE process for each call. This is a useful external coupling interface, not an HDL simulator or a bundled firmware co-simulator. Tests compare stepped and uninterrupted RC transients and exercise source changes and events. June parser development and November solver/API improvements demonstrate substantive follow-through. [Library](#source-library) · [Session](#source-session) · [Session tests](#source-session-tests) · [Earlier change](#source-earlier) · [Activity](#source-activity).
 

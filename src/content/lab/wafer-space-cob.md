@@ -26,10 +26,10 @@ sources:
     url: "https://github.com/wafer-space/chip-on-board-wire-bonded-pcbs/blob/5cb466897372ac6c9df03142287858c1c8b1c9a7/README.md"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The repository provides physical board designs for attaching bare dies and breaking out their connections, rather than only a chip pinout or packaging model. Run-specific mezzanines and panel files support a manufactured assembly workflow. The maintainers report delivery of wire-bonded parts from Run 1; the reviewed Run 2 documentation labels its generated renders unreleased. This is not a calibrated ATE load board or wafer probe card. The design does not establish wire-bond parasitics, thermal behavior or high-speed measurement performance for another device. [Layout](#source-board-layout) · [Run documentation](#source-run-docs).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 August 2026 adds a half-slot PCB panel with manufacturing netlist, placement and fabrication outputs. October corrects a clearance violation in the Run 2 full-slot mezzanine and updates the associated panel and production files. The PCB source remains in the reviewed revision. [Panel integration](#source-earlier) · [Clearance correction](#source-activity).

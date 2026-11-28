@@ -42,7 +42,7 @@ sources:
     url: https://github.com/labscript-suite/blacs/blob/e7bfb89d8fab3c491c3d83b2da2397d53046d604/blacs/experiment_queue.py#L790-L794
 ---
 
-### Scope and evidence
+### Scope and limits
 
 BLACS is the execution GUI and coordinator, not the experiment compiler, a generic driver SDK or independent post-processing. Control covers device programming and manual operations; Test covers the shot queue, abort behavior and run coordination. Device-specific sampling does not by itself give the coordinator a separate Acquisition scope. This entry records BLACS activity only; labscript is linked as the companion compiler. [Shot management](#source-website) · [Compiler](#source-compiler).
 

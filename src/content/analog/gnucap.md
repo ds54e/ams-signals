@@ -42,24 +42,18 @@ sources:
   url: https://codeberg.org/gnucap/gnucap/commit/e09ea75d1e0c04c4d861259ebdf125728e9f346b
 ---
 
-### Implementation and boundaries
+### Implementation
 
 The numerical core and device/command plugins implement conventional Simulation. Partial Verilog-AMS support is not complete language conformance. The reviewed transmission-line fix updates TIME_PAIR access and adds a transient regression case, establishing meaningful technical maintenance. [Architecture](#source-readme) · [Device implementation](#source-implementation) · [Fix and test](#source-activity).
-
-### Canonical activity
-
-The official contribution guide points to Codeberg for project development. Its repository ID and actual default branch, `develop`, were verified directly and its complete first-parent UTC history was captured. The Savannah repository defaults to an older `master`; the GitHub project is a read-only mirror. Neither is substituted into this capture. [Host references](#source-hosting).
-
-### Current implementation and activity
-
-The October 22 implementation adds an interpolation-order argument and Neville-style evaluation, and updates measurement/waveform callers and regression fixtures. Its own notes retain an extrapolation limitation; this review does not turn the new numerical path into a general accuracy or language-conformance claim. [Reviewed implementation change](#source-activity-reviewed-20261022).
-
-### Logic lifecycle and compiler relationship
 
 The October 29 logic change moves q_accept calls from tr_review into advance/regress paths, separating acceptance-queue handling from timestep review. The following change moves connection rules into the logic plugin. These source changes extend the previously reviewed interpolation work; they do not establish complete Verilog-AMS execution or general PDK qualification. Behavioral compilation is separately implemented in Modelgen-Verilog, whose generated plugins require a compatible Gnucap tree. [Acceptance handling](#source-review-20261031-accept) · [Connection-rule change](#source-review-20261031-connect).
 
 Canonical Codeberg develop history was recaptured directly. The manually meaningful checkpoint is the acceptance change, not mirror synchronization. No external PDK or circuit simulation was run for this update.
 
-### November implementation review
+### Maintenance evidence
 
-The maintained develop branch corrects emitted Verilog directive syntax by omitting semicolons after backtick directives and updates corresponding regression outputs. This is language/interchange maintenance, not expanded analog-language conformance. Source and expected outputs were inspected without running the simulator. [Reviewed implementation](#source-review-20261107-implementation).
+The official contribution guide points to Codeberg for project development. Its repository ID and actual default branch, `develop`, were verified directly and its complete first-parent UTC history was captured. The Savannah repository defaults to an older `master`; the GitHub project is a read-only mirror. Neither is substituted into this capture. [Host references](#source-hosting).
+
+The October 22 implementation adds an interpolation-order argument and Neville-style evaluation, and updates measurement/waveform callers and regression fixtures. Its own notes retain an extrapolation limitation; this review does not turn the new numerical path into a general accuracy or language-conformance claim. [Reviewed implementation change](#source-activity-reviewed-20261022).
+
+Reviewed in November. The maintained develop branch corrects emitted Verilog directive syntax by omitting semicolons after backtick directives and updates corresponding regression outputs. This is language/interchange maintenance, not expanded analog-language conformance. Source and expected outputs were inspected without running the simulator. [Reviewed implementation](#source-review-20261107-implementation).

@@ -41,11 +41,11 @@ sources:
   url: https://github.com/pulp-platform/bender/commit/b407dd65f7e8a8136bd64f47334d50d92af7d679
 ---
 
-### Selection and implementation
+### Selection boundary
 
 Bender fills the reusable RTL IP dependency and source-preparation workflow, with substantive implementation and correctness maintenance beyond a single release. The reviewed implementation resolves source sets and provides Slang-backed source transformations, not merely a list of tool templates. The pickler selects reachable trees and rewrites declarations followed by references; fixtures explicitly cover modules, packages, interfaces, excluded names, undefined references and scoped parameters. [Workflow](#source-readme) · [Pickler](#source-pickle) · [Regression fixtures](#source-pickle-tests).
 
-### Scope and operating boundaries
+### Scope and limits
 
 Source pickling and renaming are user-facing Design transformations. Emitting scripts or source lists for synthesis, simulators and backend tools does not itself establish Synthesis, Verification or Layout. The Slang bridge is part of the default Rust/C++ build, but source rewriting refuses partially parsed trees rather than claiming support for encrypted or otherwise unparseable input. The inspected upstream tests are implementation evidence; they were not executed for this catalog review. [Source handling](#source-script) · [Parse safety](#source-pickle).
 
@@ -53,6 +53,6 @@ Source pickling and renaming are user-facing Design transformations. Emitting sc
 
 The June change explicitly credits Claude Opus as code coauthor and adds executable parse-error handling and regression tests. The reviewed master code retains the source-rewrite refusal and script safeguards, although later maintenance changes their surrounding implementation. This supports AI-ASSISTED for the attributed contribution, not runtime AI in any functional stage. [Attributed code change](#source-parse-safety) · [Retained pickler](#source-pickle) · [Retained script handling](#source-script).
 
-### Reviewed activity
+### Maintenance evidence
 
 The meaningful checkpoint is the September 10, 2026 canonical merge changing the Slang Rust/C++ FFI from vectors to slices. It is technical maintenance, not a claim that the July release contains every subsequently integrated feature. First-parent activity and capture identity are recorded separately in the snapshot. [Integrated maintenance](#source-activity).

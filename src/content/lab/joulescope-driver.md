@@ -26,7 +26,7 @@ sources:
     url: "https://github.com/jetperch/joulescope_driver/blob/0ed3d68081db4097ab338f505b03a50b78c7adbe/src/buffer_signal.c"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Current and energy results depend on hardware range, calibration, sample continuity and integration window. Public driver code does not imply public instrument hardware.
 

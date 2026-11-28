@@ -70,7 +70,7 @@ sources:
     url: "https://github.com/google/xls/blob/50dffc8867c1f2d22786784825f5ca5eef7a4159/xls/contrib/mlir/IR/xls_ops.cc"
 ---
 
-### Implementation context
+### Implementation
 
 XLS is compiler infrastructure for high-level synthesis. DSLX is its Rust-inspired hardware dataflow language, with pure functions and communicating stateful procs. The experimental `xlscc` frontend uses Clang to translate a supported subset of C++. Both feed XLS IR; neither frontend is synonymous with the IR or the complete synthesis system. [Architecture](#source-readme); [C++ frontend](#source-cpp-frontend).
 
@@ -78,19 +78,17 @@ IR optimization precedes scheduling operations into clock-constrained pipeline s
 
 Verification is exposed to users: `prove_quickcheck_main` accepts a DSLX module and proves its selected quickcheck properties; `check_ir_equivalence_main` compares supplied IR functions, with proc comparisons bounded by an explicit activation count. `lec_main` checks XLS IR against a netlist using cell-library information and, for multistage pipelines, a schedule. These are usable proof/equivalence operations on hardware computations, beyond the compiler's own regression tests; they do not establish unrestricted whole-system verification. [Property prover](#source-property-proof); [IR equivalence](#source-ir-equivalence); [netlist equivalence](#source-netlist-equivalence).
 
-### Release boundary
+### Maintenance evidence
 
 Reviewed October 1, 2026 at `1f1e152a856d223eaa474f01d67abd8e5ec727c7`. The September 30 reviewed implementation propagates module-scoped configured values through DSLX library build rules, parsing and compilation, with conflict/precedence tests. Later helper removal and dependency integration are not used as the meaningful feature evidence. [Current project source](#source-readme); [meaningful activity](#source-activity-refresh).
 
 XLS describes itself as experimental infrastructure and warns that DSLX interfaces may change. The retained September binary release is historical context, not a claim to be the latest build. [Project boundary](#source-readme); [earlier release](#source-release).
 
-### Scope classification
+Reviewed 2026-10-05. CloneModule preserves references to type definitions owned by other modules instead of cloning them into the current module, with a frontend regression. This is DSLX compiler correctness. [Reviewed change](#source-activity-current).
+
+### Scope and limits
 
 Design covers hardware authoring and reusable IR transformations. Synthesis covers HLS optimization, pipeline scheduling and RTL generation. Verification is supported by the explicit property and equivalence tools above, rather than inferred from internal tests or the existence of an interpreter. Layout is omitted: the reviewed physical-design examples delegate placement and routing to OpenROAD. The reviewed workflows use conventional compilers and solvers, so all stage AI booleans are false; development provenance is assessed separately.
-
-### Current activity review
-
-Reviewed 2026-10-05. CloneModule preserves references to type definitions owned by other modules instead of cloning them into the current module, with a frontend regression. This is DSLX compiler correctness. [Reviewed change](#source-activity-current).
 
 ### Development provenance
 

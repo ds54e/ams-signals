@@ -42,16 +42,14 @@ sources:
   url: "https://github.com/cyril0124/verilua/commit/797e58060076d09718ee10b729e05a7378fed4bb"
 ---
 
-### Implementation and boundaries
+### Implementation
 
 Native bindings and the Lua simulator layer implement Verification operations. Generating coverage constructs is testbench work, not DUT Design. The selected SVBuilder change preserves source location in generated coverage comments as part of the supported generation workflow; neighboring generation-order corrections also demonstrate meaningful technical maintenance. No runtime AI follows from an agent-readable guide. [Project workflow](#source-readme) · [Implementation](#source-implementation-1).
 
-### Reviewed activity
+### Maintenance evidence
 
 The earlier meaningful checkpoint was `ea0c6ec5500f271ca401c4e9486a732561beed22` (2026-10-15 UTC), verified in the captured canonical default branch's first-parent history. Latest activity and twelve UTC monthly buckets are recorded separately; the current month is partial. [Meaningful change](#source-activity).
 
-### Reviewed implementation update, November 25, 2026
-
-November 12 integrates luasim, an in-process backend with Lua-declared signals, Lua behavior models, time/edge waits and VCD output. Testbench components can run without RTL when supplied with a behavioral model. This is not a SystemVerilog simulator and does not guarantee identical scheduling or equivalence with an RTL DUT. November 13 adds a missing nosim-build diagnostic before execution. [Implementation](#source-luasim-integration) · [Guide](#source-luasim-guide) · [API](#source-luasim-api) · [Diagnostic correction](#source-nosim-fix).
+Reviewed November 25, 2026. November 12 integrates luasim, an in-process backend with Lua-declared signals, Lua behavior models, time/edge waits and VCD output. Testbench components can run without RTL when supplied with a behavioral model. This is not a SystemVerilog simulator and does not guarantee identical scheduling or equivalence with an RTL DUT. November 13 adds a missing nosim-build diagnostic before execution. [Implementation](#source-luasim-integration) · [Guide](#source-luasim-guide) · [API](#source-luasim-api) · [Diagnostic correction](#source-nosim-fix).
 
 The reviewed meaningful checkpoint within the existing capture is 2026-11-13 UTC. The source and retained tests were inspected, not independently executed.

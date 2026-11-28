@@ -42,7 +42,7 @@ sources:
     url: "https://github.com/nanosystemslab/OpenPauw/blob/563906aa9345e9c15f73874f94a6aa72f52834f5/software/tests/test_measurement.py"
 ---
 
-### Scope and selection
+### Scope and limits
 
 The KiCad board and RP2040 firmware provide a reusable physical switching fixture. The host program configures a Keithley 2450 for four-wire measurement, commands the contact permutations, captures voltages and computes sheet resistance and optional resistivity. The calibration procedure evaluates a known reference sample and reports accuracy, repeatability, reciprocity, source-current readback and optional current linearity. This is a materials/process characterization workflow distinct from general-purpose instrument wrappers. [Board](#source-board) · [Firmware](#source-firmware) · [Measurement](#source-measurement) · [Calibration](#source-calibration).
 

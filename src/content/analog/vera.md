@@ -48,20 +48,18 @@ sources:
   url: "https://github.com/Scouren/ESpice/blob/9578555f68b1af9cdc252113beffdc5f3ae55d4e/README.md"
 ---
 
-### Compiler, runner and host boundary
+### Implementation
 
 VerA emits device evaluation code, residual/Jacobian contributions and state through its native host contract, with shared-library and OSDI backends. This compiled model delivery serves Simulation. It is distinct from Gnucap's C++ plugin compiler and from ESPice, a circuit simulator using VerA models. [Project](#source-readme) · [Host contract](#source-contract) · [OSDI backend](#source-osdi).
 
 The built-in model fixture runner uses fixed-step backward Euler over declared time points. An event lands on the next declared point; this runner is not an adaptive circuit simulator. OSDI 0.4 cannot represent every native contract operation: the reviewed backend rejects step-rejection requests and warns about correlated-noise information. SystemVerilog and VHDL are outside the stated language scope. [Runner and scope](#source-readme) · [Backend checks](#source-osdi).
 
-### Reviewed development
+### Maintenance evidence
 
 The October 25 first-parent integration includes discipline/access resolution, runtime-direction crossing handling, digital scheduling and VPI fixes, plus executable tests. The maintainer reports all 6,817 selected suite fixtures passing for v0.20.0; that is a project-reported fixture result, not independently reproduced or proof of complete language conformance. No compiler/simulator campaign was executed for this catalog review. [Integrated changes](#source-activity) · [Version-specific account](#source-changelog).
 
-### Selection and current source review
+### Selection boundary
 
 The current v0.23.0 release follows substantive frontend, elaboration and host-contract iteration. Inspected code/tests correct mixed-domain port discovery through paramset/array/generate children and reduce repeated constant-folding, macro-expansion and connect-chain work. The changelog reports 6,818/6,818 selected fixtures, including corrected expected outcomes; this is an author-reported suite result, not independent proof of full Verilog-AMS conformance. VerA still emits OSDI 0.4 for that backend; OpenVAF's interface change is not transferred to it. The declared-time-grid runner and adaptive-host boundary remain. [Integrated implementation and tests](#source-review-20261103-implementation) · [Release](#source-review-20261103-release) · [Version-specific account](#source-review-20261103-changelog).
-
-### Selection boundary
 
 Retain VerA for the independently usable model compiler and native device contract. ESPice consumes those models in its circuit-solve workflow, while the separate VAMS Conformance Suite runs tool adapters against shared and imported fixtures. The suite explicitly identifies the VerA origin of its HDL fixture tree. Consequently these are distinct engineering operations but not independent numerical or language-validation corpora. Do not combine the repositories' activity, fixture totals or development provenance. [Suite lineage](#source-related-conformance) · [Host workflow](#source-related-espice).

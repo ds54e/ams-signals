@@ -26,10 +26,10 @@ sources:
   url: https://github.com/iic-jku/prep-ic/blob/cbf049eca0ea204a4e75b7b5b0385171a8224f97/src/prep_ic/model/layout.py
 ---
 
-### Implementation and selection
+### Implementation
 
 Bond routing and power-pad fixes with regression tests establish active iteration. Supported PDK integrations are not equivalent to complete signoff qualification; power-domain split support varies. [Workflow](#source-readme) · [Implementation change](#source-implementation) · [Retained code](#source-retained).
 
-### Review boundary
+### Scope and limits
 
 Canonical default-branch history was checked, including first-parent integration of the reviewed implementation. Activity capture is separate from this substantive review. Code and tests were inspected; upstream EDA runs, benchmark results and numerical accuracy were not independently reproduced. [Integration](#source-activity).

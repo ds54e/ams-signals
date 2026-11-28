@@ -30,7 +30,7 @@ sources:
     url: "https://github.com/probe-rs/probe-rs"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The reviewed probe-lock recovery repair is present in v0.46.1. Flash command success, independent readback and functional test verdicts are separate outcomes.
 
@@ -38,8 +38,8 @@ The reviewed probe-lock recovery repair is present in v0.46.1. Flash command suc
 
 Flash, reset and debugger operations provide Control; command scripting or use by an external test runner does not by itself supply an executable test workflow.
 
-## Reviewed implementation update, November 25, 2026
+### Maintenance evidence
 
-October 29 corrects leakage of the halt-on-reset flag into unrelated debug sequences. The retained Cortex-M implementation sets the context flag around the reset sequence and clears it in a finally block; reset_and_halt likewise clears its private state after the reset attempt. This advances the saved October 27 probe-lock correction checkpoint, while November CI pinning remains raw activity. The Arm debug-sequence and target-pack workflow is a distinct control option alongside probe-rs, which also provides an on-target test runner. The pyOCD listing remains Control only; software state cleanup is not a guarantee that a failed physical reset or halt was completed. [Reset correction](#source-reset-context-fix) · [Retained implementation](#source-reset-context-retained) · [Related alternative](#source-related-probe-rs).
+Reviewed November 25, 2026. October 29 corrects leakage of the halt-on-reset flag into unrelated debug sequences. The retained Cortex-M implementation sets the context flag around the reset sequence and clears it in a finally block; reset_and_halt likewise clears its private state after the reset attempt. This advances the saved October 27 probe-lock correction checkpoint, while November CI pinning remains raw activity. The Arm debug-sequence and target-pack workflow is a distinct control option alongside probe-rs, which also provides an on-target test runner. The pyOCD listing remains Control only; software state cleanup is not a guarantee that a failed physical reset or halt was completed. [Reset correction](#source-reset-context-fix) · [Retained implementation](#source-reset-context-retained) · [Related alternative](#source-related-probe-rs).
 
 Source inspection only; no physical measurement, programming, service migration or upstream regression was independently executed.

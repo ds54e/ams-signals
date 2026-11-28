@@ -63,15 +63,15 @@
 }
 ---
 
-### Implementation and scope
+### Implementation
 
 Waveform inspection, signal search, saved sessions and value translation support conventional Verification/debug. GTKWave consumes traces produced by other tools; it does not itself simulate RTL or prove properties. Supported Verilog VCD/EVCD and FST workflows qualify independently of its additional GHW support. [Reviewed master README](#source-readme) · [Format documentation](#source-formats).
 
-### Selection and reviewed activity
+### Selection boundary
 
 Select for sustained substantive waveform-debug development and maintenance. November 3 master changes reduce the minimum window width and correct initial zoom-fit allocation ordering, with retained waveform-view code showing the size update before the GTK parent allocation callback. Canonical master first-parent history supplies this entry's activity; LTS history is not added to its counts. [Window/time-range change](#source-activity) · [Zoom repair](#source-zoom-fix) · [Retained implementation](#source-zoom-retained).
 
-### Branch, license and format boundaries
+### Maintenance evidence
 
 The reviewed master identifies itself as 4.0.0-prealpha and uses Meson with documented GTK dependencies under GPL-2.0-or-later. SourceForge separately hosts 3.3 LTS and directs future development to GitHub. The format documentation mixes legacy support and planned GTKWave 4 deprecations; this entry does not promise all LXT/LXT2/VZT or vendor-format paths as current-master stable capabilities. Package, platform and branch differences require checking before use. No upstream viewer build or trace-format experiment was run. [Build/version/license](#source-build-license) · [Official LTS boundary](#source-lts-boundary) · [Format boundary](#source-formats).
 

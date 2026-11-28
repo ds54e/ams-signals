@@ -36,7 +36,7 @@ sources:
     url: "https://github.com/eblot/pyftdi/blob/25d77b02960dd42c018ac7c463b6a5500b95b5b6/pyftdi/i2c.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Supported electrical behavior depends on the FTDI model and wiring. USB latency and hardware limitations prevent using ordinary host requests as precisely timed acquisition triggers.
 
@@ -44,10 +44,8 @@ Supported electrical behavior depends on the FTDI model and wiring. USB latency 
 
 Additional context: [Related SystemRDL-generated access layer](#source-register-access).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 The August 2025 I²C correction restores output-direction bits in the fake-tristate path. June 2026 maintenance adds FT4232HP EEPROM properties and corresponding virtual-device and USB fixtures. The merged `main` changes show intermittent device-compatibility work on the established implementation. [I²C correction](#source-maintenance-earlier) · [FT4232HP integration](#source-activity).
 
-## November 28, 2026 retention review
-
-The I2C API includes register-address width and byte-order configuration and addressed reads and writes. That is directly useful for evaluation-board DUT configuration, not a generic USB transport alone. The retained hardware guidance distinguishes the FT232H open-collector capability from other supported devices, which may source current onto the bus; clock stretching relies on a specific wiring arrangement. A successful USB transaction or supported chip identifier is not evidence of electrical compliance. The sparse June compatibility integrations and earlier I2C repair support independent retention. [Register interface](#source-register-io) · [Electrical and clock-stretching limits](#source-i2c-wiring).
+Reviewed November 28, 2026. The I2C API includes register-address width and byte-order configuration and addressed reads and writes. That is directly useful for evaluation-board DUT configuration, not a generic USB transport alone. The retained hardware guidance distinguishes the FT232H open-collector capability from other supported devices, which may source current onto the bus; clock stretching relies on a specific wiring arrangement. A successful USB transaction or supported chip identifier is not evidence of electrical compliance. The sparse June compatibility integrations and earlier I2C repair support independent retention. [Register interface](#source-register-io) · [Electrical and clock-stretching limits](#source-i2c-wiring).

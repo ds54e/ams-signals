@@ -50,28 +50,24 @@ sources:
     url: "https://github.com/UMN-ZhaoLab/LACE/blob/9ecdb1926662210d5b84d6f3c6d8e6decf8949fd/src/fast_realization.py"
 ---
 
-### Design workflow
+### Implementation
 
 LACE decomposes an instruction contract, identifies source-level owners from CPU structure, plans localized changes and applies interface and arithmetic edits in run-local RTL workspaces. The released targets include several open RISC-V cores rather than one hard-coded example. [Reviewed source](#source-readme)
 
-### Tool-grounded repair
-
 Verilator and integration checks return diagnostics to the responsible RTL writer. Separately, `insn_model_writer` calls a language model to generate RVFI instruction models and formal-property bundles, validates their structure, requests semantic review and repairs them using formal counterexamples. Checkpoints and bounded retries preserve rejected candidates and failures. The effect-model implementation parses agent-selected proof plans and inserts agent-authored properties into private verification copies. [Model writer](#source-model-writer); [formal-plan implementation](#source-formal-plan).
 
-### Scope classification
+### Scope and limits
 
 AI Design covers source-grounded CPU RTL planning, generation and repair. AI Verification covers generation, semantic review and repair of instruction reference models and formal properties. Verilator, riscv-formal and SymbiYosys still determine their own conventional tool results; the prefix records the implemented model role in verification artifacts, not an AI solver. Synthesis and Layout are not established. Runtime LLM use alone does not establish software-development provenance; the credited code contribution is assessed separately. [Model writer](#source-model-writer); [formal properties](#source-formal-plan).
 
-### Current source review
+### Maintenance evidence
 
 Reviewed October 1, 2026 at `29ea8ed56eb5fce838815a0892c05b8162ece500`. The August 27 head remains current. Its workflow and formal-model repair changes are substantive; the model generates verification artifacts as well as editing the CPU RTL. [Current project source](#source-readme); [meaningful activity](#source-activity).
+
+Reviewed November 25, 2026. The August 27 default-branch head remains the captured checkpoint. A separate public research branch, research/sail-testrig-rvfi-dii, adds a structured fast-realization workflow on September 2, with exact verified-replay selection, profile-limited realization and fallback to the ordinary agent graph. The retained source distinguishes an available replay from a request that requires fallback. This supports continued public technical work beyond the August publication, but the research branch is not merged into the reviewed default branch; its operations and commits are not attributed to the default-branch capability or activity strip. [Research change](#source-research-realization) · [Fast-path implementation](#source-research-fast-path).
+
+Source inspection only; no EDA or model experiment was independently reproduced.
 
 ### Development provenance
 
 Claude is credited for adding a Verilator lint gate after arithmetic integration so invalid integrated CPUs halt before formal checks. The canonical project retains the gate and regression code. This supports AI-assisted development. [AI-credited executable implementation](#source-development-implementation-20261018) · [Retained executable code at the reviewed canonical head](#source-development-retained-20261018).
-
-### Reviewed implementation and retention, November 25, 2026
-
-The August 27 default-branch head remains the captured checkpoint. A separate public research branch, research/sail-testrig-rvfi-dii, adds a structured fast-realization workflow on September 2, with exact verified-replay selection, profile-limited realization and fallback to the ordinary agent graph. The retained source distinguishes an available replay from a request that requires fallback. This supports continued public technical work beyond the August publication, but the research branch is not merged into the reviewed default branch; its operations and commits are not attributed to the default-branch capability or activity strip. [Research change](#source-research-realization) · [Fast-path implementation](#source-research-fast-path).
-
-Source inspection only; no EDA or model experiment was independently reproduced.

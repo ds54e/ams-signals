@@ -119,21 +119,11 @@ sources:
     url: "https://github.com/rich-netlist/rnl/blob/25a7c9f2cf81374839bae59db116ac9b2d0555cd/tests/viewer/specs/unplaced-bar.spec.js"
 ---
 
-### Implementation and scope
+### Implementation
 
 RNL embeds placement, wiring and semantic constraints in SPICE or Spectre comments so the electrical netlist remains readable by its usual tools. The native Rust CLI checks constraints, renders schematics, solves placement and writes the result. From Viewer 0.6.0 the browser can solve via a separate WASM Worker. The viewer's interaction is not a general drag-placement editor. This is schematic Design, not physical IC Layout or electrical Simulation. [Project and implementation](#source-readme)
 
 The released agent-authoring workflow asks a model to choose and revise circuit-aware constraints using implemented commands, supporting AI Design. Conventional checking and solving alone would not establish AI involvement. [Agent skill](#source-agent-skill) · [Project workflow](#source-readme)
-
-### Release and access boundary
-
-The earlier release review records viewer v0.1.2 and specification 0.3-r2. This development review does not establish which tagged release contains the new format changes. The implementation uses MIT licensing; specification text, example data and bundled fonts have their own license notices. [Viewer release](#source-viewer-release) · [Specification release](#source-spec-release) · [Repository](#source-code)
-
-### Activity and development provenance
-
-The October 20 first-parent change splits EDA symbols and visual style into separate packages, updates the gallery and adds executable CLI, WASM and viewer tests. Its Claude coauthor credit and retained test code support AI-assisted development of this change only. [Reviewed activity](#source-activity) · [Development implementation](#source-development-implementation) · [Retained tests](#source-development-retained)
-
-### Per-file parsing and viewer overrides
 
 The October 24 integrations add per-file parse-format interfaces and make each included file default to its own detected format. A `.scs` file, or a file declaring `simulator lang=spectre` within its first 50 lines, defaults to Spectre; other files default to SPICE. `--dialect` selects the main file only, while an explicit per-file format can override include detection. Mixed-file name resolution follows each format's rules, and automatic inclusion conservatively rejects a library that would change an existing binding. This is parse/display behavior, not a guarantee that an electrical simulator accepts a mixed-dialect deck. [Format interface](#source-review-20261024-formats) · [Integrated defaults and conflict checks](#source-review-20261024-defaults).
 
@@ -141,31 +131,28 @@ The viewer adds a format menu for each file and include, preserving edits while 
 
 Meaningful activity advances to first-parent integration `810a83d02a24a081bca9f9e588ef4b61ee2217a0` on October 24 UTC, following the format-interface and viewer merges. This source review did not independently execute Rust/WASM/viewer tests or verify tagged-release inclusion. Existing AI Design and AI-assisted development labels are preserved; the new parsing controls do not themselves establish new AI participation. Code remains MIT; specification/documentation is CC-BY-4.0, libraries/tests/examples are CC0-1.0, and bundled font metrics use OFL-1.1. [Integration](#source-review-20261024-integration) · [License mapping](#source-review-20261024-readme).
 
-### Hierarchical browsing and parameter context
-
 The October 30/31 integrations let the viewer choose among multiple library definitions for an instance and display a subcircuit's parameters with their default, instance or changed origin. A parameter dialog rebuilds the Document with bound values and can carry them when entering a separately stored definition. These are schematic-inspection and display bindings: the drawing retains its written expressions and the operation does not rewrite the netlist's electrical parameters. Source and browser-test changes were reviewed, without reproducing the upstream Rust/WASM suite. [Definition choice](#source-review-20261031-choices) · [Parameters and regression tests](#source-review-20261031-params) · [Retained code](#source-review-20261031-param-code).
 
 At that review the native solver was labeled a preview; this update does not promote it to a mature placement editor or add Simulation. Existing AI Design and software-development provenance are retained on their earlier evidence. Meaningful activity follows the first-parent parameter integration, not the subsequent version bump. [Solver boundary](#source-review-20261031-preview).
 
-### Selection and current source review
+### Maintenance evidence
 
-Substantive integrations add per-level constraints, solve reports describing which facts hold, viewer constraint inspection and object registration-point overlays. A web development server started with an explicit local rnl executable can serve preview solves through temporary files; this was the native-backed implementation before the separately reviewed browser solver. At the November 3 review, main was ahead of the then-reviewed core 0.5.5/viewer 0.5.3 releases, so these development capabilities are not attributed to those tags. The existing model-hosted authoring workflow retains AI Design; the new constraint checks are deterministic. [Native-service implementation and tests](#source-review-20261103-solve) · [Solve report](#source-review-20261103-report) · [Current viewer implementation/tests](#source-review-20261103-origins).
-
-### November implementation review
+The earlier release review records viewer v0.1.2 and specification 0.3-r2. This development review does not establish which tagged release contains the new format changes. The implementation uses MIT licensing; specification text, example data and bundled fonts have their own license notices. [Viewer release](#source-viewer-release) · [Specification release](#source-spec-release) · [Repository](#source-code)
 
 The local viewer embeds the web interface and serves it over loopback, while its native process performs solving and file operations. Implementation includes session/origin checks, bounded file access and browser/file/solver regressions. Its Linux packaging targets older enterprise distributions; container tests do not establish compatibility with their original kernels, and a local browser retains its own system dependencies. Packaging and release automation were inspected, not independently executed; a release workflow alone does not establish a published package version. The November 6 implementation also adds named-point text attachment with snapshot regressions. [Local viewer](#source-review-20261107-local) · [Packaging boundaries](#source-review-20261107-guide) · [Reviewed implementation](#source-review-20261107-implementation).
 
-
-### November 12, 2026 implementation review
-
 The November 12 native implementation introduces an independent rnl-solver executable, versioned lossless JSON protocol and checked external-solver writeback. It rejects stale input, invalid pin identities, nonfinite geometry, malformed or oversized results and timeouts; later-level failures discard earlier in-memory writebacks. These deterministic schematic operations are not IC Layout or electrical Simulation, and absent third-party solver reports remain unknown rather than successful. Existing AI Design derives from separately reviewed authoring operations, not this solver protocol. Tagged-release inclusion was not verified. [Integrated activity](#source-review-20261112-activity). [External solver execution and checked writeback](#source-review-20261112-implementation) · [Solver protocol failure and writeback regressions](#source-review-20261112-tests).
 
-### November 19, 2026 review
-
-Core and Viewer 0.6.0 were reviewed. The Viewer loads a WASM Worker on first solve for placement and routing, with progress and cancellation. Solving on file open previews the result without changing the input. This is schematic Design, not physical IC Layout or SPICE simulation. Core 0.6 reads and writes RNL 0.4 only; the last legacy-compatible CLI, core 0.5.7, converts 0.2/0.3 files with `rnl upgrade`, while the frozen legacy web viewer can still display them. [Core](#source-review-20261119-core) · [Viewer](#source-review-20261119-viewer) · [Language implementation](#source-review-20261119-activity).
+Reviewed November 19, 2026. Core and Viewer 0.6.0 were reviewed. The Viewer loads a WASM Worker on first solve for placement and routing, with progress and cancellation. Solving on file open previews the result without changing the input. This is schematic Design, not physical IC Layout or SPICE simulation. Core 0.6 reads and writes RNL 0.4 only; the last legacy-compatible CLI, core 0.5.7, converts 0.2/0.3 files with `rnl upgrade`, while the frozen legacy web viewer can still display them. [Core](#source-review-20261119-core) · [Viewer](#source-review-20261119-viewer) · [Language implementation](#source-review-20261119-activity).
 
 The November 24 retention review distinguishes the surviving executable package-path assertion from superseded optional-package expectations. The retained contribution supports AI-ASSISTED under the same isolated-test standard used elsewhere; it does not claim that every historical test or package still ships. [Credited package/test change](#source-development-implementation) · [Current library-publication test](#source-development-retained).
 
-### November 28, 2026 source review
-
 Viewer 0.6.3 reports faster opening of large multifile designs by drawing from a smaller initial response, reusing readings and avoiding duplicate reads; its timing measurements are author-reported. The November 25 web-viewer fix prevents a removed include from being solved or saved with a reopened entry. Current main displays a Not drawn control and a separate Solve (F9) action for unplaced objects, without asking on file open; the November 28 integration distinguishes the solve control in executable tests. This solves authored schematic constraints, not general aesthetic placement from an arbitrary unannotated electrical netlist. The later localization change remains the raw head. Existing Design and development provenance remain unchanged; tests were not independently executed. The Viewer 0.6.3 release establishes only its documented released capabilities. [Release](#source-review-20261128-release) · [Include correction](#source-review-20261128-include) · [Solve action](#source-review-20261128-activity) · [Tests](#source-review-20261128-unplaced-tests).
+
+### Development provenance
+
+The October 20 first-parent change splits EDA symbols and visual style into separate packages, updates the gallery and adds executable CLI, WASM and viewer tests. Its Claude coauthor credit and retained test code support AI-assisted development of this change only. [Reviewed activity](#source-activity) · [Development implementation](#source-development-implementation) · [Retained tests](#source-development-retained)
+
+### Selection boundary
+
+Substantive integrations add per-level constraints, solve reports describing which facts hold, viewer constraint inspection and object registration-point overlays. A web development server started with an explicit local rnl executable can serve preview solves through temporary files; this was the native-backed implementation before the separately reviewed browser solver. At the November 3 review, main was ahead of the then-reviewed core 0.5.5/viewer 0.5.3 releases, so these development capabilities are not attributed to those tags. The existing model-hosted authoring workflow retains AI Design; the new constraint checks are deterministic. [Native-service implementation and tests](#source-review-20261103-solve) · [Solve report](#source-review-20261103-report) · [Current viewer implementation/tests](#source-review-20261103-origins).

@@ -45,11 +45,11 @@ developmentEvidence:
   reviewedAt: '2026-11-16'
 ---
 
-### Implementation and selection
+### Implementation
 
 The initial-public-release commit is dated November 10, 2026. Subsequent released versions repair native-log reader/cleanup scoping and checkpoint integrity on November 16, then add three-objective viewing and schematic persistence on November 18. These are corrections and extensions to an already usable optimizer. Public follow-through is visible within this first release sequence; longer-term maintenance remains unestablished. Conventional optimization is Design; synthetic demos do not validate electrical accuracy. [Initial release](#source-initial-public-release) · [Corrective implementation](#source-implementation) · [Later implementation](#source-activity) · [Releases](#source-release-history).
 
-### Review boundary
+### Scope and limits
 
 Canonical default-branch history was checked, including first-parent integration of the reviewed implementation. Activity capture is separate from this substantive review. Code and tests were inspected; upstream EDA runs, benchmark results and numerical accuracy were not independently reproduced. [Integration](#source-activity).
 
@@ -57,6 +57,6 @@ Canonical default-branch history was checked, including first-parent integration
 
 The credited Claude identity, executable diff, canonical integration and retained implementation were checked together. This is development assistance, separate from runtime stage classification. [Attributed change](#source-implementation) · [Current code](#source-retained).
 
-### November 19, 2026 review
+### Maintenance evidence
 
-The November 18 version 1.4.5 source includes a three-objective 3D Pareto viewer and saves selected points as separate Virtuoso schematic views. Generation batching defaults on for new runs without an explicit engine setting; explicit serial configuration remains supported. Bundled demonstrations do not establish live electrical accuracy. [Version and implementation](#source-activity).
+Reviewed November 19, 2026. The November 18 version 1.4.5 source includes a three-objective 3D Pareto viewer and saves selected points as separate Virtuoso schematic views. Generation batching defaults on for new runs without an explicit engine setting; explicit serial configuration remains supported. Bundled demonstrations do not establish live electrical accuracy. [Version and implementation](#source-activity).

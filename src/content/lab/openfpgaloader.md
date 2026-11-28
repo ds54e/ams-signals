@@ -41,7 +41,7 @@ sources:
     url: "https://github.com/trabucayre/openFPGALoader/blob/3c52ab1487ff759e1a3790346455ec7e92ba8c44/src/cmsisDAP.cpp"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The reviewed Gowin compressed-bitstream parser fix follows v1.2.0. Parser regression coverage does not establish USB transfer success, supported hardware combinations or a programmed device's functional behavior.
 
@@ -49,8 +49,8 @@ The reviewed Gowin compressed-bitstream parser fix follows v1.2.0. Parser regres
 
 Programming and any integrated verification of that programming are Control operations. Calling the loader in a fixture script does not assign it ownership of the test sequence or DUT verdict.
 
-## Reviewed implementation update, November 25, 2026
+### Maintenance evidence
 
-November 23 adds CH347F device matching and corrects the CMSIS-DAP v2 USB bulk-transfer path. The retained code sends the actual command length rather than padding all bulk writes to 64 bytes, and removes the fixed delay after bulk reads. These are cable discovery and transport correctness changes after the earlier bitstream parser repair. They do not independently establish programming success or a board's functional result. [Device detection](#source-ch347f-detection) · [Bulk correction](#source-cmsis-dap-bulk) · [Retained driver](#source-cmsis-dap-retained).
+Reviewed November 25, 2026. November 23 adds CH347F device matching and corrects the CMSIS-DAP v2 USB bulk-transfer path. The retained code sends the actual command length rather than padding all bulk writes to 64 bytes, and removes the fixed delay after bulk reads. These are cable discovery and transport correctness changes after the earlier bitstream parser repair. They do not independently establish programming success or a board's functional result. [Device detection](#source-ch347f-detection) · [Bulk correction](#source-cmsis-dap-bulk) · [Retained driver](#source-cmsis-dap-retained).
 
 Source inspection only; no physical measurement, programming, service migration or upstream regression was independently executed.

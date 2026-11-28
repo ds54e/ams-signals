@@ -83,7 +83,8 @@ sources:
     title: "November 28 Rust toolchain and dependency-age pinning"
     url: "https://github.com/deanyou/virtuoso-cli/commit/59bee999f6a2a636797ca8924cba5ae871edb22e"
 ---
-### Implementation and lineage
+
+### Implementation
 
 The project credits virtuoso-bridge-lite as its basis but implements a separate Rust CLI/daemon. A registry tracks live sessions with OS-assigned ports; multiple sessions require explicit selection. JSON output, schema introspection, and exit codes support agent callers. [Architecture and CLI](#source-review) · [Listener implementation](#source-daemon)
 
@@ -91,13 +92,11 @@ Implemented commands read and edit schematics, execute SKILL, configure Maestro 
 
 The September 29 headless-design integration expands schematic/symbol operations, Maestro state handling and installed-library reference lookup. It also validates RPC parameters and makes open-cellview and save/discard behavior explicit. Pin orientation and signal-type forwarding are implemented in the follow-on correction. These interface changes remain conventional; the separate repository-shipped agent workflows supply the AI Design role. [Headless workflow](#source-activity-refresh) · [Pin semantics](#source-pin-semantics)
 
-### Concurrent operation and limits
-
 Admin-enabled SKILL broadcast opens one connection per live local session using concurrent Rust threads. Callers must inspect per-session results: partial failure can still return a successful process exit. This is concurrency across sessions, not a promise of simultaneous execution inside one Virtuoso instance. [Broadcast implementation](#source-broadcast)
 
 The exposed EDA infrastructure does not itself demonstrate autonomous analog design, optimization quality, or specification closure. Those require a separate workflow and circuit-specific evaluation.
 
-### Evidence Loop
+### Scope and limits
 
 The October 5 implementation records human GUI interventions with original-run and follow-up references, before/after evidence and verification provenance. It groups corrections by reason, action and context to extract deterministic rule candidates. Connected original/follow-up runs count as one evidence component, avoiding duplicate support from correlated retries. Verified, failed, conflicting, unknown and manual evidence remain distinct. [Implementation](#source-evidence-loop) · [Candidate mining](#source-candidate-mining) · [Verification provenance](#source-intervention-review)
 
@@ -105,16 +104,14 @@ Stable candidate IDs and snapshot hashes bind human adoption, rejection or defer
 
 Adoption records a review decision without changing runtime policy. This is implemented experience collection and rule-candidate review, not demonstrated autonomous self-improvement or direct learning of circuit topology/sizing knowledge. The new feature does not change the existing stage classifications, and no live Virtuoso evidence-loop run was reproduced for the catalog. [Implementation boundary](#source-evidence-loop) · [Candidate mining](#source-candidate-mining)
 
-### Scope classification
-
 The Rust CLI provides conventional schematic, simulation/result and layout primitives. The named project also ships agent workflows that select circuit-parameter candidates, reason over search history and decide when to stop or change phases. Those substantive runtime decisions support AI Design. [Circuit optimizer](#source-runtime-optimizer) · [Specification workflow](#source-runtime-design)
 
 The skills require a source checkout and model host; they are excluded from the Cargo package, and some older examples use the prior binary spelling. No end-to-end agent/EDA run was reproduced. Sizing feedback does not separately establish AI Simulation, and geometry helpers do not establish AI Layout. [Packaging boundary](#source-skill-packaging) · [Conventional interfaces](#source-review)
 
-### Development provenance review
+### Development provenance
 
 Reviewed 2026-09-07: **AI-ASSISTED**. The credited campaign adds actual Rust OCEAN code generation and setup/run/measurement/sweep/corner commands, with current CLI calls. These retained Rust CLI and simulation implementations support AI-assisted development. [CLI/simulation campaign](#source-development-1); [Current implementation](#source-development-2).
 
-### November 28 activity review
+### Maintenance evidence
 
-Five additional first-parent merges cover comment-governance CI, documentation changes and toolchain/dependency-age pinning. The current README labels its animated session illustrative rather than a real capture. These changes do not establish new EDA operations or an independently demonstrated Evidence Loop outcome; retain the October 6 functional checkpoint. The Rust session/GUI workflow and evidence-candidate review remain distinct from the Python bridge and the closed-loop circuit optimizer. [Current overview](#source-review-20261128-readme) · [Governance](#source-review-20261128-governance) · [Toolchain](#source-review-20261128-toolchain).
+Reviewed November 28. Five additional first-parent merges cover comment-governance CI, documentation changes and toolchain/dependency-age pinning. The current README labels its animated session illustrative rather than a real capture. These changes do not establish new EDA operations or an independently demonstrated Evidence Loop outcome; retain the October 6 functional checkpoint. The Rust session/GUI workflow and evidence-candidate review remain distinct from the Python bridge and the closed-loop circuit optimizer. [Current overview](#source-review-20261128-readme) · [Governance](#source-review-20261128-governance) · [Toolchain](#source-review-20261128-toolchain).

@@ -34,13 +34,13 @@ sources:
     purpose: official
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 The CLI invokes Verible syntax inspection and adds assertion-specific Python rules. Lint diagnostics concern source patterns and event/coding hazards, not property validity or full SVA semantics.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Verification. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 

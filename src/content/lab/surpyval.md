@@ -35,14 +35,12 @@ sources:
     url: "https://github.com/derrynknife/SurPyval/compare/6fbca35252d6ec7c1b72f7e557c118dc5a7c6d48...9e38633ff27dfcc379062d9adfb5d246b257fe60"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The library fits life distributions from failure and censoring observations and provides accelerated-life parameter substitution and degradation-to-failure models. These are reusable reliability analysis operations, distinct from process capability indices or measurement-uncertainty propagation. The stress model, failure mechanism, extrapolation range, censoring assumptions and data quality must be justified independently. Synthetic data can exercise an analysis pipeline but cannot establish real semiconductor lifetime, FIT or qualification results. [Accelerated-life model](#source-alt-model) · [Degradation model](#source-degradation).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 July 2026 corrects the exponential accelerated-life parameter mapping and adds regression tests; the corrected mapping is retained in the reviewed source. November's v0.29 integration refactors the censored and truncated likelihood implementation and adds pointwise likelihood and sampler-gradient support, with reference-comparison tests. The reviewed implementation contains the new likelihood paths. This demonstrates continued numerical-method development after earlier usable releases. [Accelerated-life correction](#source-earlier) · [November integration](#source-activity) · [Retained likelihood](#source-likelihood).
 
-## November 28, 2026 implementation review
-
-The destructive degradation model accepts one destructive measurement per unit, fits a time-dependent location-scale distribution and derives failure probability from its threshold tail, with separate increasing and decreasing degradation directions and support for censored responses. This is distinct from repeated-measurement degradation trajectories. Its lifetime interpretation assumes preserved population ordering over time and a suitable fitted distribution; it does not establish a semiconductor failure mechanism or qualification result. The reviewed November 27 default head differs from the saved November 22 head only in documentation build and publication workflow files. No numerical implementation checkpoint is advanced on that evidence. [Degradation model](#source-degradation) · [Head comparison](#source-reviewed-head-delta).
+Reviewed November 28, 2026. The destructive degradation model accepts one destructive measurement per unit, fits a time-dependent location-scale distribution and derives failure probability from its threshold tail, with separate increasing and decreasing degradation directions and support for censored responses. This is distinct from repeated-measurement degradation trajectories. Its lifetime interpretation assumes preserved population ordering over time and a suitable fitted distribution; it does not establish a semiconductor failure mechanism or qualification result. The reviewed November 27 default head differs from the saved November 22 head only in documentation build and publication workflow files. No numerical implementation checkpoint is advanced on that evidence. [Degradation model](#source-degradation) · [Head comparison](#source-reviewed-head-delta).

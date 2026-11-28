@@ -30,13 +30,13 @@ sources:
     url: "https://github.com/wyt2000/CodeV-SVA/blob/80a9585b761d3a08f2f2b7ca7150e1a48f21aa28/SVAClient/src/SVAClient/Agent_Wave2SVA.py"
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 The actual default branch is wave2sva. Generation clients and a JasperGold-backed evaluation service are public implementations, but model/API access and licensed tools remain required. AI Verification describes assertion generation, not the conventional grader or a claim of completely open execution.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Verification. The AI prefix describes the optional implemented model-hosted workflow or the explicitly evaluated AI task. It does not classify the conventional checker or numerical engine as AI.
 

@@ -61,32 +61,28 @@ sources:
     url: https://github.com/llvm/circt/blob/a992b81c553304bf2b190102d41856942de334a3/include/circt-c/Firtool/Firtool.h
 ---
 
-### Implementation context
+### Implementation
 
 Upstream CIRCT applies LLVM/MLIR infrastructure to hardware representations, reusable compiler passes and language frontends. Its tools lower and optimize hardware IRs, while LLHD models event-driven hardware behavior. The catalog describes upstream implementation rather than borrowing capabilities from separate forks. [Project overview](#source-readme); [LLHD semantics](#source-implementation).
 
-### Release boundary
+### Maintenance evidence
 
 Reviewed October 1, 2026 at `3abd111be1ea9677bbeeb0717592e04940608da9`. The October 1 PyCDE change implements a two-way If construct whose branches can be elaboration-time callables, with type/width checks and IR regression tests. Selection remains ordinary hardware mux logic. [Current project source](#source-readme); [meaningful activity](#source-activity-refresh).
-
-### Scope classification
-
-Hardware IR construction/lowering and synthesis-oriented transformations establish Design and Synthesis. LLHD and upstream BMC/LEC tooling establish Verification; capabilities of separate forks are not attributed upstream. [Reviewed source](#source-readme); [LLHD model](#source-implementation).
-
-The reviewed IR transformations, synthesis lowering and verification operations execute conventionally, so stage AI flags remain false. The separately attributed ESI scheduler supports the bounded AI-ASSISTED development label below, without characterizing construction of the compiler infrastructure as a whole. [Runtime boundary](#source-readme); [scheduler implementation](#source-development-1).
-
-### Development provenance review
-
-Reviewed 2026-10-01: **AI-ASSISTED**. Explicit Assisted-by attribution accompanies a new scheduler implementation, FIFO/arbiter integration and tests. It adds a meaningful optional arbitration architecture for high fan-in, within the much larger compiler infrastructure. [Attributed scheduler implementation](#source-development-1); [Current scheduler integration](#source-development-2).
-
-### Current activity review
 
 Reviewed 2026-10-05. ExportVerilog no longer prefixes aliased, enum or union types with an invalid logic keyword, with emitted-Verilog regressions. This is compiler-output correctness, independent of the retained historical development badge. [Reviewed change](#source-activity-current).
 
 The later Sim dialect change implements a tagged variant type, including parsing, printing, alternative-name validation and type-walker regressions. This is reusable simulation IR infrastructure; it does not establish runtime AI. [Current implementation checkpoint](#source-activity-tip).
 
-### November 15, 2026 C API review
-
-The November 14 repair makes circtFirtoolOptionsSetVerificationFlavor accept the declared CirctFirtoolVerificationFlavor C enum instead of the internal C++ enum. An explicit switch maps None, IfElseFatal, Immediate and SVA to firrtl::VerificationFlavor before calling the existing option setter. This repairs the API definition/declaration mismatch; it does not implement a new verification engine or change the catalog's functional stages. [Integrated correction](#source-review-20261115-activity); [retained implementation](#source-review-20261115-retained); [public enum and declaration](#source-review-20261115-declaration).
+Reviewed November 15, 2026. The November 14 repair makes circtFirtoolOptionsSetVerificationFlavor accept the declared CirctFirtoolVerificationFlavor C enum instead of the internal C++ enum. An explicit switch maps None, IfElseFatal, Immediate and SVA to firrtl::VerificationFlavor before calling the existing option setter. This repairs the API definition/declaration mismatch; it does not implement a new verification engine or change the catalog's functional stages. [Integrated correction](#source-review-20261115-activity); [retained implementation](#source-review-20261115-retained); [public enum and declaration](#source-review-20261115-declaration).
 
 The commit changes only lib/CAPI/Firtool/Firtool.cpp and adds no tests; its message says that no current caller used the mismatched setter. The reviewed main head `a992b81c553304bf2b190102d41856942de334a3` retains the correction, with the November 14 commit on its first-parent chain as the meaningful checkpoint. No C/C++ build or runtime experiment was performed, and default-branch integration is not a release claim. The existing AI-ASSISTED label rests on the separately attributed ESI scheduler, not this enum repair. [Change scope and maintainer explanation](#source-review-20261115-activity).
+
+### Scope and limits
+
+Hardware IR construction/lowering and synthesis-oriented transformations establish Design and Synthesis. LLHD and upstream BMC/LEC tooling establish Verification; capabilities of separate forks are not attributed upstream. [Reviewed source](#source-readme); [LLHD model](#source-implementation).
+
+The reviewed IR transformations, synthesis lowering and verification operations execute conventionally, so stage AI flags remain false. The separately attributed ESI scheduler supports the bounded AI-ASSISTED development label below, without characterizing construction of the compiler infrastructure as a whole. [Runtime boundary](#source-readme); [scheduler implementation](#source-development-1).
+
+### Development provenance
+
+Reviewed 2026-10-01: **AI-ASSISTED**. Explicit Assisted-by attribution accompanies a new scheduler implementation, FIFO/arbiter integration and tests. It adds a meaningful optional arbitration architecture for high fan-in, within the much larger compiler infrastructure. [Attributed scheduler implementation](#source-development-1); [Current scheduler integration](#source-development-2).

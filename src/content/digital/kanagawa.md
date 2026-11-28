@@ -60,19 +60,19 @@ sources:
     purpose: official
 ---
 
-### Implementation context
+### Implementation
 
 Kanagawa is an imperative hardware language with strong static typing, functions, classes, lambdas and closures. Wavefront Threading and its consistency model expose concurrency and synchronization to the program: threads progress through generated pipelines and FIFOs, carrying their context. The language supports explicit scheduling constructs and composable abstractions rather than requiring the compiler to recover all concurrency from sequential software. [Language goals](#source-readme); [programming guide](#source-language); [hardware mapping](#source-mapping); [project-authored paper](#source-paper).
 
 The Haskell frontend parses, desugars and performs type inference before passing its typed AST through an FFI into the C++ ParseTree and middle end. C++ analysis, optimization, scheduling and pipelining prepare hardware IR. The current backend builds CIRCT/MLIR modules, lowers ESI, combinational, sequential and hardware operations, and exports SystemVerilog with runtime support and interface artifacts. CIRCT integration is implemented, including optional IR output; it is not a future replacement for the shipped compiler. [Architecture](#source-architecture); [lowering implementation](#source-backend).
 
-### Release boundary
+### Maintenance evidence
 
 Reviewed October 1, 2026 at `ca35d677a20bd5b5e3fe54b4e3e88ddd17862c40`. The September 24 head updates GitHub Actions. The September 19 implementation puts each exported class’s named types in its own SystemVerilog package, preventing shared include guards from dropping required typedefs. [Current project source](#source-readme); [meaningful activity](#source-activity-refresh).
 
 The current stable release is **v1.3.1**, published September 21. The previously cited September nightly is no longer the latest distribution. [Release](#source-release).
 
-### Scope classification
+### Scope and limits
 
 Design covers authoring hardware behavior and reusable components. Synthesis covers optimization, hardware scheduling, pipelining and lowering to implementable RTL. The reviewed Verilator/CTest machinery tests the compiler and bundled library; it does not independently establish a general project-facing Verification stage. Generated RTL and downstream tool files do not establish Layout. [Compiler and test boundaries](#source-architecture); [build/test guide](#source-build).
 

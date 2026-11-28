@@ -96,33 +96,23 @@ sources:
     url: "https://github.com/scikit-rf/scikit-rf/commit/ae0ef3ca2c6adf9de904b4cbf2ef463641993d6c"
 ---
 
-### Implementation context
+### Implementation
 
 RF network objects handle measured/simulated multiport data, parameter conversions, interconnections, calibration and transmission-line models. These operations connect RF characterization and equivalent circuit modeling to electrical evaluation, adding a role beyond general scientific Python or a SPICE engine. [Documentation](#source-documentation); [reviewed implementation](#source-implementation).
 
 Vector fitting accepts sampled S, Y and Z responses, but implemented equivalent-circuit export targets fitted S-parameters. Y/Z equivalent-circuit export is not implemented. Rational frequency-response models do not establish universal conversion or replacement of nonlinear/time-varying circuits. [Fitting scope](#source-fitting); [SPICE export API](#source-spice-export).
 
-### Release boundary
+The reviewed master adds exact alignment using each Network.name rather than dictionary keys or substring matching. An absent or ambiguous ideal name is rejected. This is not a reason to reorder standards in an ordering-dependent calibration such as TRL. [Exact name matching](#source-exact-calibration); [canonical integration](#source-activity-20261124).
+
+Circuit analysis propagates internal noise correlations to the external ports. Noise data supplied on a two-port can be used directly; a passive network with a supplied temperature can contribute thermal noise, while a network without either input is treated as noiseless. The result is a linear RF network calculation, not oscillator phase noise, jitter or periodic-noise analysis. Both changes are present in the reviewed master after the v2.2.0 release tag; they are not presented as v2.2.0 capabilities. [Circuit implementation](#source-circuit-noise); [wave conventions](#source-noise-wave-conventions); [stable release](#source-release-20261115).
+
+### Maintenance evidence
 
 Stable v2.1.0 was released August 13, 2026, with Touchstone 2.1, port-name and transmission-line improvements. Reviewed master includes the later September 3 `innerconnect` correction: preserving the input scattering definition before conversion, with a regression checking the returned data against an independent network reference. [Release](#source-release); [meaningful activity](#source-activity).
 
 Later master changes add one-port passivity assessment with regression tests and correct TUG multiline-TRL calibration to return propagation constants from calibrated lines. These are source-tree updates beyond v2.1.0 and stay within conventional RF evaluation. [One-port assessment](#source-one-port-passivity); [calibration correction](#source-activity-refresh).
 
-### Scope and development provenance
-
-Simulation covers network and electrical evaluation and RF model preparation. Using measured data for calibration or modeling does not make this a bench acquisition platform. Numerical fitting and analysis do not establish runtime AI or an additional custom-IC Design stage.
-
-The bounded provenance review inspected credited parser/array fixes, plotting, tests and diagnostic edits. The plotting addition wraps existing error calculations; the retained Claude-credited parser correction repairs continuation lines and supports AI-assisted development without a minimum subsystem-size requirement. [Parser change](#source-assistance-fix); [plotting change](#source-assistance-plot).
-
-### October activity review
-
-Reviewed 2026-10-05. The Cobalt VNA module adds an implemented SCPI instrument interface and tests. This extends RF measurement integration; no new custom-IC Design stage or runtime AI is inferred. [Reviewed change](#source-activity-current).
-
-### Development provenance
-
-Claude Opus 4.7 is credited on the MDIF parser repair that folds tab-prefixed continuation lines before parsing. The merged implementation remains in the canonical project. [Bounded Claude-attributed MDIF parser correction](#source-assistance-fix) · [Retained MDIF continuation-line parser](#source-development-retained).
-
-### Current implementation and release boundary
+Reviewed in October. Reviewed 2026-10-05. The Cobalt VNA module adds an implemented SCPI instrument interface and tests. This extends RF measurement integration; no new custom-IC Design stage or runtime AI is inferred. [Reviewed change](#source-activity-current).
 
 The November 13 master revision aligns per-frequency voltage, current and impedance arrays with the frequency axis of two-dimensional electrical lengths. Regressions include a closed-form quarter-wavelength reference and preserved scalar/one-dimensional broadcasting. A separate vector-fitting repair limits the intermediate adding/skimming loop and warns when its iteration budget is exhausted; it does not guarantee convergence or bound every fitting step. [Propagation repair](#source-activity-20261115); [regressions](#source-tline-20261115); [fitting repair and test](#source-autofit-20261115).
 
@@ -130,9 +120,12 @@ The latest verified stable release is v2.2.0 (October 18); the November repairs 
 
 The credited MDIF parser repair remains integrated and retains tab-prefixed continuation-line folding in current master, supporting the existing AI-assisted development label. [Credited repair](#source-assistance-fix); [current retained implementation](#source-retained-20261115).
 
+### Scope and limits
 
-### Calibration naming and linear circuit noise
+Simulation covers network and electrical evaluation and RF model preparation. Using measured data for calibration or modeling does not make this a bench acquisition platform. Numerical fitting and analysis do not establish runtime AI or an additional custom-IC Design stage.
 
-The reviewed master adds exact alignment using each Network.name rather than dictionary keys or substring matching. An absent or ambiguous ideal name is rejected. This is not a reason to reorder standards in an ordering-dependent calibration such as TRL. [Exact name matching](#source-exact-calibration); [canonical integration](#source-activity-20261124).
+### Development provenance
 
-Circuit analysis propagates internal noise correlations to the external ports. Noise data supplied on a two-port can be used directly; a passive network with a supplied temperature can contribute thermal noise, while a network without either input is treated as noiseless. The result is a linear RF network calculation, not oscillator phase noise, jitter or periodic-noise analysis. Both changes are present in the reviewed master after the v2.2.0 release tag; they are not presented as v2.2.0 capabilities. [Circuit implementation](#source-circuit-noise); [wave conventions](#source-noise-wave-conventions); [stable release](#source-release-20261115).
+The bounded provenance review inspected credited parser/array fixes, plotting, tests and diagnostic edits. The plotting addition wraps existing error calculations; the retained Claude-credited parser correction repairs continuation lines and supports AI-assisted development without a minimum subsystem-size requirement. [Parser change](#source-assistance-fix); [plotting change](#source-assistance-plot).
+
+Claude Opus 4.7 is credited on the MDIF parser repair that folds tab-prefixed continuation lines before parsing. The merged implementation remains in the canonical project. [Bounded Claude-attributed MDIF parser correction](#source-assistance-fix) · [Retained MDIF continuation-line parser](#source-development-retained).

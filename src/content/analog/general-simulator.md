@@ -55,22 +55,24 @@ sources:
     url: https://github.com/GLODI-Engineering/general-simulator/blob/9e0ca26be76087a2ad2ab158250bba5f7e86cf27/crates/general-simulator-cli/Cargo.toml
 ---
 
-### Implemented operation and selection
+### Implementation
 
 The reusable operation is electrical simulation of a circuit coupled to control blocks. Lemke's algorithm resolves the conducting segment of piecewise-linear devices, while the block runtime handles signals and state. This adds a converter/control-system modeling approach alongside conventional nonlinear SPICE engines. Hand-solved complementarity fixtures exercise the numerical primitive, including failure paths. [Solver](#source-lcp-solver) · [Fixtures](#source-lcp-tests) · [Runtime](#source-block-runtime).
 
 A file-backed source can replay captured stimulus and expose multiple measured channels for comparison with a modeled output. Its interpolation, tail behavior and equivalence to inline waveform points are covered by regression tests. The capture supplies samples to an electrical model; it does not establish a live instrument-control or acquisition workflow, so this entry remains Analog Simulation. [Comparison workflow](#source-measured-waveforms) · [Capture tests](#source-capture-tests).
 
-### Modeling and access boundaries
+### Scope and limits
 
 The implemented active devices are ideal diodes and ideal switches with piecewise-linear behavior, including a switch's body diode. BSIM semiconductor physics is outside this scope. The VCO block integrates a frequency command into a periodic phase ramp for control-loop simulation; it does not establish transistor-level oscillator or phase-noise analysis. [Device models](#source-device-boundary) · [VCO implementation](#source-vco).
 
 The CLI is available as a published crate or release binary. Building a checkout requires the documented sibling parser, MNA and waveform-measurement repositories. Python-backed custom blocks additionally require the optional embedded-interpreter build. [Entry points](#source-readme) · [Dependencies](#source-manifest).
 
-### Activity and development provenance
+### Maintenance evidence
 
 Follow-through spans separate implementation periods: September 14 consolidated coordinate-transform and limiting functions to prevent duplicate formulas drifting apart, while November 19 added measured-capture evaluation and corrected output-channel handling. The latter also replaces repeated waveform scans with binary search that remains valid when an adaptive step retries an earlier time. These concrete changes support retention beyond the existence of tests in a single initial release. [Earlier maintenance](#source-earlier-maintenance) · [Capture implementation](#source-activity).
 
-The reviewed first-parent checkpoint is 2026-11-19T10:31:36Z: file-waveform evaluation, bounded lookup and additional channel export were implemented with regression tests. The same integrated commit credits Claude Opus 5 as a coauthor, and its runtime and CLI changes are retained at the reviewed head. This supports AI-ASSISTED; the reviewed simulation operations are conventional. [Credited implementation](#source-activity) · [Retained runtime](#source-block-runtime) · [Retained CLI](#source-cli).
-
 Review was static. Implementation and tests were inspected; upstream tests, reported converter results and physical-board correlation were not independently rerun.
+
+### Development provenance
+
+The reviewed first-parent checkpoint is 2026-11-19T10:31:36Z: file-waveform evaluation, bounded lookup and additional channel export were implemented with regression tests. The same integrated commit credits Claude Opus 5 as a coauthor, and its runtime and CLI changes are retained at the reviewed head. This supports AI-ASSISTED; the reviewed simulation operations are conventional. [Credited implementation](#source-activity) · [Retained runtime](#source-block-runtime) · [Retained CLI](#source-cli).

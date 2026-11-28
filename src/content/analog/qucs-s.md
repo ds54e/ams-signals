@@ -51,11 +51,11 @@ sources:
     url: "https://github.com/ra3xdh/qucs_s/blob/941b4b2a2774d5db581dfb3538c0b4f83165dcfc/COPYING"
 ---
 
-### Implementation context
+### Implementation
 
 Qucs-S provides schematic capture, analysis setup, component libraries and result plots around ngspice, Xyce, SpiceOpus and Qucsator. The frontend integrates circuit editing and analysis across backends; it complements Xschem's custom-IC schematic/netlisting emphasis. Analyses and device support depend on the selected engine and models. [Official overview](#source-site); [reviewed README](#source-readme).
 
-### Release boundary
+### Maintenance evidence
 
 Stable 26.1.1 was published April 26, 2026. At the October 1 review, `continuous_build` is the September 27 prerelease at `d13470fb87809a4e80f472a1a5aad002d69dac84`, not a newer stable release. Its latest translation update changes the raw activity date, not the meaningful implementation baseline. [Stable release](#source-release); [continuous channel](#source-continuous).
 
@@ -69,6 +69,6 @@ Same-month activity buckets extend the previously pinned history by the verified
 
 The checked source header grants GPL version 2 or later; the repository includes the GPL version 2 text. Backend executables and circuit/device models remain separate dependencies. [Source header](#source-net-name-implementation) · [License text](#source-license)
 
-### Scope and development provenance
+### Development provenance
 
 Design covers schematic editing; Simulation covers backend analysis orchestration and electrical result visualization. The project is a GUI over external engines. These conventional operations have no runtime AI prefix. Reviewed project/contribution documentation and reachable history do not establish qualifying AI-assisted implementation; no development label is assigned. [Project evidence](#source-readme).

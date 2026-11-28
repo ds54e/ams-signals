@@ -26,12 +26,12 @@ sources:
     url: "https://github.com/Origen-SDK/o2/blob/f4c6b5b91f30b9805aa1044c566e474a646327d1/rust/origen_metal/src/prog_gen/processors/adjacent_if_combiner.rs"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Origen 2 produces tester-facing artifacts from device and test definitions. Its pattern example selects named timesets and drives pins cycle by cycle; the generated test flow is separate from RTL scan insertion or fault-pattern generation. Test covers the executable tester-program and pattern generation workflow. Generation alone does not establish physical instrument control, acquisition, timing accuracy, or compatibility with every tester model. [Timeset example](#source-timesets).
 
 The entry records the Python/Rust O2 repository only, not the older Ruby Origen ecosystem or separate plugins. It is not a virtual mixed-signal tester or circuit simulator.
 
-## Reviewed maintenance
+### Maintenance evidence
 
 August 2026 corrects multiline rendering in SMT7 and SMT8 flow generators and adds tests. November revises conditional-flow combination to account for the variables, flags and test results that the first branch can change. The reviewed revision retains this transformation. These are separate substantive corrections to existing test-program generation, not release-number changes. [Flow rendering](#source-rendering) · [Conditional correction](#source-activity) · [Retained transformation](#source-retained-flow).

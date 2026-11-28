@@ -30,10 +30,10 @@ sources:
   url: https://github.com/themperek/spicebind/blob/668b9a6a1b474f7b5181b5caed915e8d0a1505bd/cpp/TimeBarrier.h
 ---
 
-### Mixed-signal execution
+### Implementation
 
 The VPI plugin binds selected HDL module instances to ngspice netlists, exchanges analog/digital values and coordinates two simulation engines. The September 9 synchronization implementation cuts proposed analog steps before XSPICE event processing, handles exact event boundaries and adds timing regressions. The bridge provides Simulation, without replacing the HDL testbench or claiming a complete Verilog-AMS language implementation. [Architecture](#source-readme) · [Synchronization implementation and tests](#source-activity) · [Callbacks](#source-sync).
 
-### Access and evidence limits
+### Scope and limits
 
 Icarus Verilog and Verilator are the upstream-tested hosts; VPI compatibility alone does not qualify other simulators. The README's lock-step behavior is supported by the reviewed callback/barrier code and tests, but those external simulator tests were not independently reproduced here. The later talk-recording update is not the meaningful-activity basis. [Reviewed source](#source-code) · [Timing barrier](#source-barrier).

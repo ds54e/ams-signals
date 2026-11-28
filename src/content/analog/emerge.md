@@ -39,7 +39,7 @@ sources:
     url: https://github.com/FennisRobert/EMerge/blob/6fe5253863de9b8c62671f7f819135743a3b704e/src/emerge/_emerge/physics/microwave/bcs/port_bcs.py
 ---
 
-### Scope and evidence
+### Scope and limits
 
 The API configures materials, ports and meshing for full-wave finite-element solves. November's power-wave lumped-port change is substantive, independent of the packaging change at the 3.0.10 release head. Earlier assembly and solver work supports continued development. [Power-wave implementation](#source-activity) · [Earlier work](#source-earlier) · [Distribution](#source-release).
 

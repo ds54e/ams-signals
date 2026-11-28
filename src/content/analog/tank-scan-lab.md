@@ -46,11 +46,11 @@ developmentEvidence:
   reviewedAt: '2026-11-16'
 ---
 
-### Implementation and selection
+### Implementation
 
 The November 10, 2026 capacitor-array implementation is followed by tank mode on November 13 and a November 15 correctness repair: port-two scans must verify the actual register values even when no per-frequency scalar rows exist. The repair includes a regression for mismatched and missing register values. This is concrete follow-through within the initial release sequence; longer-term maintenance remains unestablished. The tool does not itself run EMX or establish steady-state amplitude. [Initial implementation](#source-initial-public-release) · [Tank mode](#source-tank-mode) · [Correctness repair](#source-implementation) · [Releases](#source-release-history).
 
-### Review boundary
+### Scope and limits
 
 Canonical default-branch history was checked, including first-parent integration of the reviewed implementation. Activity capture is separate from this substantive review. Code and tests were inspected; upstream EDA runs, benchmark results and numerical accuracy were not independently reproduced. [Integration](#source-activity).
 

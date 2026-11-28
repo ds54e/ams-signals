@@ -38,14 +38,12 @@ sources:
   url: https://github.com/razorback16/neospice/blob/0f1841250088d2de118c15e190aee2d2aa9aea28/docs/capabilities.md
 ---
 
-### Implementation and selection
+### Implementation
 
 The parser correctness/performance work is substantive maintenance following broader API and solver development. Published device-analysis comparisons are partial coverage, not universal ngspice equivalence. [Workflow](#source-readme) · [Implementation change](#source-implementation) · [Retained code](#source-retained).
 
-### Review boundary
+Circuit Lab changes circuit documents, components and wiring, persists projects and compiles the edited document into an exported netlist. This implemented authoring operation adds conventional Design alongside Simulation. Gradient/sensitivity APIs and future learned-solver plans do not establish a released runtime AI operation. [Editor implementation](#source-review-20261124-editor) · [Current coverage](#source-review-20261124-capabilities).
+
+### Scope and limits
 
 Canonical default-branch history was checked, including first-parent integration of the reviewed implementation. Activity capture is separate from this substantive review. Code and tests were inspected; upstream EDA runs, benchmark results and numerical accuracy were not independently reproduced. [Integration](#source-activity).
-
-### Schematic editing and runtime classification
-
-Circuit Lab changes circuit documents, components and wiring, persists projects and compiles the edited document into an exported netlist. This implemented authoring operation adds conventional Design alongside Simulation. Gradient/sensitivity APIs and future learned-solver plans do not establish a released runtime AI operation. [Editor implementation](#source-review-20261124-editor) · [Current coverage](#source-review-20261124-capabilities).

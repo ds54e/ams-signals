@@ -52,13 +52,13 @@ sources:
     url: https://github.com/VLSIDA/OpenRAM/commit/5e1a45d52bf1c5bbb808b188c4423c49dc67eec4
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 The canonical default branch is stable. The curated domain is Analog because the reviewed contribution is transistor-level memory-macro construction, SPICE characterization and custom physical generation; no second Digital entry is added. This is not a general RTL synthesis or verification engine.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2); [Source 3](#source-implementation-3).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Design, Simulation, Layout. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 

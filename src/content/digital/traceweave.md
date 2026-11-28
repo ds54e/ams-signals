@@ -65,22 +65,22 @@ sources:
   url: "https://github.com/Tencent/wave-mcp/blob/c1fdbf0a9b3b66c5251b94351943031e3132d97a/docs/THIRD_PARTY.md"
 ---
 
-### Implemented workflow and selection
+### Implementation
 
 TraceWeave combines simulation-log evidence with source/connectivity analysis and waveform queries. Its distinct workflow includes failure-anchored property explanation/replay and bounded temporal/handshake checks, rather than only displaying traces or exposing a waveform reader. Available structural backends include Source Graph, optional Verdi NPI and basic static analysis; their dependency and query-coverage boundaries differ. [Workflow and installation](#source-readme).
 
-### Recorded-property boundary
+### Scope and limits
 
 `explain_property` statically interprets supported SVA through the optional Slang frontend. `verify_window` property mode samples recorded values around a supplied failure and distinguishes `failure_reproduced`, `not_reproduced`, `insufficient_evidence` and `unsupported`. Pending attempts, incomplete history and reader limits remain evidence gaps. A local replay result neither proves the property over all behaviors nor establishes the root cause by itself. The tools are deterministic; the external assistant supplies model-driven interpretation. [Semantics](#source-property-semantics) · [Replay implementation](#source-property-replay) · [Regression cases](#source-property-regression).
 
 FSDB needs the vendor reader SDK/runtime, while NPI/KDB additionally depends on the relevant EDA runtime and license. Source Graph provides a separate optional semantic frontend; it does not inherit NPI coverage. This review inspected public source and tests without running EDA or independently reproducing benchmark claims. [Access boundaries](#source-readme).
 
-### Reviewed activity and development provenance
+### Development provenance
 
 The existing meaningful checkpoint and activity capture remain separately recorded. Claude is credited for the retained worker-thread offload and cooperative-cancellation implementation, supporting AI-assisted development of that contribution. This provenance does not attribute every later analysis feature to AI. [Meaningful checkpoint](#source-activity) · [Credited implementation](#source-development-implementation-20261018) · [Retained cancellation code](#source-development-retained-20261018).
 
-### November 28 source review and selection boundary
+### Selection boundary
 
-The November 25 implementation renders Verdi RC files using confirmed failure times, exact FSDB declaration paths and validated packed slices. Source-edit groups and explicitly designated evidence receive distinguishable display roles. The optional exporter validates recorded waveform identities; regressions cover path, slice and role handling. It prepares a reviewable waveform view, not proof that an edit repairs a design. Verdi/FSDB access remains dependent on the site runtime. No commercial viewer or regression was independently run. [Highlight integration](#source-review-20261128-activity) · [RC generation](#source-review-20261128-rc) · [Exporter](#source-review-20261128-export) · [Tests](#source-review-20261128-rc-tests).
+Reviewed November 28. The November 25 implementation renders Verdi RC files using confirmed failure times, exact FSDB declaration paths and validated packed slices. Source-edit groups and explicitly designated evidence receive distinguishable display roles. The optional exporter validates recorded waveform identities; regressions cover path, slice and role handling. It prepares a reviewable waveform view, not proof that an edit repairs a design. Verdi/FSDB access remains dependent on the site runtime. No commercial viewer or regression was independently run. [Highlight integration](#source-review-20261128-activity) · [RC generation](#source-review-20261128-rc) · [Exporter](#source-review-20261128-export) · [Tests](#source-review-20261128-rc-tests).
 
 Retain TraceWeave separately from wave-mcp because its log-anchored failure replay and issue-view handoff are distinct operations. The latter's third-party notice credits TraceWeave for specific FSDB converter implementation references and first-divergence feature prioritization; shared lineage is not independent validation of the related paths and does not combine the two repositories' histories. [Recorded-property contract](#source-property-semantics) · [Attribution](#source-related-wave-mcp-attribution).

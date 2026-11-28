@@ -33,6 +33,6 @@ sources:
     url: "https://github.com/smprather/open-eda-file-tools/blob/1289d2298752e55638dd17b65fe84a93ba9897cb/core/src/def.rs"
 ---
 
-### Implemented operations and review
+### Implementation
 
 The comparison API and tests support cell- and arc-level review rather than library characterization or a replacement STA engine. The physical-data tooling also exposes layout inspection and clock-tree tracing. Initial May parsing work, October comparison repairs and November physical-data support establish sustained use cases. [Implementation](#source-activity) · [Reviewed evidence](#source-evidence).

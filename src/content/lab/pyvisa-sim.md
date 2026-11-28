@@ -33,7 +33,7 @@ sources:
     url: "https://github.com/ISISComputingGroup/lewis/blob/1b2086d6ce5eda9a46c264067f3e6d66d15ac8cf/lewis/devices/julabo/devices/device.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The reviewed main branch rejects unknown resources more explicitly, but not every invalid-session path uses the same exception convention. Virtual responses do not model aperture, settling or real instrument noise.
 
@@ -41,10 +41,8 @@ The reviewed main branch rejects unknown resources more explicitly, but not ever
 
 Test covers simulated command fixtures for driver regressions. The backend responds to instrument commands without setting a physical instrument, unlike the real VISA backends.
 
-## Reviewed maintenance
+### Maintenance evidence
 
 June 2026 maintenance fixes newline handling inside `BYTES(...)` response definitions and adds a regression. October changes route supported error results through PyVISA's exception-handling convention, with backend tests. These separate corrections support ongoing maintenance despite the later history containing frequent automated configuration updates. [Byte-response correction](#source-maintenance-earlier) · [Error-handling integration](#source-activity).
 
-## November 28, 2026 implementation review
-
-The YAML fixture supports command/reply dialogues, typed property limits, error queues and status registers in a VISA backend. Lewis instead supplies user-authored Python device state machines with protocol adapters. Keep the VISA driver-regression fixture and protocol-facing behavioral emulator separate; neither reproduces real analog noise or instrument calibration. [YAML fixtures](#source-virtual-definitions) · [Device implementation](#source-virtual-device) · [Lewis example](#source-related-lewis).
+Reviewed November 28, 2026. The YAML fixture supports command/reply dialogues, typed property limits, error queues and status registers in a VISA backend. Lewis instead supplies user-authored Python device state machines with protocol adapters. Keep the VISA driver-regression fixture and protocol-facing behavioral emulator separate; neither reproduces real analog noise or instrument calibration. [YAML fixtures](#source-virtual-definitions) · [Device implementation](#source-virtual-device) · [Lewis example](#source-related-lewis).

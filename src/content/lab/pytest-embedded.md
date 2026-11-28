@@ -28,10 +28,10 @@ sources:
     url: "https://github.com/espressif/pytest-embedded/commit/18a94744dbed019de43322f3be291a53c83342ce"
 ---
 
-## Scope and limits
+### Scope and limits
 
 This is an embedded firmware/DUT test runner with service-selected interfaces and executable expectations, distinct from labgrid's resource and remote-fixture coordination. Serial output consumed by test expectations is part of the test workflow, not an independent measurement acquisition operation. Emulator tests do not validate physical electrical behavior.
 
-## Reviewed maintenance
+### Maintenance evidence
 
 September 2026 extends the virtual ESP target service with flash and eFuse image handling and additional control operations. November 2026 preserves USB-first serial-port selection and adds optional relative application paths to JUnit results with regression tests. The virtual service is not evidence of physical target support. [Virtual target integration](#source-virtual-targets) · [Serial selection](#source-serial-selection) · [JUnit integration](#source-activity).

@@ -91,7 +91,7 @@ sources:
     url: "https://github.com/siliconcompiler/siliconcompiler/releases/tag/v0.39.0"
 ---
 
-### Implementation context
+### Implementation
 
 SiliconCompiler is a Python hardware build and orchestration layer above EDA tools. Flowgraph nodes describe tool tasks and dependencies; a shared schema carries sources, settings, target technology, metrics and results, with manifests recording each node's configuration. Tool adapters manage execution and outputs. The current API uses `Design` filesets and target-specific project classes; the old monolithic `Chip` API was replaced in 0.35.0. [Build-system overview](#source-readme); [data model](#source-data-model); [execution model](#source-execution); [API transition](#source-changelog).
 
@@ -99,26 +99,24 @@ Simulation flows expose RTL/testbench execution through tools including Verilato
 
 ASIC flows coordinate synthesis, floorplanning, placement, clock-tree synthesis, routing, extraction and output generation using tool adapters such as Yosys, OpenROAD and KLayout. FPGA flows integrate synthesis and implementation through Vivado, nextpnr or VPR-based paths. The separate `SignoffFlow` combines Magic DRC with extraction and Netgen LVS; ordinary route violation metrics are not equivalent to completing that signoff flow. The supported matrix also lists commercial EDA integrations whose tools and licenses must be supplied separately. [ASIC flow](#source-asic); [FPGA flows](#source-fpga); [physical checking](#source-signoff); [supported matrix](#source-readme).
 
-### Release boundary
+### Maintenance evidence
 
 Reviewed October 1, 2026 at `33c80f6558823e8c6d20d5ca2ee3969f9502dcbd`. The October 1 first-parent merge introduces stable collection identities for data roots and uses them in file resolution and curation, with cross-library collision and portability tests. This is substantive build-artifact correctness, separate from version automation. [Current project source](#source-readme); [meaningful activity](#source-activity-refresh).
 
 The previously reviewed stable release 0.38.9, published September 21, added build-directory reuse changes and explicit rectilinear-floorplan support. The November 19 v0.39.0 release supersedes that release checkpoint. [Stable release](#source-release).
 
-### Scope classification
+Reviewed November 25, 2026. November 18 adapts the OpenROAD SPEF loading script to the read_spef option change from -corner to -scene. The retained script selects -scene for OpenROAD 26Q4-2280 and later, and -corner for earlier versions, preserving per-scenario parasitic inputs. This is concrete toolchain compatibility maintenance, not a new RC extraction or STA algorithm. The November 19 v0.39.0 release is separate release evidence. [Adapter change](#source-spef-scene-fix) · [Retained script](#source-spef-scene-retained) · [Release](#source-release-0390).
+
+The selected meaningful checkpoint in the existing capture is 2026-11-18 UTC. Source and retained test code were inspected; no EDA, solver or regression run was independently performed.
+
+### Scope and limits
 
 Synthesis records first-class synthesis flows and artifacts. Verification records simulation, property checking and equivalence operations exposed to users. Layout records configured ASIC/FPGA implementation and physical-check flows. These stages describe orchestration; SiliconCompiler does not implement the underlying synthesis or place-and-route algorithms. Design is omitted: the `Design` object and language frontends ingest and organize hardware sources rather than supplying a separate hardware-authoring capability.
 
 All runtime stage AI booleans are false. Accepting a machine-learning model as a hardware compilation input does not make the build system's decisions AI-driven. The runtime classification is independent of the development-provenance review.
 
-### Development provenance review
+### Development provenance
 
 The cited Claude-credited work adds optional post-route task controls, defaults and sequencing around existing OpenROAD repair operations, with subsequent adapter cleanup. These credited retained executable controls support AI-assisted development. [Post-route controls](#source-development-1) · [Adapter follow-up](#source-development-2) · [Routing flow](#source-development-3).
 
 Claude is credited for correcting executable Python tests for Yosys v0.70 tool manifests and synthesis warning counts. The canonical project retains the test logic. This supports AI-assisted development. [AI-credited executable implementation](#source-development-implementation-20261018) · [Retained executable code at the reviewed canonical head](#source-development-retained-20261018).
-
-### Reviewed implementation update, November 25, 2026
-
-November 18 adapts the OpenROAD SPEF loading script to the read_spef option change from -corner to -scene. The retained script selects -scene for OpenROAD 26Q4-2280 and later, and -corner for earlier versions, preserving per-scenario parasitic inputs. This is concrete toolchain compatibility maintenance, not a new RC extraction or STA algorithm. The November 19 v0.39.0 release is separate release evidence. [Adapter change](#source-spef-scene-fix) · [Retained script](#source-spef-scene-retained) · [Release](#source-release-0390).
-
-The selected meaningful checkpoint in the existing capture is 2026-11-18 UTC. Source and retained test code were inspected; no EDA, solver or regression run was independently performed.

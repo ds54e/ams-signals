@@ -32,10 +32,10 @@ sources:
     url: "https://github.com/rivosinc/opensipi/blob/3fcfe815f7fcf49ea82e358591b9c570e65f6c32/tests/test_integrated_flows.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The public workflow implements a reproducible extraction setup and report pipeline around commercial field solvers. It takes tabular ports, extraction settings and design inputs through script generation, solver dispatch and processing of extracted results; the mock-based tests cover stage ordering and failure propagation. The local workflow has interactive setup pauses. Neither layout editing nor an independent electromagnetic solver is claimed. This is a distinct extraction-orchestration choice alongside open-source field solvers and numerical network libraries. [Workflow](#source-workflow) · [Port generation](#source-port) · [Platform](#source-report) · [Tests](#source-tests).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 May 2026 integrates component-relative nearby-ground-node selection into PDN port-script generation, after the established extraction workflow. August integrates new tests and corrects report conversion to invoke the executable directly with local file access and JavaScript disabled. The August report fix is retained in the platform implementation. This supports continuing technical maintenance but does not establish recent commercial solver accuracy or compatibility with every installation. No extraction or licensed EDA run was independently reproduced. [Port change](#source-earlier) · [Report correction](#source-activity) · [Retained converter](#source-report).

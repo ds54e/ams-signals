@@ -33,11 +33,11 @@ sources:
   url: https://github.com/xlsynth/xlsynth-crate/blob/b0193894a5e09629b65d67cea2e2b210e74d91c6/xlsynth-lean/README.md
 ---
 
-### Implementation and selection
+### Implementation
 
 Distinct from the cataloged Google XLS project: this entry concerns the Rust-native codegen, g8r and netlist/Lean tooling, not an alias of upstream XLS. Liberty-derived flip-flop boundaries and regression tests support active implementation. [Workflow](#source-readme) · [Implementation change](#source-implementation) · [Retained code](#source-retained).
 
-### Review boundary
+### Scope and limits
 
 Canonical default-branch history was checked, including first-parent integration of the reviewed implementation. Activity capture is separate from this substantive review. Code and tests were inspected; upstream EDA runs, benchmark results and numerical accuracy were not independently reproduced. [Integration](#source-activity).
 

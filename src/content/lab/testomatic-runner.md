@@ -31,14 +31,14 @@ sources:
     url: "https://github.com/PyFixate/Fixate/blob/657713fd5e7b0c416ad8c3293a4e8e1e3114823f/src/fixate/_switching.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Testomatic Runner executes packaged PCB test definitions on compatible fixture modules. It dispatches steps, propagates failures, supports abort-on-failure and provides a per-run report. Unlike a generic instrument API, it provides a concrete manufacturing test execution workflow. The fixture PCB and chassis are maintained in the related Testomatic project, and their history is not counted as runner activity. This is a PCB functional-test system, not a semiconductor ATE implementation; supported measurements and programming paths depend on the configured hardware. [Runner](#source-runner) · [Fixture project](#source-fixture).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 After extraction into its separate repository in August 2026, September adds executable firmware-upload steps in place of stubs. November replaces the LED spectral-reading stub that always passed with sensor acquisition, per-channel limit checking and tests for failures and interface errors. The change remains in the current runner source and provides concrete evidence of follow-through after the initial release. [Firmware steps](#source-earlier) · [Sensor verdict implementation](#source-activity).
 
-## Selection boundary
+### Selection boundary
 
 The runner dispatches parsed suite steps and records their outcomes using the Testomatic execution context. Fixate separately exposes a reusable signal-to-pin switching abstraction for fixture programs. The packaged-suite execution path remains independently useful; it does not imply that Testomatic implements the Fixate routing model. [Runner](#source-runner) · [Fixate switching](#source-related-fixate-switching).

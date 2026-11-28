@@ -32,13 +32,13 @@ sources:
     purpose: official
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 Xic and WRspice are assessed as one canonical repository. Platform/build maintenance is meaningful activity but does not establish a new electrical-analysis capability in every component.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Design, Simulation, Layout. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 

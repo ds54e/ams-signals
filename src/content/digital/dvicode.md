@@ -33,11 +33,11 @@ developmentEvidence:
   reviewedAt: '2026-11-16'
 ---
 
-### Implementation and selection
+### Implementation
 
 Bind navigation and incremental large-hierarchy loading include implementation and regression tests. Read-only navigation does not independently establish Design. This entry covers UVM-aware inspection beyond generic language editing. [Workflow](#source-readme) · [Implementation change](#source-implementation) · [Retained code](#source-retained).
 
-### Review boundary
+### Scope and limits
 
 Canonical default-branch history was checked, including first-parent integration of the reviewed implementation. Activity capture is separate from this substantive review. Code and tests were inspected; upstream EDA runs, benchmark results and numerical accuracy were not independently reproduced. [Integration](#source-activity).
 

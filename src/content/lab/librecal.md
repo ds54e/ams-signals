@@ -44,7 +44,7 @@ sources:
     url: "https://github.com/jankae/LibreCAL/releases/tag/v0.3.0"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Board is supported by editable KiCad schematics and PCB files plus BOM, Gerber and placement outputs. Control covers selecting open, short, load and through states and accessing temperature and coefficient commands. Each unit needs its own measured standard coefficients; assembling the public design alone does not produce a characterized calibration kit. Changing the temperature target can invalidate the coefficients. [Hardware](#source-hardware) · [Operating requirements](#source-overview) · [SCPI interface](#source-scpi).
 
@@ -54,7 +54,7 @@ The factory workflow explicitly enables writes, deletes existing factory coeffic
 
 LibreCAL is independently usable calibration hardware with its own firmware and characterization scripts, so it has a separate entry from the LibreVNA analyzer. It concerns VNA reference planes and S-parameter calibration; it does not measure phase noise or jitter. [Overview](#source-overview).
 
-## Selection and activity
+### Selection boundary
 
 July 2025 coefficient-export compatibility work is followed by the integrated October 2026 macOS build repair, including dependency setup and replacement of unavailable version-extraction commands. These are concrete maintenance changes across separate periods. They support current implementation availability, not a new hardware accuracy claim. [Coefficient fix](#source-earlier-coefficients) · [Build repair](#source-activity).
 

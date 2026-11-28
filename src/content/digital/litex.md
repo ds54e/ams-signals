@@ -36,8 +36,10 @@ sources:
     url: "https://github.com/enjoy-digital/litex/blob/afed66238638fac1d1e13c3edd6568cdccea5356/litex/soc/integration/soc.py#L2959-L2982"
 ---
 
-### Scope, maintenance and provenance
+### Scope and limits
 
 Design is the SoC generation itself. Synthesis and Layout cover implemented orchestration of synthesis and FPGA place-and-route, not an independent synthesis or ASIC layout engine. Verification is the usable Verilator system simulation path, not comprehensive verification of an installed board. LiteScope is a separate capture core and is not counted as a LiteX bench instrument. [Build flow](#source-tool-flow) · [Simulation entry point](#source-simulation).
+
+### Development provenance
 
 The 2026.08 tag is separate from later SoC code. November includes the supported PCIe shared-buffer integration and the clock-domain frequency fix for LiteI2C, with separate scoped tests. Claude is co-credited on the retained LiteI2C fix, not on producing a runtime AI tool. [Tagged source](#source-release) · [Later integration](#source-activity) · [Credited fix](#source-credited) · [Retained code](#source-retained).

@@ -63,7 +63,7 @@ sources:
     url: "https://github.com/ISISComputingGroup/lewis/blob/1b2086d6ce5eda9a46c264067f3e6d66d15ac8cf/lewis/devices/julabo/devices/device.py"
 ---
 
-## Selection and scope
+### Selection boundary
 
 Crucible provides network endpoints for developing instrument drivers and bench sequences without attached instruments. It loads a bench or device profile, accepts SCPI requests and retains simulated device state across connections. The reusable workflow is exercising a client's actual socket or VXI-11 communication path against controlled responses. Test follows that virtual-instrument fixture, rather than physical Control or Acquisition. [Startup](#source-startup) · [TCP runtime](#source-tcp-server) · [VXI-11 runtime](#source-vxi11-core).
 
@@ -71,18 +71,16 @@ This adds a different integration boundary from the retained PyVISA-sim backend.
 
 The published tests start the production TCP or VXI-11 server on real local sockets. They check SCPI state and reconnection, named-device routing, isolation between links, rejection of unknown device names, partial reads and clearing unread replies. Portmapper tests exercise UDP request/reply behavior separately. These are inspectable regression assets; they were not executed during this catalog review. [TCP tests](#source-tcp-tests) · [VXI-11 tests](#source-vxi11-tests) · [Portmapper](#source-portmapper).
 
-## Use and limits
+### Scope and limits
 
 The reviewed CLI supports SCPI over TCP sockets and VXI-11. The manual excludes binary blocks, waveforms, screenshots, delayed operations and simulated timeouts, and its instruments do not exchange simulated signals. Broader README descriptions of coupled benches or other protocols do not establish those capabilities in this runtime. Use it for the text-command and connection behavior represented by a profile, with separate validation for actual instruments and timing-sensitive or waveform-transfer paths. [Current limitations](#source-limitations).
 
 VXI-11 discovery needs a portmapper on UDP 111 and the necessary host permission. The manual describes different loopback-address arrangements on Linux and Windows. [Connection requirements](#source-connection) · [Portmapper implementation](#source-portmapper).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 An August 2026 correction replaces per-connection device clones with shared state and adds a reconnection regression to the existing TCP runtime. September VXI-11 work is followed by named-device routing, partial-read completion and pending-response corrections with socket regressions. These changes show follow-through on implemented transport behavior. [TCP correction](#source-maintenance-earlier) · [VXI-11 implementation](#source-prior-vxi11) · [VXI-11 corrections](#source-activity).
 
 The observed implementation work spans August–September 2026, and the reviewed release history contains v0.1.0 from September. This remains a short maintenance record; longer-term support continuity has not yet been established. [Release](#source-release).
 
-## November 28, 2026 implementation review
-
-Lewis supplies programmable device behavior through Python state-machine and protocol adapters. Crucible instead supplies YAML-profiled SCPI network instruments including VXI-11 link operations and portmapper discovery. These enable different regression integrations; neither extends the other's model or protocol support. The current default branch and release remain at September 2026, with no open pull request observed during this review. Retain on the basis of the August state correction and September network implementation and follow-up, not a claim of ongoing high-frequency development. [VXI-11 code](#source-vxi11-core) · [Related network adapter](#source-related-lewis-stream) · [Related state model](#source-related-lewis-model).
+Reviewed November 28, 2026. Lewis supplies programmable device behavior through Python state-machine and protocol adapters. Crucible instead supplies YAML-profiled SCPI network instruments including VXI-11 link operations and portmapper discovery. These enable different regression integrations; neither extends the other's model or protocol support. The current default branch and release remain at September 2026, with no open pull request observed during this review. Retain on the basis of the August state correction and September network implementation and follow-up, not a claim of ongoing high-frequency development. [VXI-11 code](#source-vxi11-core) · [Related network adapter](#source-related-lewis-stream) · [Related state model](#source-related-lewis-model).

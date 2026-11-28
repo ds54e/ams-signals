@@ -31,7 +31,7 @@ sources:
     url: "https://github.com/dwarning/VA-Models/blob/f04299a330591a591f309f4be1e208f83883ba2a/code/bsim4/vacode/bsim4.va"
 ---
 
-### Scope and maintenance
+### Scope and limits
 
 This is executable model code plus example/build material, not the OpenVAF compiler or the host simulator. The source describes supported OpenVAF/OSDI plus ngspice and ADMS plus Xyce paths by model. Access and reuse terms belong to each model; a portable formulation is not a measured PDK card. [Compatibility and notices](#source-guide).
 

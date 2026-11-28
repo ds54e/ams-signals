@@ -57,11 +57,11 @@ sources:
     url: https://github.com/vibeic/vibe-ic/commit/6c1bc41e2dbd07110a6ad169fa7c1e4abfc6668e
 ---
 
-### Staged flow and scope
+### Implementation
 
 The plugin routes agent-authored RTL through deterministic lint, simulation/formal, synthesis, STA and backend runners instead of accepting a model's self-reported verdict. Stage-specific skills author and repair RTL, testbenches and properties, diagnose synthesis, review timing, repair hold violations and triage physical verification, establishing AI participation across Design, Verification, Synthesis and Layout. Yosys, SymbiYosys, OpenROAD, KLayout and related tools still provide the executable verdicts. [Agent guide](#source-agent-guide)
 
-### Evidence and operating boundaries
+### Scope and limits
 
 Open-source tool outputs and explicit compliance gates determine whether artifacts exist and checks passed; the repository also records waived or unavailable paths rather than presenting them as bare passes. Benchmark results are model-plus-plugin datapoints, not isolated model scores. [Reviewed source](#source-readme)
 

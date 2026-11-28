@@ -29,6 +29,6 @@ sources:
   url: https://github.com/patrickschulz/openPCells/blob/f5e76846949843ee288644ddce07610646262707/test/full/pfile_currentmirror_00.lua
 ---
 
-### Implementation, selection and boundaries
+### Implementation
 
 The retained MOSFET/RF generators, analog current-mirror cells and full-layout regression parameters establish concrete Layout. The history contains years of device, geometry/export and test maintenance; October work corrects RF guard-ring parameters, adds guard-ring extension controls and RF regression cases. Low-frequency maintenance is substantive even without a numbered GitHub release. No AI runtime or credited AI implementation was established by this review. Parametric geometry does not independently establish circuit Design or Simulation. [Implementation overview](#source-readme) · [RF generator](#source-rf) · [Analog cell](#source-mirror) · [Regression input](#source-test) · [Reviewed fix](#source-activity).

@@ -41,11 +41,11 @@ sources:
   url: "https://github.com/chipweaver/veripower/blob/ca5b17e6ce97fab4401ce37390a83c86475683fe/skills/specification/scripts/spec/constraints.py"
 ---
 
-### Implementation and boundaries
+### Implementation
 
 RTL and verification skills direct model authoring and diagnosis. The synthesis skill also directs adaptation of DC scripts, clock constraints and report interpretation, supporting AI Synthesis beyond RTL-only optimization. The stage scripts execute fixed tools and record verdicts. PrimeTime timing/power analysis does not establish routed Layout. The selected host-neutral integration changes runtime adapters and workflow delivery; benchmark outcomes are not reproduced here. [Project workflow](#source-readme) · [Implementation](#source-implementation-1).
 
-### Reviewed activity
+### Maintenance evidence
 
 The meaningful checkpoint is `6f764c1295e4eb0e1e05daaaea5637c424172054` (2026-10-12 UTC), verified in the captured canonical default branch's first-parent history. Latest activity and twelve UTC monthly buckets are recorded separately; the current month is partial. [Meaningful change](#source-activity).
 

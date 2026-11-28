@@ -27,10 +27,10 @@ sources:
     url: "https://github.com/INTI-CMNB/KiBot"
 ---
 
-## Scope and limits
+### Scope and limits
 
 KiKit creates panel geometry and related board artifacts, adding a board-transformation operation distinct from KiBot's batch output generation. Both can export manufacturing data; neither a generated panel nor a fabrication file establishes electrical correctness, manufacturability or assembly yield. [Related output workflow](#source-kibot).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 October 2026 implements transfer of KiCad 10 assembly variants into generated panels with regression tests. November 2026 avoids unnecessary temporary outline construction during saves that do not require zone refill; tests compare saved panel geometry and settings with the refill path. [Variant handling](#source-variant-handling) · [Panel save implementation](#source-activity).

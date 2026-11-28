@@ -35,11 +35,11 @@ sources:
   url: https://github.com/Verilean/sparkle/blob/6c29b9b8b4bed436afcc0a3f23a6335bfbc751a1/docs/VED-U1-MAIN.md
 ---
 
-### Implementation and selection
+### Implementation
 
 Recent proof-contract validation rejects undriven outputs, input writes and duplicate drivers with regression tests. The reviewed U1 path has one output, no memories or instances and reset-zero restrictions; SV generation alone is not classified as logic synthesis. [Workflow](#source-readme) · [Implementation change](#source-implementation) · [Retained code](#source-retained).
 
-### Review boundary
+### Scope and limits
 
 Canonical default-branch history was checked, including first-parent integration of the reviewed implementation. Activity capture is separate from this substantive review. Code and tests were inspected; upstream EDA runs, benchmark results and numerical accuracy were not independently reproduced. [Integration](#source-activity).
 

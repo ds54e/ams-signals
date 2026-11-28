@@ -48,21 +48,19 @@ sources:
     url: "https://github.com/ALIGN-analoglayout/ALIGN-public/blob/8d3cc2e9aa5511315203eb5cbfd00d2c88fdbd18/benchmarks/scripts/aggregate.py"
 ---
 
-### Scope
+### Scope and limits
 
 Recognizes circuit hierarchy, generates primitive layout cells and assembles constrained placement/routing. Layout is the output. Hierarchy annotation prepares that layout flow and does not constitute a separate circuit-design deliverable. [Layout pipeline](#source-readme) and [entry point](#source-implementation).
-
-### Release boundary
-
-The July 5 merge replaces legacy OTA benches with parameterized DUT wrappers and AC, CMRR, ICMR, OCMR, operating-point, PSRR and slew testbenches. This is substantive benchmark infrastructure maintenance, not evidence of newly reproduced electrical results. [Reviewed change](#source-activity).
-
-The September 10 merge extends GDS-to-LEF/JSON conversion to paths and polygons with holes. The September 15 testbench-wrapper correction swaps the cascode DUT inputs to match the universal interface polarity. These extend layout import and benchmark correctness; the testbench maintenance does not establish a separate user-facing Simulation stage. [Geometry conversion](#source-gds-conversion); [wrapper correction](#source-activity-refresh).
-
-### Scope classification
 
 Circuit annotation reorganizes the supplied netlist into a hierarchy that enables the central primitive-generation, placement and routing flow; it does not select a new electrical topology. [Reviewed source](#source-readme).
 
 Circuit annotation supports deterministic layout synthesis. Neither automatic constraint handling nor the project name establishes learned inference in either stage. [AI/stage evidence](#source-readme).
+
+### Maintenance evidence
+
+The July 5 merge replaces legacy OTA benches with parameterized DUT wrappers and AC, CMRR, ICMR, OCMR, operating-point, PSRR and slew testbenches. This is substantive benchmark infrastructure maintenance, not evidence of newly reproduced electrical results. [Reviewed change](#source-activity).
+
+The September 10 merge extends GDS-to-LEF/JSON conversion to paths and polygons with holes. The September 15 testbench-wrapper correction swaps the cascode DUT inputs to match the universal interface polarity. These extend layout import and benchmark correctness; the testbench maintenance does not establish a separate user-facing Simulation stage. [Geometry conversion](#source-gds-conversion); [wrapper correction](#source-activity-refresh).
 
 ### Development provenance
 

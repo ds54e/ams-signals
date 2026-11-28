@@ -56,7 +56,7 @@ sources:
     url: "https://github.com/quartiq/stabilizer/releases/tag/v0.11.0"
 ---
 
-## Selection and scope
+### Selection boundary
 
 Stabilizer supplies an embedded measurement and feedback implementation, beyond a collection of DSP algorithms or a generic instrument transport. The supplied applications configure real ADC/DAC paths, digital filters, lock-in demodulation and phase/frequency feedback. The FLS application uses the Pounder RF frontend for phase measurement and controlled RF output. This adds a configurable bench servo to the timing-card discipline and host-side spectral-analysis workflows already cataloged. [Application overview](#source-overview) · [Lock-in implementation](#source-lockin) · [Phase/frequency implementation](#source-fls).
 
@@ -64,13 +64,13 @@ Control follows configurable processing and output paths, and Acquisition follow
 
 Test follows the public hardware-in-the-loop scripts. The loopback procedure sets gains and PID parameters, reads ADC telemetry and checks the measured value against a tolerance at several setpoints. The shell entry also invokes a stream test. These are executable physical checks rather than ordinary software unit tests. [Test entry](#source-hitl-entry) · [Loopback procedure](#source-loopback).
 
-## Use and limits
+### Scope and limits
 
 Choose and build the required firmware application, program the supported Sinara hardware and configure its USB/network/MQTT settings. The loopback test requires the documented ADC-to-DAC wiring and no mezzanine. QUARTIQ's hosted fixture is accessed through a private repository; published scripts do not grant access or independently verify that fixture's results. [Setup](#source-setup) · [HITL boundary](#source-hitl-setup).
 
 UDP streams and MQTT telemetry use best-effort delivery. Application timing figures and RF measurements require suitable hardware, clocks, calibration and wiring; this source review does not validate a phase-noise floor, closed-loop stability or measurement accuracy. [Streaming limits](#source-usage) · [Application implementation](#source-fls).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 The February 2026 integration adds MPLL processing and its host stream format. March work updates the phase/frequency application, followed in April by a correction that reads the second channel's RF power from its own input. These are successive default-branch firmware and measurement changes. [MPLL integration](#source-maintenance-earlier) · [Phase/frequency iteration](#source-fls-iteration) · [Measurement fix](#source-activity).
 

@@ -96,15 +96,15 @@
 }
 ---
 
-### Implementation and scope
+### Implementation
 
 The frontend, automatically differentiated models and MNA/Newton execution support conventional Simulation, including electrical and other declared disciplines. Automatic differentiation is numerical compiler machinery, not runtime AI. Digital events, wreal and connectmodule are excluded, and absdelta remains refused. Periodic-noise analysis is also absent; comparisons of time-domain results with an external harmonic-balance result do not add that solver to this project. [Workflow](#source-readme) · [Language coverage](#source-language-boundaries) · [Periodic-noise boundary](#source-spectre-reference-boundary).
 
-### Selection and reviewed activity
+### Selection boundary
 
 Select for substantive implementation and validation iteration beyond an initial release. The November 3 main change implements oct/lin noise-card parsing and sweep execution, adds parser assertions, and extends the RC noise deck and QSPICE-reference harness; the preceding change propagates deck temperature to compiled models and thermal noise. These are concrete supported-analysis improvements, not cosmetic freshness. The November 18 source integration now supersedes that checkpoint: it adds pseudo-transient DC recovery and transient flicker-noise synthesis with executable regression cases. The activity capture uses the canonical main first-parent history. [Noise change](#source-activity) · [Temperature change](#source-temperature).
 
-### Access, release and validation limits
+### Scope and limits
 
 Apache-2.0 source is public. The September v2.0.0 binary release predates the reviewed 2.58.0 source; current-source features require a source build. The November 18 implementation adds pseudo-transient continuation after the DC gmin recovery tiers and reports method changes. Its CLI regression requires a failed sweep to keep completed points while retaining a failure exit, so partial output must not be read as a completed sweep. [License](#source-license) · [Binary release](#source-binary-release) · [DC recovery](#source-dc-recovery) · [Failure-path regression](#source-dc-recovery-tests).
 

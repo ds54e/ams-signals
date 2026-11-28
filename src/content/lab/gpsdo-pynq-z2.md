@@ -62,16 +62,16 @@ sources:
     url: "https://github.com/gallicchio/GPSDO-PYNQ-Z2/blob/e9a8cf672b9b81e043ad0ebc21af506e4cf04257/gateware/board/bringup.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The board samples 10 MHz references with a common offset helper clock, producing low-frequency beats whose relative timing is measured by the FPGA. The driver converts helper-clock timestamp differences to wrapped phase and uses PPS observations for coarse cycle resolution under documented assumptions. This adds a multi-channel comparative frequency-reference fixture distinct from TICC's interval-counter endpoint and AllanTools' general numerical analysis. [Board](#source-board) · [Capture](#source-rtl) · [Driver](#source-driver) · [Driver tests](#source-driver-tests).
 
 The nominal input-referred quantization step is 12.34 ps. The author reports 5.4 ps RMS for a single beat-edge difference and 0.18 ps TDEV at one second for a same-buffer revision A null measurement; these are different metrics, not a 0.18 ps instantaneous resolution or an integrated RF jitter specification. The reported Allan-deviation comparison uses 50 Hz measurement bandwidth. Cross-buffer measurements performed worse, and the GPSDO comparison curves were obtained on another instrument. Revision B changes the helper distribution and is explicitly untested. No physical measurement or generated board was independently reproduced. [Measurement floor](#source-floor) · [Plot implementation](#source-floor-plot) · [Revision status](#source-overview).
 
-## Reviewed maintenance and provenance
+### Development provenance
 
 The standalone repository published the design and imported its earlier September–November development history on November 18. The imported October changes show concrete follow-through from bench revision A to revised routing and channel access, including Claude-credited generator changes retained in the source. The current first-parent chain contains six November commits; imported side-history commits are not added to the monthly counts. The substantive public integration is November 18, not the earlier private commit dates or subsequent photo edits. [Import](#source-activity) · [Probe routing](#source-probe-routing) · [Helper routing](#source-helper-routing) · [Retained generator](#source-generator). [License](#source-license).
 
-## November 28, 2026 implementation review
+### Maintenance evidence
 
-Control is supported by the bring-up script's Si5351 clock configuration, reference-input detection and programming retries, not by a claim that the front end disciplines every connected oscillator. Test is grounded in the executable instrument bring-up procedure: the driver checks core identity, helper-clock frequency and cycle slips, expected beat channels and PPS edge counts, with separate pass, fail and not-testable outcomes. The CLI returns nonzero for reported failures. Missing PPS observations, chatter and some unconnected channels can be skipped, so zero failures does not establish full coverage or calibrated timing accuracy. Mock-register regressions exercise these distinctions. [Bring-up](#source-bringup) · [Self-test](#source-driver) · [Driver tests](#source-driver-tests).
+Reviewed November 28, 2026. Control is supported by the bring-up script's Si5351 clock configuration, reference-input detection and programming retries, not by a claim that the front end disciplines every connected oscillator. Test is grounded in the executable instrument bring-up procedure: the driver checks core identity, helper-clock frequency and cycle slips, expected beat channels and PPS edge counts, with separate pass, fail and not-testable outcomes. The CLI returns nonzero for reported failures. Missing PPS observations, chatter and some unconnected channels can be skipped, so zero failures does not establish full coverage or calibrated timing accuracy. Mock-register regressions exercise these distinctions. [Bring-up](#source-bringup) · [Self-test](#source-driver) · [Driver tests](#source-driver-tests).

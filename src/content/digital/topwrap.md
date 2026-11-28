@@ -24,6 +24,6 @@ sources:
     url: "https://github.com/antmicro/topwrap/releases/tag/v0.8.0"
 ---
 
-### Implemented operations and review
+### Implementation
 
 Topwrap assembles an SoC wrapper and consumes descriptions from IP and plugins. Omnibus separately constructs the internal interconnect implementation and adapters. The September release added IP-XACT front and back ends, October improved multi-dimensional interface mappings, and November implements parsing parameterized SystemVerilog interfaces. [Implementation](#source-activity) · [Reviewed evidence](#source-evidence).

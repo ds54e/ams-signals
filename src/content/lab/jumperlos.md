@@ -24,7 +24,7 @@ sources:
     url: "https://github.com/Architeuthis-Flux/JumperlOS/blob/5374d38da2d31d5a481b8eb81be904c4d8bc8ec7/jumperless_skill/jumperless_skill.md"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The reviewed routing repair refuses an invalid power-net join. Routing resistance, loading and bandwidth matter; this is not a calibrated fast-clock or phase-noise fixture. The published V5 hardware-in-loop instructions are not a result of our own hardware test.
 

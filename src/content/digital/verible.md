@@ -44,11 +44,11 @@ sources:
     url: "https://github.com/chipsalliance/verible/blob/0f26265133bda3ade669bc36fc71a6e1f39ad809/verible/common/util/container-proxy_test.cc"
 ---
 
-### Implementation and scope
+### Implementation
 
 Formatting, source transformations and language services support conventional HDL Design authoring, while standalone style lint supplies Verification. The parser supports unpreprocessed source and reusable syntax components; none of these operations performs logic synthesis or simulation. [Reviewed tool suite](#source-readme).
 
-### Reviewed activity
+### Maintenance evidence
 
 The September 23 merge corrects spacing for nested member selects inside explicit modport connections. Formatter and token-annotation regressions distinguish the leading port-name separator from dots inside expressions, so this is functional formatter correctness rather than cosmetic repository churn. [Reviewed merge](#source-activity-refresh); [spacing implementation](#source-implementation).
 

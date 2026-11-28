@@ -50,19 +50,19 @@ sources:
     url: https://github.com/lab-emi/RustSpice/blob/6cdffef0f617bc9f37239179345b4a9176b86ff8/Cargo.toml
 ---
 
-### Implemented operation and selection
+### Implementation
 
 RustSpice exposes a standalone circuit-simulation CLI and a solver library within the RustEDA family. Its distinct operations are sparse-solver specialization, adaptive transient execution and DC parameter sensitivities. The adjoint API re-evaluates the Jacobian at a converged operating point, solves its transposed system and contracts the result with supported device-parameter derivatives. Tests compare diode and Level-1 MOSFET sensitivities with central finite differences. [Sparse solvers](#source-sparse-solvers) · [Adjoint implementation](#source-adjoint) · [Verification cases](#source-verification) · [CLI](#source-cli).
 
 The reviewed sensitivity API is explicitly DC. Having transient simulation and an adjoint solver in the same workspace does not establish transient-adjoint sensitivity. Numerical sensitivity can feed an external sizing loop, but the inspected public operation is electrical evaluation, so this entry has conventional Simulation scope. The RustEDA umbrella and companion engines do not supply additional stages to this listing. [DC API](#source-adjoint) · [Transient solver](#source-transient).
 
-### Coverage and result boundaries
+### Scope and limits
 
 The source includes linear devices, controlled sources, diodes and Level-1 MOSFETs. The documented current limits exclude BJT, JFET, MESFET, BSIM4 and IHP PSP103 compact models. The published Ibex-derived measurements use extracted RC interconnect decks, not transistor-level Ibex simulation. Reported performance comparisons are host/session-specific, with noisy timing cases and output-grid effects documented; no general speedup or foundry-model equivalence is asserted here. [Device limits](#source-readme) · [Benchmark methodology](#source-benchmark-boundaries).
 
 Streaming transient tests compare emitted rows against collected rows and cover sink failure handling. Those are inspectable verification assets, separate from the project's published benchmark claims. [Stream implementation](#source-transient) · [Regression tests](#source-stream-tests).
 
-### Activity review
+### Maintenance evidence
 
 October 28 work implements previously ignored diode, Level-1 MOS and controlled-element parameters and repairs shared CPU/Metal device handling. November 3 then addresses the comparison harness's memory use through buffered rawfile parsing. These are substantive follow-up changes to existing paths. The observed record remains short, concentrated in October and November; it does not establish long-term maintenance or validate the published speed comparisons. [Device corrections](#source-earlier-maintenance) · [Rawfile maintenance](#source-activity).
 

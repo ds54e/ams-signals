@@ -44,7 +44,7 @@ sources:
     url: "https://github.com/Agustin-Delgado/repath/blob/be973dba0e7af3e16b731f536b2b07d91d6af253/crates/repath-core/examples/press_storm.rs"
 ---
 
-### Implementation and selection
+### Implementation
 
 The browser editor and local WASM solver expose a direct schematic-to-simulation workflow. ADC bridges detect/interpolate threshold crossings and DAC bridges use finite transition ramps; the analog stepper considers digital events that affect analog nodes. The September diode AC and zero-delay digital-loop corrections precede the November interactive-execution and editor work. This is distinct from a browser interface over a remote SPICE server or a standalone electrical solver library. [Editor](#source-editor) · [Bridges](#source-bridge) · [Solver](#source-solver) · [Earlier repair](#source-earlier) · [Interactive workload](#source-interactive-test).
 

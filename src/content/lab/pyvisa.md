@@ -45,7 +45,7 @@ sources:
     url: "https://github.com/pyvisa/pyvisa/blob/a5b56ab857115e44e59f240f99207b305f77c459/pyvisa/util.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The reviewed main-branch change handles an HP block length that includes its termination character. Transport and parser checks do not establish calibration, aperture or measurement accuracy.
 

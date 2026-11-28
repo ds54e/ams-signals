@@ -37,16 +37,16 @@ sources:
     url: "https://github.com/jialinlu/ldo_benchmark_for_agent/blob/fa54a6615dd0dc26ea19fd28d7ae3433f92768ff/docs/EDA_TOOL_AGENT_TRACK_ZH.md"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The benchmark provides parameterized ngspice circuit tasks and a numerical sizing interface. Its optional HEBO GP and TuRBO comparison workflow chooses circuit parameter candidates, supporting AI Design; SPICE and the statistical grader remain conventional. This is a different workflow from EvoLDO-Bench's LLM reasoning and controlled circuit-repair evaluation. [Overview](#source-overview) · [Bayesian comparison](#source-bo).
 
 The five ASAP7 LDO tasks generate independent threshold-voltage mismatch draws with a size-dependent Pelgrom-style engineering assumption. The evaluator recomputes each device sigma after resizing, uses common random numbers for design comparisons, penalizes nonconverged samples and exposes a separate validation seed with Wilson yield intervals. The default training objective uses 30 samples and validation uses 500. This is mismatch-aware sizing, not foundry-calibrated statistical modeling or a high-sigma rare-event estimator. [Driver](#source-driver) · [Mismatch generation](#source-mismatch) · [Protocol](#source-contract).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 July 25 migrated five LDO benchmarks to ASAP7 and added a simulator setup. August 5 added the executable mismatch benchmark driver following the August 4 testbench changes. The later documentation edits remain the raw activity checkpoint. No numerical benchmark result was independently reproduced; repository-wide licensing and qualifying AI-development attribution were not established in the reviewed source. [July migration](#source-earlier) · [August implementation](#source-activity).
 
-## Selection boundary
+### Selection boundary
 
 Retain the numerical mismatch-aware sizing benchmark independently of EvoLDO-Bench. The evaluator accepts normalized design variables, recomputes size-dependent mismatch sigmas and scores sampled specification margins, with a separate validation seed. EvoLDO-Bench additionally grades tool diagnosis, circuit/configuration repair and evidence-linked submission against hidden qualification. Neither workflow supplies a transferable score for the other. The 500-sample validation and assumed mismatch coefficients do not establish foundry production yield. [Evaluator](#source-driver) · [Related tool-agent contract](#source-related-evol-do).

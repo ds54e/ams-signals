@@ -44,16 +44,14 @@ sources:
     url: "https://github.com/openquantumhardware/qick/blob/b2abda7b8ad092aca0b9c0ba5f28f429be32efe8/qick_lib/qick/drivers/hardware.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 QICK implements programmable excitation and acquisition on RFSoC boards. Its real-time programs load pulse and readout settings, run repeated shots, stream ADC results and support parameter sweeps and averaging. This is a combined hardware-timed stimulus/readout workflow, not a general-purpose software instrument scheduler. Firmware for existing RFSoC boards does not establish a separate Design stage. [Acquisition program](#source-acquire-program).
 
 The main application is quantum instrumentation; other RF experiments require appropriate application code, frontend bandwidth, clocking and calibration. The source does not establish precision oscillator phase-noise or jitter performance.
 
-## Reviewed maintenance
+### Maintenance evidence
 
 October 2026 adds compile-time guards for oversized tone tables, envelopes and delays. November adds gain limits and corrects ADC reference-clock metadata to use the ADC tile's parameter rather than the DAC parameter. These substantive compiler and configuration changes follow prior hardware and software releases. [Pulse limits](#source-pulse-limits) · [Gain validation](#source-gain-check) · [Reference clock correction](#source-activity).
 
-## Reviewed implementation and retention, November 25, 2026
-
-November 20 integrates RF-board driver restructuring and an ADC interrupt-handling API that inspects converter interrupts, attempts bounded clearing, and can raise an error for observed or persistent interrupts. The driver explicitly identifies overrange and overvoltage indications as relevant to the supported RFSoC path. A same-day follow-up repairs invalid Python syntax in the RF filter frequency validation branch. These are concrete hardware-control and driver correctness changes; the interrupt API is not an independent protection interlock, a guarantee against overvoltage damage or evidence of calibrated ADC performance. The final same-day correction supersedes the November 12 ADC reference-clock metadata checkpoint. No physical RFSoC acquisition or driver test was independently executed. [Integration](#source-adc-interrupt-integration) · [Interrupt API](#source-adc-interrupt-api) · [Correction](#source-filter-fix) · [Retained driver](#source-filter-retained).
+Reviewed November 25, 2026. November 20 integrates RF-board driver restructuring and an ADC interrupt-handling API that inspects converter interrupts, attempts bounded clearing, and can raise an error for observed or persistent interrupts. The driver explicitly identifies overrange and overvoltage indications as relevant to the supported RFSoC path. A same-day follow-up repairs invalid Python syntax in the RF filter frequency validation branch. These are concrete hardware-control and driver correctness changes; the interrupt API is not an independent protection interlock, a guarantee against overvoltage damage or evidence of calibrated ADC performance. The final same-day correction supersedes the November 12 ADC reference-clock metadata checkpoint. No physical RFSoC acquisition or driver test was independently executed. [Integration](#source-adc-interrupt-integration) · [Interrupt API](#source-adc-interrupt-api) · [Correction](#source-filter-fix) · [Retained driver](#source-filter-retained).

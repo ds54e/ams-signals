@@ -36,11 +36,11 @@ sources:
     url: "https://gitlab.com/surfer-project/surfer/-/blob/1cdbaa9514ea15b06a186d23979dbb38ab774ad1/libsurfer/src/file_watcher.rs"
 ---
 
-### Implementation and scope
+### Implementation
 
 Waveform and transaction inspection, translations, remote viewing and debug interaction are conventional Verification. Native and browser builds differ in performance and feature coverage; server mode allows inspecting remote files without copying the complete waveform locally. [Current README](#source-readme).
 
-### Reviewed activity
+### Maintenance evidence
 
 The September 22 canonical GitLab change prefers a dropped file's path before reading its bytes, allowing the existing file-loading path to return without synchronously loading a large VCD on the UI thread. The bytes-only case remains a documented limitation. This substantive responsiveness repair is the meaningful checkpoint, replacing the previous gray-code update; all monthly history comes from the canonical GitLab repository. [Reviewed implementation](#source-activity).
 

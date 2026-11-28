@@ -74,7 +74,7 @@ sources:
     url: "https://github.com/clash-lang/clash-compiler/blob/920973dbb208b14f875eff730dbcf739fad22870/clash-ghc/LICENSE_GHC"
 ---
 
-### Implementation and selection
+### Implementation
 
 Clash supports Verilog and SystemVerilog directly as well as VHDL; it is not a VHDL-first project with experimental Verilog export. Haskell circuit descriptions, normalization and HDL emission establish Design. Signal sampling/simulation and executable stimulus/output-verification primitives establish Verification. Generating synthesizable RTL does not itself establish technology mapping, logic-synthesis coverage or Layout in this entry. [Supported workflow](#source-overview) · [Verilog backend](#source-verilog) · [Simulation](#source-simulation) · [Testbench primitives](#source-testbench)
 
@@ -88,12 +88,10 @@ Merged PR 3459 explicitly discloses Claude Code, and the integrated executable c
 
 The reviewed runtime generation, simulation and testbench operations remain conventional. Development credit does not turn them into AI Design or AI Verification.
 
-### Release, license and dependencies
+### Maintenance evidence
 
 The actual default is master; current Cabal packages identify development version 1.11.0. The latest reviewed GitHub release is v1.10.3, published October 15 from the 1.10 line. The October 27 fix is later master work, not a claimed v1.10.3 capability. The October 2 provenance review establishes retention in master and does not assert inclusion in a particular release artifact. [Release](#source-release) · [Branch conventions](#source-overview) · [Current package metadata](#source-dependencies)
 
 Project terms are BSD-2-Clause; GHC-derived files carry a separate three-clause notice. Development metadata requires GHC >=9.6 and <9.15 and matching 1.11.0 clash-lib/clash-prelude packages, alongside declared Haskell libraries; compatible compiler/package combinations matter. Generated-HDL simulation, synthesis and FPGA/ASIC implementation rely on separate tools with their own requirements. [Project license](#source-license) · [GHC notice](#source-ghc-license) · [Frontend dependencies](#source-dependencies) · [Library dependencies](#source-library-dependencies)
-
-### Activity capture
 
 The record pins repository identity, actual master head 920973d and capture time. Its complete 3,326-commit first-parent chain was reconstructed to the root from public commit metadata; merge integrations count once, without their side-branch commits. UTC committer buckets preserve imported/history-date limitations and do not verify push times. The latest commit date is November 12; the manually reviewed meaningful SHA is 94fd741, October 27. November is partial. No Haskell/HDL compilation or upstream regression suite was run. [Canonical repository](#source-code) · [Meaningful implementation](#source-activity)

@@ -57,18 +57,18 @@ sources:
   url: "https://github.com/hudson-trading/wavetools/blob/ebbd304b6c62bc7390a3f8d06c0b699e0e8dcbfb/README.md"
 ---
 
-### Implementation and selection
+### Implementation
 
 The distributed skill specifies substantive debug choices and evidence interpretation connected to implemented commands, supporting AI Verification; the CLI itself is deterministic. Point-query correctness and cross-format regression tests establish activity. [Workflow](#source-readme) · [Implementation change](#source-implementation) · [Retained code](#source-retained).
 
-### Review boundary
+### Scope and limits
 
 Canonical default-branch history was checked, including first-parent integration of the reviewed implementation. Activity capture is separate from this substantive review. Code and tests were inspected; upstream EDA runs, benchmark results and numerical accuracy were not independently reproduced. [Integration](#source-activity).
 
 The source embeds the skill bundle into the binary and exposes its materialization, rather than relying on an external prompt example. [Distribution implementation](#source-skill-bundle).
 
-### November 28 source review and selection boundary
+### Selection boundary
 
-November 26 preserves multiple unpacked-array indices in waveform hierarchy paths, distinguishing indexed components from quoted literal names. It pins an updated ondas implementation and changes the selector spelling and CLI regressions. November 27 adds cross-format smoke and benchmark input-identity checks; the optional proprietary readers still require the corresponding SDK/runtime and private-profile checks. These are source-inspected changes, not independently reproduced compatibility or performance results. [Path fix](#source-review-20261128-activity) · [Retained code](#source-review-20261128-selection) · [Path tests](#source-review-20261128-path-tests) · [Format checks](#source-review-20261128-format-tests).
+Reviewed November 28. November 26 preserves multiple unpacked-array indices in waveform hierarchy paths, distinguishing indexed components from quoted literal names. It pins an updated ondas implementation and changes the selector spelling and CLI regressions. November 27 adds cross-format smoke and benchmark input-identity checks; the optional proprietary readers still require the corresponding SDK/runtime and private-profile checks. These are source-inspected changes, not independently reproduced compatibility or performance results. [Path fix](#source-review-20261128-activity) · [Retained code](#source-review-20261128-selection) · [Path tests](#source-review-20261128-path-tests) · [Format checks](#source-review-20261128-format-tests).
 
 Retain the listing for stateless single-dump queries and packaged evidence-driven sampling and AMBA event-extraction workflows. WaveQ instead persists a selective SQLite index and supports bounded offline property checks and cross-run queries; wavetools provides file transformation and waveform comparison. Neither the existence of those projects nor shared waveform formats removes the independent value of this direct query workflow. The agent skill and native-reader constraints remain explicit; no comparison service or full protocol checker is claimed. [Current commands](#source-review-20261128-readme) · [Skill](#source-review-20261128-skill) · [WaveQ](#source-related-waveq) · [wavetools](#source-related-wavetools).

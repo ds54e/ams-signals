@@ -26,14 +26,12 @@ sources:
     url: "https://github.com/mdovale/SpecKit/blob/8c1d1070d6a6c752482f4a0bfdaa87e30878c6df/docs/reference/spectral-contract.md"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Use phase/time-error in seconds or normalized fractional frequency as documented. Allan deviation alone does not uniquely determine a phase-noise spectrum.
 
-## Reviewed maintenance
+### Maintenance evidence
 
 April 2026 work added approximate piecewise PSD reconstruction and conversion back to Allan deviation. The October correction restores the squared `(N - 2)` term in the equivalent-degrees-of-freedom calculation for `alpha == -1, m == 1`. These separate implementation changes support continued maintenance of the numerical library. [April implementation](#source-maintenance-earlier) · [October correction](#source-activity).
 
-## November 28, 2026 implementation review
-
-The retained `adev2psd_piecewise_approx` reconstructs a one-sided fractional-frequency PSD using piecewise local power laws, continuity and the Allan/Hadamard variance integral. The reverse path evaluates deviation from such a PSD. This constrained approximation does not uniquely recover the measured oscillator spectrum from arbitrary deviation points. SpecKit instead estimates spectra directly from sampled records; it is not a duplicate time-domain stability estimator. November's reviewed merges document existing parameters and confidence-interval/noise-identification functions rather than adding new executable algorithms. The October implementation checkpoint remains unchanged. [Estimators](#source-retained-estimators) · [Spectrum convention](#source-related-speckit).
+Reviewed November 28, 2026. The retained `adev2psd_piecewise_approx` reconstructs a one-sided fractional-frequency PSD using piecewise local power laws, continuity and the Allan/Hadamard variance integral. The reverse path evaluates deviation from such a PSD. This constrained approximation does not uniquely recover the measured oscillator spectrum from arbitrary deviation points. SpecKit instead estimates spectra directly from sampled records; it is not a duplicate time-domain stability estimator. November's reviewed merges document existing parameters and confidence-interval/noise-identification functions rather than adding new executable algorithms. The October implementation checkpoint remains unchanged. [Estimators](#source-retained-estimators) · [Spectrum convention](#source-related-speckit).

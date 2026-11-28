@@ -47,18 +47,16 @@ sources:
   url: "https://github.com/chipsalliance/sv-tests/blob/9558c8c251fdd158a7e26f9c871a7a70f5f50a36/generators/path_generator"
 ---
 
-### Implementation and boundaries
+### Implementation
 
 The language cases and tool runners implement Verification of tool behavior, with independent value alongside the tools being tested. The selected sequence-assertion update changes technical test coverage. Automated tool-submodule bumps remain in raw counts but are not the meaningful-freshness basis. This is not an explicit AI benchmark, so no AI prefix is assigned. [Project workflow](#source-readme) · [Implementation](#source-implementation-1).
 
-### Reviewed activity
+### Maintenance evidence
 
 The earlier meaningful checkpoint was `c527acc461be115da8aa1a50f9756942c4a8b366` (2026-07-02 UTC). November 16 supersedes it in the saved first-parent capture. Latest activity and twelve UTC monthly buckets are recorded separately; the current month is partial. [Meaningful change](#source-activity).
+
+The November 16 integration separates global metadata from per-test `extra_tags` in the path generator and corrects the affected generated-test configuration, including p774. This is executable test-infrastructure maintenance rather than a new simulator feature. Later dependency/submodule updates remain raw activity. No generated case, runner or cross-tool comparison was independently executed. [Integration](#source-generator-maintenance) · [Retained generator](#source-generator-retained).
 
 ### Development provenance
 
 Claude is credited for correcting the executable packed tagged-union formatting test, including its expected binary value and assertion syntax. The canonical suite retains this correction. This supports AI-assisted development. [AI-credited executable implementation](#source-development-implementation-20261018) · [Retained executable code at the reviewed canonical head](#source-development-retained-20261018).
-
-### November test maintenance
-
-The November 16 integration separates global metadata from per-test `extra_tags` in the path generator and corrects the affected generated-test configuration, including p774. This is executable test-infrastructure maintenance rather than a new simulator feature. Later dependency/submodule updates remain raw activity. No generated case, runner or cross-tool comparison was independently executed. [Integration](#source-generator-maintenance) · [Retained generator](#source-generator-retained).

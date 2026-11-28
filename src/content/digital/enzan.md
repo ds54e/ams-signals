@@ -46,11 +46,11 @@ sources:
     url: "https://github.com/kenobi314159/Enzan-RTL-Simulator/blob/ab59b19be2138d7ad02457ad09d886b933805f57/tools/cocotb/Makefile.enzan"
 ---
 
-## Implementation and selection
+### Implementation
 
 Enzan provides an event-driven RTL execution workflow with CLI, waveform output and interactive GUI. November 18 integrates mixed-language libraries and cocotb library workflows; November 20 adds scalar real ports, real math and net/transition delay handling with executable regressions. The scalar real-port test passes values through a wrapper to a procedural output and the mixed-language test exercises a real-valued signal crossing a language boundary. These are distinct implemented simulation operations, not just language parsing. [Library integration](#source-libraries) · [Current implementation](#source-activity) · [SV real-port regression](#source-real-ports) · [Mixed-language regression](#source-mixed-real).
 
-## Limits
+### Scope and limits
 
 The current language-support document and retained tests supersede the older README table's statement that real ports are unsupported. Real aggregates at ports, user-defined nettypes, classes, UVM, constrained randomization, covergroups, DPI and several SVA constructs remain unsupported. Scalar real connectivity is not an electrical solver or full RNM support. The VPI path is the subset used by cocotb. The tests were inspected but not independently executed. [Support contract](#source-support) · [Boundary implementation](#source-boundary).
 

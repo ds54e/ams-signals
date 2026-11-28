@@ -44,7 +44,7 @@ sources:
     url: "https://github.com/VolkerMuehlhaus/gds2palace_ihp_sg13g2/blob/e841e0b2caadb6cd6e7034f4cc3ee235437e3070/more_examples/conductor_models/README.md"
 ---
 
-### Implemented operations and review
+### Implementation
 
 The September dielectric-loss correction, October multi-element ports and November tube ports show continuing work beyond an initial release. The chiplet example compares split and joined simulations with a monolithic simulation, not measured silicon. The committed two-port files agree within 0.0293 in complex S over the 52 published points through 100 GHz; a cut plane suppresses field coupling across it. This prepares electromagnetic simulations, rather than acting as a solver or general-purpose layout editor. [Implementation](#source-activity) · [Reviewed evidence](#source-evidence).
 

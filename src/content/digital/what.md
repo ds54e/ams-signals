@@ -35,13 +35,13 @@ sources:
     url: https://github.com/rain91508-cmd/what/releases/tag/v1.1.1
 ---
 
-### Implemented workflow and selection
+### Implementation
 
 The user first generates a KDB from the design with the Surelog-based interpreter, then serves that database and matching FST artifacts to the browser. The interface links hierarchy, source-level driver/load navigation and values at the waveform cursor, with saved sessions. This integrated interactive workflow has independent discovery value alongside waveform-only viewers and query-oriented debug servers. [Setup and operation](#source-readme) · [Driver extraction](#source-driver-extraction) · [Waveform handlers](#source-implementation).
 
 Published packages provide interpreter/server entry points for the documented platforms. The v1.1.1 release includes source-navigation, KDB loading and waveform-UI fixes. Earlier March/April implementation and July maintenance were checked when reviewing retention; a quiet latest period alone is not evidence that the usable viewer is abandoned. [Packaged release and fixes](#source-release-entry) · [Reviewed correction](#source-activity).
 
-### Classification and review boundary
+### Scope and limits
 
 Source/database navigation and recorded-waveform inspection support conventional Verification. The extractor prepares read-only debug information rather than authoring the DUT or simulating it. The maintainer credits AI-assisted implementation of the application interface and functional logic; that provenance does not establish runtime AI or independently verified correctness. [Maintainer account](#source-readme) · [Reviewed implementation](#source-implementation).
 

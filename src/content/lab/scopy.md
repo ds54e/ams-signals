@@ -35,12 +35,12 @@ sources:
     url: "https://github.com/analogdevicesinc/scopy/blob/0727ff34bd01d008d05ee9b38052362555842a1f/tools/scopy-mcp-server/pyproject.toml"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Scopy and the [libm2k API](#source-libm2k) serve different users but share an instrument stack. Disconnected and output-off-confirmed are distinct states.
 
 The [implementation checkpoint](#source-activity) records a substantive upstream change. Repository activity does not establish hardware accuracy or an independent system validation.
 
-## November 28, 2026 source review
+### Maintenance evidence
 
-November 27 ports the existing server from FastMCP to MCPServer for MCP SDK 2.x and adds package build/publishing workflow and Windows dependencies. A running compatible Scopy instance and explicit server enablement remain necessary. The source declares server version 2.3.0; that does not by itself verify package publication. The adapter does not establish model-driven measurement or alter device calibration. The conventional scopes remain unchanged. [Integration](#source-review-20261128-activity) · [Server](#source-review-20261128-server) · [Package](#source-review-20261128-package).
+Reviewed November 28, 2026. November 27 ports the existing server from FastMCP to MCPServer for MCP SDK 2.x and adds package build/publishing workflow and Windows dependencies. A running compatible Scopy instance and explicit server enablement remain necessary. The source declares server version 2.3.0; that does not by itself verify package publication. The adapter does not establish model-driven measurement or alter device calibration. The conventional scopes remain unchanged. [Integration](#source-review-20261128-activity) · [Server](#source-review-20261128-server) · [Package](#source-review-20261128-package).

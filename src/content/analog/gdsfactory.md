@@ -60,13 +60,13 @@ sources:
     url: "https://github.com/gdsfactory/gdsfactory/blob/d3b218d916fe8d8601c46ff49edf9e32bca65cef/.agents/skills/gdsfactory-component-designer/scripts/visualize_component.py"
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 The core contains electrical-pad/routing operations. A released component-designer skill specifies model-driven component generation, visualization and iterative modification, establishing optional AI Layout for that component workflow. It does not establish AI Simulation or attribute GDSFactory+ or gsim solvers to the core. The reviewed main declares 10.0.0rc1; its new fixes are development work, separate from stable v9.51.0.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2); [Source 3](#source-implementation-3).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Layout. The AI prefix describes the optional implemented model-hosted workflow or the explicitly evaluated AI task. It does not classify the conventional checker or numerical engine as AI.
 
@@ -78,7 +78,7 @@ Review was static: public implementation and published tests/documentation were 
 
 Claude is co-credited for repairing component-sequence connections without replacing electrical ports. The retained executable sample allows cross-section mismatches while preserving the original port identities for layout export. This supports AI-ASSISTED. [Credited change](#source-activity) · [Retained implementation](#source-development-retained-20261022).
 
-### Current development and release boundary
+### Maintenance evidence
 
 The PDK reactivation repair restores layer-enum indexes, relocates foreign layers with their shapes, merges duplicate registrations and temporarily unlocks cells before restoring their lock state. Published regressions cover occupied, swapped, missing and duplicate layer registrations and retained geometry; they were inspected, not executed. Switching to a different PDK still clears cached cells, so this repair does not promise that existing components survive a PDK switch. [Implementation](#source-implementation-review-20261115) · [Regressions](#source-tests-review-20261115).
 

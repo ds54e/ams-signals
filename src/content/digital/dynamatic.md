@@ -90,7 +90,7 @@ sources:
     url: "https://github.com/EPFL-LAP/dynamatic/blob/eae25de8e680b8c23c65312ad51d3f9827224468/experimental/tools/unit-generators/smv/generators/arith/maxsi.py"
 ---
 
-### Implementation context
+### Implementation
 
 Dynamatic is an academic dynamic HLS compiler developed at EPFL and ETH Zurich. It targets synchronous circuits whose operations proceed through dataflow handshakes as data and control become available, including kernels with irregular memory dependencies. The project describes C/C++ input; current user guides and the default flow focus on supported C kernels, without promising arbitrary C++ compatibility. [Project purpose](#source-readme); [current frontend](#source-frontend); [user commands](#source-commands).
 
@@ -98,13 +98,19 @@ The current default frontend uses Clang, selected LLVM optimizations and memory-
 
 The `simulate` command compares generated RTL with the C implementation using inputs captured from the user's `CALL_KERNEL` testbench. Supported backends include ModelSim/Questa, Vivado XSim, GHDL and Verilator, subject to HDL/backend compatibility. Reports and waveforms support debugging, and `visualize` animates the resulting dataflow execution through Godot. This checks the supplied executions, not unrestricted formal C-to-RTL equivalence. Separately, generated-property infrastructure and `verify-invariants` support model checking of compiler-produced invariants with nuXmv. [Verification guide](#source-verification); [simulator integration](#source-simulators); [command interface](#source-commands); [formal-property boundary](#source-formal).
 
-### Release boundary
+### Maintenance evidence
 
 Reviewed October 1, 2026 at `2fac2911faf35b84156e08782a9fcfe8fc6174d8`. The September 23 head adds an executable memory-partitioning test whose array indices are unknown at compile time, and registers it in the integration suite. This is meaningful correctness coverage alongside its documentation changes. [Current project source](#source-readme); [meaningful activity](#source-activity-refresh).
 
 The official **v2.0.0** release was published March 3, 2024; this review concerns later main-branch development. XLS interoperability remains opt-in and experimental rather than the default compilation flow. [Release](#source-release); [XLS boundary](#source-xls-integration).
 
-### Scope classification
+Reviewed 2026-10-05. The HLS fuzzer adds transfer-function support across composed type systems and corresponding unit coverage. These deterministic compiler-test mechanics do not introduce an AI stage. [Reviewed change](#source-activity-current).
+
+Reviewed November 25, 2026. November 19 extends the experimental SMV unit generator with signed min/max and unsigned integer-to-floating-point operation models, corrects arithmetic width parameters and the latency-one delay-buffer stage name, and extends the generator test script. Some operations are tested in abstract-data mode, which is not evidence of bit-accurate floating-point semantics. This extends the model-checking infrastructure used with the dataflow compiler, rather than establishing universal C-to-RTL equivalence. [Unit changes](#source-smv-units) · [Test script](#source-smv-tests) · [Example model](#source-smv-max).
+
+The selected meaningful checkpoint in the existing capture is 2026-11-19 UTC. Source and retained test code were inspected; no EDA, solver or regression run was independently performed.
+
+### Scope and limits
 
 Design covers kernel authoring and reusable MLIR/dataflow transformations. Synthesis covers HLS lowering, hardware optimization and RTL generation. Verification is justified by the documented user co-simulation, traces and inspection tools, independently of internal compiler regression tests.
 
@@ -112,16 +118,6 @@ Layout records a limited but implemented user-facing physical evaluation flow. T
 
 All runtime stage AI booleans are false: the compiler, optimization and verification operations execute conventionally. The separately attributed and retained instrumentation contribution below supports AI-ASSISTED development; that provenance does not make the compiler model-driven.
 
-### Development provenance review
+### Development provenance
 
 Reviewed 2026-10-01: **AI-ASSISTED**. The explicitly assisted feature adds control-network loop analysis, compiler insertion of monitors, VHDL monitor generation and CLI/test integration. This is a coherent new measurement subsystem; the separately reviewed maintainer-written LSQ refactor is excluded. [Instrumentation](#source-development-1); [Current compiler instrumentation](#source-development-2).
-
-### Current activity review
-
-Reviewed 2026-10-05. The HLS fuzzer adds transfer-function support across composed type systems and corresponding unit coverage. These deterministic compiler-test mechanics do not introduce an AI stage. [Reviewed change](#source-activity-current).
-
-### Reviewed implementation update, November 25, 2026
-
-November 19 extends the experimental SMV unit generator with signed min/max and unsigned integer-to-floating-point operation models, corrects arithmetic width parameters and the latency-one delay-buffer stage name, and extends the generator test script. Some operations are tested in abstract-data mode, which is not evidence of bit-accurate floating-point semantics. This extends the model-checking infrastructure used with the dataflow compiler, rather than establishing universal C-to-RTL equivalence. [Unit changes](#source-smv-units) · [Test script](#source-smv-tests) · [Example model](#source-smv-max).
-
-The selected meaningful checkpoint in the existing capture is 2026-11-19 UTC. Source and retained test code were inspected; no EDA, solver or regression run was independently performed.

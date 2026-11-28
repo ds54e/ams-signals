@@ -22,7 +22,7 @@ sources:
     url: "https://github.com/knarfS/smuview/blob/117ba6c8604076e5831b4265e5bf0f54f353b245/smuscript/example_characterize_battery.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Interpolated rows are not proof of trigger-level synchronization. Summed charge or energy does not establish aperture-level current accuracy.
 

@@ -33,10 +33,10 @@ sources:
     url: "https://github.com/pendulum-project/statime/blob/fe8cb88fa4fe5f13241d23a3d26c00f195044c33/statime-stm32/src/ptp_clock.rs"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Statime implements PTP message and clock-state handling using platform clock abstractions. The measurement structure carries offset, delay, peer delay and event time; the Linux clock implementation supports timestamp conversion and clock stepping and frequency adjustment, while the STM32 example connects the abstraction to Ethernet PTP hardware. This is an interoperable timing-control and timestamp-measurement component, distinct from the GNSS-referenced Time Card hardware and GPSDO firmware already cataloged. It is not an oscilloscope trigger-distribution system, a phase-noise analyzer or evidence of picosecond-level synchronization. [PTP measurements](#source-measurement) · [Linux clock](#source-linux) · [Embedded clock](#source-embedded).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 September 15 fixes the slave-only port state handling assertion and adds a state/dataset regression. November 20 adds a regression and corrects oversized path-trace handling to avoid a capacity failure. These changes address protocol behavior after the initial releases, not just dependency updates. No protocol conformance campaign or physical timing comparison was independently reproduced. [September change](#source-earlier) · [November regression](#source-regression) · [Retained correction](#source-activity).

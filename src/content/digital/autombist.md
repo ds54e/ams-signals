@@ -42,7 +42,7 @@ sources:
     url: "https://github.com/ranaumarnadeem/autoMBIST/blob/e918d13eeff5675658c6f4baaf6cfb6ca48c2c3b/src/autombist/signoff.py"
 ---
 
-### Implementation and scope
+### Implementation
 
 The generator validates memory-port and repair configurations and emits RTL; it wraps existing SRAM macros rather than compiling their bitcell arrays. Simulation and fault analysis support Verification. The reviewed integration changes the sequential repair analyzer and adds pipeline regression coverage.
 

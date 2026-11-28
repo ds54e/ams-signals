@@ -48,15 +48,13 @@ sources:
     url: "https://github.com/DeconBear/vibe-analog/blob/14210e73f1974db3e7adee4155e3bb36c64354c5/scripts/pdk-checkout-regression.py"
 ---
 
-### Project workflow
+### Implementation
 
 The desktop canvas and portable skill expose revisioned schematic edits, ERC, compilation and simulation as an agent-facing loop. The analog-IC path adds model binding and explicit MOS W/L/M/NF checks before ngspice execution and schematic handoff. [Skill contract](#source-skill)
 
-### Boundary
+### Scope and limits
 
 The project explicitly excludes PCB layout, IC mask layout and production signoff from this workflow. KiCad, Virtuoso and other handoff packages preserve schematic connectivity but do not establish completed physical implementation. [Reviewed source](#source-readme)
-
-### Scope classification
 
 A coding agent creates and revises topology and parameters, establishing AI Design. The packaged workflow also makes the agent author a verification plan with analysis types, measurement directives and expected ranges, while the built-in agent writes simulation directives into stimulus notebooks. Those evaluation-planning operations establish AI Simulation. [Verification plan](#source-verification-plan) · [Runtime agent](#source-desktop-agent)
 
@@ -66,6 +64,6 @@ Ngspice and deterministic extraction still produce the numerical evidence. Schem
 
 The Cursor-credited desktop change implements Electron IPC, project/model binding, type-specific forms and schematic interchange controls across the desktop. The development label records this executable contribution, independently of the coding agents that operate the workbench at runtime. [Implementation](#source-development-audit-implementation) · [Retained code](#source-development-audit-retained)
 
-### Continued maintenance
+### Maintenance evidence
 
 October 13 integrates a correction to the nightly qualification workflow: public GitHub SSH submodule URLs in historical PDK revisions are rewritten to HTTPS only within the recursive Git invocation. The offline regression executes the checkout step against mocked inputs and checks URL resolution in real Git, locked source revision preservation and the absence of persistent rewrite settings. This is concrete PDK-access and verification maintenance beyond the September ERC correction, not support for additional foundry processes or completed electrical qualification. October 13 supersedes September 1 within the saved capture. No PDK download, live agent or EDA run was reproduced. [Integrated correction](#source-pdk-checkout-fix) · [Retained regression](#source-pdk-checkout-regression).

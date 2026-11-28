@@ -72,13 +72,13 @@ sources:
     url: "https://github.com/thliebig/openEMS/blob/ce1ae2c93419956246d7567008a52f863ad53c00/python/Tests/test_openEMS.py"
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 Track the solver repository rather than summing openEMS-Project meta-repository activity. Geometry/materials come through CSXCAD and explicit ports/boundaries; IC passives and interconnects need modeling and mesh preparation. FDTD analysis does not establish physical-rule verification.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Simulation. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 
@@ -90,14 +90,12 @@ Review was static: public implementation and published tests/documentation were 
 
 Claude Code is credited with assisting implementation of the VTK-independent field-dump writer. The canonical C++ implementation retains XML escaping, base64 encoding and zlib-compressed array output. This supports AI-ASSISTED. [Credited change](#source-activity) · [Retained implementation](#source-development-retained-20261022).
 
-### Current implementation and release boundary
+### Maintenance evidence
 
 The November 13 master revision corrects `Write2XML()` to serialize a reduced `TimeStepFactor`; the regression checks that 0.5 survives XML output. The current engine comparison suite covers CPU and GPU paths, including probes and field dumps, with device cases skipped when no GPU is available. These are Simulation correctness and validation changes. [Serialization repair](#source-activity-20261115); [regression](#source-xml-20261115); [engine comparisons](#source-engines-20261115).
 
 The latest verified stable release is v0.37.0 (October 9). The later GPU cell-model implementation and experimental CPU engine are unreleased source-tree work. GPU use requires a compatible HIP/CUDA or macOS Metal backend; the GPU engine rejects an extension without a device implementation. The C++17 build still needs CSXCAD, HDF5, zlib and other declared dependencies. No benchmark performance or numerical accuracy was independently reproduced. [Stable release](#source-release-20261115); [unreleased changes](#source-changes-20261115); [build requirements](#source-build-20261115); [GPU implementation](#source-gpu-20261115).
 
 The original Claude Code credit remains supported by the integrated writer change and its retained XML escaping, base64 encoding and zlib compression. Development assistance remains independent of the conventional Simulation workflow. [Credited change](#source-activity); [current retained writer](#source-retained-20261115).
-
-### November 19 resource-management maintenance
 
 November 19 improves storage of repeated effective-material coefficients with a dense fallback for highly varying materials. A further preflight rejects meshes whose minimum estimated engine memory cannot fit the reported available memory, including Linux cgroup limits, before the expensive setup. The regression checks insufficient-memory rejection and an explicit override. The estimate is a lower bound, not a peak-memory guarantee. The final November 19 implementation supersedes the November 13 checkpoint within the saved capture. Performance and numerical results were not independently reproduced. [Material storage](#source-material-table) · [Memory preflight](#source-memory-guard) · [Regression](#source-memory-test).

@@ -28,12 +28,12 @@ sources:
     url: "https://github.com/GEMsLab-NUS/semi-auto-probe/blob/ef186ed71eb16dcc50d8922f1af4faa4fbfceeff/src/semi_auto_probe/agent_runtime.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Control covers motor positioning and measurement-instrument configuration; Acquisition covers live microscope and instrument measurements. Test follows the mapping and electrical measurement workflow, including repeatable instrument sequences. The public hardware description is not classified as a separate Design stage without verified fabrication or assembly-design outputs.
 
 The optional model-driven planner selects existing high-level motion, imaging and measurement actions using application context. The local runtime checks prerequisites and invokes existing workflows; the LLM does not issue low-level instrument commands directly. These are runtime AI operations, not evidence of how the project was developed. Confirm physical clearance, probe contact, bias limits and output state independently of software completion. [Planner](#source-agent-planner) · [Runtime](#source-agent-runtime).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 September 2026 adds a measurement workflow editor, mapping operations and device support. October adds timed Keithley measurement templates and HP 6614C gate-bias loops, with regression code for the nested workflow and instrument configuration. This is continuing implementation beyond the original probe positioning and imaging application. [September integration](#source-workflow-update) · [October changes](#source-activity).

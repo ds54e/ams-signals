@@ -51,18 +51,18 @@ sources:
     url: https://github.com/xlsynth/topstitch/blob/a72f116898165eb617ff21bebc21ad4b4d7b4845/LICENSE
 ---
 
-### Implemented integration workflow
+### Implementation
 
 TopStitch imports SystemVerilog module interfaces through Slang or constructs module stubs in Rust, instantiates blocks, connects ports and interface groups, inserts feedthroughs and emits Verilog wrappers. Packed layouts support field and array selection across copied or exported ports. The executable examples exercise width checks, tie-offs and unused-port declarations. This provides a programmable top-level assembly workflow alongside declarative integration tools. [Build and demo](#source-overview) · [Connectivity example](#source-connections) · [Frontend](#source-frontend) · [Packed-layout regressions](#source-packed-tests)
 
 The same model stores block outlines, instance locations and orientations, placement tracks and physical pins. Its pinning example places connected blocks, spreads or abuts their pins and emits LEF/DEF; the implementation also imports physical module descriptions. These operations establish Layout in addition to Design. The connection and geometry checks support assembly and do not establish a separate simulation or formal-verification workflow. [Floorplan example](#source-floorplan) · [Physical implementation](#source-physical) · [Placement/output regressions](#source-physical-tests)
 
-### Operating boundaries
+### Scope and limits
 
 The public API is evolving. Import currently rejects unsupported unpacked port types unless skipping is requested, and the frontend explicitly records an anonymous-enum input case that can emit an invalid connection without the required enum cast. Packed-field support should therefore not be read as unrestricted SystemVerilog type support. [Build/API notice](#source-overview) · [Frontend boundaries](#source-frontend)
 
 Each logical port bit holds at most one physical polygon on one layer. Default LEF/DEF import takes the first eligible shape and skips POWER/GROUND pins; alternative shape-resolution and layer-selection policies are available. Pin containment, overlap and placement-grid checks operate on this model and do not establish foundry DRC/LVS or routed timing. [Physical model and policies](#source-physical-options) · [Import/export implementation](#source-physical)
 
-### Reviewed activity
+### Maintenance evidence
 
 The November 21 first-parent checkpoint fixes the `br_delay_nr.out_stages` tap-bus width to include the input stage. It adds zero-depth and multi-stage regressions and a CI check against a pinned Bedrock RTL interface. The reviewed head retains the correction and the broader connectivity and physical workflows. This review inspected source and executable regression definitions; it did not rebuild Slang or run an external EDA flow. [Integrated correction and tests](#source-activity)

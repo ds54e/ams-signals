@@ -36,7 +36,7 @@ sources:
     url: "https://github.com/probe-rs/probe-rs/blob/569e0d0db7f700f1d70fee31e326dc9ac85d8143/probe-rs/src/probe/cmsisdap/tools.rs"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The reviewed CMSIS-DAP request fix follows v0.32.0. Reset cleanup can attempt release without proving physical release if transport fails. This is a distinct target and tooling ecosystem from the Arm-focused pyOCD.
 

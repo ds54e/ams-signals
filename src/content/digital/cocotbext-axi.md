@@ -25,7 +25,7 @@ sources:
     url: "https://github.com/alexforencich/cocotbext-axi/tree/264319c17f0869e4d0efb15ad0e6d74e3bef453c/cocotbext/axi"
 ---
 
-### Scope and maintenance
+### Scope and limits
 
 The package implements transaction participants rather than a hardware interconnect generator or a test scheduler. It complements cocotb itself by providing reusable bus models, including master and memory behavior for tests. [Implementation](#source-implementation).
 

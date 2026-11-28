@@ -32,7 +32,7 @@ sources:
     url: "https://github.com/adamreeve/npTDMS/blob/939f32a4bb37cc7404eab4255a305ed54ca98f1d/nptdms/tdms.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Version 1.14.0 supports byte-range extraction. Channel ranges alone do not contain all higher-level properties; preserve file and group metadata where required for units or scale. Timestamp representation is not instrument timing accuracy.
 

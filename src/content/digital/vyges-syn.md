@@ -36,7 +36,7 @@ sources:
     url: "https://github.com/vyges-tools/syn/blob/032a7b8bc71868c1238cf69bd5ec0e66fb8f894e/src/ir/eval.rs"
 ---
 
-### Implementation and selection
+### Implementation
 
 The standalone command path elaborates SystemVerilog, normalizes its graph IR, invokes ABC restructuring, and maps combinational and sequential logic to characterized library cells. Separate IR commands expose elaborated representations and passes, supporting Design as well as Synthesis. The November 18 test-only three-valued evaluator and per-pass checks precede the November 21 carry-chain constant-folding change; executable graph transformations rather than a frontend-only scaffold establish useful follow-through. [Pipeline](#source-pipeline) · [Evaluator integration](#source-earlier-tests) · [Constant folding](#source-constant-fold).
 

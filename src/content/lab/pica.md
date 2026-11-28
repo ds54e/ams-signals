@@ -32,11 +32,11 @@ sources:
     url: "https://github.com/prathameshnium/PICA-Python-Instrument-Control-and-Automation/blob/f03a3c1d64c6c52c862b74fae6d78028db8a784c/CONTRIBUTING.md#use-of-generative-ai"
 ---
 
-## Scope and limits
+### Scope and limits
 
 PICA supplies concrete electrical and temperature-dependent measurement procedures beyond a general-purpose instrument-driver collection. The reviewed dielectric time scan repeatedly sets frequency, settles, triggers, reads instrument responses and records each point. Its timestamp is taken after readback, not at an independently verified hardware acquisition instant. Temperature data for that particular module are supplied separately. [Time-scan implementation](#source-time-scan).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 October 2026 corrects skipped small C-V bias steps, adds millivolt-grid validation and tests the resulting instrument writes with a fake device. November introduces a continuous E4980A dielectric scan and corresponding recorded data. These are source-level changes; reviewed main-branch operations are not necessarily in the latest packaged release. [C-V correction](#source-cv-correction) · [Time-scan addition](#source-activity).
 

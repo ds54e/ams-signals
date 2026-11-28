@@ -24,6 +24,6 @@ sources:
     url: "https://antmicro.com/blog/2026/11/automated-interconnect-generation-with-omnibus"
 ---
 
-### Implemented operations and review
+### Implementation
 
 The repository progressed from July interconnect construction to September simulations of generated RTL and October negative tests for unmapped addresses, followed by November integration and generation controls. Inserting a crossing component is not a CDC sign-off result. This is an interconnect generator, not the broader SoC assembly frontend. [Implementation](#source-activity) · [Reviewed evidence](#source-evidence).

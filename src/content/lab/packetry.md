@@ -48,7 +48,7 @@ sources:
     url: "https://github.com/greatscottgadgets/packetry/blob/f63dc4a893e9f33649372229d36c8297e6c004d5/src/testing.rs"
 ---
 
-## Selection and scope
+### Selection boundary
 
 Packetry adds USB protocol debugging between a host and peripheral using Cynthion, with a Rust capture backend and transaction-oriented frontend. It can help inspect evaluation-board enumeration, control requests and data transfers. Its independent saved-capture loader also permits analysis without attached hardware, rather than only exporting a live trace. [Getting started](#source-quick-start) · [Capture files](#source-file-io) · [Decoder](#source-decoder).
 
@@ -56,12 +56,12 @@ Control follows analyzer configuration and supported VBUS power switching. Acqui
 
 Test follows the exposed `--test-cynthion` path. It enables the analyzer's test device, captures traffic at low/full/high speeds with explicit and automatic speed selection, compares captured payload bytes with received bytes and checks SOF timing/counts where applicable. Failures produce a nonzero exit, and an option saves the captures. [CLI entry](#source-test-entry) · [Hardware test](#source-hardware-test).
 
-## Use and limits
+### Scope and limits
 
 Live acquisition and self-tests require compatible Cynthion hardware, firmware and connections. Existing capture files can be opened without the analyzer. The USB 2.0 protocol view concerns decoded digital traffic; it does not provide analog eye, phase-noise or electrical-compliance measurements. Descriptor details can require observing device enumeration, so capture setup matters. [Setup](#source-quick-start) · [Enumeration and views](#source-interface).
 
 The source and regression review establishes implemented operations, not measured capture accuracy or completion of the hardware self-test on an available bench.
 
-## Reviewed maintenance
+### Maintenance evidence
 
 The July 2026 fix handles a capture-index segment that has a base value but no width entry and adds a regression reproducing it. The August integration ports PCAP/PCAPNG code to upstream pcap-file APIs; this is implementation compatibility work, beyond a manifest-only version bump. Later CI and dependency changes are not used as the meaningful-activity checkpoint. [Index correctness fix](#source-index-fix) · [Reviewed capture-file compatibility](#source-activity).

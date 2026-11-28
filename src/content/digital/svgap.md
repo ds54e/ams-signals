@@ -58,7 +58,7 @@ sources:
     url: https://github.com/shsridhar-beep/svgap/commit/856c5832b2b5f2dfbeac58a6e4961ecc0550e4df
 ---
 
-### Implemented workflow and scope
+### Implementation
 
 SV-Gap evaluates generated or existing digital RTL against a manifest's functional tests and declared design intent. Structural reference backends, bounded temporal checking, reference equivalence and optional lint backends contribute separate evidence. The command-based campaign runner sends task prompts to a configured generator, materializes returned RTL, evaluates it and can return findings to the generator for another repair attempt; it records attempts and supports replay/resumption. [Workflow overview](#source-overview) · [Campaign implementation](#source-campaign).
 
@@ -66,7 +66,7 @@ Design is AI-backed for the implemented generation and RTL-repair studies. Verif
 
 Yosys preparation and normalization are internal to the checking backends and do not establish a separate user-facing synthesis operation here. The optional Naja, Verilator and Verible paths require their corresponding packages/tools; merely installing the Python evaluator does not supply every backend. [Backend setup](#source-overview) · [Formal implementation](#source-formal-backend) · [Equivalence implementation](#source-equivalence-backend).
 
-### Evidence boundaries and selection
+### Scope and limits
 
 Configured structural rules do not prove CDC protocols, analog metastability or MTBF. The formal and equivalence backends use explicit finite bounds and zero-initialized models; the formal path lowers clocked logic and honors supplied assumptions. Narrow structural recognition, unsupported intent and missing evidence must remain visible in interpreting a result. The project explicitly excludes analog/mixed-signal design and does not establish silicon signoff. [Documented boundaries](#source-limitations) · [Formal implementation](#source-formal-backend) · [Equivalence implementation](#source-equivalence-backend).
 

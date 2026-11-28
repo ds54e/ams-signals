@@ -37,13 +37,13 @@ sources:
     purpose: official
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 SDC rule checking, reference resolution and constraint-coverage diagnostics support Verification. The optional structural-Verilog context records names and connectivity but does not calculate timing, place cells or close physical constraints; readiness scores therefore do not establish Layout or signoff. The engine preserves resolved, unavailable, unsupported, ambiguous and unvalidated outcomes. Generic MCP exposure does not establish runtime AI.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2); [Source 3](#source-implementation-3); [Source 4](#source-implementation-4).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support conventional Verification. A CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 

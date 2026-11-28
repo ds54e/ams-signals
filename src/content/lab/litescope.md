@@ -35,7 +35,7 @@ sources:
     url: "https://github.com/enjoy-digital/litescope/blob/b28dcccea1009fa983684cabd55e61e4082d53a1/litescope/software/driver/analyzer.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The upload fix accounts for samples in FIFO paths. With RLE, storage words do not necessarily equal decoded samples. Software-only driver checks do not establish FPGA timing or analog edge quality.
 

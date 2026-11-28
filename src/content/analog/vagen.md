@@ -36,10 +36,10 @@ developmentEvidence:
   reviewedAt: '2026-10-18'
 ---
 
-### Implementation and boundaries
+### Implementation
 
 High-level sequence compilation and behavioral source generation materially serve simulation setup. The library does not itself solve circuit equations. The September refactor replaces assertion-based validation with explicit typed exceptions and tests across the generator, beyond moving files. The maintainer directly attributes that implementation campaign to AI. This supports AI-ASSISTED development, with conventional runtime Simulation. [Project workflow](#source-readme) · [Implementation](#source-implementation-1).
 
-### Reviewed activity
+### Maintenance evidence
 
 The meaningful checkpoint is `d580b43f9e4baece3d7b013de0f9efe30c094597` (2026-09-23 UTC), verified in the captured canonical default branch's first-parent history. Latest activity and twelve UTC monthly buckets are recorded separately; the current month is partial. Raw counts include cosmetic, automated and bulk-import commits, so they do not independently establish freshness. [Meaningful change](#source-activity).

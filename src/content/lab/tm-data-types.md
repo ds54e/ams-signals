@@ -45,7 +45,7 @@ sources:
     url: "https://github.com/tektronix/tm_data_types/blob/7a0bfc4d4fd23cfff0b70296431f6d2252a3dce1/pyproject.toml"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Version 0.6.0 includes fixed-length string and parallel I/O repairs. Generic TEKSCOPE CSV output writes a fixed model label; retain actual instrument identity and frame timestamps separately.
 
@@ -55,10 +55,8 @@ Additional context: [Model label in the reviewed CSV writer](#source-csv-header)
 
 Scope is Analysis: readers, writers and waveform objects handle saved data. They are not the instrument I/O path used to acquire the waveform.
 
-## Reviewed maintenance
+### Maintenance evidence
 
 April 2026 maintenance corrects swapped horizontal and vertical unit fields in MAT waveforms. September work stops fixed-width strings at their first NUL and repairs parallel I/O error propagation, with regression coverage. The distinct file-format and failure-handling corrections establish continued maintenance beyond the initial library release. [Axis-unit correction](#source-maintenance-earlier) · [String and I/O corrections](#source-activity).
 
-## November 28, 2026 implementation review
-
-The exported TSSReader enumerates ZIP archive members and reads contained waveforms through the existing file reader. Tests compare archive reading with a separately extracted waveform. TSS is retained saved-data coverage, not a claim that it was introduced in November. This independent offline path differs from tm_devices' live curve query. November 10 changes structured binary-data size calculation, packing and summation to use class-level annotations, alongside the revised Python and NumPy compatibility matrix. This executable compatibility work advances the meaningful checkpoint beyond September; the reviewed project metadata specifies Python >=3.11,<3.16. No instrument or upstream suite was independently exercised. [TSS reader](#source-tss-reader) · [TSS tests](#source-tss-tests) · [Live curve query](#source-related-tm-devices) · [Compatibility integration](#source-compatibility-20261110) · [Retained serialization](#source-compatibility-retained) · [Python requirements](#source-python-requirements).
+Reviewed November 28, 2026. The exported TSSReader enumerates ZIP archive members and reads contained waveforms through the existing file reader. Tests compare archive reading with a separately extracted waveform. TSS is retained saved-data coverage, not a claim that it was introduced in November. This independent offline path differs from tm_devices' live curve query. November 10 changes structured binary-data size calculation, packing and summation to use class-level annotations, alongside the revised Python and NumPy compatibility matrix. This executable compatibility work advances the meaningful checkpoint beyond September; the reviewed project metadata specifies Python >=3.11,<3.16. No instrument or upstream suite was independently exercised. [TSS reader](#source-tss-reader) · [TSS tests](#source-tss-tests) · [Live curve query](#source-related-tm-devices) · [Compatibility integration](#source-compatibility-20261110) · [Retained serialization](#source-compatibility-retained) · [Python requirements](#source-python-requirements).

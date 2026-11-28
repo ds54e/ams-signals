@@ -41,12 +41,12 @@ sources:
     url: "https://github.com/lagerdata/lager/blob/bded23b4ca07ae8782d196b204fe085c6f566d04/README.md"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Lager's named nets bind application-level signals to concrete instrument channels and buses. The bench host provides control and acquisition operations, and runs test scripts close to hardware. Unlike labgrid's resource and fixture abstraction, this workflow also exposes instrument-oriented operations through the named-net CLI. The wired GPIO loopback script exercises real outputs and inputs and reports failures; it requires the specified physical connections. [Architecture](#source-overview) · [Script executor](#source-script-executor) · [Wired test](#source-gpio-test).
 
 The optional MCP server exposes bench discovery and test-planning interfaces to an external agent. This alone does not establish a model-driven implementation of a functional stage. Use access controls and a trusted network, check instrument limits and verify physical state independently of command completion. [MCP interface](#source-overview).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 September 2026 corrects J-Link flash verification failure handling and error propagation, including a device-specific uncached readback exception. October separates lost scope capture-card state from device disconnect and corrects trace presentation. November adds LabJack GPIO boot configuration; the retained code accounts for device-wide saved settings and distinguishes the T7's lack of direct stored-level readback. [Flash verdict](#source-debug-verdict) · [Scope correction](#source-scope-correction) · [Boot configuration change](#source-activity) · [Retained implementation](#source-boot-config).

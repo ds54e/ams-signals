@@ -42,16 +42,18 @@ developmentEvidence:
   reviewedAt: '2026-10-31'
 ---
 
-### Verification compiler
+### Implementation
 
 The driver parses PSS using pssparser, maps it into Zuspec IR and invokes a selected target. The retained SystemVerilog backend emits packages/classes; C and Python paths provide other execution and operation-model interfaces. These serve Verification, not DUT Design or logic Synthesis. The October 30 first-parent integration adds effect sequencing, target legality checks, register-access lowering and executable regression tests. [Project](#source-readme) · [SV backend](#source-sv) · [Integrated changes](#source-activity).
 
-### Limits and development provenance
+### Scope and limits
 
 Target availability is not equivalent to complete PSS implementation or qualified simulator support. Backend and solver versions matter, and known dependency/test failures remain documented upstream. This review inspected implementation and tests without executing the generated multi-tool flows. [Known limitations](#source-limits).
 
+### Development provenance
+
 The October 21 HAL fixture implementation explicitly credits Claude and implements a stateless C API through generator hooks. The current canonical branch retains that executable plugin and differential-test path. This supports AI-assisted software development; it does not make generated verification stimulus a runtime AI workflow. [Credited change](#source-development-implementation) · [Retained plugin](#source-development-retained).
 
-### Selection and current source review
+### Selection boundary
 
 The canonical first-parent lineage no longer contains the prior October 30 checkpoint. The inspected November 1 replacement exposes the operation-model component tree according to visibility, emits hierarchical accessors and SV interface adapters, and extends C/SV structured accesses with regression tests. Private/protected functions and instances are excluded; these are generator-specific interfaces, not a claim of complete PSS compliance. The maintained implementation supports retention and a new pinned checkpoint while the existing description/Verification classification remains adequate. Existing backend dependency and known-test limitations still apply. [Current integrated implementation/tests](#source-review-20261103-api).

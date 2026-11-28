@@ -55,7 +55,7 @@ sources:
     url: "https://github.com/amaranth-lang/amaranth/commit/e3c9215e195443aefde6c9591409d74802bdd10f"
 ---
 
-### Implementation context
+### Implementation
 
 Amaranth uses ordinary Python to construct synchronous digital hardware during elaboration. Modules, signals with explicit shapes, clock domains, finite-state machines and typed component signatures describe hardware rather than executing the eventual circuit as ordinary Python. The standard library includes reusable interfaces, FIFOs, clock-domain crossing primitives and I/O buffers. [Language guide](#source-language); [toolchain overview](#source-toolchain).
 
@@ -63,13 +63,13 @@ The native simulator supports testbenches written as `async` Python functions wi
 
 Verilog export lowers Amaranth's RTLIL through Yosys conversion passes; export alone is not the basis for Synthesis. Platform builds additionally run target synthesis and implementation. For example, the Lattice integration selects device-specific buffers and tools, emits Yosys synthesis scripts and JSON netlists, derives LPF pin/clock constraints, drives nextpnr and packs binary/JTAG outputs. Portable build plans carry these inputs and scripts, with customization hooks and returned build products. [Verilog conversion](#source-verilog); [build API](#source-build); [implemented platform flow](#source-implementation).
 
-### Release boundary
+### Maintenance evidence
 
 Reviewed October 1, 2026 at `90449f1e6d5abdfb8cac7519ac7b34d83a9f42b7`. The September 18 head changes documentation. The meaningful August 23 implementation makes hardware values iterable and updates flattening behavior with tests; documentation traffic is not promoted to implementation activity. [Current project source](#source-readme); [meaningful activity](#source-activity).
 
 The latest stable release is **0.5.10**, published September 10, while the main-branch changelog continues to identify 0.6.0 as unreleased. Current-branch changes must not all be attributed to the stable release. [Stable release](#source-release); [changelog](#source-changelog).
 
-### Scope classification
+### Scope and limits
 
 Design covers Python hardware construction, elaboration and reusable components. Verification covers native simulation, testbenches and waveforms. Synthesis covers configured target synthesis in platform builds. Layout covers generated pin/clock constraints, device-specific placement/routing inputs and programming artifacts. This is substantial platform integration, beyond an incidental invocation of nextpnr or vendor tools; those external tools still supply the physical algorithms.
 

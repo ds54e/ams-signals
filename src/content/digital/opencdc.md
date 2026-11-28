@@ -53,13 +53,13 @@ sources:
     url: "https://github.com/Ayoubbelguellaoui/CDC/blob/2dd20e23e5931c0a22b6b61900f345578c389c70/tests/regression/frontend_test.cpp"
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 The public corpus records an untraced instance-to-instance violation, width-limited synchronizer recognition that flags a safe Gray FIFO, and handshake payload false positives. These are documented analysis boundaries rather than independently reproduced failures. Constraints, waivers and unknown-clock diagnostics affect report coverage.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2); [Source 3](#source-implementation-3).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Verification. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 
@@ -71,6 +71,6 @@ The gate-level frontend now elaborates multi-module structural Verilog by flatte
 
 Claude Opencode is explicitly co-credited in the integrated hierarchy-elaboration commit. The current canonical frontend retains recursive elaboration, parent-port binding and cycle/depth checks, supporting AI-ASSISTED development. [Credited implementation](#source-development-code-20261031) · [Retained code](#source-development-retained-20261031).
 
-### November 13 implementation
+### Maintenance evidence
 
-A follow-up to the October generate-loop fixes restores the thread-local scope map with an RAII guard, including on exceptions, and adds a nested generate regression. The test distinguishes each generated instance's hierarchical name and clock domain and checks the crossings from the outer-loop register to the inner-loop registers. This is concrete frontend correctness maintenance; it does not establish resolution of all previously documented hierarchy, FIFO or handshake limits. OpenCDC's structural gate-netlist path and rtl-buddy-cdc's alternative Yosys/pyslang and abstraction paths remain independent implementations. No CDC run was independently reproduced. [Integration](#source-generate-scope-integration) · [Retained regression](#source-generate-scope-tests).
+Reviewed November 13. A follow-up to the October generate-loop fixes restores the thread-local scope map with an RAII guard, including on exceptions, and adds a nested generate regression. The test distinguishes each generated instance's hierarchical name and clock domain and checks the crossings from the outer-loop register to the inner-loop registers. This is concrete frontend correctness maintenance; it does not establish resolution of all previously documented hierarchy, FIFO or handshake limits. OpenCDC's structural gate-netlist path and rtl-buddy-cdc's alternative Yosys/pyslang and abstraction paths remain independent implementations. No CDC run was independently reproduced. [Integration](#source-generate-scope-integration) · [Retained regression](#source-generate-scope-tests).

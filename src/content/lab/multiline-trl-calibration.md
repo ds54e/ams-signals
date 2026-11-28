@@ -41,12 +41,12 @@ sources:
     url: "https://github.com/ZiadHatab/multiline-trl-calibration/blob/72931719b345af62a8a7400735c5e3fa8ea5d8aa/README.md"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The primary operation is calibration and de-embedding of measured two-port networks, including switch-term handling, propagation-constant extraction, reference-plane shift and impedance renormalization. The TUG method combines measured lines using a weighted eigenproblem; the repository also supplies a NIST reference implementation and a runnable comparison against scikit-rf under synthetic perturbations. The author explicitly identifies shared TUG method lineage with scikit-rf. The separate entry is justified by the calibration-specific research implementation and comparative experiment, not by counting the shared algorithm twice as independent evidence. [TUG implementation](#source-tug) · [Interface](#source-interface) · [Monte Carlo comparison](#source-monte-carlo) · [Relationship](#source-overview).
 
 The related uncertainty implementation uses supplied frequency-dependent covariance matrices and METAS UncLib to propagate measurement noise and specified calibration-standard uncertainties. It is a companion source, not a capability or activity count assigned to the canonical repository. Neither a successful fit nor a synthetic noise comparison establishes calibration traceability or hardware accuracy. [Companion](#source-uncertainty) · [Uncertainty code](#source-uncertainty-code).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 April 2026 changes gamma estimation, May updates thru and reflect processing, and June 28 adds further estimation changes and an executable Monte Carlo comparison of the algorithms. June 30 follows with eigenvalue-processing cleanup; the June 28 change is retained as the reviewed substantive checkpoint. These updates establish technical follow-through on a mature research implementation. No measurement dataset, Monte Carlo trial or VNA calibration was independently rerun. [April change](#source-earlier) · [May change](#source-reflect) · [June change](#source-activity).

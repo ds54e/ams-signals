@@ -47,7 +47,7 @@ sources:
     url: "https://github.com/Arcadia-1/ADCToolbox/blob/9340460d483b76f420338a9fc1bad72f60329437/python/tests/unit/calibration/test_verify_lstsq_solver.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The reviewed Python chained-jitter repair follows the v0.9.3 tag, although source still displays that version. The method uses the generator's known carrier and is not arbitrary-waveform resampling or automatic separation of measured jitter sources.
 
@@ -57,6 +57,6 @@ Additional context: [Public v0.9.3 predates the reviewed change](#source-release
 
 Analysis includes the optional learned correction implemented by `fit_calibration_mlp` and `apply_calibration`. The MLP learns a residual to a fixed affine baseline and selects an iterate on separate validation records. Its coefficients are digital correction parameters, not identified physical ADC parameters; correction quality depends on reference quality and training coverage. This capability is verified in the pinned Python source, not inferred from the older release label. [Foreground calibration](#source-foreground-calibration).
 
-### November 28, 2026 source review
+### Maintenance evidence
 
-The November 24 integration audits algorithms across Python and MATLAB. The calibration least-squares path now excludes identically zero harmonic columns, including out-of-band harmonics masked for oversampling, and restores the coefficient vector after fitting. The regression exercises sine-basis selection with a residual bound; MATLAB spectrum input validation also accepts zero cutoff. This improves existing Analysis rather than adding physical acquisition or online adaptation. The integration is newer than the previous captured head, not a new release claim; source and tests were inspected without independent execution. [Integration](#source-review-20261128-activity) · [Solver](#source-review-20261128-solver) · [Tests](#source-review-20261128-tests).
+Reviewed November 28, 2026. The November 24 integration audits algorithms across Python and MATLAB. The calibration least-squares path now excludes identically zero harmonic columns, including out-of-band harmonics masked for oversampling, and restores the coefficient vector after fitting. The regression exercises sine-basis selection with a residual bound; MATLAB spectrum input validation also accepts zero cutoff. This improves existing Analysis rather than adding physical acquisition or online adaptation. The integration is newer than the previous captured head, not a new release claim; source and tests were inspected without independent execution. [Integration](#source-review-20261128-activity) · [Solver](#source-review-20261128-solver) · [Tests](#source-review-20261128-tests).

@@ -95,34 +95,30 @@ sources:
     url: "https://github.com/Computing-Intelligent-Decision-Team/AnalogGym-Opt/blob/10093e3496ef2c7d06494d91d131b0cc5de6c25b/main_AMP_grpo.py"
 ---
 
-### Implementation and selection
+### Implementation
 
 The public code assembles compatible module variants into op-amp netlists, recognizes structures through explicit patterns, sizes devices and runs an end-to-end measured-specification acceptance loop. This is executable implementation rather than the papers listed as references. Design covers topology, recognition and sizing; Simulation covers external ngspice benches and measurement. The project is independently implemented in its own canonical repository, not an activity alias for the cited papers or another catalog tool. [Enumerator](#source-synthesizer) · [Recognizer](#source-recognizer) · [Designer](#source-designer) · [Reference context](#source-overview)
 
 Selection rests on continued technical iteration, including two distinct October 31 integrations. The CMRR repair sizes against the same nodal CMRR reported by the circuit model, with bounded re-sizing and tests guarding other specifications. The separate slew-rate repair remeasures fast edges at finer resolution and rejects sustained oscillation, with regression coverage. The selected CMRR integration, not the later documentation-only head, was the meaningful checkpoint in the earlier capture. [CMRR integration and tests](#source-activity) · [Retained algorithm](#source-cmrr-implementation) · [Slew-measurement integration](#source-slew-integration)
 
-### Classification and operating limits
+### Scope and limits
 
 Pattern matching, module enumeration, CP-SAT constraints, analytical equations and gm/Id lookup tables establish conventional Design. The analog-ml owner name, dataset-generation use and data-driven research references do not establish runtime AI; neither does using ngspice to grade a candidate. No implemented AI benchmark task or Layout workflow is claimed. [Implemented operations](#source-overview) · [Pattern logic](#source-recognizer) · [Acceptance loop](#source-designer)
 
 Templates and supplied technology models bound the design space. The designer rejects failed sizing, infeasible bias, missed measured constraints and constrained metrics that cannot be measured; it does not treat an analytical prediction alone as electrical acceptance. Device/model limitations and failed or unavailable simulator results remain relevant. The reported electrical results and regression suites were inspected as source evidence, not independently rerun. [Acceptance rules](#source-designer) · [Simulator invocation](#source-simulator) · [Technology scope](#source-sky130-notice)
 
-### Release, license and dependencies
+### Maintenance evidence
 
 The actual default is main. The latest reviewed release is v0.3.0, published August 24; its tag resolves to 3473719, before the reviewed September/October integrations. The package declaration still says 0.3.0, which does not make those later main-branch fixes released features. [Release](#source-release) · [Current declaration](#source-dependencies) · [Later implementation](#source-activity)
 
 The toolkit license is MIT. Runtime metadata declares Python >=3.9, PyYAML >=6.0, OR-Tools >=9.8 and NumPy >=1.21; visualization optionally adds Streamlit and PyVis. Electrical verification invokes a separately available ngspice executable. Bundled technology/model material is not all covered by the toolkit's MIT statement: the reviewed GF180 global-parameter file carries an Apache-2.0 notice, and the SKY130 note attributes the trimmed 1.8 V core models to the Apache-2.0 SkyWater PDK. These subsets are not a complete foundry implementation or fabrication qualification. [Toolkit license](#source-license) · [Dependencies](#source-dependencies) · [External engine](#source-simulator) · [GF180 notice](#source-gf180-notice) · [SKY130 scope and notice](#source-sky130-notice)
 
+The activity record pins the actual main head and counts UTC committer dates along its complete 178-commit first-parent chain to the root, reconstructed from public GitHub metadata. The meaningful SHA cb8ccdd occurs on that chain with UTC date October 31. Merges count once, side branches are excluded, and commit dates are not independently verified push times. November is partial. [Canonical repository](#source-code) · [Meaningful integration](#source-activity)
+
+Reviewed November 28. November 25 separates the existing nodal open-loop model from the closed-form equations. November 26 adds executable tests for the RNMC damping-floor calculation, including the second-stage parasitic capacitance, and the effect of nulling resistors in two-stage and RNMC responses. The retained regression checks distinct values of damping and phase margin; a resistor that cancels an output pole in a simplified two-stage model need not improve RNMC stability. The later RnmcLoop refactor groups model inputs and retains the bounded search. These are maintenance and reference-test additions, not a newly implemented RNMC solver or new measured sizing performance. [Regression integration](#source-review-20261128-activity) · [Nodal model](#source-review-20261128-open-loop) · [Search](#source-review-20261128-rnmc) · [Tests](#source-review-20261128-tests) · [API refactor](#source-review-20261128-refactor).
+
+Retain this listing separately from learned fixed-topology optimizers: modular topology enumeration, pattern recognition and analytical/gm/Id sizing provide a distinct conventional workflow. The related GRPO policy does not supply CircuitGenome's implementation or establish AI within it. The new tests use the reduced small-signal model; they do not establish transistor-level signoff or demonstrate new ngspice accuracy. No upstream tests or simulations were independently run. [Related sizing approach](#source-related-grpo).
+
 ### Development provenance
 
 Commit c47bb8a explicitly coauthors Claude and changes executable field defaults plus an executable regression, independently of the preceding code-movement refactor. PR 230 is merged through 62c9778 on main's first-parent chain. At the pinned current head, OpAmpBlocks still defaults to an empty dictionary and false differential flag, and the GmIdCircuitView construction regression remains. This supports AI-assisted development for that retained fix; it does not attribute unrelated sizing logic or upstream dependencies to AI. [Attributed diff](#source-claude-implementation) · [Integration](#source-provenance-pr) · [Retained defaults](#source-block-implementation) · [Retained test](#source-block-test)
-
-### Activity capture
-
-The activity record pins the actual main head and counts UTC committer dates along its complete 178-commit first-parent chain to the root, reconstructed from public GitHub metadata. The meaningful SHA cb8ccdd occurs on that chain with UTC date October 31. Merges count once, side branches are excluded, and commit dates are not independently verified push times. November is partial. [Canonical repository](#source-code) · [Meaningful integration](#source-activity)
-
-### November 28 source review
-
-November 25 separates the existing nodal open-loop model from the closed-form equations. November 26 adds executable tests for the RNMC damping-floor calculation, including the second-stage parasitic capacitance, and the effect of nulling resistors in two-stage and RNMC responses. The retained regression checks distinct values of damping and phase margin; a resistor that cancels an output pole in a simplified two-stage model need not improve RNMC stability. The later RnmcLoop refactor groups model inputs and retains the bounded search. These are maintenance and reference-test additions, not a newly implemented RNMC solver or new measured sizing performance. [Regression integration](#source-review-20261128-activity) · [Nodal model](#source-review-20261128-open-loop) · [Search](#source-review-20261128-rnmc) · [Tests](#source-review-20261128-tests) · [API refactor](#source-review-20261128-refactor).
-
-Retain this listing separately from learned fixed-topology optimizers: modular topology enumeration, pattern recognition and analytical/gm/Id sizing provide a distinct conventional workflow. The related GRPO policy does not supply CircuitGenome's implementation or establish AI within it. The new tests use the reduced small-signal model; they do not establish transistor-level signoff or demonstrate new ngspice accuracy. No upstream tests or simulations were independently run. [Related sizing approach](#source-related-grpo).

@@ -66,13 +66,11 @@ sources:
   url: https://github.com/vibeic/vibe-ic/commit/6c1bc41e2dbd07110a6ad169fa7c1e4abfc6668e
 ---
 
-### Analog scope
+### Scope and limits
 
 This entry covers the analog path in a larger digital/AMS plugin, not an independent claim that its complete IC flow has been reproduced. The sizing skill assigns topology-dependent current budgets and device choices to the model, establishing AI Design. The netlist skill separately makes the agent choose stimulus class and load network for the circuit function, while measurement generation and SPICE execution are deterministic; that evaluation-planning operation establishes AI Simulation. [Sizing](#source-sizing) · [Testbench generation](#source-netlist)
 
 The layout skill makes the agent choose matching structures, placement and routing and connect those decisions to implemented Magic layout operations and DRC/LVS workflows, establishing AI Layout. It explicitly distinguishes a scaffold-only MCP layout operation from real authored geometry. The reviewed emitter implements PDK-derived guard-ring layers and bulk-tap search, not merely a layout plan. [Layout workflow](#source-layout) · [Emitter](#source-layout-implementation) · [Guard-ring implementation change](#source-guard-ring)
-
-### Evidence and operating boundaries
 
 A green topology-only LVS gate does not prove matched physical placement. The layout workflow requires explicit matching disclosure and distinguishes unmatched-device recipes from common-centroid or interdigitated placement. Extraction may yield capacitance-only output even when an RC recipe is requested; the workflow requires that limitation to be disclosed. Docker, EDA binaries and PDK setup remain substantial prerequisites. No circuit or benchmark run was reproduced for this review. [Layout limits](#source-layout) · [Extraction limits](#source-extraction) · [Setup](#source-readme)
 
@@ -81,7 +79,6 @@ The September 29 first-parent integration adds layout-netlist identity checks, a
 The default physical flow retains completed rows and their inputs through final layout evidence, and its signoff/fill/stream ordering has targeted fixes. Failure handling, retained evidence and process-specific physical acceptance remain separate. The Analog and Digital entries keep their own domain coverage while sharing one canonical repository history. The reviewed implementation is commit a1157e9aee3fd3c959f9f15767aedb437b7b30d9, which retains completed Default rows through final layout evidence; the latest raw history remains separate from this meaningful implementation evidence. [Reviewed implementation integration](#source-review-20261011-1)
 
 Source and regression evidence was inspected; external EDA/model/conformance experiments were not rerun.
-
 
 ### Maintenance evidence
 

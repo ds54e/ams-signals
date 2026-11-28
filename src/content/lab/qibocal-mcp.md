@@ -49,16 +49,16 @@ sources:
     url: "https://github.com/qiboteam/qibocal-mcp/commit/74148de92c8745c593532173db54f1a74a67f736"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The agent selects calibration protocols and parameters using model reasoning, runs acquisition and fitting through MCP tools, and inspects numerical and visual outputs before requesting application of fitted results. Execution records the platform snapshot used for a run. Applying results is a separate operation with a once-per-run update-attempt guard, while saving an accepted platform state is another operation backed by Git commits and refs. This is a separate workflow from the underlying Qibocal numerical protocols, not a duplicate measurement driver. [Agent](#source-agent) · [Runtime](#source-runtime) · [Versions](#source-versions).
 
 The project explicitly describes itself as a single-platform draft rather than a hardware safety layer. Model instructions to respect limits or obtain approval are not independent instrument interlocks. Temporary software-state isolation or rejection of fitted updates does not undo physical stimulus, and a failed update is not established to be transactionally reversible. The inspected workflow requires operator-defined limits and suitable physical protection. [Calibration instructions](#source-instructions).
 
-## Reviewed maintenance and provenance
+### Development provenance
 
 October 23 integrates platform listing, differences, saving and checkout. November 5 adds compact model-facing images with textual axes and trace metadata and exports multiple images in one rendering call; the original report figures remain available. This is substantive follow-through beyond the initial October release. The latter commit explicitly credits Claude Opus and the implementation remains at the reviewed head. November 24 adds license declarations rather than advancing meaningful implementation activity. No agent, model, instrument or upstream suite was independently executed. [Version integration](#source-version-integration) · [Image change](#source-activity) · [Retained image code](#source-images).
 
-## November 28, 2026 implementation review
+### Maintenance evidence
 
-Session creation can use the accepted state, initial baseline, saved snapshot or a completed run's execution platform with its fitted results applied. The last path applies results to the run's original platform checkpoint rather than automatically merging with later calibration edits. This is state management around model-selected protocols and does not make the underlying numerical spectroscopy implementation a second AI-developed measurement algorithm. The November 26 default-branch change adds citation metadata only; it does not advance the saved implementation checkpoint. [Runtime](#source-runtime) · [Underlying protocol](#source-related-protocol) · [Citation update](#source-citation-update).
+Reviewed November 28, 2026. Session creation can use the accepted state, initial baseline, saved snapshot or a completed run's execution platform with its fitted results applied. The last path applies results to the run's original platform checkpoint rather than automatically merging with later calibration edits. This is state management around model-selected protocols and does not make the underlying numerical spectroscopy implementation a second AI-developed measurement algorithm. The November 26 default-branch change adds citation metadata only; it does not advance the saved implementation checkpoint. [Runtime](#source-runtime) · [Underlying protocol](#source-related-protocol) · [Citation update](#source-citation-update).

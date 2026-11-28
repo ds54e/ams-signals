@@ -26,10 +26,10 @@ sources:
     url: "https://github.com/gerhardmalberg/pcb-thermal-lab/blob/df0f63b753a11d865cbe7128c5cdfece37c38258/README.md"
 ---
 
-## Scope and limits
+### Scope and limits
 
 This is an electronics-specific thermal simulation workflow using extracted board geometry and heat-source assumptions, distinct from the companion PCB EM Lab's electrical field solve. Elmer is the numerical solver. The reviewed geometry templates explicitly model selected resistor sources and nearby board features; they do not automatically infer an IC junction temperature, package stress or transistor self-heating. A model of another package requires appropriate geometry, source placement, material properties and boundary conditions. [Overview](#source-overview) · [Source accounting](#source-power).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 After initial publication on October 31, November 3 removes application-specific balancing-source assumptions and exposes configurable resistor powers and schedules. November 15 changes source fingerprinting to include design and referenced model assets but exclude local editor state, with a regression test. These are follow-up changes to an existing executable thermal workflow. Public history is short; no independent thermal solve or hardware correlation was performed. [Heat-source change](#source-earlier) · [Fingerprint regression](#source-activity).

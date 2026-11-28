@@ -32,16 +32,14 @@ sources:
   url: https://github.com/LewisLiuLiuLiu/SerDesSystemCProject/commit/3095b58badecf22a1ec0f64d0a7206881cea5e96
 ---
 
-### Implementation and boundaries
+### Implementation
 
 The CTLE and data-strobe latch are concrete AMS/DE behavioral implementations. The selected receive-data latch change improves the modeled output stream and includes tests. Conventional adaptation and numerical modeling do not establish AI. Protocol examples are not evidence of certified protocol conformance or electrical silicon correlation. [Project workflow](#source-readme) · [Implementation](#source-implementation-1).
-
-### Reviewed activity
-
-The meaningful checkpoint is `751f125d46291eaaf1f3c67712c85266606564dd` (2026-10-17 UTC), verified in the captured canonical default branch's first-parent history. Latest activity and twelve UTC monthly buckets are recorded separately; the current month is partial. [Meaningful change](#source-activity).
-
-### Channel delay and phase-aware exploration
 
 The October 18 correction applies the previously parsed full_model.delay_s through per-output delay buffers and isolates the S21 path in the channel testbench. The main driven input determines each output's delay; per-input delay skew within the shared MIMO state is explicitly not modeled. The same day's BER tools add phase/noise sweeps and a refit option forcing the E matrix to zero. Model-specific sample phase and fit quality remain material, so the reported BER and comparison results are not generalized accuracy claims. [Delay implementation and boundary](#source-review-20261031-delay) · [BER tools](#source-review-20261031-ber).
 
 The meaningful checkpoint is the first-parent BER-tool implementation at October 18 UTC, separately from the later documentation commit. Existing canonical history was already captured through that latest commit and is recaptured for this review. No SystemC/AMS or channel comparison campaign was independently executed.
+
+### Maintenance evidence
+
+The meaningful checkpoint is `751f125d46291eaaf1f3c67712c85266606564dd` (2026-10-17 UTC), verified in the captured canonical default branch's first-parent history. Latest activity and twelve UTC monthly buckets are recorded separately; the current month is partial. [Meaningful change](#source-activity).

@@ -56,33 +56,28 @@ sources:
     url: "https://github.com/nimishadeepak10/verify-rtl/commit/c986b535a36c2b7648dc332d9181334bd9dab28d"
 ---
 
-
-### Implementation context
+### Implementation
 
 LLMs propose verification artifacts and explanations at runtime; actual simulation and formal backends return the corresponding verdicts. [Reviewed source](#source-readme).
 
-### Release boundary
+### Maintenance evidence
 
 Coverage, bounded checks and unbounded proofs are separate outcomes. Unsupported temporal property forms are not silently interpreted as equivalent same-cycle checks. [Public update](#source-activity).
 
 [Implementation inspected](#source-implementation).
 
-### Scope classification
+Reviewed 2026-10-01. Current formal review adds assumption consistency, vacuity, pattern/scope summaries, cone-of-influence analysis and bounded mutation adequacy. The mutation checker lacks an equivalence filter, so an uncaught mutant may be behaviorally inert rather than evidence of a missing property. These are verification diagnostics, not a DUT optimization/design deliverable. [Current pipeline](#source-readme); [Mutation implementation](#source-mutation-adequacy).
+
+A deterministic planner selects applicable proof techniques according to the design and goal. The executor runs exact transforms first and reserve techniques on unresolved properties, labels abstraction outcomes and replays counterexamples. New code also supports counter/parameter reduction, data-independence checks, helper-invariant mining, assumption-necessity checking and bounded progress properties. [Recommend-only planner](#source-review-20261011-1) · [Plan executor](#source-review-20261011-2) · [Known-truth benchmark](#source-review-20261011-3)
+
+The planner itself runs no solver and is recommend-only. The executor is a separate path. A counterexample under abstraction is unconfirmed until replayed; parameter reduction is a bounded-configuration result; progress checks establish the stated bound, not unrestricted liveness. The known-truth technique-selection benchmark is newly implemented, not a measured general superiority claim.
+
+### Scope and limits
 
 Plans, properties, Icarus runs, SymbiYosys checks and trace explanations serve verification. Coverage and bounded/unbounded proof outcomes remain distinct. [Reviewed source](#source-readme).
 
 Models generate plans/properties and explain trace failures, giving AI Verification. Icarus and formal engines still determine the simulation/proof outcomes. [AI/stage evidence](#source-readme).
 
-### Development provenance review
+### Development provenance
 
 Reviewed 2026-09-07: **AI-ASSISTED**. The attributed implementation adds a backend, substantial RTL-profile and assertion-generation modules, plus pipeline synthesis checking. These executable additions remain present. Static generated inputs alone do not establish software-development attribution; credited executable test or example logic can qualify. [Backend and profiling implementation](#source-development-1); [Current Vivado backend](#source-development-2); [Current RTL profiling](#source-development-3).
-
-### Current-source review
-
-Reviewed 2026-10-01. Current formal review adds assumption consistency, vacuity, pattern/scope summaries, cone-of-influence analysis and bounded mutation adequacy. The mutation checker lacks an equivalence filter, so an uncaught mutant may be behaviorally inert rather than evidence of a missing property. These are verification diagnostics, not a DUT optimization/design deliverable. [Current pipeline](#source-readme); [Mutation implementation](#source-mutation-adequacy).
-
-### Current implementation and operating boundaries
-
-A deterministic planner selects applicable proof techniques according to the design and goal. The executor runs exact transforms first and reserve techniques on unresolved properties, labels abstraction outcomes and replays counterexamples. New code also supports counter/parameter reduction, data-independence checks, helper-invariant mining, assumption-necessity checking and bounded progress properties. [Recommend-only planner](#source-review-20261011-1) · [Plan executor](#source-review-20261011-2) · [Known-truth benchmark](#source-review-20261011-3)
-
-The planner itself runs no solver and is recommend-only. The executor is a separate path. A counterexample under abstraction is unconfirmed until replayed; parameter reduction is a bounded-configuration result; progress checks establish the stated bound, not unrestricted liveness. The known-truth technique-selection benchmark is newly implemented, not a measured general superiority claim.

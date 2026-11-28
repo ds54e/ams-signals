@@ -68,7 +68,7 @@ sources:
     url: "https://github.com/jonahsaunders/IC-Design-Studio/blob/49c79957b4d6f4978127da612e167e5c75cda6b3/icstudio/digital_flow.py"
 ---
 
-### Contribution and scope
+### Implementation
 
 The native project joins cells, symbols, models, saved testbenches, results and editable layouts in one desktop workspace. This complements agent-oriented schematic workbenches by exposing a connected human design, optimization and physical-verification workflow. Digital tooling is described as part of this integrated environment; this addition does not create a separate Digital entry. [Reviewed capabilities](#source-readme)
 
@@ -76,15 +76,13 @@ Design includes hierarchical circuit editing, sizing and optimization. The optio
 
 Simulation is conventional electrical execution and result inspection. Layout includes editable IC geometry and external physical-engine orchestration. The reviewed paths do not establish model-driven simulation planning or physical-layout decisions, so neither receives an AI prefix. Runtime surrogate optimization and software-development provenance are separate classifications. [Physical implementation](#source-physical-flow) · [Capabilities](#source-readme)
 
-### Release and verification boundaries
+### Maintenance evidence
 
 Version 0.23.0 is a desktop engineering preview, published from commit 6c9cf950737c5d0e793d47ef8e9ddcb7caa72b83. Reported package and source tests apply to their recorded artifacts and environments, not arbitrary edited circuits. Source and retained evidence were inspected; this catalog review did not execute EDA engines or independently qualify the installers. [Public release](#source-release) · [Source and package identity](#source-release-status)
 
 The archived Banba layout has bounded DRC/LVS and capacitance-only post-layout results, while distributed-RC extraction and dummy-fill coupling remain blocked. Broader extraction paths have their own fixture-specific evidence; these limits must not be generalized into either complete extraction support or its complete absence. This is not foundry signoff or a qualified Virtuoso replacement. [Reference qualification](#source-qualification)
 
 The SAR bridge couples local ngspice and Icarus in bounded clocked experiments. It does not establish general Verilog-AMS support, transistor-level ADC accuracy, UVM-MS integration or arbitrary analog/digital view substitution. [Coupling contract](#source-mixed-signal)
-
-### Reviewed activity
 
 The activity strip records the canonical repository's main first-parent committer history only. The October 2 merge fixes setup-dialog cancellation and slow example imports, including implementation and regression changes; October 4 documentation is the raw latest commit. The November 19 captured head verifies the Windows checkpoint download before extracting release evidence. Non-landed experimental commits and PR refs are excluded from the counts, and historical experimental work is not attributed to the main-branch package. [Meaningful main activity](#source-activity)
 

@@ -56,20 +56,20 @@ sources:
   url: "https://github.com/Scouren/ESpice/blob/9578555f68b1af9cdc252113beffdc5f3ae55d4e/README.md"
 ---
 
-### Executable verification infrastructure
+### Implementation
 
 The tool-independent C harness interprets verdict directives, exit status and expected output; configuration files invoke each compiler/simulator. Numerical netlist adapters run electrical analyses and compare results with JSON oracles. This serves Simulation testing in Analog; the project is a test suite rather than a solver or compiler. Its Verilog-A, mixed-signal, IEEE 1364 and SPICE fixtures remain distinct. [Harness and layout](#source-readme) · [Executable harness](#source-harness) · [Numerical adapter](#source-oracles).
 
-### Verdict and coverage boundaries
+### Scope and limits
 
 A compile-only tool does not receive execution credit for runtime tests. Missing expressible analyses are skipped; an unexpected pass against an expected-failure baseline can fail the gate. The OpenVAF/ngspice adapter documented here runs operating-point tests and skips transient, AC and noise testbenches. These are adapter limits rather than a census of the tool's entire capabilities. The earlier October discipline-rejection correction was reviewed as test maintenance. The current default-branch history and November implementation changes are reviewed separately below; automated result commits do not renew eligibility. No external conformance campaign was reproduced. [Verdict contract](#source-readme) · [Reviewed fixture correction](#source-activity).
 
-### November 25 source review
+### Maintenance evidence
 
-The November 15 integration revises selected ngspice-specific expectations rather than assuming agreement with another SPICE dialect. For example, the retained EXP source oracle records an observed default rise delay of TSTEP for ngspice 44.2/45, distinct from the manual's stated zero-delay default. The cross-checker records an unbounded relative error as null, not Infinity, and serializes strict JSON. The FFT twin regression changes a complex sine-bin expectation to the cosine-referenced value (0, -1); the current rectangular-window JSON still describes sine phase in its prose while its numeric expectation and deck use the cosine reference. Review both the numerical oracle and the convention before reuse. These are upstream reference fixtures and reports, not independently reproduced results or general guarantees of simulator equivalence. [Dialect change](#source-review-20261115-ngspice) · [EXP oracle](#source-review-20261125-exp) · [JSON correction](#source-review-20261115-json) · [Cross-checker](#source-review-20261125-xcheck) · [FFT integration](#source-review-20261115-fft) · [FFT oracle](#source-review-20261125-fft-oracle) · [FFT deck](#source-review-20261125-fft-deck).
+Reviewed November 25. The November 15 integration revises selected ngspice-specific expectations rather than assuming agreement with another SPICE dialect. For example, the retained EXP source oracle records an observed default rise delay of TSTEP for ngspice 44.2/45, distinct from the manual's stated zero-delay default. The cross-checker records an unbounded relative error as null, not Infinity, and serializes strict JSON. The FFT twin regression changes a complex sine-bin expectation to the cosine-referenced value (0, -1); the current rectangular-window JSON still describes sine phase in its prose while its numeric expectation and deck use the cosine reference. Review both the numerical oracle and the convention before reuse. These are upstream reference fixtures and reports, not independently reproduced results or general guarantees of simulator equivalence. [Dialect change](#source-review-20261115-ngspice) · [EXP oracle](#source-review-20261125-exp) · [JSON correction](#source-review-20261115-json) · [Cross-checker](#source-review-20261125-xcheck) · [FFT integration](#source-review-20261115-fft) · [FFT oracle](#source-review-20261125-fft-oracle) · [FFT deck](#source-review-20261125-fft-deck).
 
 The current canonical repository ID matches the prior capture, but the earlier captured head is not on the current first-parent chain. The current 41-commit chain was walked back to its root; the monthly counts describe only that chain, with no imported counts from the older history. The latest reviewed implementation is the November 15 FFT integration, while November 23 result-only activity is the raw last date.
 
-### Selection and shared corpus boundary
+### Selection boundary
 
 The current suite documentation identifies the VerA origin of the HDL fixture tree and the ESPice origin of the netlist fixture tree. Retain this project for its separate C verdict harness, tool adapters and numerical comparison operation, not as a third independent simulator or an independent validation dataset. Related upstream fixture counts and author-reported test passes cannot be added together as independent evidence. The default-branch result-only updates do not change the meaningful checkpoint. [Harness and lineage](#source-review-20261128-lineage) · [Compiler](#source-related-vera) · [Simulator](#source-related-espice).

@@ -99,25 +99,9 @@ sources:
     url: "https://github.com/The-OpenROAD-Project/OpenROAD-MCP/blob/0f76198bbf3955deb7b77a0c0d58dcaf750adc47/typescript/src/tools/flow_run.ts"
 ---
 
-### Implementation context
+### Implementation
 
 OpenROAD supplies floorplanning, placement, clock-tree synthesis, routing, extraction and timing-driven repair over an OpenDB design database. Its Tcl interface imports LEF, DEF and netlists and writes implementation data; Python exposes a documented subset. OpenROAD-flow-scripts and agent wrappers remain separate consumers. [Project overview](#source-readme); [API boundary](#source-api).
-
-### Related execution interface
-
-OpenROAD-MCP connects external assistants to persistent OpenROAD sessions and tracked OpenROAD-flow-scripts jobs, with target/override validation and current-run metric collection. It is retained as an installation and integration reference for this toolchain, rather than a separate engine choice. Its ORFS synthesis orchestration, agent clients, development attribution and repository activity are not inherited by the OpenROAD entry. [Companion setup](#source-companion-mcp) · [ORFS execution adapter](#source-companion-mcp-flow).
-
-### Release boundary
-
-Reviewed October 1, 2026 at `eb752b2f9025769a5b8e2991ba0471d026cfa2ab`. The October 1 head concerns Bazel warning handling. The reviewed September 30 first-parent merge implements parallel global-route parasitic estimation, with corresponding interfaces and OpenMP build integration. [Current project source](#source-readme); [meaningful activity](#source-activity-refresh).
-
-### Scope classification
-
-Floorplanning, placement, clock trees, routing and backend timing/extraction define this physical implementation entry. Separate RTL-to-GDS flow orchestration is not attributed to the engine merely from its surrounding toolchain. [Reviewed source](#source-readme).
-
-Placement, clock trees, routing and backend timing are conventional Layout algorithms. No AI behavior of downstream agents is attributed to the engine. [AI/stage evidence](#source-readme).
-
-### Routed-net field solver
 
 The October 24 default-branch integrations add `add_field_solver_nets`: it reads target nets and nearby geometry from the routed OpenDB design, including wires, vias and pins, into a floating-random-walk electrostatic capacitance solve. A window/halo bounds neighbouring geometry; outside-window leakage is reported rather than used as an automatic acceptance rule. This is a new extraction operation, not merely documentation for a planned database reader. [Reader implementation](#source-review-20261024-fsv-nets) · [Pinned operations and limits](#source-review-20261024-fsv-readme).
 
@@ -125,22 +109,30 @@ The following integration adds three routed SKY130HD GCD net regressions, coveri
 
 Design geometry is Manhattan-only. The reviewed ITF reader supports conformal dielectric shells with `THICKNESS = 0` and no `BW_T`; leakage is diagnostic, not signoff qualification. Upstream timing measurements depend on their specific routed designs, tolerances and thread count and are not generalized here. These are reviewed development commits; tagged-release inclusion and independent solver/EDA execution were not verified. Conventional Layout and the existing development-provenance label remain unchanged. [Limits](#source-review-20261024-fsv-readme) · [BSD-3-Clause](#source-review-20261024-license).
 
-### Development provenance
+### Selection boundary
 
-Claude is credited for correcting the web viewer shutdown to wait for its Tcl evaluation before interpreter teardown. The canonical project retains the synchronization code. This supports AI-assisted development. [AI-credited executable implementation](#source-development-implementation-20261018) · [Retained executable code at the reviewed canonical head](#source-development-retained-20261018).
+OpenROAD-MCP connects external assistants to persistent OpenROAD sessions and tracked OpenROAD-flow-scripts jobs, with target/override validation and current-run metric collection. It is retained as an installation and integration reference for this toolchain, rather than a separate engine choice. Its ORFS synthesis orchestration, agent clients, development attribution and repository activity are not inherited by the OpenROAD entry. [Companion setup](#source-companion-mcp) · [ORFS execution adapter](#source-companion-mcp-flow).
 
-### Review of exposed operations and limits, October 22, 2026
+### Maintenance evidence
 
-UPF code evaluates power domains and implements isolation and level-shifter strategies in the physical design database. These exposed implementation operations remain Layout; they do not add Verification or prove all power states, retention behavior or operating modes. STA, extraction and power-grid analyses remain distinct backend operations. [Implementation](#source-review-20261022-upf); [commands](#source-review-20261022-upf-doc).
+Reviewed October 1, 2026 at `eb752b2f9025769a5b8e2991ba0471d026cfa2ab`. The October 1 head concerns Bazel warning handling. The reviewed September 30 first-parent merge implements parallel global-route parasitic estimation, with corresponding interfaces and OpenMP build integration. [Current project source](#source-readme); [meaningful activity](#source-activity-refresh).
+
+Reviewed October 22, 2026. UPF code evaluates power domains and implements isolation and level-shifter strategies in the physical design database. These exposed implementation operations remain Layout; they do not add Verification or prove all power states, retention behavior or operating modes. STA, extraction and power-grid analyses remain distinct backend operations. [Implementation](#source-review-20261022-upf); [commands](#source-review-20261022-upf-doc).
 
 This was a static source and documentation review. External EDA, numerical-accuracy and model/API experiments were not rerun. Development-provenance labels are preserved.
-
-### Reviewed extraction development, November 15, 2026
 
 The November 15 first-parent integration moves the table-based PEX evaluator into the library, adds a per-layer spatial index and shares routed-block shape reading with the field solver. The evaluator emits capacitance contributions attributed to conductor boxes. Retained tests compare radius-limited and all-box evaluation, and compare index queries against brute-force intersection scans with one and four construction threads. These executable changes support the new meaningful checkpoint, rather than the intervening documentation/agent-skill edits. [Integration](#source-review-20261115-integration) · [Evaluator](#source-review-20261115-evaluator) · [Index](#source-review-20261115-index) · [Shared geometry](#source-review-20261115-block-shapes) · [Evaluator tests](#source-review-20261115-evaluator-tests) · [Index tests](#source-review-20261115-index-tests).
 
 At that checkpoint the new 2.5D extractor had no commands and end-to-end integration was unfinished; the November 19 update below records the later command and export. Library components and upstream tests do not establish a completed extraction flow or signoff accuracy. This review concerns canonical master source, without verifying tagged-release inclusion or executing EDA/tests. The existing public description, Layout classification and development-provenance evidence remain applicable. [Current status and limits](#source-review-20261115-pex-status).
 
-### November 19, 2026 review
-
 The November 19 merge adds the experimental `extract_pex` command in Tcl and Python. It applies an interconnect model to routed signal nets, builds wire/via resistances and grounded/coupling capacitances in ODB, and can write SPEF. This PEX flow is separate from the floating-random-walk field solver and leaves existing OpenRCX untouched. Its ITF/model limits and upstream tests do not establish signoff equivalence. [Default-branch integration](#source-review-20261119-activity) · [Implementation and reported validation](#source-review-20261119-extract).
+
+### Scope and limits
+
+Floorplanning, placement, clock trees, routing and backend timing/extraction define this physical implementation entry. Separate RTL-to-GDS flow orchestration is not attributed to the engine merely from its surrounding toolchain. [Reviewed source](#source-readme).
+
+Placement, clock trees, routing and backend timing are conventional Layout algorithms. No AI behavior of downstream agents is attributed to the engine. [AI/stage evidence](#source-readme).
+
+### Development provenance
+
+Claude is credited for correcting the web viewer shutdown to wait for its Tcl evaluation before interpreter teardown. The canonical project retains the synchronization code. This supports AI-assisted development. [AI-credited executable implementation](#source-development-implementation-20261018) · [Retained executable code at the reviewed canonical head](#source-development-retained-20261018).

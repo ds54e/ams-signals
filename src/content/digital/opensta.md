@@ -60,13 +60,17 @@ sources:
     url: "https://github.com/parallaxsw/OpenSTA/blob/28d7a0b5123d59cbff8c1def4e3830c840fe5d50/test/vcd_begin_end_time.tcl"
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 The canonical source is parallaxsw/OpenSTA, without combining OpenROAD-fork activity. Upstream documents scenes, LVF normal/skew-normal statistical timing and October 15 noise-delay annotation with retained coupling capacitance. These specific operations do not establish commercial-equivalent completeness across every MCMM/AOCV/SI feature.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2).
 
-### Scope and activity review
+The public Tcl interface exposes internal, switching and leakage power by design group or instance using Liberty power models and annotated or propagated activity. VCD import supports explicit begin/end times; SAIF and direct activity settings provide alternative input paths. This permits separate analysis of operating windows rather than an assertion of transistor-level transient power accuracy. Results depend on library power characterization, parasitics, activity annotation coverage and propagation assumptions. [Commands](#source-power-tcl) · [VCD window regression](#source-power-vcd-test).
+
+The November 23 integrations correct clock-gate test-enable activity, conditional leakage handling and limits on propagated activity using scene-dependent slew. The subsequent follow-up retains duty clamping and distinguishes propagated activity from explicitly annotated activity, and the clock-gate regression covers reconnecting a test-enable driver. This is static power evaluation in an implemented digital design, not analog transistor-level noise or a physical power-grid solve. The source and tests were reviewed, not executed; no signoff equivalence or tagged-release inclusion is asserted. [Initial correction](#source-power-earlier-20261123) · [Follow-up integration](#source-power-review-20261123) · [Power engine](#source-power-engine) · [Clock-gate regression](#source-power-clock-gate-test).
+
+### Scope and limits
 
 The exposed operations support Layout. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 
@@ -77,9 +81,3 @@ Review was static: public implementation and published tests/documentation were 
 ### Development provenance
 
 Claude is co-credited for implementing configurable precision in JSON timing reports. The canonical path-report writer retains the report-digits setting for timing and capacitance values. This supports AI-ASSISTED. [Credited change](#source-development-code-20261022) · [Retained implementation](#source-development-retained-20261022).
-
-### Static power analysis
-
-The public Tcl interface exposes internal, switching and leakage power by design group or instance using Liberty power models and annotated or propagated activity. VCD import supports explicit begin/end times; SAIF and direct activity settings provide alternative input paths. This permits separate analysis of operating windows rather than an assertion of transistor-level transient power accuracy. Results depend on library power characterization, parasitics, activity annotation coverage and propagation assumptions. [Commands](#source-power-tcl) · [VCD window regression](#source-power-vcd-test).
-
-The November 23 integrations correct clock-gate test-enable activity, conditional leakage handling and limits on propagated activity using scene-dependent slew. The subsequent follow-up retains duty clamping and distinguishes propagated activity from explicitly annotated activity, and the clock-gate regression covers reconnecting a test-enable driver. This is static power evaluation in an implemented digital design, not analog transistor-level noise or a physical power-grid solve. The source and tests were reviewed, not executed; no signoff equivalence or tagged-release inclusion is asserted. [Initial correction](#source-power-earlier-20261123) · [Follow-up integration](#source-power-review-20261123) · [Power engine](#source-power-engine) · [Clock-gate regression](#source-power-clock-gate-test).

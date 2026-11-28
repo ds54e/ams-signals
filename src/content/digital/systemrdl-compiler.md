@@ -32,7 +32,7 @@ sources:
     url: "https://github.com/krcb197/PeakRDL-python"
 ---
 
-### Scope and maintenance
+### Scope and limits
 
 The independently usable output is an elaborated register definition. It is Design rather than verification of device behavior, and separate from both the hardware RTL exporter and the Python register-access generator. RgGen is a different register generation workflow. [Compiler API](#source-website) · [RTL exporter](#source-regblock) · [Python generator](#source-pyaccess).
 

@@ -28,16 +28,15 @@ sources:
     purpose: "official"
 ---
 
-
-### Implementation context
+### Implementation
 
 EQY prepares gold and gate designs with Yosys, matches their state and signals, partitions the comparison and schedules configured proof strategies. Per-partition logs and summaries preserve passed, failed, timed-out and unproven results rather than flattening them into one successful proof. [Driver implementation](#source-implementation); [project overview](#source-readme).
 
-### Release boundary
+### Maintenance evidence
 
 Reviewed October 1, 2026 at `7a92d8441aa442dd1b5543458d6f1060a8f85dd1`. The September 16 head loosens a timeout regression match to accommodate differing partition names. The retained September 3 meaningful change fixes Windows CRLF handling in generated summary targets; proof outcomes still distinguish success, timeout and failure. [Current project source](#source-readme); [meaningful activity](#source-activity).
 
-### Scope classification
+### Scope and limits
 
 Partitioned equivalence proofs are the user-facing task. Yosys preparation and transformations serve that proof flow, not a separate synthesis deliverable. [Reviewed source](#source-readme).
 

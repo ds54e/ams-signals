@@ -47,13 +47,13 @@ sources:
     url: "https://github.com/rtl-buddy/rtl-buddy-cdc/blob/3916c663e9d2ff6310782067060d7667866b622c/tests/test_regfile_memory.py"
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 Without SDC the CLI skips rule evaluation and can return success for a structural summary. --no-findings intentionally suppresses rules; clock-trace depth, unknown domains, blackbox composition, waivers and user-sanctioned synchronizers change analyzed coverage. The safe-interpreter worker and tokenizer fallback are partial SDC reading paths, not arbitrary Tcl execution support.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2); [Source 3](#source-implementation-3).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Verification. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 
@@ -65,6 +65,6 @@ Review was static: public implementation and published tests/documentation were 
 
 Claude is co-credited for correcting synchronizer-chain recognition through per-stage synchronous-reset multiplexers. The canonical rule engine retains the reset-mux index and chain-walking logic. This supports AI-ASSISTED. [Credited change](#source-activity) · [Retained implementation](#source-development-retained-20261022).
 
-### November 19 implementation
+### Maintenance evidence
 
-The slang frontend now lowers top-level interface members to named netlist ports instead of dropping writes or making reads opaque. This preserves observable registers behind those ports; the retained regressions exercise liveness and CDC findings. A separate register-array recognition path identifies supported FIFO storage as memory and avoids a documented class of false positives, with tests comparing frontend verdicts. These are structural recognition and coverage corrections, not proof of general FIFO protocol safety, complete elaboration or signoff readiness. The source follows the 0.8.0 version bump; inclusion in that tagged release is not claimed. No CDC run was independently reproduced. [Integration](#source-interface-fifo-integration) · [Interface tests](#source-interface-regressions) · [FIFO tests](#source-fifo-regressions).
+Reviewed November 19. The slang frontend now lowers top-level interface members to named netlist ports instead of dropping writes or making reads opaque. This preserves observable registers behind those ports; the retained regressions exercise liveness and CDC findings. A separate register-array recognition path identifies supported FIFO storage as memory and avoids a documented class of false positives, with tests comparing frontend verdicts. These are structural recognition and coverage corrections, not proof of general FIFO protocol safety, complete elaboration or signoff readiness. The source follows the 0.8.0 version bump; inclusion in that tagged release is not claimed. No CDC run was independently reproduced. [Integration](#source-interface-fifo-integration) · [Interface tests](#source-interface-regressions) · [FIFO tests](#source-fifo-regressions).

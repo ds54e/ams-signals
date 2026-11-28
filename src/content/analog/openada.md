@@ -59,13 +59,11 @@ sources:
     url: "https://github.com/simra-tech/OpenADA/commit/a0128406e23be22a2734fac77523f3dd5a5d7b0a"
 ---
 
-### Analog scope
+### Scope and limits
 
 The packaged characterization skill asks the model to interpret supplied topology and switching state, trace parameter dependencies and assess sizing tradeoffs. That circuit-understanding operation establishes Design; it is not a claim of an autonomous sizing optimizer. The same workflow separately chooses supported analyses, testbench conditions and the next diagnostic experiment, then uses implemented simulation, extraction and measurement operations. Those stage-specific decisions establish AI Simulation even though native solvers and metric kernels remain deterministic. [Circuit reasoning](#source-reasoning); [Characterization](#source-characterization); [Experiment implementation](#source-experiment).
 
 The layout skill makes the model choose and inspect one geometry increment, localize DRC/LVS failures and select a repair or revert. It connects those decisions to implemented KLayout/Netgen checks and a rendering helper, establishing Layout. Missing PEX, routed timing or other native capabilities remain explicit gaps rather than implemented coverage. [Layout workflow](#source-layout-skill); [KLayout driver](#source-layout-implementation); [Workflow boundaries](#source-engineering-skills).
-
-### Evidence and operating boundaries
 
 Native execution, valid simulation evidence, derived measurements and specification verdicts are separate results. Available transient oscillator metrics do not establish phase-noise analysis. The reviewed preview and experimental skills require external tools and authoritative collateral; project conformance claims were inspected, and no EDA or model campaign was reproduced for this catalog review. [Implemented operations](#source-readme); [Engineering boundaries](#source-engineering-skills).
 

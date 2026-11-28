@@ -37,14 +37,12 @@ sources:
     url: "https://github.com/google/openhtf/blob/9f7371af4e210fddbba1cd9afdd62700b57d74a2/examples/phase_graph.py"
 ---
 
-### Scope and selection
+### Scope and limits
 
 Benchloom provides user-authored visual control-flow/data-flow graphs and Lua test procedures. The graph compiler emits Lua for the same execution engine used by scripts; drivers expose instrument commands, and the runner saves measured values, scope traces and pass/fail checks. This is a distinct workflow from Python-only measurement frameworks and fixed single-purpose bench GUIs. The November 17 driver integration adds model-specific limits and shared implementations for several HP supply variants after the first engine and release. [Graph compiler](#source-graph) · [Execution engine](#source-engine) · [Driver](#source-driver) · [Activity](#source-activity).
 
-### Limits
-
 The project is young; support depends on specific instruments and transports. Driver metadata and tests distinguish hardware-tested, partly tested and untested devices. Simulated device checks and software shutdown behavior do not guarantee bench accuracy or replace hardware protection. Stored waveforms and automated checks do not by themselves establish a general measured-data analysis workbench. [Overview](#source-readme) · [Tests](#source-tests).
 
-## Selection boundary
+### Selection boundary
 
 The graph representation contains distinct execution and data wires and a compiler that emits Lua; OpenHTF's PhaseGraph instead schedules Python phase functions with dependencies and teardown. Benchloom's graph compiler and its common Lua execution path justify separate discovery, not an inference of equivalent parallel execution or fixture safety. [Graph compiler](#source-graph) · [OpenHTF example](#source-related-openhtf-phases).

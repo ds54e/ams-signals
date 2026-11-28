@@ -35,12 +35,12 @@ sources:
     url: "https://github.com/Scaxlibur/WaveBench/blob/7677f886e748e6acdb254d069a837e578596d482/src/wavebench/services/advisor_run_binding.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Explicit run plans coordinate supported instruments and produce capture packages and reports. The separate offline analysis service loads a saved waveform and executes recipe-defined operations without opening a physical instrument. This is distinct from a driver-only toolkit or a live waveform viewer. The advisor binding code prepares and revalidates evidence snapshots, but does not itself execute an advisor; no model-driven stage is established by that component. [Run-plan operations](#source-run-plan) · [Offline analysis](#source-offline-analysis) · [Advisor boundary](#source-advisor-boundary).
 
 Plan validation does not establish wiring, electrical safety, synchronized acquisition or calibrated results. Check the instrument plugin, resource limits and physical conditions.
 
-## Reviewed maintenance
+### Maintenance evidence
 
 July 2026 binds manual source sweep authorization to a persistent instrument session, with regression tests. September integrates signal-processing pipelines and verified source restoration. October integrates scope observation contract corrections and plugin installation lifecycle changes in the 0.8.28 release merge. [Session correction](#source-sweep-session) · [Pipeline integration](#source-signal-pipeline) · [October release integration](#source-activity).

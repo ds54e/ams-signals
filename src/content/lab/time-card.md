@@ -34,7 +34,7 @@ sources:
     url: "https://github.com/Time-Appliances-Project/Time-Card/blob/af8becdae503f80ac8f74a5c6f207cf1b894852b/FPGA/Binary/Production/Binaries/LitePCIe/README.md"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Configuration readback is distinct from active clock selection, lock and settling. A production image update does not establish reproducible HDL equivalence, and this is not a close-in phase-noise analyzer.
 
@@ -42,6 +42,6 @@ Configuration readback is distinct from active clock selection, lock and settlin
 
 Additional context: [Production FPGA bitstream terms](#source-bitstream-terms).
 
-## Reviewed implementation and retention, November 25, 2026
+### Maintenance evidence
 
-September 5 adds persistent native macOS serial sessions, including session state, reviewed transmission requests and tests. This is host-side control implementation and is the selected meaningful source checkpoint, still on the same date as the earlier saved checkpoint. November 19 publishes production LitePCIe image 0x8011; the accompanying documentation attributes a warm-restart fallback issue to SPI flash data capture on the rising configuration-clock edge and describes a falling-edge capture correction. The published files include updated binary images, image identifiers and hashes, not the source implementation of that change. A successfully configured but malfunctioning update image does not trigger the documented configuration-error fallback. The binary release is useful deployment evidence but does not advance the source implementation checkpoint or establish a reproducible build, measured timing performance or a tested recovery guarantee. [Serial implementation](#source-serial-session-integration) · [Tests](#source-serial-session-tests) · [Image update](#source-production-image-8011) · [Image documentation](#source-image-notes).
+Reviewed November 25, 2026. September 5 adds persistent native macOS serial sessions, including session state, reviewed transmission requests and tests. This is host-side control implementation and is the selected meaningful source checkpoint, still on the same date as the earlier saved checkpoint. November 19 publishes production LitePCIe image 0x8011; the accompanying documentation attributes a warm-restart fallback issue to SPI flash data capture on the rising configuration-clock edge and describes a falling-edge capture correction. The published files include updated binary images, image identifiers and hashes, not the source implementation of that change. A successfully configured but malfunctioning update image does not trigger the documented configuration-error fallback. The binary release is useful deployment evidence but does not advance the source implementation checkpoint or establish a reproducible build, measured timing performance or a tested recovery guarantee. [Serial implementation](#source-serial-session-integration) · [Tests](#source-serial-session-tests) · [Image update](#source-production-image-8011) · [Image documentation](#source-image-notes).

@@ -30,13 +30,13 @@ sources:
     url: "https://github.com/hkust-zhiyao/AssertLLM2/commit/01a1f85a9a17d3e949ec446044701b8607c6c2e2"
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 The pipeline separates assertion generation, syntax/FPV checks, coverage and mutation-based bug detection. JasperGold and model access remain dependencies; the benchmark task qualifies for Verification with the internal AI flag without attributing AI to its grader. Property counts or PROVED counts alone do not establish verification effectiveness.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2); [Source 3](#source-implementation-3).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Verification. The internal AI flag describes the optional implemented model-hosted workflow or the explicitly evaluated AI task. It does not classify the conventional checker or numerical engine as AI.
 

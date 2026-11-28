@@ -53,14 +53,14 @@ sources:
     url: "https://github.com/Haggi84/DI-PASSIONATE_DesignStudio/blob/d507231ca63fbc20cc583a3c9559ca458681c25e/pkgstudio/core/circuit_model.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The workbench builds physical chip-package assemblies using imported GDSII and PDK stack information, housing and die placement, bond-wire geometry, conductor routing and geometric rule checks. The routed-conductor and wire checks cover the workbench's own objects and nearby copper rather than an exhaustive foundry signoff. Thermal geometry export and simulation-port definition do not establish a complete independent simulation path. This is Layout, distinct from the retained field solvers and IC parasitic extraction tools. [Overview](#source-overview) · [Routing](#source-routing) · [Geometry checks](#source-drc).
 
-## Reviewed maintenance and provenance
+### Development provenance
 
 July 10 extends bond-wire profiles and testing, August 5 introduces geometric DRC, and September 17 adds stacked-die checks. September 23 adds GDS pad selection from user-selected layout layers or cell instances, with corrections for hierarchical repetitions and regression cases. The retained implementation and tests substantiate the credited Claude Opus 5 contribution. The later September 23 stack-level visualization commit remains the raw activity head. The default branch's first-parent history is counted alone; other branches are not included. No FreeCAD execution or physical accuracy was independently reproduced. [July work](#source-earlier) · [August DRC](#source-drc-change) · [Stacked-die checks](#source-stack-change) · [Credited change](#source-activity) · [Retained code](#source-pads) · [Tests](#source-pad-tests).
 
-## Related implementation
+### Selection boundary
 
 DI-PASSIONATE DesignStudio (Package Studio) is a separately published FreeCAD workbench by the same developer. Its development notes identify Package Designer and the DI-PASSIONATE EM/OTTER integration as sources of copied assets. It adds a package connectivity check, field-solver input generation, Touchstone-to-SPICE fitting and measurement-comparison workflow. The latter implementation uses scikit-rf and includes passivity and ngspice comparison checks; physical package measurement validation remains open according to its own plan. Its independent public history is currently concentrated on the November 20 initial publication. The relationship does not establish a formal migration, and DesignStudio's functionality, activity and development provenance are not attributed to the main listing. Retain it as a related source pending evidence of continued technical maintenance. [Related repository](#source-related-designstudio) · [Development lineage](#source-related-lineage) · [Workflow and validation limits](#source-related-flow) · [Circuit model](#source-related-model).

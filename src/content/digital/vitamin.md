@@ -56,30 +56,26 @@ sources:
     url: "https://github.com/tjddnr0912/vitamin-rtl-simulator/commit/9f8a970bdaa0f965f3cab7dd3ff4badee04ad4bc"
 ---
 
-### Implementation context
+### Implementation
 
 Sustained Claude co-authorship appears on parser, constant-folding, elaboration and runtime commits. The development history also records the bytecode VM and subsequent language work. The AI-ASSISTED decision rests on the specific retained package-support campaign described below. [Parser contribution](#source-ai-development); [development history](#source-development-history); [current elaborator/runtime contribution](#source-development-sample).
 
-### Release boundary
+### Maintenance evidence
 
 Public conformance tests establish their tested subset; they do not establish unrestricted SystemVerilog support or universal speedups. [Public update](#source-activity).
 
 [Implementation inspected](#source-implementation).
 
-### Scope classification
+Reviewed 2026-10-01. The current README documents a compiled native executor alongside interpreter/VM comparison paths, staged IR artifacts and explicit unsupported language/ecosystem boundaries. These compiler stages only prepare simulation and do not add a user-facing synthesis or design-transformation stage. No runtime model decision path was found; AI-assisted development remains a separate historical classification. [Current behavior and limits](#source-readme); [CLI pipeline](#source-implementation).
+
+Reviewed 2026-10-05. Continuous assignments reaching effectful calls are held until the first time-zero process batch writes their inputs, then released in dependency order. The implementation and tests address simulator scheduling semantics, without claiming complete SystemVerilog coverage. [Reviewed change](#source-activity-current).
+
+### Scope and limits
 
 Four-state RTL execution and differential conformance testing serve simulation/verification. Internal parser, elaborator and native compiler stages receive no independent Design mark. [Reviewed source](#source-readme).
 
 Four-state execution and differential checks are conventional Verification. Development assistance does not introduce AI into the simulator's execution, and the package-support AI-ASSISTED classification does not alter that runtime behavior. [Development evidence](#source-development-history).
 
-### Development provenance review
+### Development provenance
 
 Reviewed 2026-09-07: **AI-ASSISTED**. The credited package-support campaign implements shared package storage, import aliases and initialization across elaboration/runtime paths, with differential regressions; current storage fields/tests remain. These retained package-support implementations support AI-assisted development. [Package-storage implementation](#source-development-1); [Package-initialization implementation](#source-development-2); [Current package storage](#source-development-3).
-
-### Current-source review
-
-Reviewed 2026-10-01. The current README documents a compiled native executor alongside interpreter/VM comparison paths, staged IR artifacts and explicit unsupported language/ecosystem boundaries. These compiler stages only prepare simulation and do not add a user-facing synthesis or design-transformation stage. No runtime model decision path was found; AI-assisted development remains a separate historical classification. [Current behavior and limits](#source-readme); [CLI pipeline](#source-implementation).
-
-### Current activity review
-
-Reviewed 2026-10-05. Continuous assignments reaching effectful calls are held until the first time-zero process batch writes their inputs, then released in dependency order. The implementation and tests address simulator scheduling semantics, without claiming complete SystemVerilog coverage. [Reviewed change](#source-activity-current).

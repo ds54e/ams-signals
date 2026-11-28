@@ -65,7 +65,7 @@ sources:
     url: "https://github.com/iic-jku/open-pdks-regression-tests/blob/3e2f87f46bb9d8be6f5e3763fc5ec574ff312c71/gf180mcuD/KNOWN_ISSUES.md"
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 The regression separates KNOWN_FAILS, EXPECTED_FAILS and KNOWN_FALSE_PASSES, and distinguishes tool findings from execution breakdowns. SKY130 has a self-contained PEX bench and runnable KLayout LVS. Upstream reports 56 passes and 23 known failures across 79 cases on the 2026-10-22 IIC-OSIC-TOOLS nightly image with the revised wrapper; this is not full SKY130 DRC/LVS coverage or foundry signoff. [SKY130 regression settings](#source-sky130-lvs) · [Upstream run](#source-sky130-lvs-run). Pinned extraction results and deck arithmetic are not independent silicon calibration.
 
@@ -75,7 +75,7 @@ The PEX mode comparison contracts resistor-connected nodes and compares device-t
 
 PDKMaster describes technology objects and generates circuits or geometry; this project executes regressions against selected PDK/tool combinations. Neither substitutes for the other. [Technology and layout construction](#source-pdkmaster).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Layout. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not set the internal runtime AI flag.
 

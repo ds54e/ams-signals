@@ -29,10 +29,10 @@ sources:
     url: "https://github.com/nrc-cnrc/MetroloPy/blob/3ed1a4dd7c00498aafbbc2f552892826bcec7df7/README.md"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Unlike a dedicated measurement-model application, MetroloPy supplies uncertainty-bearing objects that can be composed directly in Python arithmetic and analysis programs. Its unit-aware quantities, correlation representation and uncertainty propagation give it a distinct integration interface alongside Suncal's model evaluation and uncertainty sweeps. The result depends on the specified distributions, covariance, degrees of freedom and model assumptions. This is an Analysis operation, not instrument calibration or acquisition. [Quantity examples](#source-overview).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 February 2026 changes numerical result-type handling and constants used in uncertainty calculations; the arithmetic result-type selection remains in the reviewed source. July reorganizes the package for lazy loading and subsequently corrects IPython display integration and package dependencies. These are separate technical maintenance changes, not inferred from citation or release-version updates. [February correction](#source-arithmetic-fix) · [Retained arithmetic](#source-quantity-arithmetic) · [July package change](#source-package-refactor) · [Display compatibility](#source-activity).

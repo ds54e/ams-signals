@@ -37,10 +37,10 @@ sources:
     url: "https://github.com/CalibraFacil/calibrafacil/blob/e17bc56b2ea090498658cf7c4ea14c587a39b477/README.md"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The measurement-model engine evaluates formulas with specified standard uncertainties and pairwise correlation or covariance information. It produces combined and expanded uncertainty and budget entries; the application connects numerical results to calibration records and review workflows. This is an independently inspectable analysis and record workflow distinct from a general uncertain-number arithmetic library or a standalone GUM calculator. It does not implement a frequency counter or an RF reference calibration procedure. The frequency-indication template is specifically for tachometer rotational-speed indication and is marked draft pending metrologist review, not a validated electronic frequency-standard method. [Measurement model](#source-measurement-model) · [Draft method](#source-frequency-template) · [Application overview](#source-overview).
 
-## Reviewed maintenance and provenance
+### Development provenance
 
 The repository history includes development before the reviewed October 2026 public repository creation. The first-parent committer timestamps describe retained history, not necessarily historical public availability. November 11 revises Student-t, beta-function, derivative and rounding calculations with independent-reference regression inputs. November 12 revises the numerical sensitivity step and guards against loss of numerical resolution for very small input uncertainty. The latter carries explicit Claude Fable credit and the code and regression remain at the reviewed head. These are concrete corrections to usable numerical code; the tests and dossiers are not independent accreditation or approval. No upstream tests or calibration were independently executed. [November 11 review](#source-earlier) · [November 12 correction](#source-activity) · [Regression tests](#source-regressions).

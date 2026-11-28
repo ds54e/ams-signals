@@ -77,7 +77,7 @@ sources:
     url: "https://github.com/lsils/mockturtle/blob/a3f817de4005ee6ae12b4dd1ffcf4a4f910691d7/LICENSE"
 ---
 
-### Implementation and selection
+### Implementation
 
 mockturtle provides executable cut enumeration, LUT mapping and area/delay optimization on logic networks, establishing Synthesis. Network simulation and SAT-based combinational miter equivalence checking establish Verification. Its structural Verilog reader is a supported netlist workflow, not a complete behavioral RTL/SystemVerilog elaborator. The synthesis-oriented network representation and input adapters do not independently add Design; no Layout stage is claimed. Bundled EPFL libraries and optional ABC integration do not create additional catalog identities or activity records. [Library role](#source-overview) · [LUT mapper](#source-mapping) · [Equivalence checker](#source-equivalence) · [Verilog implementation](#source-verilog-reader)
 
@@ -91,12 +91,10 @@ PR 705 explicitly discloses Claude Code, and its merged August 29 implementation
 
 Flattening preserves the one-timeframe logic but removes sequential behavior; it does not prove sequential equivalence to the original circuit. Runtime mapping, simulation and SAT checking are conventional algorithms, so development provenance does not set runtime AI flags. [Flattening boundary](#source-ai-integration) · [Mapping](#source-mapping) · [SAT implementation](#source-equivalence)
 
-### Release, license and dependencies
+### Maintenance evidence
 
 The actual default branch is master. The latest reviewed GitHub Release object is v0.3, published July 12, 2022; the 2026 implementation checkpoints are later development work and are not claimed as v0.3 features. A sparse release list does not erase substantive current code maintenance. [Release](#source-release) · [Reader implementation checkpoint](#source-activity) · [Sequential simulation checkpoint](#source-simulation-history)
 
 MIT covers mockturtle source; bundled dependencies keep their own licenses. The supplied build selects C++17 and includes lorina, kitty, percy, bill, fmt, hash-map utilities and SAT support. Optional configurations enable Z3, Nauty, separately supplied static ABC or Python/NumPy plotting. Core library inspection does not establish a fully installed toolchain or a turnkey physical-design flow. [License](#source-license) · [Build options](#source-build) · [Dependency wiring](#source-dependencies)
-
-### Activity capture
 
 The record pins the canonical repository, numeric identity, actual master head a3f817d and capture time. UTC committer buckets are reconstructed from the complete 635-commit first-parent chain to the root. The manually reviewed meaningful SHA is 894832f on November 6; a later same-day GENLIB fix is the captured head and does not replace the reviewed checkpoint automatically. Merge integrations count once; side branches are excluded. Commit dates are not independently verified push times, and November is partial. No C++/EDA build or upstream regression suite was executed. [Repository](#source-code) · [Meaningful reader change](#source-activity)

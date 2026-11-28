@@ -42,14 +42,14 @@ sources:
   url: https://github.com/lizhangmai/ICLayout-Bench/blob/06aeecd2e213f56746cfa98537158af55962b3be/benchmarking/participants/attempt/boundaries.py
 ---
 
-### Implementation and selection
+### Implementation
 
 AI Layout describes the evaluated agent task, not an AI grader. Conventional post-layout electrical evaluation supports Simulation. Public scope is 92 tasks across four open PDKs, distinct from the full paper study; native evidence-contract and extraction changes include tests. [Workflow](#source-readme) · [Implementation change](#source-implementation) · [Evaluation runner](#source-retained) · [KPEX extraction](#source-extraction).
 
-### Review boundary
+### Scope and limits
 
 Canonical default-branch history was checked, including first-parent integration of the reviewed implementation. Activity capture is separate from this substantive review. Code and tests were inspected; upstream EDA runs, benchmark results and numerical accuracy were not independently reproduced. [Integration](#source-activity).
 
-### November 24, 2026 development-provenance review
+### Development provenance
 
-Claude Opus 5.5 is co-credited on executable participant-orchestration refactoring and tests. The current runner retains injected service, process and clock boundaries; this evidence concerns benchmark infrastructure, separate from the evaluated agents and conventional grading. [Credited change](#source-development-20261124-code) · [Retained code](#source-development-20261124-retained).
+Reviewed November 24, 2026. Claude Opus 5.5 is co-credited on executable participant-orchestration refactoring and tests. The current runner retains injected service, process and clock boundaries; this evidence concerns benchmark infrastructure, separate from the evaluated agents and conventional grading. [Credited change](#source-development-20261124-code) · [Retained code](#source-development-20261124-retained).

@@ -64,30 +64,26 @@ sources:
     url: "https://github.com/gokeshenzhen/TraceWeave/blob/b4a18c1c50786ec1cc674d9e249c4bf00ec6026e/README.md"
 ---
 
-### Implemented workflow and selection
+### Implementation
 
 The independent value is the combination of pyslang elaboration, source-level drivers and recorded waveform values. Static sessions inspect hierarchy and connectivity before a waveform is available; full sessions add value queries, comparisons and viewer synchronization. These are conventional Verification operations over existing artifacts. The MCP/CLI interface does not itself implement a model-driven diagnostic workflow or execute simulation. [Workflow](#source-readme) · [Tracing implementation](#source-implementation).
 
-### Access and interpretation boundaries
+### Scope and limits
 
 FST reads use pylibfst, VCD preparation invokes vcd2fst, and FSDB conversion requires a compatible FsdbReader runtime. The converter build resolves local `libnffr.so` / `libnsys.so`; absence of a license checkout does not make these vendor dependencies part of the open implementation. [Converter dependencies](#source-fsdb-runtime).
 
 Recovered modules can remain available after elaboration errors. The session exposes `netlist_health` and definition coverage, so a usable waveform session does not establish complete structural coverage. The trace engine explicitly treats value-informed active-driver and backward-trace decisions as best-effort temporal analysis; inspect the source context before assigning causality. [Elaboration](#source-netlist-coverage) · [Session coverage](#source-session-coverage) · [Trace boundary](#source-implementation).
 
-### Reviewed maintenance
+### Maintenance evidence
 
 Bit/part-select support and exact FST timestamp conversion are concrete correctness work supporting retention. Their implementation evidence is separate from the existing activity capture. This review inspected current code and documentation; the project's production/query-accuracy claims were not independently reproduced. [Bit/part selects](#source-review-20261103-implementation) · [Timestamp correction](#source-review-20261103-time).
-
-### Reviewed implementation update, November 25, 2026
 
 November 16 fixes clock sampling over long histories, including held and sparse values. Generated FST regressions exercise 220,003 clock edges and explicit completeness assertions. November 20 separately fixes the lifetime of the cffi buffer used for aggregated-bus point reads, preventing a native-read lifetime error. That later change lay outside the November 19 capture and is included in the November 28 recapture. [Clock sampling](#source-long-wave-fix) · [Regression](#source-long-wave-regression) · [Buffer correction](#source-bus-buffer-fix) · [Retained implementation](#source-bus-buffer-retained).
 
 At the November 25 review the saved meaningful checkpoint was 2026-11-16 UTC. The source and retained tests were inspected, not independently executed.
 
-### November 28 activity recapture
+Reviewed November 28. The canonical first-parent history now includes the November 20 aggregated-bus buffer correction. The local cffi allocation stays alive until the returned native value has been decoded. The meaningful activity checkpoint advances to that commit; no description or scope change is needed. This is a source-inspected correctness repair, not a new numerical accuracy result. [Correction](#source-bus-buffer-fix) · [Retained code](#source-bus-buffer-retained).
 
-The canonical first-parent history now includes the November 20 aggregated-bus buffer correction. The local cffi allocation stays alive until the returned native value has been decoded. The meaningful activity checkpoint advances to that commit; no description or scope change is needed. This is a source-inspected correctness repair, not a new numerical accuracy result. [Correction](#source-bus-buffer-fix) · [Retained code](#source-bus-buffer-retained).
-
-### Selection and shared implementation boundary
+### Selection boundary
 
 The third-party notices identify the TraceWeave references in the FSDB-to-FST converter, including time-scale parsing, reader interface/build details and bit-array and time-tag interpretation. The notices separately credit its influence on first-divergence feature priority and describe the wave-mcp converter and comparison implementation boundaries. This is not a wholly independent FSDB reader implementation. Retain wave-mcp for its own pyslang-based static elaboration, FST session queries, pass/fail comparison and browser waveform handoff; TraceWeave supplies a distinct log-centered and failure-replay workflow. Do not attribute either project's complete functionality, compatibility results or history to the other. [Declared attribution](#source-related-traceweave-attribution) · [Related workflow](#source-related-traceweave-workflow).

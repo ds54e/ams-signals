@@ -47,17 +47,17 @@ sources:
     url: https://github.com/tPkl/OpenRdson/commits/main/
 ---
 
-### Implemented operation and selection
+### Implementation
 
 OpenRdson constructs a resistive network from conducting-layer geometry, connecting sheet meshes through via/contact resistances and device-channel edges. Bias-dependent channel behavior comes from a supplied current table. The CLI reports on-resistance and contribution breakdowns and can export solved fields for KLayout or ParaView. Dedicated layout-derived resistance extraction supports Layout; the numerical solve does not by itself add a general circuit-simulation stage. [Network implementation](#source-sheet-network) · [Channel table](#source-channel-model) · [CLI and outputs](#source-readme).
 
 Its distinct role is resistance distribution across multi-finger power devices, including the metal/via/channel split. This is a narrower engineering operation than general RC netlist extraction or power-grid droop analysis. Synthetic checks cover sheet-resistance scaling and an end-to-end path from GDS, layer maps and ICT through connectivity, meshing and solving. The integration fixtures compare a metal line, a metal-via-metal series path and parallel vias against analytic expectations. [Sheet tests](#source-sheet-tests) · [Extraction integration](#source-integration-tests).
 
-### Input and validation boundaries
+### Scope and limits
 
 The documented device flow expects compatible CCI connectivity/layout exports, an ICT stack, layer maps, a golden LVS netlist and device templates; active devices also need a current-versus-temperature-and-bias table. The public code does not provide a ready-made process kit for arbitrary foundries. The maintainer reports testing on a handful of layouts from one company's PDK, so signoff-grade accuracy and general PDK portability remain unestablished. Thermal co-simulation is listed as planned work. [Requirements and limits](#source-readme).
 
-### Activity review
+### Maintenance evidence
 
 The first-parent checkpoint is 2026-10-04T17:42:27Z. The observed history starts with the September 26 implementation, followed by September 27 adaptive-reporting/cache corrections and the alpha release. October 4 adds parser diagnostics, stack-connectivity checks and analytic extraction integration tests. These are concrete corrections and validation work after the initial usable source; the reviewed history still ends with this early sequence. No later implementation or additional development branch was found, so an established maintenance cadence is not claimed. [Reviewed change](#source-activity) · [Earlier correction](#source-prior-iteration) · [Alpha release](#source-alpha-release) · [History](#source-canonical-history).
 

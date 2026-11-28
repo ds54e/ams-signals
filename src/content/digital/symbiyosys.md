@@ -60,16 +60,23 @@ sources:
     url: "https://github.com/YosysHQ/sby/commit/b21f778333efc1e7c33fe22b56d43f87e4f759d4"
 ---
 
-
-### Implementation context
+### Implementation
 
 SymbiYosys reads task configurations, prepares formal models with Yosys and manages selected solver/engine processes for bounded checks, proofs and cover tasks. Results, logs and witness traces come from those configured engines; assertion-language support and licensing depend on the selected tool distribution. [Project overview](#source-readme); [proof driver](#source-implementation).
 
-### Release boundary
+### Maintenance evidence
 
 Reviewed October 1, 2026 at `b1a1e98cba941ec8433f8dc27f416cd7bb7f14be`. The August 4 head is cleanup. The retained July 7 first-parent merge implements rIC3 support in the BTOR engine and repairs witness handling and subprocess-result checks. Later documentation and formatting do not replace that implementation evidence. [Current project source](#source-readme); [meaningful activity](#source-activity).
 
-### Scope classification
+Reviewed October 22, 2026. Engine availability is not a uniform proof guarantee. The reviewed ITP adapter accepts prove/bmc but maps both Fixpoint reached and Safe up to bound to PASS; the standalone checker also returns OK for bounded-only outcomes. This static result-contract concern prevents treating every ITP PASS as an unbounded proof, and itp-bmc is held from the proposed additions. No independent failure reproduction was performed. rIC3 remains a separate BTOR engine with its own supported modes, and the RTL frontend still limits assertion support. [ITP adapter](#source-review-20261022-itp); [checker](#source-review-20261022-itp-core); [BTOR adapter](#source-review-20261022-btor).
+
+This was a static source and documentation review. External EDA, numerical-accuracy and model/API experiments were not rerun. Development-provenance labels are preserved; the subsequent technical checkpoint is documented below.
+
+Reviewed November 25, 2026. The project renamed SymbiYosys to SBY on November 16; retain the catalog ID, repository identity and former name. The rename is not meaningful implementation activity. October 14 corrects release of canceled queued or held job leases and adds a regression checking TIMEOUT with a fake sleeping solver. October 15 corrects the status database test to read explicit property kinds instead of inferring them from frontend-dependent names. The latter test maintenance supersedes July 7 within the saved capture. The earlier proof-result limitations remain. [Rename](#source-rename-sby) · [Runtime correction](#source-lease-fix) · [Regression](#source-lease-regression) · [Property-kind test](#source-property-kind-tests).
+
+The reviewed meaningful checkpoint within the existing capture is 2026-10-15 UTC. The source and retained tests were inspected, not independently executed.
+
+### Scope and limits
 
 Bounded checks, proofs and cover tasks are the user-facing operations. Synthesis-tool preparation is an implementation dependency of the proof driver. [Reviewed source](#source-readme).
 
@@ -78,15 +85,3 @@ Formal engine orchestration and proof/cover execution are conventional Verificat
 ### Development provenance
 
 Copilot is credited for correcting the executed rIC3 unsupported-mode diagnostic in the BTOR engine. The canonical project retains the diagnostic-code correction; this attribution does not claim implementation of the solver. [Copilot-credited runtime diagnostic correction](#source-development-implementation-20261018) · [Retained runtime diagnostic code](#source-development-retained-20261018).
-
-### Review of exposed operations and limits, October 22, 2026
-
-Engine availability is not a uniform proof guarantee. The reviewed ITP adapter accepts prove/bmc but maps both Fixpoint reached and Safe up to bound to PASS; the standalone checker also returns OK for bounded-only outcomes. This static result-contract concern prevents treating every ITP PASS as an unbounded proof, and itp-bmc is held from the proposed additions. No independent failure reproduction was performed. rIC3 remains a separate BTOR engine with its own supported modes, and the RTL frontend still limits assertion support. [ITP adapter](#source-review-20261022-itp); [checker](#source-review-20261022-itp-core); [BTOR adapter](#source-review-20261022-btor).
-
-This was a static source and documentation review. External EDA, numerical-accuracy and model/API experiments were not rerun. Development-provenance labels are preserved; the subsequent technical checkpoint is documented below.
-
-### Reviewed implementation update, November 25, 2026
-
-The project renamed SymbiYosys to SBY on November 16; retain the catalog ID, repository identity and former name. The rename is not meaningful implementation activity. October 14 corrects release of canceled queued or held job leases and adds a regression checking TIMEOUT with a fake sleeping solver. October 15 corrects the status database test to read explicit property kinds instead of inferring them from frontend-dependent names. The latter test maintenance supersedes July 7 within the saved capture. The earlier proof-result limitations remain. [Rename](#source-rename-sby) · [Runtime correction](#source-lease-fix) · [Regression](#source-lease-regression) · [Property-kind test](#source-property-kind-tests).
-
-The reviewed meaningful checkpoint within the existing capture is 2026-10-15 UTC. The source and retained tests were inspected, not independently executed.

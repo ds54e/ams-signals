@@ -115,26 +115,22 @@ sources:
   url: "https://github.com/cascode-ai/analog-canvas/blob/214540fe612c1e67807af6d05e09c28c00454343/packages/derived/src/diagnostics/device-and-drafting-checks.test.ts"
 ---
 
-### Authoring and stage boundaries
+### Implementation
 
 The released agent workflow directs models to inspect, generate and refine circuit schematics through typed editing operations. Its simulation guidance separately directs models to author native analyses, saved signals and measurements. These substantive workflows support AI Design and AI Simulation; schematic symbol placement does not establish physical IC Layout. [Authoring workflow](#source-skill) · [Simulation workflow](#source-simulation) · [Authoring tools](#source-simulation-tools).
-
-### Browser, hosted and headless execution
 
 The current public browser path executes ngspice with SKY130 models locally, without a simulation server account. Its implemented worker/executor routes testbench requests and waveforms. Hosted environments, including SG13G2/VACASK, are restricted to project-team accounts. Older hosted-profile qualification evidence does not establish public access to those environments. [Current access contract](#source-review-20261124-execution) · [Browser executor](#source-review-20261124-browser).
 
 Local headless drawing is a distinct authoring path: it edits persistent projects and exports netlist/drawing artifacts, and its reviewed interface does not perform simulation. Aether and Virtuoso adapters require their separately configured services, installations and PDK mappings. Browser-local execution should not be confused with that headless authoring mode. No simulator, hosted service or electrical-qualification campaign was independently run for this review. [Headless implementation](#source-review-20261011-1) · [EDA adapters](#source-review-20261011-2) · [Headless limits](#source-review-20261011-3).
 
-### Implemented interchange and connectivity
-
 Hierarchical cell binding checks ports and supplies before netlist extraction; it remains schematic Design coverage. RNL import/export preserves project-cell hierarchy, terminal mappings and circuit identities. The later routing changes preserve mode-generated wire paths and net labels, and reject an individually misconnected wire with diagnostics while retaining the remaining drawing. The reviewed regression cases establish structural-interchange behavior, not electrical equivalence. [Cell binding](#source-cell-bound-flip-flops) · [Hierarchical interchange](#source-review-20261031-rnl) · [Routed imports](#source-review-20261118-rnl) · [Regression cases](#source-review-20261118-tests).
 
-### Development provenance and activity
-
-Claude-credited executable changes added hosted cell-library binding and integrated coupled-inductor editing, transactions and netlist export. The current edit engine retains the coupling transaction, supporting AI-ASSISTED independently of runtime AI stages. [Credited implementation](#source-development-audit-implementation) · [Coupling implementation](#source-development-audit-extension) · [Retained code](#source-development-audit-retained).
+### Maintenance evidence
 
 Source review on November 24, 2026 checked current capabilities and canonical history. The activity snapshot remains separate; current-head access corrections do not silently replace the recorded meaningful checkpoint. Historical SG13G2 qualification and RNL implementation sources remain evidence of their specific reviewed revisions. [Recorded implementation activity](#source-activity) · [Historical qualification](#source-review-20261103-qualification).
 
-### November 28, 2026 source review
-
 The November 25 implementation adds six non-blocking ERC diagnostics, including shorted MOS channels with exclusions for MOS capacitors and dummies, stacked instances, unresolved parameters, drafting imitations and floating custom supplies. November 28 changes address large-waveform reductions, AC phasor magnitudes, SPICE mil parsing and exporter/rendering reliability, with executable regression additions. These are schematic and electrical-workflow improvements, not physical IC layout or automatic aesthetic schematic placement. Existing Scope, access boundaries and development provenance remain unchanged; upstream tests were inspected, not run. [ERC integration](#source-review-20261128-erc) · [ERC tests](#source-review-20261128-erc-tests) · [November 28 integration](#source-review-20261128-activity).
+
+### Development provenance
+
+Claude-credited executable changes added hosted cell-library binding and integrated coupled-inductor editing, transactions and netlist export. The current edit engine retains the coupling transaction, supporting AI-ASSISTED independently of runtime AI stages. [Credited implementation](#source-development-audit-implementation) · [Coupling implementation](#source-development-audit-extension) · [Retained code](#source-development-audit-retained).

@@ -45,7 +45,7 @@ sources:
     url: "https://github.com/ra3xdh/qucsator_rf/blob/f3d1ffd291e4300d52808f542d9d631b945901aa/COPYING"
 ---
 
-### Independent engine and selection
+### Selection boundary
 
 QucsatorRF takes netlists and executes circuit analysis; QucsconvRF converts data formats. Qucs-S is a separate schematic/analysis GUI and recommends or packages this kernel, alongside other engines. Their canonical repositories, implementation responsibilities and activity histories differ, so this engine entry does not duplicate the existing Qucs-S frontend entry. Packaging together is not independent activity evidence for both; this record uses only qucsator_rf's actual default develop branch. [Engine relationship](#source-readme) · [Separate GUI](#source-qucs-s) · [Numerical implementation](#source-solver)
 
@@ -53,7 +53,7 @@ Low-frequency maintenance is substantive: the August 27 Windows fix qualifies th
 
 The meaningful checkpoint is the October 20 ADMS merge, not the later same-day Mac CI attempt. The retained build file implements the dependency chain. The PR reports before/after Ninja and Make checks and explains that editing one Verilog-A file also regenerates later modules; these upstream results were not independently rerun. [Retained code](#source-adms-build) · [PR and trade-off](#source-adms-review)
 
-### Release, scope and access
+### Maintenance evidence
 
 Standalone release 1.0.7 dates to July 22, 2025. Reviewed develop is eight reachable commits ahead, including side-branch commits; those are not eight first-parent activity events. The recent Windows, saveCVs and ADMS fixes are development-branch capabilities, not claims about that standalone release. Qucs-S package contents may differ and need version-specific checking. [Release](#source-release) · [Current engine](#source-readme) · [Integrated changes](#source-activity)
 

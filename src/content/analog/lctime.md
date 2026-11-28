@@ -25,7 +25,7 @@ sources:
     url: "https://codeberg.org/librecell/lctime/src/tag/0.0.28"
 ---
 
-### Scope and evidence
+### Scope and limits
 
 The canonical project couples characterization with transistor-level combinational function recognition. This does not produce new RTL or layout and is not a claim of independent Liberty signoff. The clock-pulse correction and later SymPy compatibility fix are substantive. [Clock measurement](#source-pulse) · [Compatibility](#source-activity).
 

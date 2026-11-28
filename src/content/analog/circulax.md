@@ -71,24 +71,24 @@ sources:
     url: "https://github.com/gdsfactory/circulax/releases/tag/v0.2.7"
 ---
 
-### Implementation and selection
+### Implementation
 
 Circulax implements circuit-equation compilation and DC, transient, small-signal, S-parameter and harmonic-balance analysis. Its LC-filter notebook adjusts component values through a differentiable electrical loss and an executable Adam loop, supporting Design as well as Simulation. Automatic differentiation and numerical parameter optimization alone do not establish runtime AI, and no AI benchmark task or Layout workflow is claimed. [Circuit methods](#source-circuit) · [Parameter-design example](#source-inverse-design)
 
 Selection rests on distinct substantive integrations: November 3 adds reusable source-driven small-signal models, physical response extraction and tests; November 6 repairs KLU refactorization under JIT and adds a regression against fresh factorization. These are reviewed code changes beyond repository creation or release bookkeeping. Circulax has its own circuit compiler and solvers; its SAX-style interface and GDSFactory organization do not make it another record for GDSFactory layout or gsim electromagnetic orchestration. [Small-signal integration](#source-small-signal-integration) · [Retained model](#source-small-signal) · [Solver integration](#source-activity) · [Overview](#source-overview)
 
-### Release, license and dependencies
+### Maintenance evidence
 
 The actual default is development. The reviewed v0.2.7 tag resolves to the same head, so the solver repair is integrated in that release. The proposed November 6 checkpoint 37767e3 changes a dependency lower bound and lockfile; the meaningful implementation checkpoint instead uses the preceding solver integration ed64961. [Release](#source-release) · [Dependency-only integration](#source-dependency-integration) · [Implementation integration](#source-activity)
 
 The toolkit is Apache-2.0 and declares Python >=3.12. Direct dependencies include NumPy, SciPy, scikit-rf, JAX, Diffrax, SAX, matplotlib, typing-extensions, Lineax, Equinox, Optimistix, klujax and kfnetlist. The reviewed constraints include JAX >=0.7.2,<0.10.0, Lineax 0.1.0 and klujax >=0.5.3,<0.6. The bosdi Verilog-A extra further caps JAX below 0.8; compatible compiled device models are separate requirements. Full file parsing relies on a development-only NetlistParse source pin, despite an empty netlists extra. The LC optimization notebook imports Optax, which is not a declared core dependency. Dependency and model terms remain separate from the toolkit license. [Package declaration](#source-dependencies) · [Example imports](#source-inverse-design) · [License](#source-license)
 
-### Development provenance and limits
+The activity record pins the actual development head and counts UTC committer dates along its complete 170-commit first-parent chain to the root, reconstructed from public GitHub metadata. Both the proposed dependency checkpoint and the selected solver integration occur on that chain. Merge integrations count once and side branches are excluded. Commit dates are not independently verified push times; November is partial. [Canonical repository](#source-code) · [Meaningful integration](#source-activity)
 
-Commit 341c321 explicitly credits Claude as coauthor, and merged PR 108 identifies Claude Code. Its executable diff adds fused refactor-and-solve, forwards the cleanup dependency and tests changed Jacobian values inside JIT. The corresponding method, dispatch, cleanup and regression remain at the pinned head. This supports AI-assisted development for that correction, without attributing the project or dependencies as a whole to AI. The separate dependency declaration is not the basis for this label. [Attribution and diff](#source-claude-implementation) · [Merged PR](#source-solver-pr) · [Retained method](#source-linear-solver) · [Dispatch and cleanup](#source-transient) · [Regression](#source-solver-test)
+### Scope and limits
 
 The PR reports a c6288 comparison, which was not independently reproduced here, and discloses that the fused KLU primitive lacks a vmap batching rule. The package remains declared alpha; these sources do not establish unrestricted model coverage or a production-qualified replacement for every SPICE flow. [PR results and boundary](#source-solver-pr) · [Package status](#source-dependencies)
 
-### Activity capture
+### Development provenance
 
-The activity record pins the actual development head and counts UTC committer dates along its complete 170-commit first-parent chain to the root, reconstructed from public GitHub metadata. Both the proposed dependency checkpoint and the selected solver integration occur on that chain. Merge integrations count once and side branches are excluded. Commit dates are not independently verified push times; November is partial. [Canonical repository](#source-code) · [Meaningful integration](#source-activity)
+Commit 341c321 explicitly credits Claude as coauthor, and merged PR 108 identifies Claude Code. Its executable diff adds fused refactor-and-solve, forwards the cleanup dependency and tests changed Jacobian values inside JIT. The corresponding method, dispatch, cleanup and regression remain at the pinned head. This supports AI-assisted development for that correction, without attributing the project or dependencies as a whole to AI. The separate dependency declaration is not the basis for this label. [Attribution and diff](#source-claude-implementation) · [Merged PR](#source-solver-pr) · [Retained method](#source-linear-solver) · [Dispatch and cleanup](#source-transient) · [Regression](#source-solver-test)

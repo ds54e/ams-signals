@@ -29,7 +29,7 @@ sources:
     url: "https://github.com/picotech/pyPicoSDK/commit/c77885160ec19dd7ef7c53acdadea723e87eddb3"
 ---
 
-### Scope and maintenance
+### Scope and limits
 
 Control covers instrument settings and triggers; Acquisition covers requesting samples from an active instrument. This is not a saved-waveform decoder or an independent electrical analysis package. Select the newer pyPicoSDK API as the catalog entry; the official guide distinguishes the older low-level wrapper. No hardware run or calibration was performed. [Official guide](#source-website).
 

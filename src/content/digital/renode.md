@@ -24,7 +24,7 @@ sources:
     url: "https://github.com/renode/renode/releases/tag/v1.17.1"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The reviewed v1.17.1 external-control code can opt into selected host-clock overrides. The replacement does not virtualize all host waits and does not model clock IC jitter or analog board behavior.
 

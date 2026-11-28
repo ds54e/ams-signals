@@ -42,13 +42,13 @@ sources:
     purpose: official
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 The FOSSi repository is the maintained source. Registered parameters dispatch KLayout/Magic antenna and DRC checks, KLayout/Netgen LVS and ngspice characterization. Full-RC regeneration now uses extract do resistance and extract do unique instead of the older ext2sim path.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2); [Source 3](#source-implementation-3); [Source 4](#source-implementation-4); [Source 5](#source-implementation-5).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Simulation, Layout. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 

@@ -53,29 +53,22 @@ sources:
     url: https://github.com/povik/sv-elab/blob/adce24f69c19a82e99923053d9f90d8899b04440/tests/various/formal_define.ys
 ---
 
-### Implementation and scope
+### Implementation
 
 sv-elab lowers the synthesizable SystemVerilog subset into word-level netlists for synthesis consumers. Current Yosys and OpenROAD integration, and the retained optional Yosys plugin, are documented separately. This is conventional Synthesis-oriented lowering; internal IR construction does not add a separate Design stage. yosys-slang is the historical project name. [Current integration](#source-readme).
 
-### Reviewed activity
+### Maintenance evidence
 
 The September 29 integration updates slang and introduces a Yosys diagnostic client using the new logging/source-snippet interface. The later tip corrects the dependency pin; the reviewed implementation checkpoint remains the diagnostic integration. [Reviewed change](#source-activity-refresh); [diagnostic client](#source-implementation).
 
-### Development provenance review
-
-Reviewed 2026-10-01: **AI-ASSISTED**. Explicit assistance accompanies a coordinated portable IR abstraction and frontend/emission refactor. The actual diffs create a backend-independent signal/type surface and route port/instance emission through builders; the current Yosys backend retains that separation. This is a meaningful architectural contribution, not evidence of AI creation of the complete elaborator. Current contribution-policy restrictions do not erase the attributed implementation history. [Portable IR layer](#source-development-1); [emission refactor](#source-development-2); [retained IR](#source-development-3).
-
-### Current activity review
-
 Reviewed 2026-10-05. The Yosys backend suppresses an unused-width warning after release builds remove assertions. This is an actual source-build compatibility correction, not a new transformation stage. [Reviewed change](#source-activity-current).
 
-### Review of exposed operations and limits, October 22, 2026
-
-The historical yosys-slang identity is already represented by this entry. Current SVA lowering handles selected clocked simple assertion forms, disable-iff and assert/assume/cover flavors, but rejects unsupported property shapes and simple-sequence repetition. This is a frontend transformation boundary, not full SVA semantics or a proof engine, so no separate duplicate or Verification stage is added. [Lowering implementation](#source-review-20261022-sva).
+Reviewed October 22, 2026. The historical yosys-slang identity is already represented by this entry. Current SVA lowering handles selected clocked simple assertion forms, disable-iff and assert/assume/cover flavors, but rejects unsupported property shapes and simple-sequence repetition. This is a frontend transformation boundary, not full SVA semantics or a proof engine, so no separate duplicate or Verification stage is added. [Lowering implementation](#source-review-20261022-sva).
 
 This was a static source and documentation review. External EDA, numerical-accuracy and model/API experiments were not rerun. Existing activity freshness checkpoints and development-provenance labels are preserved.
 
+Reviewed November 12, 2026. The November 10 --formal option defines FORMAL=1 instead of the implicit SYNTHESIS=1. The regression checks default behavior, formal mode and interaction with --no-synthesis-define, and is registered in both supported build systems. This is frontend compatibility for downstream formal consumers, not a proof engine or complete SVA semantics. Conventional Synthesis and the existing AI-assisted development classification remain unchanged. [Integrated activity](#source-review-20261112-activity). [Formal and synthesis preprocessor-define regression](#source-review-20261112-tests).
 
-### November 12, 2026 implementation review
+### Development provenance
 
-The November 10 --formal option defines FORMAL=1 instead of the implicit SYNTHESIS=1. The regression checks default behavior, formal mode and interaction with --no-synthesis-define, and is registered in both supported build systems. This is frontend compatibility for downstream formal consumers, not a proof engine or complete SVA semantics. Conventional Synthesis and the existing AI-assisted development classification remain unchanged. [Integrated activity](#source-review-20261112-activity). [Formal and synthesis preprocessor-define regression](#source-review-20261112-tests).
+Reviewed 2026-10-01: **AI-ASSISTED**. Explicit assistance accompanies a coordinated portable IR abstraction and frontend/emission refactor. The actual diffs create a backend-independent signal/type surface and route port/instance emission through builders; the current Yosys backend retains that separation. This is a meaningful architectural contribution, not evidence of AI creation of the complete elaborator. Current contribution-policy restrictions do not erase the attributed implementation history. [Portable IR layer](#source-development-1); [emission refactor](#source-development-2); [retained IR](#source-development-3).

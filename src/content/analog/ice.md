@@ -30,14 +30,14 @@ sources:
   url: https://github.com/ldapx/ice/blob/1005261b1436fb74371732225b72144a0677eccb/src/icelib/operations.cpp
 ---
 
-### Implementation and selection
+### Implementation
 
 Recent hierarchical port-name netlisting and PDK initialization fixes include core regression tests. The actual default dev branch is the activity source; development capability is not presented as a stable release. [Workflow](#source-readme) · [Implementation change](#source-implementation) · [Retained code](#source-retained).
 
-### Review boundary
+### Scope and limits
 
 Canonical default-branch history was checked, including first-parent integration of the reviewed implementation. Activity capture is separate from this substantive review. Code and tests were inspected; upstream EDA runs, benchmark results and numerical accuracy were not independently reproduced. The previously reviewed checkpoint is absent from the current default-branch first-parent history. [Integration](#source-activity).
 
-### November 19, 2026 review
+### Maintenance evidence
 
-The default development branch natively imports and exports hierarchical GDSII and OASIS without KLayout or an intermediate GDS file. GDSII references outside the internal orthogonal/mirror transform model flatten on import with a warning. The LVS comparator accepts recursively flattened SPICE subcircuits and checks HDL module ports, not functional equivalence. Source and regression cases were inspected, not independently executed. [Interchange](#source-implementation) · [Composition and LVS](#source-activity).
+Reviewed November 19, 2026. The default development branch natively imports and exports hierarchical GDSII and OASIS without KLayout or an intermediate GDS file. GDSII references outside the internal orthogonal/mirror transform model flatten on import with a warning. The LVS comparator accepts recursively flattened SPICE subcircuits and checks HDL module ports, not functional equivalence. Source and regression cases were inspected, not independently executed. [Interchange](#source-implementation) · [Composition and LVS](#source-activity).

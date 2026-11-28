@@ -59,13 +59,13 @@ sources:
     url: "https://github.com/gipsyh/rIC3/blob/6bcb9fe1950c06d8eaebebecd2c2bfac93352eaf/src/portfolio/mod.rs"
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 Ordinary engines consume transition-system models. The optional experimental CIll skill directs a model-hosted agent to inspect CTI/CEX traces and propose helper invariants through implemented cill operations. Its Yosys-Slang frontend, cycle-zero reset assumption, restricted assertion syntax and local-inductiveness workflow are distinct from the conventional solver path; AI Verification identifies this optional workflow.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2); [Source 3](#source-implementation-3); [Source 4](#source-implementation-4); [Source 5](#source-implementation-5).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Verification. The AI prefix describes the optional implemented model-hosted workflow or the explicitly evaluated AI task. It does not classify the conventional checker or numerical engine as AI.
 
@@ -77,8 +77,8 @@ Review was static: public implementation and published tests/documentation were 
 
 Copilot is co-credited on the integrated sequential-correlation repair. The canonical transition-system implementation retains polarity-aware initialization handling when replacing latch variables. This supports AI-ASSISTED. [Credited change](#source-development-code-20261022) · [Retained implementation](#source-development-retained-20261022).
 
-### Reviewed implementation update, November 25, 2026
+### Maintenance evidence
 
-November 8 fixes word-level unrolling by instantiating original terms at each new frame rather than rewriting previously simplified terms, correcting the recorded false-SAT case. Retained tests check a toggling latch and word-level/bit-level BMC agreement through the affected bound. November 15 adds a configurable per-worker RLIMIT_AS limit, defaulting to 16 GiB and bounded by the inherited hard limit. This is a per-process virtual-address-space limit, not a combined memory cap or OOM guarantee. [Unrolling correction](#source-word-unroll-fix) · [Regression](#source-word-unroll-regression) · [Resource limit](#source-portfolio-limit) · [Implementation](#source-portfolio-retained).
+Reviewed November 25, 2026. November 8 fixes word-level unrolling by instantiating original terms at each new frame rather than rewriting previously simplified terms, correcting the recorded false-SAT case. Retained tests check a toggling latch and word-level/bit-level BMC agreement through the affected bound. November 15 adds a configurable per-worker RLIMIT_AS limit, defaulting to 16 GiB and bounded by the inherited hard limit. This is a per-process virtual-address-space limit, not a combined memory cap or OOM guarantee. [Unrolling correction](#source-word-unroll-fix) · [Regression](#source-word-unroll-regression) · [Resource limit](#source-portfolio-limit) · [Implementation](#source-portfolio-retained).
 
 The reviewed meaningful checkpoint within the existing capture is 2026-11-15 UTC. The source and retained tests were inspected, not independently executed.

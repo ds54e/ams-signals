@@ -33,16 +33,16 @@ sources:
     url: "https://github.com/ni/semi-test-library-dotnet/blob/361110d9019ee6f976ea78e22f4ef1d4d8854c94/SemiconductorTestLibrary.Extensions/source/InstrumentAbstraction/DCPower/Measure.cs"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Semi-ATE organizes project definitions, generated test code, site-specific execution and tester or equipment plugins. The test application and binning workflow are distinct from a generic measurement driver library; instrument operations depend on the configured plugins. Result logging is part of Test and does not alone establish a separate Analysis operation. [Generator](#source-generation) · [Sequencer](#source-sequencer).
 
 PyLab-ML is a related instrument library with device classes and register access. Keep this companion linked to the framework without attributing its separate maintenance or instrument support to the framework's repository activity. This workflow does not establish a complete physical ATE emulator, calibrated measurements or a particular tester's multisite performance. [Companion library](#source-pylab).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 January 2026 changes flow-local input parameters and list-result handling. November corrects lab-control plugin exceptions and Spyder integration after reported problems. These are implementation and compatibility changes following earlier usable test-project and execution workflows. [January change](#source-earlier) · [November correction](#source-activity).
 
-## Selection boundary
+### Selection boundary
 
 Semi-ATE's sequencer accepts test-app commands for initialization, progression, parameters and bin mapping in its site-oriented execution workflow. NI Semiconductor Test Library instead exposes instrument-specific pin/site data operations within NI STS software. The generated test-project and execution framework is not a substitute for the NI measurement extensions; neither establishes a complete independently validated tester. [Sequencer](#source-sequencer) · [NI measurement extensions](#source-related-ni-pin-site).

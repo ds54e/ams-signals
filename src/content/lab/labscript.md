@@ -36,14 +36,12 @@ sources:
     url: "https://github.com/labscript-suite/labscript/blob/607cfaecd58869b876d19cf30c52566a4f490cc6/labscript/labscript.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The compiler generates hardware programming instructions from a Python experiment and device tree, including pseudoclocks, trigger relationships and timed output operations. Its executable shot-file workflow supports Control and Test; it does not itself retrieve physical samples. BLACS is the separate execution and queue layer, not an independent implementation of this compiler. Unlike QICK's RFSoC-specific programming workflow, labscript uses device definitions to generate coordinated instructions for multiple types of hardware. [Clock compiler](#source-clock-compiler) · [Experiment example](#source-example) · [Execution layer](#source-blacs).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 March 2026 changes the connection-table path so devices without a BLACS connection are represented appropriately, including variable-length string handling. October invokes shared-trigger checks for secondary pseudoclocks and removes implicit pylab imports from compiler paths. The trigger check remains in the reviewed revision. These are separate compatibility and compiler-correctness changes, not independent evidence of hardware timing accuracy. [Connection table](#source-connection-table) · [Trigger correction](#source-activity).
 
-## November 28, 2026 retention review
-
-The October 30 integration includes a corrected executable custom ramp in the shared experiment example, using time since the start of the ramp, duration and initial/final values to generate a cubic ramp. It also corrects the compiler's existing-shot diagnostic to identify the actual labscript_init arguments rather than an obsolete command-line switch. This is maintenance of the usable experiment authoring path, not just prose, and advances the checkpoint to the canonical integration. The maintenance/3.5.x and master heads coincide at review; their histories are not counted twice. [Integration](#source-example-correction) · [Example](#source-example) · [Compiler](#source-compiler-error).
+Reviewed November 28, 2026. The October 30 integration includes a corrected executable custom ramp in the shared experiment example, using time since the start of the ramp, duration and initial/final values to generate a cubic ramp. It also corrects the compiler's existing-shot diagnostic to identify the actual labscript_init arguments rather than an obsolete command-line switch. This is maintenance of the usable experiment authoring path, not just prose, and advances the checkpoint to the canonical integration. The maintenance/3.5.x and master heads coincide at review; their histories are not counted twice. [Integration](#source-example-correction) · [Example](#source-example) · [Compiler](#source-compiler-error).

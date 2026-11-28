@@ -43,13 +43,13 @@ sources:
     purpose: official
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 The optional model workflow proposes editing commands, applies them to a private session, checks DRC and task intent, then returns feedback under iteration bounds. Product surfaces expose MOS recognition and SPICE export, but compare_layout_to_spice and compare_devices remain crate APIs with no product callers; they are not exposed full LVS. ERC and the SKY130 deck have limited geometry/rule coverage.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2); [Source 3](#source-implementation-3); [Source 4](#source-implementation-4); [Source 5](#source-implementation-5); [Source 6](#source-implementation-6).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Layout. The AI prefix describes the optional implemented model-hosted workflow or the explicitly evaluated AI task. It does not classify the conventional checker or numerical engine as AI.
 

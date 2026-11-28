@@ -54,30 +54,24 @@ sources:
     url: https://codeberg.org/arpadbuermen/VACASK/commit/7c38094790eb41852b6e52f9771237f194611717
 ---
 
-### Implementation and limits
+### Implementation
 
 The public C++ simulator loads OpenVAF-Reloaded device libraries through OSDI. Implemented analyses include DC, AC, transient, noise, periodic steady state, harmonic balance and their small-signal/noise variants. Control scripting, parameter changes and optional parallel device evaluation support repeated circuit analyses. The native input language is Spectre-like; experimental foreign parsers do not establish complete SPICE or Spectre compatibility. [Reviewed overview](#source-readme); [simulator implementation](#source-implementation).
 
 Author-reported performance comparisons depend on the stated circuits, model libraries, tolerances and hardware. They were not reproduced for this review and are not generalized into a speed or signoff claim. [Reported experiments](#source-readme).
 
-### Scope and development provenance
+### Development provenance
 
 Simulation covers electrical equation solving and analysis. Netlist/control scripting supports that operation rather than independently establishing circuit synthesis or layout. The numerical solver has no reviewed runtime model decision path. The general GenAI disclosure alone does not attribute implementation. Separately reviewed, integrated converter code explicitly credits Claude Code and supports the development label below. [Capabilities and development statement](#source-readme).
 
-### Reviewed public activity
-
-Canonical Codeberg identity, main branch and complete first-parent committer history were captured directly. The October 2 UTC implementation replaces repeated node-pointer lookups with cached index mappings in OSDI input/output bypass checks. The later demo reorganization advances the repository tip without replacing this reviewed implementation checkpoint. [Reviewed change](#source-activity).
-
-### Development provenance
-
 Claude Code is credited with co-developing the ng2vc parameter-parser correction. The canonical converter retains comparison-aware assignment splitting after the code moved into the Python package. This supports AI-ASSISTED. [Credited change](#source-development-code-20261022) · [Retained implementation](#source-development-retained-20261022).
 
-### Current implementation and activity
+### Maintenance evidence
+
+Canonical Codeberg identity, main branch and complete first-parent committer history were captured directly. The October 2 UTC implementation replaces repeated node-pointer lookups with cached index mappings in OSDI input/output bypass checks. The later demo reorganization advances the repository tip without replacing this reviewed implementation checkpoint. [Reviewed change](#source-activity).
 
 The October 22 implementation skips residual and solution point-maximum loops when the configured tolerance references do not consume them. The guard retains the point-global and LTE cases. The maintainer reports output comparisons and timing measurements; those experiments were not independently rerun. [Reviewed implementation change](#source-activity-reviewed-20261022).
 
 Independent voltage/current PWL sources can load waveform values from a file, resolving relative paths from the defining input file before the working directory and reloading changed files during setup. The RPN `readfile(name)` function separately returns a real vector of numeric file contents on evaluation. This supports reusable external stimulus and control data without establishing complete foreign-netlist compatibility. Source and examples were inspected; simulator accuracy and author-reported performance were not rerun. [PWL source implementation](#source-review-20261031-pwl) · [RPN file reader](#source-review-20261031-readfile).
-
-### November implementation review
 
 The November 6 implementation warns that PNOISE with oscillator=1 uses driven-circuit linearization, not oscillator phase-noise analysis; another nonzero oscillator setting suppresses the warning without changing that algorithm. The November 4 correction separately passes timestep bounds from accepted PSS sampling points into transient stepping. Source review does not reproduce numerical accuracy or author-reported performance. [PNOISE limitation](#source-review-20261107-pnoise) · [PSS correction](#source-review-20261107-pss).

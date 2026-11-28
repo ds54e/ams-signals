@@ -41,10 +41,10 @@ sources:
     url: "https://github.com/embeddedci-com/emi-analyzer/blob/eabaf77bd9cb35a1e33ddb1b17bfab18dd2b2584/docs/esd-transient-simulation.md"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The electrical evaluation path derives routed interconnect, protection and generic IC input models from board information and compares the existing layout, clamp relocation and a reduced-inductance ground variant in ngspice. It implements a sampled IEC 61000-4-2:2008 contact-discharge waveform, not air-discharge or IC-level HBM/CDM qualification. The generic device assumptions make absolute pin-voltage results estimates. Structural protection checks supplement the electrical evaluation. Unlike PCB EM Lab's field-solver network extraction, this workflow explicitly compares protection topology and transient stress. The project evaluates boards rather than generating or routing them. [Simulation](#source-simulate) · [Netlist generation](#source-netlist) · [Waveform](#source-waveform) · [Rules](#source-rules).
 
-## Reviewed maintenance and provenance
+### Development provenance
 
 September 28 adds board-routing checks around antennas and ESD clamps. November 7 fixes a circuit-generation problem in which a generic subcircuit's ground pin was interpreted as global node zero by ngspice, bypassing the modeled ground-path inductance. The fix retains a distinct ref port and adds native ngspice regression cases; the change credits Claude Opus 5.5. November 17 automated dependency updates remain the later raw activity date, not a new meaningful checkpoint. No simulator or immunity test was independently reproduced. [September change](#source-earlier) · [November correction](#source-activity) · [Retained implementation](#source-parts) · [Tests](#source-tests).

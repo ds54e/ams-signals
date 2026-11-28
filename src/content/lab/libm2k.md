@@ -28,7 +28,7 @@ sources:
     url: "https://github.com/analogdevicesinc/libm2k/blob/a4f6d8a87fc26acfd0b2a569ce2cfd182349d1e8/src/analog/m2kanalogin_impl.cpp"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The supply interface is not an SMU or a current-compliance measurement. Distinguish USB/buffer failure from a valid acquisition and check the hardware range.
 
@@ -36,6 +36,6 @@ The [implementation checkpoint](#source-activity) records a substantive upstream
 
 The canonical README names libiio v0.26 or older and the libiio-v0 branch as its compatible API. The separately cataloged libiio default branch is not an automatic drop-in dependency for this revision. [Compatibility notice](#source-libiio-compatibility).
 
-## November 28, 2026 implementation review
+### Maintenance evidence
 
-The ADALM2000 API implements sample acquisition and device-specific range and sample-rate configuration on top of IIO. This independently usable device API is distinct from libiio's generic context/channel transport and Scopy's desktop application. November 19 repairs acquisition/stimulus buffer retry handling: allocation is retried if the buffer pointer is null, and the cached sample count is updated only after creation succeeds. The retained implementation fixes a software retry failure, not physical capture fidelity, and the hardware and upstream suite were not independently exercised. [Analog acquisition](#source-analog-acquisition) · [Buffer correction](#source-activity).
+Reviewed November 28, 2026. The ADALM2000 API implements sample acquisition and device-specific range and sample-rate configuration on top of IIO. This independently usable device API is distinct from libiio's generic context/channel transport and Scopy's desktop application. November 19 repairs acquisition/stimulus buffer retry handling: allocation is retried if the buffer pointer is null, and the cached sample count is updated only after creation succeeds. The retained implementation fixes a software retry failure, not physical capture fidelity, and the hardware and upstream suite were not independently exercised. [Analog acquisition](#source-analog-acquisition) · [Buffer correction](#source-activity).

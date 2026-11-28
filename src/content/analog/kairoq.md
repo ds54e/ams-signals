@@ -35,10 +35,10 @@ sources:
     url: "https://github.com/hanzamzamy/kairoq/blob/e4088247b89053fd6820340119725ef9b7a5845c/tests/python/test_timedomain.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The distinct workflow starts with manufacturing exchange formats rather than relying on native KiCad editing or a hand-authored RF network. It combines board analysis with channel convolution, Newton solves for nonlinear IBIS terminations and external reference-model export. The native reduced-order models are not equivalent to a universal full-wave or 3D multiphysics solver. The IBIS path reads selected behavior keywords rather than generating a characterized driver model or executing IBIS-AMI. Its frequency-band and time-window assumptions constrain transient predictions. This complements KiPI's detailed board power-tree workflow and the separate PCB EM Lab field-solver integration. [Loop implementation](#source-retained) · [Channel implementation](#source-waveforms) · [Model boundaries](#source-limits) · [Regression cases](#source-tests).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 After the October 11 executable release, the project corrected IPC-D-356 net aliases and later added consistent stackup overrides for IPC-2581 and ODB++ input, including copper-layer validation. The October 18 change stops loop refinement before a configured memory limit and adds executable regression coverage. These changes address distinct post-publication problems. The public history is short and no later substantive default-branch change was observed; neither numerical accuracy nor hardware correlation was independently reproduced. [Alias correction](#source-earlier) · [Stackup correction](#source-stackup) · [Memory guard](#source-activity).

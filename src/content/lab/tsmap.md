@@ -45,20 +45,18 @@ sources:
     url: "https://github.com/wafertools/tsmap/blob/d343fe9bd609a080184c3bfdbd512ed7a50cbbb0/packages/parsers/src/test_identity.rs"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Validate coordinates, orientation and bins independently. Visualizations using the same [wafermap engine](#source-wafermap) are not independent validation.
 
 The retained workflow is interactive multi-file and multi-format wafer review, including a browser build. The load pipeline maps CSV/JSON/Parquet columns, selects tests before full STDF/ATDF loading and combines chosen wafers for display. Its bundled parsers target native and WASM execution; the rendering engine is a separate dependency. Browser access and mapped imports are distinct reasons to choose this workflow alongside parser APIs and STDF-focused desktop viewers. [Load pipeline](#source-load-pipeline) · [Desktop/browser adapters](#source-desktop-browser) · [Parser implementations](#source-parsers).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 August 2026 work preserves dies without reported coordinates across the STDF, ATDF and mapped-import paths. November work replaces concatenated multi-session example files with a zip of separate session files and updates the load pipeline and regressions to keep each wafer's source while opening the lot together. These are successive parser and workflow corrections; the examples remain synthetic data. [Coordinate-less imports](#source-maintenance-earlier) · [Session-file and load correction](#source-activity).
 
-## Related workflow
+Reviewed November 28, 2026. The native STDF parser preserves tester-recorded pass/fail separately from numeric PTR values and propagates superseding-part flags. It also reads WRR part and good counts as separate wafer metadata, leaving absent sentinel counts unset. These fields are not automatically equivalent to a recomputed bin yield for a selected population. Long-format CSV/JSON imports generate deterministic numbers from test identities and probe occupied numbers on collisions within a parse; native STDF and ATDF test numbers are not generated this way. Cross-file test matching still depends on consistent identities and record semantics. [STDF parser](#source-stdf-verdicts) · [Mapped test identities](#source-test-identity).
+
+### Selection boundary
 
 The wafermap package can be embedded in other applications through its separate core, statistics and rendering exports. It is the shared rendering and analysis engine, not a separate end-to-end wafer-file review application. Keep this alternative integration path linked here rather than counting the same analysis implementation as a second independent listing. Engine maintenance is not included in the tsmap repository's activity. [Package exports](#source-wafermap-api).
-
-## November 28, 2026 implementation review
-
-The native STDF parser preserves tester-recorded pass/fail separately from numeric PTR values and propagates superseding-part flags. It also reads WRR part and good counts as separate wafer metadata, leaving absent sentinel counts unset. These fields are not automatically equivalent to a recomputed bin yield for a selected population. Long-format CSV/JSON imports generate deterministic numbers from test identities and probe occupied numbers on collisions within a parse; native STDF and ATDF test numbers are not generated this way. Cross-file test matching still depends on consistent identities and record semantics. [STDF parser](#source-stdf-verdicts) · [Mapped test identities](#source-test-identity).

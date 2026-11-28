@@ -47,16 +47,14 @@ sources:
     url: "https://github.com/qiboteam/qibocal/commit/6f5c51f48e703d3d2ac788d240b1ffa62ccc770d"
 ---
 
-## Scope and limits
+### Scope and limits
 
 A spectroscopy protocol specifies pulse parameters and a frequency range, executes acquisition through the Qibolab platform, fits the recorded response using a selected Lorentzian or S21 model, and exposes a separate update operation. The punchout protocol sweeps frequency and probe amplitude and can update calibration values following a successful fit. The calibration model distinguishes bare and dressed resonator frequencies, readout settings and other quantum-device parameters and persists structured data. Single-shot classification also estimates discrimination parameters from measured IQ data. These operations are conventional numerical fitting and threshold-based calibration in the reviewed default workflows, not a claim of LLM-driven calibration. [Spectroscopy](#source-spectroscopy) · [Punchout](#source-punchout) · [Calibration model](#source-calibration) · [Classification](#source-classifier).
 
 The implemented measurement and analysis protocols are specific to quantum hardware. Their separation of acquisition, extraction and update is a reusable engineering pattern, but their physical models and pulse choices do not directly calibrate other RF devices. A successful fit flag does not establish metrological traceability or device fitness. Qibolab supplies the underlying hardware execution; its separate development history is not counted here. [Instrument platform](#source-qibolab).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 July 8 separates qubit spectroscopy fitting and data types from resonator spectroscopy. November 17 introduces explicit rectangular probes and range specifications for punchout experiments, including a separately stored starting amplitude rather than indiscriminately replacing other measurements. The current implementation retains the separate acquisition, fit and update paths. No physical calibration, instrument execution or upstream tests were independently reproduced. [July integration](#source-earlier) · [November integration](#source-activity).
 
-## November 28, 2026 implementation review
-
-The supplied single-shot classifiers implement two specific calibration estimators: QubitFit rotates the IQ plane according to the two state means and chooses a threshold from empirical cumulative distributions; QbloxFit uses a rotated midpoint threshold. These are conventional state-discrimination calibration operations, not evidence of a separate machine-learning surrogate or LLM-selected calibration workflow. The November 26 default-branch changes bump the package version and lockfile, without a new numerical protocol implementation in those commits. The saved activity checkpoint is retained. [QubitFit](#source-qubit-fit) · [QbloxFit](#source-qblox-fit) · [Version change](#source-release-version).
+Reviewed November 28, 2026. The supplied single-shot classifiers implement two specific calibration estimators: QubitFit rotates the IQ plane according to the two state means and chooses a threshold from empirical cumulative distributions; QbloxFit uses a rotated midpoint threshold. These are conventional state-discrimination calibration operations, not evidence of a separate machine-learning surrogate or LLM-selected calibration workflow. The November 26 default-branch changes bump the package version and lockfile, without a new numerical protocol implementation in those commits. The saved activity checkpoint is retained. [QubitFit](#source-qubit-fit) · [QbloxFit](#source-qblox-fit) · [Version change](#source-release-version).

@@ -65,30 +65,26 @@ sources:
     url: https://github.com/YosysHQ/yosys/releases/tag/v0.71
 ---
 
-### Implementation context
+### Implementation
 
 Yosys parses and lowers supported RTL, composes optimization and technology-mapping passes, and emits synthesized representations. The current source integrates sv-elab/slang for a synthesizable SystemVerilog subset. Formal passes can construct equivalence problems and solver-facing models; complete multi-engine proof orchestration is commonly supplied by SBY or EQY. [Project overview](#source-readme); [equivalence implementation](#source-formal).
 
-### Release boundary
+The integrated Verific frontend correction explicitly diagnoses unsupported `eventually` cover forms and rejects bounded `eventually` assertions rather than importing them as unbounded ones. It also repairs clock-enable and disable-condition handling for tested property forms. Executable import scripts distinguish accepted assertions from unsupported cover/bounded forms, exercise gated assertions and retain an explicit warning for an unsupported outer disable on a clocked property. These changes concern the optional Verific path; they do not establish equivalent coverage in the native or sv-elab/slang frontend. [Integrated implementation](#source-review-20261115-activity) · [Retained checks](#source-review-20261115-implementation) · [Eventually regressions](#source-review-20261115-tests) · [Gating regressions](#source-review-20261115-gating-tests).
+
+The reviewed merge is an ancestor of the canonical v0.71 release commit, so this correction is included in that release; later default-branch changes are separate development activity. The regressions were source-inspected, not run with Verific or proof engines. The existing synthesis/verification description, conventional runtime stages and separately evidenced AI-development provenance remain adequate. [Release](#source-review-20261115-release) · [Reviewed integration](#source-review-20261115-activity).
+
+### Maintenance evidence
 
 Reviewed October 1, 2026 at `53f1cdd34cbcd4784209827dc6c6183705eca126`. The September 30 first-parent merge repairs shift-add peephole matching so shift-operand signedness agrees with the add/subtract operation. The current README documents integrated sv-elab/slang support for a synthesizable SystemVerilog subset, rather than complete language compatibility. [Current project source](#source-readme); [meaningful activity](#source-activity-refresh).
 
-### Scope classification
+Reviewed 2026-10-05. Python-wheel builds resolve missing or incompatible Bison/Flex toolchains and pkg-config handling across supported platforms, with a local build harness. This is substantive installation/build support rather than a new synthesis algorithm. [Reviewed change](#source-activity-current).
+
+### Scope and limits
 
 RTL optimization and technology mapping are synthesis operations. Formal transformations and solver-facing primitives support verification; full proof flows are usually orchestrated by separate drivers. [Reviewed source](#source-readme).
 
 RTL optimization/mapping and formal primitives execute conventionally. Their use inside an agent loop does not make upstream Yosys AI Synthesis. [AI/stage evidence](#source-readme).
 
-### Current activity review
-
-Reviewed 2026-10-05. Python-wheel builds resolve missing or incompatible Bison/Flex toolchains and pkg-config handling across supported platforms, with a local build harness. This is substantive installation/build support rather than a new synthesis algorithm. [Reviewed change](#source-activity-current).
-
 ### Development provenance
 
 Claude is credited for implementing unpacked array-to-array assignments and ternary expansion in AST simplification. The canonical Yosys project retains the implementation and executable tests. This supports AI-assisted development. [AI-credited executable implementation](#source-development-implementation-20261018) · [Retained executable code at the reviewed canonical head](#source-development-retained-20261018).
-
-### Verific assertion-import correctness
-
-The integrated Verific frontend correction explicitly diagnoses unsupported `eventually` cover forms and rejects bounded `eventually` assertions rather than importing them as unbounded ones. It also repairs clock-enable and disable-condition handling for tested property forms. Executable import scripts distinguish accepted assertions from unsupported cover/bounded forms, exercise gated assertions and retain an explicit warning for an unsupported outer disable on a clocked property. These changes concern the optional Verific path; they do not establish equivalent coverage in the native or sv-elab/slang frontend. [Integrated implementation](#source-review-20261115-activity) · [Retained checks](#source-review-20261115-implementation) · [Eventually regressions](#source-review-20261115-tests) · [Gating regressions](#source-review-20261115-gating-tests).
-
-The reviewed merge is an ancestor of the canonical v0.71 release commit, so this correction is included in that release; later default-branch changes are separate development activity. The regressions were source-inspected, not run with Verific or proof engines. The existing synthesis/verification description, conventional runtime stages and separately evidenced AI-development provenance remain adequate. [Release](#source-review-20261115-release) · [Reviewed integration](#source-review-20261115-activity).

@@ -50,22 +50,20 @@ sources:
     url: "https://github.com/calyxir/calyx/blob/e1bca4bf6779ccc98b5099f9a2284ca3b0bef637/tools/fixed_cli/src/main.rs"
 ---
 
-### Implementation context
+### Implementation
 
 Calyx is an intermediate language for accelerator-generating compilers. Its frontend, IR and optimization crates make structural components and control schedules explicit, while the compiler driver lowers programs to Verilog or CIRCT. Users can also embed custom optimization passes through the public Rust libraries. [Repository overview](#source-readme) · [Language documentation](#source-docs)
 
-### Release boundary
+### Maintenance evidence
 
 Reviewed October 1, 2026 at `d6bcdc8707fe2f024a7b18a86523bda6f770186a`. The August 18 head updates a workspace dependency. The reviewed July 30 flow-planner change tracks already consumed inputs and assigns an explicit output path only to the final operation producing that state, fixing executable plan behavior. [Current project source](#source-readme); [meaningful activity](#source-activity-refresh).
 
-### Scope classification
+Reviewed November 25, 2026. November 17 reworks auxin's memory-data and numeric conversion APIs, separates Cider serialization into its own crate, changes the data-directory header format, and adds a fixed-point/type parsing REPL. JSON output expectations are flattened to one-dimensional arrays, so consumers of older shaped output need to check the new format. The retained header parser has tests including property-based cases. These are user-facing data interchange and verification-tool maintenance, not a new synthesis optimization or independently measured speedup. [Integrated change](#source-auxin-update) · [Format implementation](#source-auxin-format) · [Number CLI](#source-auxin-repl).
+
+The selected meaningful checkpoint in the existing capture is 2026-11-17 UTC. Source and retained test code were inspected; no EDA, solver or regression run was independently performed.
+
+### Scope and limits
 
 Design covers the explicit hardware IR and compiler construction surface. Synthesis covers optimization and lowering from accelerator descriptions to RTL, without gate-level technology mapping or Layout. Verification covers Cider execution and its interactive debugger: users can step clock ticks, break on control groups and inspect ports, registers and memories. This is a documented design-debugging surface, not merely internal regression machinery. [Interpreter](#source-interpreter); [debugger](#source-debugger).
 
 The reviewed compiler and interpreter are conventional; all runtime AI flags remain false. The reviewed primary sources do not establish qualifying AI implementation provenance.
-
-### Reviewed implementation update, November 25, 2026
-
-November 17 reworks auxin's memory-data and numeric conversion APIs, separates Cider serialization into its own crate, changes the data-directory header format, and adds a fixed-point/type parsing REPL. JSON output expectations are flattened to one-dimensional arrays, so consumers of older shaped output need to check the new format. The retained header parser has tests including property-based cases. These are user-facing data interchange and verification-tool maintenance, not a new synthesis optimization or independently measured speedup. [Integrated change](#source-auxin-update) · [Format implementation](#source-auxin-format) · [Number CLI](#source-auxin-repl).
-
-The selected meaningful checkpoint in the existing capture is 2026-11-17 UTC. Source and retained test code were inspected; no EDA, solver or regression run was independently performed.

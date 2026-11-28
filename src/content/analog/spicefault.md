@@ -49,18 +49,18 @@ sources:
     url: "https://github.com/telmomm/spicefault/pull/19"
 ---
 
-### Workflow and distinct contribution
+### Implementation
 
 The package represents normal parameter variation, injected faults and operating conditions separately, then realizes and simulates each sample. It retains failures as statuses and records configuration identities, sample tables, waveforms and provenance for resumable campaigns. These operations provide an experimental fault model and analysis workflow above a simulator interface. They complement general SPICE automation with repeatable comparisons of detectable, ambiguous and tolerance-masked faults. [Experiment](#source-experiment) · [Campaign engine](#source-campaign) · [ngspice execution](#source-simulator).
 
 Simulation covers electrical fault evaluation, statistical reports and selection of simulated measurements. The cost and ADC abstractions model a proposed test arrangement; they do not operate a physical instrument, fabricate a fixture or generate a deployable tester. Netlist changes express faults under evaluation, so they do not establish a separate circuit-design operation. [Current scope](#source-overview) · [Plan selection](#source-plan-selection).
 
-### Boundaries and classification
+### Scope and limits
 
 The documented primary workflow uses one static fault object per sample; a composite object can group changes. Fault edits act at the top netlist level, while internal subcircuit effects require exposed instance parameters. Opens and shorts are finite-resistance approximations. Coverage is conditional on the chosen fault universe, population and measurements; it does not establish hardware fault coverage or certification. [Current fault-model limits](#source-overview) · [Realization implementation](#source-experiment).
 
 The optional reference selectors compare existing sample distributions using KDE and a density-distance threshold. Grey-wolf search chooses the KDE bandwidth, while the genetic method selects subsets from a fixed candidate dictionary; neither supplies an electrical-response surrogate for unseen circuits. These statistical and fixed-data optimization operations, together with integer programming, remain conventional Simulation. The merged Copilot contribution changes a version string, citation metadata and changelog only; the old version is no longer current, and this is not a basis for AI-ASSISTED. [Reference selectors](#source-reference-selectors) · [ILP implementation](#source-plan-selection) · [Reviewed Copilot change](#source-reviewed-copilot-change).
 
-### Selection and technical activity
+### Selection boundary
 
 October introduced candidate test generation, coverage metrics and stopping rules; November separately added hardware-cost models, fault priors, exact ILP selection and testability bounds. The current ILP tests compare solver results against exhaustive enumeration and exercise false-alarm and budget constraints. These implementations and first-parent integration were reviewed without rerunning the external simulator campaigns or the claimed coverage experiments. [Earlier implementation](#source-earlier-testdesign) · [November implementation](#source-activity) · [Executable checks](#source-selection-tests).

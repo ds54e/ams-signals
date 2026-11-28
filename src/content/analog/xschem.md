@@ -83,38 +83,30 @@ sources:
     url: "https://github.com/StefanSchippers/xschem/blob/8d8999f9f6fd73cd14ed34e4d61b613f69e88574/tests/xschemtest.tcl"
 ---
 
-### Scope
+### Scope and limits
 
 Edits hierarchical, parameterized schematics and produces SPICE, Verilog and VHDL netlists. Simulator invocation and backannotation support the editing workflow. Design covers schematic editing; Simulation covers integrated run control, waveform inspection and result backannotation. [Manual](#source-manual).
-
-### Release boundary
-
-The current README identifies GitHub and Codeberg as exact mirrors, replacing the earlier migration warning. This catalog continues to capture only the author-maintained GitHub repository and does not combine host histories. [Mirror notice](#source-readme); [Codeberg mirror](#source-migration).
-
-The September 29 changes correct fork-table cleanup when schematic names change and preserve hierarchy transforms during schematic copying, alongside window/tab lifecycle maintenance. These are schematic-workflow implementation changes rather than a new simulation engine. [Cleanup correction](#source-fork-cleanup); [latest reviewed change](#source-activity-refresh).
-
-### Scope classification
 
 Schematic capture and hierarchical netlisting are central. Simulator launch and result back-annotation support circuit analysis through external ngspice/Xyce tools. [Reviewed source](#source-readme).
 
 Schematic/netlist editing is conventional Design; simulator launch and back-annotation serve Simulation. Neither scripting nor external solver integration establishes AI inference. [AI/stage evidence](#source-readme).
 
-### Current implementation and operating boundaries
+### Maintenance evidence
+
+The current README identifies GitHub and Codeberg as exact mirrors, replacing the earlier migration warning. This catalog continues to capture only the author-maintained GitHub repository and does not combine host histories. [Mirror notice](#source-readme); [Codeberg mirror](#source-migration).
+
+The September 29 changes correct fork-table cleanup when schematic names change and preserve hierarchy transforms during schematic copying, alongside window/tab lifecycle maintenance. These are schematic-workflow implementation changes rather than a new simulation engine. [Cleanup correction](#source-fork-cleanup); [latest reviewed change](#source-activity-refresh).
 
 The merged Smith-chart path plots complex data in the reflection-coefficient plane. For impedance inputs, imp() maps Z to (Z−Z0)/(Z+Z0), with a per-graph reference impedance and frequency cursors. Source, operating documentation and smoke/geometry/cursor regression scripts were inspected. [Smith-chart integration](#source-review-20261011-1) · [Drawing/complex-data implementation](#source-review-20261011-2)
 
 No new numerical solver or AI stage is established. The plot uses a fixed reflection-coefficient window with clipping; zoom/pan and active-device values outside it have documented limits. Z0 conversion is not automatic renormalization of already stored S-parameter data. Tests were inspected, not executed. No tagged release was verified for the newly reviewed netlisting repair. [Current development change](#source-activity-review-20261115).
 
-### Development provenance
-
-The merged Smith-chart PR explicitly discloses that opencode implemented the feature. Its retained complex-expression evaluation, impedance-to-reflection conversion, grid/trace plotting and cursor interaction establish substantial feature implementation; tests, manuals and the general AI contribution policy are not the attribution basis. [Author disclosure](#source-development-smith-disclosure) · [Retained plotting implementation](#source-development-smith-retained).
-
-### Current default-branch maintenance
-
 The November 14 repair loads additional symbols before incrementing the schematic hierarchy level and suppresses additional-symbol loading for stopped SPICE, Spectre and Verilog blocks. The reviewed diff also corrects call ordering in the VHDL and tEDAx netlisters. This maintains schematic/netlist correctness within existing Design and Simulation coverage; it supplies no numerical solver or runtime AI. [Reviewed repair](#source-activity-review-20261115) · [Retained SPICE implementation](#source-implementation-review-20261115).
 
 The existing regression driver exercises SPICE, Verilog, VHDL and tEDAx netlisting; the repair adds no targeted test. The Smith-chart implementation and its expression regressions remain present. Tests were read, not run, and the new repair is treated as master-branch development. The current README still identifies GitHub and Codeberg as exact mirrors; only GitHub history is captured. [Netlisting tests](#source-tests-review-20261115) · [Retained Smith code](#source-smith-review-20261115) · [Mirror notice](#source-readme-review-20261115).
 
-## November 28, 2026 source review
+Reviewed November 28, 2026. November 25 corrects the wire-coordinate index boundary to accept index zero and extends wire-grid trim checks to include segment lengths. November 27 changes executable Boolean/string comparison and property-access paths used throughout schematic operations. These are correctness and implementation-efficiency changes, not a measured editor speedup or new simulation engine. Existing Scope and development evidence remain unchanged. Tests were inspected, not run. [Wire correction](#source-review-20261128-wire) · [Retained tests](#source-review-20261128-wire-tests) · [Activity](#source-review-20261128-activity).
 
-November 25 corrects the wire-coordinate index boundary to accept index zero and extends wire-grid trim checks to include segment lengths. November 27 changes executable Boolean/string comparison and property-access paths used throughout schematic operations. These are correctness and implementation-efficiency changes, not a measured editor speedup or new simulation engine. Existing Scope and development evidence remain unchanged. Tests were inspected, not run. [Wire correction](#source-review-20261128-wire) · [Retained tests](#source-review-20261128-wire-tests) · [Activity](#source-review-20261128-activity).
+### Development provenance
+
+The merged Smith-chart PR explicitly discloses that opencode implemented the feature. Its retained complex-expression evaluation, impedance-to-reflection conversion, grid/trace plotting and cursor interaction establish substantial feature implementation; tests, manuals and the general AI contribution policy are not the attribution basis. [Author disclosure](#source-development-smith-disclosure) · [Retained plotting implementation](#source-development-smith-retained).

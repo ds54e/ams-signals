@@ -27,14 +27,14 @@ sources:
     url: "https://github.com/nrc-cnrc/MetroloPy/blob/3ed1a4dd7c00498aafbbc2f552892826bcec7df7/README.md"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Suncal evaluates measurement models and specified uncertainty inputs; it is not a transistor-level or RF network simulator. Its distinct Lab operation is uncertainty evaluation rather than the frequency-stability statistics provided by AllanTools. The result depends on the input distributions, correlations, units and validity of the measurement model. It does not independently calibrate an instrument.
 
-## Reviewed maintenance
+### Maintenance evidence
 
 January 2026 corrects sensitivity units for GUM and Monte Carlo results, with tests for chained functions. April 2026 caches generated numerical functions for repeated sweep evaluation; the cache remains in the reviewed July head. [Sensitivity regression](#source-sensitivity-units) · [Sweep implementation](#source-activity).
 
-## Related workflow
+### Selection boundary
 
 The related [MetroloPy library](#source-metrolopy) represents uncertainties and units in Python numerical objects and propagates them through arithmetic in application code. Suncal's separate entry exposes explicit measurement-model evaluation and uncertainty sweeps; the two repositories have independent numerical implementations and activity.

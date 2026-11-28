@@ -42,7 +42,7 @@ sources:
     url: "https://github.com/Arcadia-1/gmoverid-skill/blob/30ab431485ed9045d9df8a12bda545e163b6b1d8/sky130-pdk/assets/scs_sky130_to_ngspice_sky130.py"
 ---
 
-### Implemented workflow and scope
+### Implementation
 
 The repository ships agent instructions alongside executable characterization, sizing and simulation scripts. `GmIdTable` caches simulated device sweeps and computes widths or operating points from gm/ID, current, transit-frequency or intrinsic-gain targets. SKY130 examples run corner and Monte Carlo jobs and write measurements. [Packages](#source-readme-md) · [Sizing API](#source-gmoverid-assets-design-gmoverid-py) · [Sweep runner](#source-sky130-pdk-assets-run-sky130-five-transistor-ota-pvt-mc-py)
 
@@ -52,6 +52,6 @@ The installed skill directs a model to select topology, channel length and gm/ID
 
 The Python lookup API, sweeps, PVT and Monte Carlo execution remain conventional. The tags concern the released model-hosted workflow, not a learned ngspice solver or every direct API call. [Backing API](#source-readme-md)
 
-### November source review
+### Maintenance evidence
 
 The November 21 main implementation extends the SKY130 Spectre-style to ngspice converter with PWL, TRRANDOM, TRNOISE and supported bsource forms. This establishes renewed technical maintenance after July, not general Spectre compatibility or equivalence of stochastic processes in the two simulators. The credited change and retained executable code establish AI-ASSISTED development independently of the existing model-hosted sizing and diagnosis operations. The retained conversion code was inspected; simulator execution and numerical comparison were not reproduced. The November 28 targeted capture includes the implementation commit and the subsequent documentation-only change; only the implementation establishes meaningful activity. [Credited change](#source-converter-update) · [Retained converter](#source-converter-retained).

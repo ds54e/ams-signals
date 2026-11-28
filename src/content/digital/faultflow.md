@@ -56,13 +56,13 @@ sources:
     url: "https://github.com/ranaumarnadeem/faultflow/blob/c734ee464d69a4b97c1278d4c1f5d81ecef6d813/tests/python/scan/test_constant_d_flops.py"
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 Scan preparation modifies design artifacts and supports Design; ATPG, fault simulation and structural DFT rules support Verification. Supported cell maps and clock protocols bound the flow, and masked cross-domain paths are outside the analyzed fault/test coverage. This project is unrelated to AUCOHL/Fault.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Design, Verification. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 
@@ -74,8 +74,8 @@ Review was static: public implementation and published tests/documentation were 
 
 Claude is co-credited for repairing stalled SAT ATPG and multi-bit primary-input handling. The canonical ATPG implementation retains the real-input enumeration and launch/capture constraints. This supports AI-ASSISTED. [Credited change](#source-development-code-20261022) · [Retained implementation](#source-development-retained-20261022).
 
-### Reviewed implementation update, November 25, 2026
+### Maintenance evidence
 
-October 24 corrects transition-fault grading so that a delay fault is inactive during slow scan unload, unlike a stuck-at fault. The retained regression distinguishes detection during the at-speed capture from a corruption visible only during unload. October 29 adds scan insertion for flip-flops whose D input is tied to a literal by synthesis, preserves the D-branch fault observation boundary, and aligns full-scan eligibility checks with the scan simulation path. These are concrete fault-model and insertion corrections; later benchmark documentation does not establish independently reproduced fault coverage. OpenTestability, autoMBIST and warptap remain separate implementations for testability/point insertion, memory self-test and test-access networks respectively. [Transition correction](#source-slow-unload-fix) · [Regression](#source-slow-unload-test) · [Scan insertion](#source-constant-d-scan) · [Tests](#source-constant-d-tests).
+Reviewed November 25, 2026. October 24 corrects transition-fault grading so that a delay fault is inactive during slow scan unload, unlike a stuck-at fault. The retained regression distinguishes detection during the at-speed capture from a corruption visible only during unload. October 29 adds scan insertion for flip-flops whose D input is tied to a literal by synthesis, preserves the D-branch fault observation boundary, and aligns full-scan eligibility checks with the scan simulation path. These are concrete fault-model and insertion corrections; later benchmark documentation does not establish independently reproduced fault coverage. OpenTestability, autoMBIST and warptap remain separate implementations for testability/point insertion, memory self-test and test-access networks respectively. [Transition correction](#source-slow-unload-fix) · [Regression](#source-slow-unload-test) · [Scan insertion](#source-constant-d-scan) · [Tests](#source-constant-d-tests).
 
 The selected meaningful checkpoint in the existing capture is 2026-10-29 UTC. Source and retained test code were inspected; no EDA, solver or regression run was independently performed.

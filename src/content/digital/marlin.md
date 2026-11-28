@@ -30,10 +30,10 @@ sources:
   url: https://github.com/ethanuppal/marlin/blob/e656080aeade503786d89dd5526fc5c11e6a63a9/verilator-stable/src/core.rs
 ---
 
-### Implementation and selection
+### Implementation
 
 October compatibility fixes track Verilator name mangling and escaped module names following earlier releases. Sustained technical maintenance qualifies without imposing an arbitrary monthly activity cutoff. [Workflow](#source-readme) · [Implementation change](#source-implementation) · [Retained code](#source-retained).
 
-### Review boundary
+### Scope and limits
 
 Canonical default-branch history was checked, including first-parent integration of the reviewed implementation. Activity capture is separate from this substantive review. Code and tests were inspected; upstream EDA runs, benchmark results and numerical accuracy were not independently reproduced. [Integration](#source-activity).

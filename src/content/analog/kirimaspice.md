@@ -49,7 +49,7 @@ sources:
     url: "https://github.com/kurochan001/kirimasim"
 ---
 
-### Implementation and selection
+### Implementation
 
 The CLI reads SPICE netlists and executes the documented electrical analyses using a KLU-backed solver. The November 23 device-card regression changes and November 28 implementation of source-referred small-signal noise and repair of zero-frequency transmission-line stamping demonstrate technical follow-through after initial implementation. The latter uses a finite-conductance wire approximation when the series impedance vanishes, with executable transfer-function checks. [Overview](#source-readme) · [Earlier tests](#source-earlier-tests) · [Noise integration](#source-noise-change) · [Noise solver](#source-noise) · [Line implementation](#source-line) · [Regression](#source-line-tests).
 

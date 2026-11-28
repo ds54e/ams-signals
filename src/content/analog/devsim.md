@@ -40,13 +40,13 @@ sources:
     url: "https://github.com/devsim/devsim/commit/5064a7e6cae7c5c2978b364f1d67b3b00c87100b"
 ---
 
-### Implemented operation and scope
+### Implementation
 
 DEVSIM exposes numerical semiconductor-device simulation through Python. The reviewed helpers construct electrostatic potential and electron/hole continuity equations, including current and recombination models. The diode examples connect device contacts to circuit elements, solve bias points, extract small-signal capacitance and advance a transient solution. This fills a device-physics reference role alongside compact-model fitting and SPICE regression. Mesh generation supports that simulation and does not establish custom-IC Layout; the reviewed workflow does not expose automatic circuit topology or sizing recommendations. [Transport equations](#source-transport) · [AC example](#source-ac-example) · [Transient example](#source-transient-example).
 
 Geometry, doping, transport assumptions and contact conditions determine the device being simulated. An open PDK compact-model card does not by itself provide a calibrated TCAD structure. The source review establishes implemented operations, not agreement with a particular fabricated process or independently reproduced numerical accuracy. [Capabilities and requirements](#source-overview).
 
-### Selection and current development
+### Selection boundary
 
 Separate maintenance periods include the August correction of outward surface normals, the October UMFPACK reset repair and the November Python API changes. The November checkpoint includes actual free-threaded module initialization and a recursive-mutex guard that rejects concurrent API calls; its initial formatting subject does not describe the whole diff. These changes were inspected on the current default-branch first-parent history. No claim of concurrent independent device solves is made. [Geometry correction](#source-earlier-geometry) · [Solver reset](#source-earlier-solver) · [Reviewed checkpoint](#source-activity).
 

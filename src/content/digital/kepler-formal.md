@@ -47,23 +47,19 @@ sources:
     url: "https://github.com/keplertech/kepler-formal/blob/8170b6a4fc01b6793c3d6efeb70775704fca797e/src/sec/proof/InternalRelations.cpp"
 ---
 
-### Verification modes
+### Implementation
 
 The public CLI separates gate-level LEC from SEC and supports sequential comparison at both gate and RTL levels, including SystemVerilog file lists and SystemVerilog-to-Verilog RTL/gate comparisons. Naja interchange inputs provide a path for incremental modifications that preserve stable design indices. [Reviewed source](#source-readme)
 
-### Result boundary
+### Scope and limits
 
 SEC reports proved, partially proved, inconclusive and counterexample outcomes separately, and BTOR2 export without solving is not presented as an equivalence verdict. This entry records the implemented checking modes, not a claim that every transformation or hierarchy is provable. [Reviewed source](#source-readme)
 
-### Scope classification
-
 Equivalence and sequential-equivalence checking are direct Verification tasks. Parsing, netlist preparation and solver backends support those checks rather than becoming separate Design or Synthesis stages, and no model-driven decision path is established. [Reviewed source](#source-readme)
 
-### Current-source review
+### Maintenance evidence
 
 Reviewed 2026-10-01. Current documentation retains separate LEC, gate/RTL SEC and RTL-to-gate modes. Optional certified internal-relation learning is a formal relation-discovery/checking mechanism, not evidence of a learned model or hosted AI decision path. Keep conventional Verification and the distinction between proof, partial/inconclusive results and BTOR2 export. [README](#source-readme); [SEC methods](#source-sec-methods).
-
-### Current implementation and operating boundaries
 
 The reviewed counter-SEC regressions define truth tables and sequential-cell behavior through the Python input path without a Liberty dependency. Naja compatibility maintenance is separate. These are implemented test/setup paths, not a new general proof engine. [Reviewed implementation integration](#source-review-20261011-1)
 

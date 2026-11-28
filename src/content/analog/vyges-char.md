@@ -30,10 +30,10 @@ sources:
   url: https://github.com/vyges-tools/char/blob/f37564573069561614fd440bc0f527c9ae452ad0/src/macro_cell.rs
 ---
 
-### Implementation and selection
+### Implementation
 
 Simulator-pool work and macro Liberty implementation with golden readback tests show active development. Simulation records cell electrical characterization, not synthesis or a universal silicon-signoff claim. [Workflow](#source-readme) · [Implementation change](#source-implementation) · [Retained code](#source-retained).
 
-### Review boundary
+### Scope and limits
 
 Canonical default-branch history was checked, including first-parent integration of the reviewed implementation. Activity capture is separate from this substantive review. Code and tests were inspected; upstream EDA runs, benchmark results and numerical accuracy were not independently reproduced. [Integration](#source-activity).

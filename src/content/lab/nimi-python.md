@@ -41,18 +41,16 @@ sources:
     url: "https://github.com/ni/nimi-python/blob/56d2479f12043923eb29201a1d6dd975264f2aa8/src/niscope/examples/niscope_digital_filtering.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 This repository generates modular instrument bindings rather than the pin/site-aware TestStand-oriented abstraction supplied by the separate NI Semiconductor Test Library. The generated digital session supports pin-map loading, configurable timeset edges, pattern bursts, capture-waveform retrieval and PPMU source/measure operations. It is a usable instrument-control and acquisition interface for Python workflows; it does not implement an independent ATE test-flow runner or an electrical model of the tester. [Digital session](#source-digital-session).
 
 The native NI drivers remain a separate requirement even when using supported simulated sessions. A simulated driver call is not evidence of physical pin behavior, comparator accuracy, load response or device-model fidelity.
 
-## Reviewed maintenance
+### Maintenance evidence
 
 July 2026 corrects session error-description handling across generated modular-instrument drivers, avoiding mismatched queued errors. November extends the generator for multiple session context managers and adds tests. Copilot is co-credited for this implementation, and the reviewed source retains the generator and metadata helpers. This is evidence of development assistance, not runtime AI control. [Session correction](#source-earlier) · [Credited implementation](#source-activity) · [Retained generator](#source-context-generator) · [Retained metadata](#source-context-metadata).
 
-## Reviewed implementation and retention, November 25, 2026
-
-November 20 adds a runnable NI-SCOPE example configuring FIR or IIR processing, acquiring a filtered waveform and retrieving FFT amplitude measurements through the native driver. The example configures measurement units, filter parameters and per-acquisition processing. This is a reusable acquisition and measurement demonstration using existing NI-SCOPE operations, not an independent Python signal-processing engine or proof of instrument accuracy. [Example integration](#source-scope-filter-example) · [Retained example](#source-scope-filter-retained).
+Reviewed November 25, 2026. November 20 adds a runnable NI-SCOPE example configuring FIR or IIR processing, acquiring a filtered waveform and retrieving FFT amplitude measurements through the native driver. The example configures measurement units, filter parameters and per-acquisition processing. This is a reusable acquisition and measurement demonstration using existing NI-SCOPE operations, not an independent Python signal-processing engine or proof of instrument accuracy. [Example integration](#source-scope-filter-example) · [Retained example](#source-scope-filter-retained).
 
 The selected meaningful checkpoint in the saved capture is 2026-11-20 UTC. Source inspection only; no physical test, regression or instrument run was independently reproduced.

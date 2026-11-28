@@ -26,10 +26,10 @@ sources:
     url: "https://github.com/gerhardmalberg/pcb-em-lab/commit/aa11742b218727fb48810b759712b87a9ba46308"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The workflow prepares board-specific geometry, meshes, ports and solver inputs and assembles network results. Palace supplies the electromagnetic solve; PCB EM Lab contributes PCB preparation, validation and output handoffs, rather than a separate field solver or a PCB routing tool. The supplied differential-pair case provides an executable example. Geometry, material data, ports and mesh convergence remain case-specific. Reported validation was not reproduced in this review. [Overview](#source-overview) · [Network implementation](#source-network).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 Following the initial October 29 publication, November 1 corrects the per-port reference-impedance array when the number of frequency samples equals the number of ports, adds regression coverage and separates mesh-estimator controls from field-solve settings. The corrected network assembly remains in the reviewed tree. November 15 updates the example board/project and its validation workflow. Public history is short; continued maintenance beyond these follow-up changes has not yet been established. [Numerical and export corrections](#source-activity) · [Example revision](#source-follow-up).

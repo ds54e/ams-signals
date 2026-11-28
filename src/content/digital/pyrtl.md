@@ -68,7 +68,7 @@ sources:
     url: "https://github.com/UCSBarchlab/PyRTL/tree/1.0.3"
 ---
 
-### Implementation and selection
+### Implementation
 
 PyRTL's Python design representation and Verilog emitter establish a supported Verilog workflow, independently of VHDL. Its synthesize pass lowers to generic one-bit Boolean gates and registers, and optimize applies logic passes; these establish Synthesis without implying technology mapping or physical implementation. Cycle execution, generated-Python simulation and waveform tracing establish Verification. No Layout stage is claimed. [Design representation](#source-wire-implementation) · [HDL I/O](#source-hdl-io) · [Synthesis passes](#source-synthesis) · [Simulation](#source-simulation)
 
@@ -76,16 +76,14 @@ Selection rests on sustained implementation and maintenance, including distinct 
 
 The early PR description proposes src for registers, but the integrated diff and current implementation use next for Register and src for WireVector/Output. The code and executable tests govern that claim. PyRTL is an independent toolkit, not a second activity record for optional Yosys or another Python HDL. [Proposal context](#source-constructor-pr) · [Final diff](#source-activity) · [Current constructors](#source-wire-implementation)
 
-### Release, license and dependencies
+### Maintenance evidence
 
 The actual default is development, described by the project as its primary stable working branch. No GitHub Release objects were returned in this review. The published-release changelog and latest stable tag identify 1.0.3, dated August 4, at de8e3f8; the September constructor feature is later development work, not a claimed 1.0.3 capability. The reviewed development metadata requires Python >=3.11. [Branch convention](#source-overview) · [Release history](#source-changelog) · [Tagged source](#source-release-tag) · [Current metadata](#source-dependencies)
 
 The toolkit uses BSD-3-Clause and has no declared core Python dependencies. Optional BLIF parsing requires pyparsing; Verilog import invokes separately supplied Yosys and then parses BLIF. CompiledSimulation generates C and invokes GCC, while ordinary Python simulation does not require that compiler. Optional SVG output needs Graphviz and its Python interface. Downstream synthesis, simulator and visualization tools retain their own installation and license requirements. [License](#source-license) · [Dependency declarations](#source-dependencies) · [Import path](#source-hdl-io) · [C backend](#source-compiled-simulation)
 
-### AI classification
+The activity record pins the actual development head and counts UTC committer dates along its complete 1,130-commit first-parent chain to the root, reconstructed from public GitHub metadata. The reviewed meaningful SHA 46b1078 occurs on that chain with UTC date September 30; the latest commit is November 4. Merge integrations count once and side branches are excluded. Dates are not independently verified push times, and November is partial. No HDL toolchain or project regression suite was executed for this review. [Canonical repository](#source-code) · [Meaningful implementation](#source-activity)
+
+### Scope and limits
 
 The reviewed design, synthesis and simulation operations are conventional executable algorithms. Teaching/research use, Python programmability and possible use by ML projects do not establish runtime AI or a stage-specific AI benchmark. Review of the captured reachable commit messages and the constructor PR did not establish a credited AI implementation; no AI-assisted development label is assigned. This is a bounded public-evidence judgment, not a claim of exclusively human development. [Implemented passes](#source-synthesis) · [Simulation](#source-simulation) · [Reviewed contribution](#source-constructor-pr)
-
-### Activity capture
-
-The activity record pins the actual development head and counts UTC committer dates along its complete 1,130-commit first-parent chain to the root, reconstructed from public GitHub metadata. The reviewed meaningful SHA 46b1078 occurs on that chain with UTC date September 30; the latest commit is November 4. Merge integrations count once and side branches are excluded. Dates are not independently verified push times, and November is partial. No HDL toolchain or project regression suite was executed for this review. [Canonical repository](#source-code) · [Meaningful implementation](#source-activity)

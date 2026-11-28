@@ -33,13 +33,13 @@ sources:
     url: "https://github.com/ajayasai/OpenCollate/commit/2445ef5cfad3d8019f01e686513684ef2243e165"
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 The reviewed main includes native/preprocessing and bounded/formal paths absent from the older v0.3.0 tag. Format support is partial; unsupported UPF facts taint affected scope rather than establishing comprehensive low-power checking. View consistency does not replace dedicated RTL, timing or physical verification.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Verification. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 

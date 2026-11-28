@@ -49,7 +49,7 @@ sources:
     url: "https://github.com/kurochan001/kirimasim-tests"
 ---
 
-### Implementation and selection
+### Implementation
 
 The simulator consumes SystemVerilog through pinned slang, lowers supported constructs into SIR, verifies and executes the representation, and can save it for later simulation. Its shared scheduler, four-state VM and optional native execution are a distinct simulator workflow. November 22 native-tier integration and November 28 randsequence lowering and scheduler-observation tests show technical follow-through. The public frontend code explicitly rejects unsupported randsequence forms rather than accepting them silently. [Overview](#source-readme) · [Native tier](#source-native-tier) · [Lowering](#source-randsequence-retained) · [Scheduler tests](#source-scheduler-tests).
 

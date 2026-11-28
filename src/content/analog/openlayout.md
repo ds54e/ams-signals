@@ -57,13 +57,13 @@ sources:
     url: "https://github.com/vhdani04/OpenLayout/commit/cfea92a38b734d98fde3f4e6c0deb65f116ceecd"
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 The documented hub, CLI and KLayout menu expose LVS and PEX operations. Extraction includes signal-wire/via resistance and FasterCap capacitances, while supply nets remain ideal and geometry contains calibration choices. ASAP7 support does not imply portable support for arbitrary PDKs.
 
 [Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2); [Source 3](#source-implementation-3).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Design, Simulation, Layout. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 

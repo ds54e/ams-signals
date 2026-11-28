@@ -39,7 +39,7 @@ sources:
     url: https://github.com/capn-freako/PyBERT/blob/fc4a55725539af59fcc2e0c418a9e67969d8e0cb/src/pybert/threads/optimization.py
 ---
 
-### Scope and evidence
+### Scope and limits
 
 This entry covers the end-to-end link evaluator rather than model loading or validation alone, which PyIBIS-AMI serves independently. Reviewed 11.2.0 includes an impulse-duration unit correction and corrected FFT frequency sampling. Simulation covers link evaluation; Design covers the independently invoked equalizer search, which proposes Tx/Rx settings rather than only evaluating supplied settings. These operations are conventional; generic MCP access does not make them runtime AI. Source review does not establish correlation against a measured link. [Earlier release](#source-earlier) · [11.2.0](#source-release) · [Duration](#source-activity) · [Frequency axis](#source-frequency).
 

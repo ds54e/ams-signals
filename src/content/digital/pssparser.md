@@ -55,7 +55,7 @@ developmentEvidence:
   reviewedAt: '2026-10-31'
 ---
 
-### Frontend and verification checks
+### Implementation
 
 The parser constructs a linked AST and exposes annotations, reference queries and standalone semantic/lint checks over verification models. It targets the documented PSS 3.1 public-review draft. These user-facing checks justify a separate frontend listing alongside stimulus-generating consumers; parsing does not run stimulus, simulate a DUT or certify complete standard conformance. [Project](#source-readme) · [Annotation API](#source-annotations).
 
@@ -63,8 +63,10 @@ Declarative `pss-rules` use CEL expressions over the model and run through the c
 
 In the reviewed CLI, an exception from `checker.check()` is caught and written as a warning to stderr without adding an error diagnostic, so an otherwise clean run can still exit successfully. Check plugin execution and stderr as well as the final diagnostic count when using custom checks as a CI gate. [Actual dispatch](#source-checker-execution).
 
-### Classification and provenance
-
-Parsing, semantic checks and rule evaluation are deterministic Verification. The packaged usage/API/checker-authoring skills document how an external coding agent can call or extend them; that does not make the parser's rule evaluation model-driven. The October annotation implementation explicitly credits Claude and remains the basis for AI-assisted development. Its activity checkpoint is separate from this editorial review. [Checking workflow](#source-checking) · [Credited implementation](#source-development-implementation) · [Retained annotation code](#source-development-retained).
+### Scope and limits
 
 Public source and test examples were inspected; no complete parser/consumer-toolchain campaign was rerun.
+
+### Development provenance
+
+Parsing, semantic checks and rule evaluation are deterministic Verification. The packaged usage/API/checker-authoring skills document how an external coding agent can call or extend them; that does not make the parser's rule evaluation model-driven. The October annotation implementation explicitly credits Claude and remains the basis for AI-assisted development. Its activity checkpoint is separate from this editorial review. [Checking workflow](#source-checking) · [Credited implementation](#source-development-implementation) · [Retained annotation code](#source-development-retained).

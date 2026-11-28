@@ -33,7 +33,7 @@ sources:
     url: "https://github.com/medwatt/gmid/blob/6c4c5e164295c60a8b996f9dff8a79c64456ddaf/tests/test_end_to_end.py"
 ---
 
-### Implementation and selection
+### Implementation
 
 Mosplot exposes a simulator-driven DC sweep and lookup-table generation path, expression-based design charts and a residual-equation optimization API. The optimizer evaluates all configured corners and re-solves operating points at fixed reference geometry; the conventional CMA-ES and SciPy optimization paths are not model-hosted AI. The end-to-end test uses a synthetic square-law current-mirror table and a second table with current-density scaling. It checks corner feasibility, geometry preservation, report generation and Spectre netlist writing. [Characterization](#source-characterize) · [Optimizer](#source-optimizer) · [Tests](#source-end-to-end).
 

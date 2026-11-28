@@ -40,7 +40,7 @@ sources:
     url: "https://github.com/hudson-trading/wavetools/blob/ebbd304b6c62bc7390a3f8d06c0b699e0e8dcbfb/tests/output_tests.rs"
 ---
 
-### Scope and evidence
+### Scope and limits
 
 Scriptable extraction and comparison of RTL traces is Verification, distinct from interactive browsing in a waveform viewer. Check name matching, timescale, X/Z handling and the real-value tolerance when interpreting a difference. November read-ahead and equal-infinity fixes are default-branch changes after the reviewed v0.1.3 release, not features attributed to that release. [Release history](#source-release) · [Read-ahead](#source-read-ahead) · [Real comparison](#source-real-infinity).
 

@@ -35,10 +35,8 @@ sources:
     url: https://github.com/gvcallen/paramrf/blob/bce28fa07350c0e82915a936b8a49947b853e1ef/docs/examples/discrepancy_prediction.rst
 ---
 
-### Implemented operations and review
+### Implementation
 
 ParamRF adds parameter estimation and uncertainty modeling rather than merely converting Touchstone or manipulating fixed S-parameter networks. Coupled two-port decomposition, shared discrepancy fitting and complex-valued discrepancy models give separate implementation checkpoints across May, October and November. The paper and regression implementations were reviewed; no accuracy claim against measured silicon was independently reproduced. [Implementation](#source-activity) · [Reviewed evidence](#source-evidence).
-
-### Optional learned electrical-response prediction
 
 GaussianProcess.predict conditions a covariance model on fitted residuals and returns a discrepancy distribution at new frequencies. MarginalLogLikelihood.predict_discrepancy exposes that operation, and the published S11 example fits a coaxial-line residual before predicting beyond the fit band. This is an independently exposed learned electrical-response estimate, supporting AI Simulation. Its mean tending toward zero outside the fit band and increasing uncertainty do not establish measured extrapolation accuracy. Conventional circuit-parameter optimization retains Design without an AI prefix. [Predictor](#source-review-20261124-discrepancy) · [Public API](#source-review-20261124-evaluator) · [Fitting and prediction example](#source-review-20261124-example).

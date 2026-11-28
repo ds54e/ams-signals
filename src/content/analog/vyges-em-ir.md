@@ -54,7 +54,7 @@ sources:
     url: https://github.com/vyges-tools/em-ir/blob/9ad03f02054ab3c3ec87bc69a684dff2aaf7a8a9/tests/transient.rs
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 The exposed result is physical power-grid IR drop and segment-current checking, classified as Layout. Load currents are externally supplied; the tool does not solve analog operating points. Public generic limits and private foundry plugins are different inputs, and no independent PDNSim or silicon correlation was performed.
 
@@ -64,7 +64,7 @@ The dynamic path forms triangular current pulses from externally supplied switch
 
 The DEF/power-map extraction path assigns a common switching time and duration to its generated events. Hand-authored `.pdn` input separately supports per-event times and durations; the common-time limitation must not be generalized to that interface. Neither path infers actual clock-phase relationships or jitter from a functional circuit simulation. [Extracted events](#source-extracted-switches) · [Explicit event input](#source-explicit-switches).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Layout. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 

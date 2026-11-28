@@ -38,12 +38,12 @@ sources:
     url: "https://github.com/TobiasFaller/cell-aware-spice-simulation/blob/6e7fb7a5d3390cc2fc8f2d623f2561bffcdd0e97/Documentation/Analysis.md"
 ---
 
-### Implemented operation and limits
+### Implementation
 
 The workflow prepares and simulates cell-local faults, including resistive opens and bridges, stuck-at pin behavior, weakened transistor drive and leakage. It derives logic observations from electrical thresholds and compares them with fault-free and Liberty-derived behavior. It then classifies modeled faults and emits ATPG-oriented data rather than generating chip-level patterns itself. The current state-machine export records propagating and unknown outputs separately. [Injection implementation](#source-fault-injector) · [Simulation workflow](#source-simulation) · [Classification](#source-classifier) · [State-machine output](#source-states).
 
 The primary deliverable is a digital cell fault model, so the entry belongs in Digital Verification despite the underlying analog simulation. It complements FaultFlow's gate-level ATPG and OpenTestability's structural analysis rather than duplicating spicefault's general circuit fault campaigns. Fault equivalence and detectability are conditional on the applied sequences, load, timing, thresholds and chosen fault resistance; they do not establish physical defect probabilities, process-specific cell-aware signoff or compatibility with a particular commercial ATPG engine. The installation guide references a requirements file not present in the reviewed tree; dependencies may need manual resolution. [Analysis workflow](#source-analysis).
 
-### Reviewed maintenance
+### Maintenance evidence
 
 After the April initial release, May adds Liberty timing arcs, June adds simulation and fault result merging plus measured-input validation, and November adds explicit propagation and unknown-state data to the exported state-machine model. These are separated substantive implementation checkpoints despite the small commit count. No simulations, exported models or ATPG integration were independently executed. [May change](#source-earlier) · [June change](#source-june) · [November change](#source-activity).

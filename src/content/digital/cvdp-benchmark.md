@@ -59,21 +59,19 @@ sources:
     url: "https://github.com/HPAI-BSC/TuRTLe/blob/6a32467e79d7a6cfbf3a6c579c24f20662475101/turtle/metrics/eval_notsotiny.py"
 ---
 
-### Benchmark and implementation
+### Implementation
 
 CVDP offers non-agentic prompt-based and agentic repository tasks. The reviewed runner selects these modes, invokes models and task harnesses, and produces reports. The v1.1.0 documentation adds a dedicated open-source simulation image and heavyweight repository-context agent workflows. [Reviewed README](#source-readme); [Runner](#source-implementation).
 
-### Related corpus corrections
+### Selection boundary
 
 RTL-BenchMT publishes ambiguity analyses, revised prompts and an original-versus-revised evaluation CLI for CVDP subsets and other RTL benchmarks. It is retained as a related corpus-quality resource: the published comparison grader and maintenance outputs do not establish release of the complete SpecIR-guided agentic maintenance workflow. These are separate artifacts, not changes assumed to be integrated into canonical CVDP; their capabilities, AI roles and repository history are not merged into this entry. [Released artifacts](#source-related-benchmt) · [Comparison evaluator](#source-related-benchmt-evaluator).
 
 TuRTLe is a separate research framework covering RTL generation and completion, including its NotSoTiny collection derived from Tiny Tapeout designs. The February 10, 2026 integration remains its last reviewed substantive implementation change; July changes are documentation and citation updates. Retain it as a related evaluation resource rather than a separate current catalog row under the stricter maintenance review. Its task coverage, implementation and activity are not attributed to CVDP. [Related framework](#source-related-turtle) · [NotSoTiny integration](#source-related-notsotiny) · [Evaluation implementation](#source-related-notsotiny-evaluation).
 
-### Scope classification
+### Scope and limits
 
 AI Design identifies evaluated model RTL generation, completion and repair; AI Verification identifies evaluated testbench/assertion and debugging tasks, rather than claiming that every simulator or grader uses AI. Comprehension scoring separately includes model-based judging. The task contract and paper substantiate these roles. [Paper](#source-paper); [Reviewed README](#source-readme).
-
-### Access and review boundary
 
 The paper's problem total is not presented as the current public dataset count: the repository notes omitted tasks and withheld full reference solutions. Some rows need commercial tools and licenses. Model and EDA results were not reproduced for this catalog review. The June 2026 agent-workflow merge is meaningful implementation activity; later heavy-context README instructions are the captured head. [Dataset](#source-dataset); [Reviewed README](#source-readme); [Activity](#source-activity).
 

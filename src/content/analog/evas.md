@@ -47,15 +47,15 @@ sources:
     url: "https://github.com/Arcadia-1/EVAS/blob/6cb6fa7a7dac70fc0d4120126d8cf74258e6637b/evas/simulator/rust_program.py"
 ---
 
-### Independent tool
+### Selection boundary
 
 EVAS has its own repository, versioned `evas-sim` package, documentation and release lifecycle. The CLI accepts behavioral Verilog-A plus Spectre-style stimuli and writes transient CSVs, logs and plots. Static lint can emit machine-readable diagnostics. vaBench consumes this tool; it is not just a benchmark-internal alias. [Documentation](#source-website) · [Package](#source-package) · [CLI](#source-evas-cli-py)
 
-### Simulation scope
+### Implementation
 
 The implemented engine is event-driven and voltage-mode, with a required Rust backend. It is not a KCL/MNA circuit solver or general SPICE replacement. Behavioral AC/noise helpers do not establish transistor-level small-signal/noise equivalence. Simulation is the user-facing purpose; the tool itself does not reason, generate models or autonomously optimize circuits. [Scope](#source-readme-md) · [Build contract](#source-pyproject-toml)
 
-### Scope classification
+### Scope and limits
 
 Running behavioral Verilog-A transient models and producing waveform data is the central user-facing operation. The internal compiler serves simulation, not circuit design. [Reviewed source](#source-readme-md).
 

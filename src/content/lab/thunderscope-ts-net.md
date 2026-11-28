@@ -32,7 +32,7 @@ sources:
     url: "https://github.com/EEVengers/TS.NET/blob/e9bd916631807ce09c91caf15e1916c9579db367/source/TS.NET.Sequencer/Sequence.cs"
 ---
 
-### Scope and evidence
+### Scope and limits
 
 This entry follows the TS.NET implementation and links to the associated hardware documentation. It describes ADC-stream and trigger/control behavior, not fabrication files or a distinct saved-waveform analysis application. ngscopeclient is a separate frontend. The reviewed main incorporates user calibration loading after the documented v0.3.1 package; that change is not an independent instrument calibration. [Setup](#source-website) · [Release](#source-release) · [Sequence](#source-sequence) · [Calibration loading](#source-activity).
 

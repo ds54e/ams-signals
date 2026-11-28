@@ -52,7 +52,7 @@ sources:
     url: "https://github.com/mrn2se/AgenticWebInstrumentControl/blob/961a9886084f02d2759bdf94503de5532837099a/crates/awic-server/tests/sim_bench.rs"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The native FX2 capture driver and shared instrument core are distinct from general SCPI wrappers or MCP adapters over a vendor GUI. The browser and programmatic interfaces use the same device state. Captures support measurements, decoding and pattern queries. October corrects decimated-frame time spans and channel selection; November adds recording and decoder summaries and a shared serial-session release operation. [Native driver](#source-driver) · [Decoder](#source-decoder) · [Earlier correction](#source-earlier) · [Recording](#source-recording) · [Activity](#source-activity).
 
@@ -60,6 +60,6 @@ Control, Acquisition and Analysis concern implemented instrument operations. The
 
 The oscilloscope's absolute amplitude offset calibration is incomplete; supported sample-rate and transport behavior is device-specific. Captures may be decimated, and missing transitions cannot be reconstructed from aggregate buckets. The project is early; hardware claims and regressions were not independently reproduced. [Overview](#source-readme) · [Features](#source-features).
 
-## November 28, 2026 implementation review
+### Maintenance evidence
 
-Test covers the user-facing `awic --sim` virtual bench, not the project's ordinary unit tests. The simulated trainer board supplies UART, I2C, SPI and analog signals through the same instrument interfaces used for physical captures. A seed controls wiring and fault timing; users can inject faults or run blind diagnostic exercises. Server integration tests exercise virtual USB hotplug and fault configuration. This is a bounded, repeatable instrument/system-test fixture distinct from a generic VISA response simulator or programmable device state-machine framework. The operator controls the scenario; an external agent uses the ordinary MCP tools, so no autonomous model-driven test evaluator is claimed. No physical instrument, upstream test suite or modeled fault accuracy was independently validated. [Virtual bench](#source-virtual-bench) · [Integration tests](#source-virtual-tests).
+Reviewed November 28, 2026. Test covers the user-facing `awic --sim` virtual bench, not the project's ordinary unit tests. The simulated trainer board supplies UART, I2C, SPI and analog signals through the same instrument interfaces used for physical captures. A seed controls wiring and fault timing; users can inject faults or run blind diagnostic exercises. Server integration tests exercise virtual USB hotplug and fault configuration. This is a bounded, repeatable instrument/system-test fixture distinct from a generic VISA response simulator or programmable device state-machine framework. The operator controls the scenario; an external agent uses the ordinary MCP tools, so no autonomous model-driven test evaluator is claimed. No physical instrument, upstream test suite or modeled fault accuracy was independently validated. [Virtual bench](#source-virtual-bench) · [Integration tests](#source-virtual-tests).

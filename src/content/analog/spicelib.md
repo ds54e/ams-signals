@@ -60,28 +60,26 @@ sources:
     url: "https://github.com/nunobrum/spicelib/pull/314/files"
 ---
 
-### Implementation and scope
+### Implementation
 
 Design covers circuit/netlist and parameter editing, including included subcircuits. Simulation covers external-engine batch control, sweeps/tolerance evaluation and waveform/log processing. The runner manages concurrent processes, callbacks and timeouts; the waveform reader exposes traces and stepped data. These are implemented circuit operations, rather than a simulator engine bundled into the Python library. [Editor](#source-editor) · [Runner](#source-runner) · [Waveform reader](#source-raw-reader)
 
 Conventional tolerance and fast worst-case searches do not establish runtime AI. The overview's possible integration with machine-learning algorithms does not itself implement a model-driven stage. No Layout stage is established. [Overview](#source-readme) · [Worst-case algorithm](#source-worst-case-implementation)
 
-### Selection and release boundary
+### Selection boundary
 
 Selection rests on multiple substantive integrations. The September 23 repair restarts worst-case validation with Python's iter rather than calling an iterator object; its regression exercises the public analysis API using a mock runner. The October 4 integration repairs include-file encoding, preserves unresolved include statements when writing, normalizes include path separators on Unix-like hosts and handles an empty task selection when composing RAW output. These are executable maintenance changes, distinct from the latest release-preparation commit. [Search repair and test](#source-worst-case-fix) · [Include and runner repairs](#source-activity)
 
 The latest reviewed release is 1.6.4, published October 4, 2026, and its notes include both repair integrations. No simulator/EDA experiment was reproduced for this classification. [Release](#source-release)
 
-### License and runtime dependencies
+### Maintenance evidence
 
 The project declares GPL-3.0 and includes the GPL version 3 text. Its package metadata requires Python >=3.10 and below 4, with NumPy, SciPy, psutil, matplotlib and clipin; poetry-core is the build backend, not an additional circuit simulator. No model service or LLM package is required by that metadata. [Package declaration](#source-dependencies) · [License](#source-license)
 
 The selected SPICE executable and device models are separate. The ngspice adapter discovers and invokes an external process; LTspice, QSPICE and Wine paths have their own platform/setup requirements and licenses. Public Python code does not imply an entirely open or preconfigured simulator toolchain. [Process adapter](#source-ngspice-backend) · [Integration and platform notes](#source-readme)
 
+The activity record pins the actual main head and counts UTC committer dates along its complete first-parent chain to the root, reconstructed from public GitHub commit metadata. The reviewed meaningful checkpoint is the October 4 include/runner integration, not the later release-preparation merge merely because it is the head. Merge integrations count once, side branches are excluded, and the partial November cell does not prove inactivity. Commit timestamps are not independently verified push times. [Canonical repository](#source-code) · [Meaningful integration](#source-activity)
+
 ### Development provenance
 
 The reviewed Copilot contributions add agent guidance and a dependency constraint. Documentation and a static dependency declaration do not establish credited executable implementation under the catalog policy; no AI-assisted label is assigned from those changes. This bounded review does not assert exclusively human development. [Agent-guidance PR](#source-agent-guidance-pr) · [Dependency-only diff](#source-dependency-pr)
-
-### Activity capture
-
-The activity record pins the actual main head and counts UTC committer dates along its complete first-parent chain to the root, reconstructed from public GitHub commit metadata. The reviewed meaningful checkpoint is the October 4 include/runner integration, not the later release-preparation merge merely because it is the head. Merge integrations count once, side branches are excluded, and the partial November cell does not prove inactivity. Commit timestamps are not independently verified push times. [Canonical repository](#source-code) · [Meaningful integration](#source-activity)

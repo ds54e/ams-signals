@@ -34,11 +34,11 @@ sources:
     url: https://lab-emi.github.io/RustEDA/benchmarks/
 ---
 
-### Implemented workflow and limits
+### Implementation
 
 The standalone RustSTA CLI imports a design revision, calculates timing across corners and stores results for endpoint and path queries. Its extracted-RC workflow supports effective capacitance and explicitly propagated primary clocks within the documented limits. The incremental session is a Rust API capability; the CLI update recomputes timing. Generated clocks, common-path pessimism removal, CCS/ECSM and crosstalk are outside the reviewed support. This backend timing and closure work is conventional Layout, not runtime AI. [Quickstart](#source-readme) · [Integrated scope](#source-status)
 
-### Selection and activity
+### Selection boundary
 
 RustSTA is the timing engine in RustEDA but can be built and invoked separately. The catalog tracks this canonical engine repository, not superproject or dependency history. The published code went beyond the October snapshot: November 1 adds mixed-library timing and bounded parallel RC preparation, and the November 14 integration adds per-library unit handling and an explicit lumped fallback for drivers that cannot be fitted. The later structural module split and branding changes are not used as the substantive activity checkpoint. [First implementation checkpoint](#source-implementation) · [Integrated correction](#source-activity)
 

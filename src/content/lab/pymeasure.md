@@ -33,7 +33,7 @@ sources:
     url: "https://github.com/microsoft/Qcodes/blob/a8443cda5f1df38fd4c8d5403104e89de7ace42a/src/qcodes/dataset/dond/do_nd.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Host-side scheduling does not replace hardware trigger alignment, settling checks or an instrument-defined aperture.
 
@@ -41,10 +41,8 @@ The [implementation checkpoint](#source-activity) records a substantive upstream
 
 Analysis follows `open_experiment`: it reads saved Results, recreates experiment curves and updates their data inside the application. It is separate from live plotting and from launching an external file viewer. [Saved experiment workflow](#source-saved-experiments).
 
-## Related workflow
+### Selection boundary
 
 Instro can wrap PyMeasure instruments and publish property reads and writes through its own publishers. The wrapper provides a distinct measurement/command publishing operation, but the wrapped driver remains the PyMeasure implementation. Instro's provenance, activity and driver coverage are separate from this entry. [Publishing integration](#source-instro-publisher).
-
-## Selection boundary
 
 The managed window operates on Procedure, Experiment and Results objects and reloads saved result files for plot reconstruction. QCoDeS doNd instead composes parameter sweeps with its measurement dataset contract. Keep the independent procedure-centered and parameter-centered workflows rather than consolidating them solely because both automate measurements. [Managed window](#source-saved-experiments) · [QCoDeS doNd](#source-related-qcodes-dond).

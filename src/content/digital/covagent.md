@@ -27,10 +27,10 @@ sources:
     url: https://github.com/advent-lab/CovAgent/commit/16a43fa58069e0bf9b609fa027269b619f16f9db
 ---
 
-### Implemented workflow and scope
+### Implementation
 
 The model authors and revises stimulus using simulation and coverage feedback. The simulator and coverage tooling provide the underlying evidence; an uncovered region classified in an agent report is not independently proven unreachable. This supports AI Verification, not DUT design or formal proof. [Workflow](#source-readme) · [Simulation tools](#source-implementation)
 
-### Selection and migration
+### Selection boundary
 
 The maintainer identifies Spec2Cov as the predecessor. This single entry uses CovAgent's canonical default branch without copying or summing the predecessor's activity. The integrated April implementation adds functional-coverage examples; July adds executable log, coverage and token analysis. Development on other branches is not attributed to the default branch. [Project lineage](#source-readme) · [April implementation](#source-functional-coverage) · [July analysis](#source-activity)

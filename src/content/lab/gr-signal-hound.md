@@ -27,10 +27,10 @@ sources:
     url: "https://github.com/SignalHound/gr-signal-hound/blob/13217d9902f240d34ac085406ddcdb92e2a1f223/lib/bb_series_impl.cc"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The GNU Radio block implementation configures real RF hardware and delivers complex samples to a user-authored flowgraph. This differs from remote instrument command drivers and saved-record spectral analysis. Signal processing in other GNU Radio blocks does not add an Analysis stage to this module. No calibrated phase-noise floor, cross-instrument synchronization or validated jitter measurement is implied. [SM stream](#source-sm-stream) · [BB stream](#source-bb-stream).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 February 2026 adds SM200C and SM435C model and network parameters to the SM-series block and bindings. September extends BB-series blocks with explicit serial-number selection, retained in the current source. These are functional additions after the October 2025 initial implementation despite sparse activity. [Network support](#source-ethernet-support) · [Serial selection](#source-activity).

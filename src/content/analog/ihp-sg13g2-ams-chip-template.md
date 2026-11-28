@@ -35,16 +35,14 @@ sources:
     purpose: official
 ---
 
-### Integrated flow
+### Implementation
 
 The template combines open-source analog and digital tools behind one Makefile-oriented project structure. Its documented path covers schematics and SPICE testbenches, RTL verification and hardening, chip assembly, physical checks and extracted/post-layout analysis. It targets mixed-signal chips built with the IHP SG13G2 Open-PDK and the IIC-OSIC-TOOLS environment. [Reviewed source](#source-readme).
 
-### Release boundary
+### Maintenance evidence
 
 Release `2026.08` adds hardened digital-macro parasitic extraction paths and post-layout simulation support together with verification and flow cleanup. These are integration capabilities over the underlying tools; they do not imply a new signoff engine or process-independent accuracy claim. [Meaningful update](#source-activity).
 
-### Review of exposed operations and limits, October 22, 2026
-
-Current main includes make project to create a new chip from the template. The SG13CMOS5L repository shares the template operation with different process-specific assets; it is documented as a related alternative rather than automatically duplicated in the catalog. DRC/LVS/PEX are delegated recipes, and a template selecting Magic does not prove that another KPEX backend lacks an executable path. [SG13G2 targets](#source-review-20261022-project); [CMOS5L alternative](#source-review-20261022-cmos5l).
+Reviewed October 22, 2026. Current main includes make project to create a new chip from the template. The SG13CMOS5L repository shares the template operation with different process-specific assets; it is documented as a related alternative rather than automatically duplicated in the catalog. DRC/LVS/PEX are delegated recipes, and a template selecting Magic does not prove that another KPEX backend lacks an executable path. [SG13G2 targets](#source-review-20261022-project); [CMOS5L alternative](#source-review-20261022-cmos5l).
 
 This was a static source and documentation review. External EDA, numerical-accuracy and model/API experiments were not rerun. Existing activity freshness checkpoints and development-provenance labels are preserved.

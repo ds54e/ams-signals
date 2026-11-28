@@ -43,12 +43,12 @@ sources:
     url: "https://github.com/niuniuaba/pqwave/blob/f7b7e1cb3f74d31be232360733361a6d396a3d8b/pqwave/tests/test_window_registry.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The additional discovery value beyond general analog waveform viewers is an executable statistical workflow spanning pre-simulation correlated parameter generation and post-simulation analysis. The Qt-free correlation module extracts supported model parameter values, factors a user-supplied positive-definite correlation matrix with Cholesky decomposition, generates seeded Gaussian samples scaled by nominal values and standard deviations, and exports CSV/TSV, parameter snippets or ngspice control scripts. The multi-run analysis computes empirical yield and ranks association by Spearman correlation. This is not a physical process model, an inferred foundry covariance matrix, a hierarchical mismatch engine or a causal sensitivity estimate. The sampled values are not guaranteed to satisfy model-specific physical bounds. [Correlation implementation](#source-correlation) · [Tests](#source-correlation-tests) · [Multi-run calculations](#source-multi-run) · [Session API](#source-session-api).
 
 The primary operation analyzes analog simulation outputs and prepares statistical experiments, so this listing stays in Analog despite mixed-signal waveform support. The reviewed numerical workflow is conventional; software-development attribution is recorded separately from the runtime stage. Optional natural-language command interfaces do not establish a model-driven statistical estimator.
 
-## Reviewed maintenance and provenance
+### Development provenance
 
 May adds the correlation engine and tests with explicit Claude co-credit, retained in the current source. September repairs API behavior and test infrastructure; November 21 corrects a PyQt6 singleton initialization crash and retains regression tests. These changes establish technical follow-through after the initial public release. No statistical campaign, GUI run, or generated simulator-control script was independently executed. [Credited integration](#source-correlation-change) · [September maintenance](#source-maintenance) · [November maintenance](#source-activity) · [Startup regression](#source-registry-test).

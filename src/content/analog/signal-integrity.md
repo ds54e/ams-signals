@@ -34,7 +34,7 @@ sources:
     url: https://github.com/Nubis-Communications/SignalIntegrity/blob/a0cfb37ebf318cab38a9738db6c0dca710fbd16d/SignalIntegrity/App/DevicePicker.py
 ---
 
-## Scope and limits
+### Scope and limits
 
 The reviewed v1.6.0 work exposes noise-source contributions. Linear propagation is not oscillator phase-noise simulation; de-embedding depends on the fixture definition and its invertibility.
 

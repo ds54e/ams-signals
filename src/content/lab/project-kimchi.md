@@ -49,10 +49,10 @@ sources:
     url: "https://github.com/kjstanford/project_kimchi/blob/85c9adfa60a4597441d0582f9bf179d6af41c377/src/measure/live_stats.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The project integrates a device map and a prober's motion with concrete electrical characterization procedures. Its distinct role beside general prober and analyzer drivers is a reusable experiment runner with resume handling, bias-stress and zero-bias recovery, and threshold-voltage extraction from successive staircase reads. The prober implementation uses measured chuck positions to apply optional drift corrections and enforce configured movement limits. Separate analysis reads saved logs and measurement curves. These are instrument-specific research procedures, not a general multi-site production ATE implementation. Fake instruments and dry runs do not establish safe physical probing or measurement accuracy. [Experiment runner](#source-runner) · [Stress sequence](#source-stress) · [Prober driver](#source-prober) · [Log analysis](#source-stats).
 
-## Reviewed maintenance and provenance
+### Development provenance
 
 October 22 integrates PMU stress-staircase and gain-cell measurement code. November 3 integrates the planning and run web application with a Claude-credited executable pipeline. November 21 adds drift-statistics reporting and a synthetic log regression comparing accumulated movement error with corrected logged position. This is substantive follow-through after the initial measurement-code release, without assuming physical accuracy from the tests. [October integration](#source-stress-integration) · [Credited web change](#source-credited) · [November integration](#source-activity).

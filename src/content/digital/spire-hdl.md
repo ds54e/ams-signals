@@ -41,11 +41,11 @@ sources:
   url: "https://github.com/huawei-csl/spire-hdl/blob/9e0cd85a24632edf588805410ef8d272d419d5a1/src/spire/optimize/optimize.py"
 ---
 
-### Implementation and boundaries
+### Implementation
 
 The IR and authoring APIs implement Design; actual Yosys processing and optimization support Synthesis, while the released testbench/simulator utilities support Verification. The selected pipeline integration adds registered delay operations and tests. No model inference is required by these operations, and upstream performance comparisons are not catalog-reproduced results. [Project workflow](#source-readme) · [Implementation](#source-implementation-1).
 
-### Reviewed activity
+### Maintenance evidence
 
 The meaningful checkpoint is `514b289d9648c3185bb544b9e73ffb3fd8e2bf8d` (2026-09-09 UTC), verified in the captured canonical default branch's first-parent history. Latest activity and twelve UTC monthly buckets are recorded separately; the current month is partial. [Meaningful change](#source-activity).
 

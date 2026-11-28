@@ -23,10 +23,10 @@ sources:
     url: "https://github.com/SentioProberDev/SentioProberControl/blob/65e6e3370c27072f2b8b32e0e37c155a8223b66c/sentio_prober_control/Sentio/CommandGroups/VisionCommandGroup.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The package operates a specific commercial probe-station platform, distinct from a generic VISA transport or a standalone motorized probe-station application. Control reflects the implemented command groups. The package does not by itself supply an electrical measurement acquisition system or a complete test-plan runner. Verify the installed SENTIO version, station capabilities and safe-motion requirements.
 
-## Reviewed maintenance
+### Maintenance evidence
 
 July 2026 expands the wafer-alignment API with an explicit timeout and version-dependent handling. September 2026 integrates a changed silicon-photonics positioner API that mirrors the remote command hierarchy and introduces a breaking interface change in version 26.2.0. [Alignment change](#source-wafer-align) · [Retained alignment code](#source-vision-control) · [Positioner integration](#source-activity).

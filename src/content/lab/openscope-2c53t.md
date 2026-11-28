@@ -49,7 +49,7 @@ sources:
     url: "https://github.com/DavidClawson/OpenScope-2C53T/blob/e5fdee06679deaed0de69b648381786263055cce/firmware/tests/test_mask_pf.c"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The firmware configures the instrument's FPGA and acquires actual ADC records, rather than wrapping a stock SCPI instrument or only displaying files. Trigger/capture behavior and waveform estimation support Control, Acquisition and Analysis; the mask operation implements a restricted waveform test. The October capture-policy correction followed earlier hardware bring-up. The November frequency-estimator repair addresses a display hang from a non-finite interpolation result on flat inputs; retained host regressions exercise recorded and synthetic inputs. [Acquisition](#source-capture) · [October change](#source-earlier) · [Frequency](#source-frequency) · [Tests](#source-frequency-tests) · [FFT](#source-fft) · [Mask](#source-mask).
 

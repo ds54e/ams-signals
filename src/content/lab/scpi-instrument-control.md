@@ -40,7 +40,7 @@ sources:
     url: "https://github.com/little-did-I-know/SCPI-Instrument-Control/blob/f0fd42134c1ef30e5de9bd39b052069316e9e931/tests/test_trigger_coercion_warnings.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The library combines instrument identification and dialect handling with waveform acquisition, metadata persistence and analysis of captured data. It offers a reusable capture-to-analysis workflow rather than only a SCPI transport. July adds spectrum/filter/reference operations to the gateway; October adds trigger-source warnings for nonexistent model channels, with retained tests. The later root cleanup does not advance meaningful activity. [Gateway change](#source-earlier) · [Trigger implementation](#source-trigger) · [Tests](#source-tests).
 

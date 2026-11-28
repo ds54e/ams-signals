@@ -35,10 +35,10 @@ sources:
     url: "https://github.com/vyges-tools/extract/blob/487e8f01cc93de56ebef9e22311d9c917b95a305/README.md"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The primary workflow produces interconnect parasitics for routed designs and backend timing or power analysis. The rule-based model uses geometry-dependent R/C estimates with layer-specific coefficients, via models and geometric shielding; this is not general three-dimensional field solving. The optional GDS and KLayout connectivity front ends also support custom wire geometry, but feed the same extraction core. This listing therefore stays in Digital rather than duplicating the project in Analog. It complements the separate Vyges Power and timing tools by supplying interconnect parasitics, not their timing or power calculations. [Engine](#source-engine) · [Coupling](#source-coupling) · [GDS path](#source-gds) · [Custom-layout tests](#source-analog-test).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 August 6 corrects double counting of reference coupling capacitances and changes geometric shielding to account for the coverage of intervening conductors. November 8 groups GDS datatypes declared as the same routing layer into one conductor, with an executable regression retained in the native tracing module. The later release and build changes do not advance the substantive checkpoint. Public sky130 calibration is against OpenRCX; claimed correlation figures were not independently reproduced, and foundry-qualified proprietary decks are not supplied by this public repository. [Coupling correction](#source-earlier) · [Connectivity correction](#source-activity) · [Reference limitations](#source-overview).

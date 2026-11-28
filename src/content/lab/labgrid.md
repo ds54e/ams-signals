@@ -51,18 +51,18 @@ sources:
     url: "https://github.com/labgrid-project/labgrid/blob/a556a0d016bd5eb8728e26d8bdb41cf952c151aa/labgrid/resource/udev.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The reviewed stale-setting rejection follows v26.0.1. Fixture coordination is distinct from test verdicts, while resource ownership alone is not verification of physical state.
 
 [Reviewed upstream implementation](#source-implementation).
 
-## Related workflow
+### Selection boundary
 
 The related [Lager](#source-lager) maps named electrical test points to instrument channels and provides bench-host script execution. labgrid retains its embedded board resource, driver and reservation workflow. The two implementations have different interfaces and independent activity; neither substitutes for the other's fixture setup or physical test evidence.
 
-## Reviewed implementation update, November 25, 2026
+### Maintenance evidence
 
-November 21 changes supplier matching to a set, so the same resource satisfying multiple inherited type requirements is not reported as conflicting suppliers. The retained regression binds a single derived resource to a driver accepting either the base or derived class. November 23 adds USB vendor/product IDs for five additional i.MX bootloader device families, improving resource discovery for compatible loader workflows. This latest device matching change advances the saved checkpoint. Correct discovery and binding do not establish successful programming or the electrical state of the fixture. [Binding fix](#source-supplier-dedup) · [Regression](#source-supplier-regression) · [Identity integration](#source-imx-usb-identities) · [Retained table](#source-imx-usb-retained).
+Reviewed November 25, 2026. November 21 changes supplier matching to a set, so the same resource satisfying multiple inherited type requirements is not reported as conflicting suppliers. The retained regression binds a single derived resource to a driver accepting either the base or derived class. November 23 adds USB vendor/product IDs for five additional i.MX bootloader device families, improving resource discovery for compatible loader workflows. This latest device matching change advances the saved checkpoint. Correct discovery and binding do not establish successful programming or the electrical state of the fixture. [Binding fix](#source-supplier-dedup) · [Regression](#source-supplier-regression) · [Identity integration](#source-imx-usb-identities) · [Retained table](#source-imx-usb-retained).
 
 Source inspection only; no physical measurement, programming, service migration or upstream regression was independently executed.

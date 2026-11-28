@@ -49,10 +49,10 @@ sources:
     purpose: official
 ---
 
-## Scope and limits
+### Scope and limits
 
 The distinct workflow combines microwave and pulsed measurement instruments under Python scripts with reusable acquisition and timing controls. The reviewed pulse-scan example configures a pulse programmer, AWG and digitizer, shifts stimulus timing, acquires phase-cycled traces and saves the results with experiment metadata. This supports Test beyond generic transport and driver APIs. The frequency-counter and temperature-controller modules are separate control/acquisition endpoints, not a demonstrated automated oscillator temperature-sweep recipe. The station and optional treatment tools have separate repositories and are not counted as independent capabilities of the core. [Procedure](#source-procedure) · [Counter](#source-counter) · [Temperature](#source-temperature) · [Overview](#source-overview).
 
-## Reviewed maintenance and provenance
+### Development provenance
 
 July 8 introduces guarded Spectrum M4I clock-register writes to avoid unnecessary PLL relocks, AWG clock output and wider digitizer reference-clock settings; the retained digitizer checks existing register values. The maintainer reports that repeated PLL relocks had caused sporadic relative phase shifts. This is a specific synchronization mitigation, not a guarantee of deterministic phase or specified timing accuracy. November 24 adds GPIB transport support to ITC503; separate offline tests cover Lakeshore temperature-controller commands and parsing. Built-in argument-checking test mode and fake transport tests are not hardware qualification. The attributed July change supports AI-assisted development. No instruments or example procedures were independently run. [Clock change](#source-clock-guard) · [Digitizer](#source-digitizer) · [November change](#source-activity) · [Protocol tests](#source-protocol-tests).

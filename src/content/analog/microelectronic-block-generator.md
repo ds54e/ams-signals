@@ -43,15 +43,13 @@ sources:
   url: https://github.com/mthudaa/Microelectronic-Block-Generator/blob/85b0f9b1dd01ecc90a912f095a4d4c52db99ad7f/.ai/skills/mbg-spice-sim/SKILL.md
 ---
 
-### Current implemented operations
+### Maintenance evidence
 
 The current Basic/Intermediate edition accepts a supplied flat SPICE circuit and implements conventional placement/routing, circuit analyses, Magic DRC, Netgen LVS and parasitic extraction. These operations support Simulation and Layout. The design.init handler creates a workspace and copies the supplied circuit; it does not implement circuit synthesis or sizing, so the prior Design stage is removed. [Current features](#source-review-20261124-features) · [Layout pipeline](#source-implementation-1) · [Workspace initialization](#source-review-20261124-init).
 
-### Runtime AI reassessment
+### Scope and limits
 
 The earlier full-auto skill is absent from the reviewed current tree. Its replacements expose bounded tool execution, existing-report inspection and artifact/status reporting. The routing-debug skill distinguishes missing access, opens and shorts from an existing layout/connectivity report; it does not supply the previously claimed model-selected repair loop. The simulation skill likewise supplies checked execution steps. These current bundled workflows do not establish the former stage-specific model decisions, so Simulation and Layout use conventional classification. This does not claim that a user could never apply an external agent to the tools. [Routing inspection](#source-implementation-2) · [Simulation workflow](#source-review-20261124-simulation).
-
-### Process and evidence boundaries
 
 Supported GF180MCU-D structures and explicit device dimensions constrain the physical flow. Generated macro views and uncharacterized Liberty templates do not establish measured timing characterization or foundry signoff. Preserved voltage-reference/Chipathon artifacts are examples, not evidence that removed autonomous workflows remain implemented. [Feature contract](#source-review-20261124-features).
 

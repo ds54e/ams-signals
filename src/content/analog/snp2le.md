@@ -62,7 +62,7 @@ sources:
     url: "https://github.com/iic-jku/snp2le/commit/95fe03dab6df86fdb7369a9d8daef6cc018714af"
 ---
 
-### Implemented operations and boundaries
+### Implementation
 
 The batch CLI and GUI share fitting and netlist-generation logic. Fitting is approximate and bandwidth/order-dependent. Optional thermal noise requires strict passivity; passive enforcement settings, extrapolation and poorly identified physical elements need review. Optional testbench execution requires Xschem and a simulator.
 
@@ -70,7 +70,7 @@ The batch CLI and GUI share fitting and netlist-generation logic. Fitting is app
 
 The November source adds Xyce export and a bounded-real convex refit of residues and the constant term with fixed stable poles. Tests include cases that residue-only perturbation cannot repair. The fit and optional thermal-noise generator are constructed before a later DC pin correction. The DC overlay is noiseless and is accepted through sampled passivity and fit-band checks; it is not followed by a new thermal-noise construction or an all-frequency passivity check. [Refit](#source-convex-refit) · [Tests](#source-convex-tests) · [Export](#source-export-202611) · [Engine](#source-dc-pin-engine) · [DC pin](#source-dc-pin-check).
 
-### Scope and activity review
+### Scope and limits
 
 The exposed operations support Simulation. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 
@@ -82,6 +82,6 @@ Review was static: public implementation and published tests/documentation were 
 
 Claude is co-credited for correcting S-parameter plotting on PySide6 builds that return list-valued selector data. The canonical plot view retains handling of both tuples and lists. This supports AI-ASSISTED. [Credited change](#source-development-code-20261022) · [Retained implementation](#source-development-retained-20261022).
 
-### November maintenance
+### Maintenance evidence
 
 November 18 integrates the bounded-real convex refit of residues and the constant term, with further tests and CLI diagnostic corrections at the captured head. The default 100-state limit bounds use of this method; larger models use the alternative perturbation path. The refit does not establish passivity after the optional DC overlay or independent thermal-noise accuracy. [Integration](#source-convex-integration) · [Follow-up tests](#source-convex-review-fixes).

@@ -26,10 +26,10 @@ sources:
     url: "https://github.com/vyges-tools/power/blob/db61c9ef346f129a914931baa26d85850598a81b/src/power.rs"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The tool performs backend digital power analysis using characterized standard cells and net activity, with optional physical wire capacitance. Layout refers to this analysis of implemented netlists and parasitics, not placement or routing. It complements the separate Vyges EM-IR solver by generating per-instance average-current and switching-rate inputs. The tool does not solve analog block currents, infer transistor-level noise or implement general glitch power. Representative internal switching energy and uniform fallback activity are explicit approximations. [Analysis engine](#source-engine) · [Power model](#source-power-model).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 August 2026 implements windowed VCD activity sweeps and peak-window power-map export. October changes the engine's activity annotation path to use port and instance-pin mappings, retained through the ByPins wrapper in the reviewed revision. Later dependency and release changes do not by themselves advance the meaningful checkpoint. Use matching netlist hierarchy and inspect annotation coverage before interpreting the results. No accuracy comparison was independently run. [Window integration](#source-earlier) · [Annotation change](#source-activity).

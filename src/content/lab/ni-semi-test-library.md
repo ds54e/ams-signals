@@ -34,20 +34,18 @@ sources:
     url: "https://github.com/Semi-ATE/Semi-ATE/blob/a906e5ba78101c065877c48bb1bbccf5eb45d453/src/Apps/test_app/ate_test_app/sequencers/Sequencer.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 The extension library expresses instrument settings and measured results using pin and site data, including merged or ganged source-measure channels. The register-I/O example writes source waveforms, executes patterns and retrieves per-site capture data. Test follows reusable test steps and sequence examples, not a standalone implementation of the proprietary TestStand execution environment. [DC measurement](#source-dc-measure) · [Register I/O](#source-register-io).
 
 The source is useful for reviewing production test interface design, including site-dependent data and shared channels. Native drivers and STS software remain separate requirements; inspected examples and unit tests do not establish physical timing or measurement accuracy.
 
-## Reviewed maintenance
+### Maintenance evidence
 
 August 2026 corrects how DC power getters return results for ganged and merged pins, with unit regressions. November masks register addresses and values to configured bit widths in the SPI/I2C example, including site-specific write data. The reviewed revision retains these operations. [Pin-group correction](#source-pin-groups) · [Register width correction](#source-activity).
 
-## Related workflow
+### Selection boundary
 
 The separate nimi-python project generates direct modular-instrument Python bindings, including digital pattern and PPMU operations. This library instead provides a higher-level C# abstraction for pin/site results and STS test sequences. Both depend on NI native instrument drivers; they are not independent evidence of hardware behavior. [Python digital session](#source-nimi-python).
-
-## Selection boundary
 
 The NI library maps native DC power measurements to pin/site results and exposes aperture and compliance settings. Semi-ATE's separate project generator and site-specific test sequencer organize test execution and bins rather than implementing these NI-specific instrument extensions. The entries describe different engineering integration layers, not equivalent tester backends. [NI DC measurement](#source-dc-measure) · [Semi-ATE sequencer](#source-related-semi-ate-sequencer).

@@ -29,9 +29,11 @@ sources:
     url: "https://github.com/2AMLogic/fasterhenry/blob/195b265274abd2f89fd4d51415377d1143b7f660/fasterhenry/src/plane.rs"
 ---
 
-### Scope, maintenance and provenance
+### Scope and limits
 
 The primary artifact is extracted interconnect R/L and impedance. It is Layout for extraction, distinct from FasterCap's electrostatic capacitance outputs and EMerge's general full-wave solves. It is not a complete extraction deck or validated foundry signoff. Upstream documents comparisons against closed forms and reference solvers; the catalog review did not reproduce them. [Validation](#source-validation).
+
+### Development provenance
 
 September added graded plane meshing around landings and November revised iterative/current solve code and tests. Many intervening documentation updates do not establish continuity by themselves. Treat the tagged package and current default branch separately. [Contact refinement](#source-credited) · [Current solve](#source-activity) · [Release](#source-release).
 

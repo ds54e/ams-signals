@@ -53,25 +53,24 @@ sources:
     title: "Separate underlying Virtuoso transport"
     url: "https://github.com/Arcadia-1/virtuoso-bridge-lite/blob/2cc3d066b27455258bd0517f4e24e4fc9f710d8d/README.md"
 ---
-### Execution contract
+
+### Implementation
 
 A Markdown specification defines goals, tunable variables, and measurement rules. The loop stops on a specification pass or iteration limit. Maestro/Spectre uses OCEAN and PSF results; remote HSpice uses measurement outputs. The executed testbench and parameter rewrite target are distinct. [Backend contract](#source-review)
 
-### Implementation boundary
-
 The Virtuoso path builds on virtuoso-bridge-lite, adding specification evaluation and LLM control. An LC VCO specification template is neither a supplied circuit nor a measured design result. Public tests include mocks; integration requires an accessible EDA host. The repository does not establish unrestricted topology synthesis or verified operation across arbitrary PDKs and circuits. It targets existing analog/AMS circuits, and its public specification examples use LC VCOs. [Prerequisites and tests](#source-review)
 
-### Scope classification
+### Scope and limits
 
 The LLM proposes circuit parameters, establishing AI Design. The retained optional Maestro path also accepts model-authored tests, analyses, outputs and corners and dispatches them to the backend. This material simulation-setup operation supports AI Simulation independently of sizing feedback. [Runtime dispatch](#source-simulation-setup) · [Setup tests](#source-simulation-setup-tests)
 
 When a machine-readable evaluation block is present, the current path ignores model-authored setup blocks and derives setup and pass/fail conventionally. Numerical Spectre/HSpice execution remains conventional in both cases; the AI label does not claim a learned solver. [Mode boundary](#source-simulation-setup)
 
-### Development provenance review
+### Development provenance
 
 Reviewed 2026-09-07: **AI-ASSISTED**. The credited T1–T8 implementation and main-branch merge add a complete alternate backend, including SSH worker, measure parser/resolver, scrubbing and netlist rewriting. Current CLI wiring retains it alongside the existing Spectre flow. [HSpice backend implementation](#source-development-1); [Backend integration into main](#source-development-2); [Current backend selection](#source-development-3).
 
-### SABLE source review and selection
+### Maintenance evidence
 
 The July 3 SABLE snapshot adds a configured multi-corner Maestro path to the existing agent. The retained loop runs and evaluates each corner before the next can overwrite a shared PSF path. The conventional reducer ranks missing/unknown, FAIL, UNMEASURABLE and PASS verdicts and retains per-corner measurements. Its projected scalar is selected by worst verdict severity, not necessarily by minimum numerical specification margin among equally ranked corners. Mocked end-to-end cases exercise failing and converging multi-corner rounds and shared-result-path handling. They do not demonstrate real multi-PVT design closure. [Snapshot](#source-meaningful-implementation) · [Loop](#source-simulation-setup) · [Corner loader](#source-review-20261128-pvt) · [Reducer](#source-review-20261128-reducer) · [Tests](#source-review-20261128-pvt-tests).
 

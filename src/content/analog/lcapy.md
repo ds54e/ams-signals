@@ -29,7 +29,7 @@ sources:
     url: "https://pypi.org/project/lcapy/1.26/"
 ---
 
-### Scope and release boundary
+### Scope and limits
 
 Symbolic circuit evaluation and equations are Simulation. Design covers the separate network synthesis operation that constructs an equivalent network from a supplied immittance expression, not schematic drawing alone. This does not replace physical-device transient simulation in ngspice. [Operations](#source-website).
 

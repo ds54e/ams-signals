@@ -47,7 +47,7 @@ sources:
     url: "https://github.com/INTI-CMNB/KiBot/blob/901c707c0bc43d2527635e345ae5c7b29e4035a0/kibot/out_base.py"
 ---
 
-## Scope and limits
+### Scope and limits
 
 Pin KiCad and output options. Generated output does not by itself verify electrical behavior or fabrication. [InteractiveHtmlBom](#source-ibom) is an independently maintained assembly-review plugin, invoked through KiBot's optional IBoM output integration rather than implemented by KiBot itself. Its standalone component-location and placement-tracking workflow is retained here as a related resource. [Integration](#source-ibom-integration).
 
@@ -55,10 +55,8 @@ Pin KiCad and output options. Generated output does not by itself verify electri
 
 Design describes the manufacturing and assembly outputs, including their configured ERC/DRC preflight checks. Those checks validate board design artifacts; they are not a separate instrument or DUT test procedure. [PCB preflight](#source-board-preflight).
 
-## Reviewed maintenance
+### Maintenance evidence
 
 The July 2026 PDF correction preserves every input page and was followed by the v1.9.1 release. November work on `master` repairs configuration-schema validation. The `dev` branch also corrects the legacy schematic `compute_dnp` signature for variant handling; that development-branch fix is separate from the reviewed `master` activity and the July release. Branch and tag selection determine which changes are available. [PDF correction](#source-maintenance-earlier) · [Release](#source-release) · [Master schema](#source-activity) · [Development fix](#source-development-fix).
 
-## November 28, 2026 retention review
-
-The maintained fork's dev branch has later executable development than master: November 27 refactors the paste, mask and adhesive removal operations for unpopulated parts and introduces layer-list adapter functions. The retained removal path still rejects the configuration without the legacy pcbnew API, so this is not evidence that variant paste removal is already implemented for the new API. Keep the November 10 master checkpoint and captured history unchanged; this branch evidence supports continued development, not released functionality. [Development change](#source-dev-variant-refactor) · [Retained code](#source-dev-variant-retained).
+Reviewed November 28, 2026. The maintained fork's dev branch has later executable development than master: November 27 refactors the paste, mask and adhesive removal operations for unpopulated parts and introduces layer-list adapter functions. The retained removal path still rejects the configuration without the legacy pcbnew API, so this is not evidence that variant paste removal is already implemented for the new API. Keep the November 10 master checkpoint and captured history unchanged; this branch evidence supports continued development, not released functionality. [Development change](#source-dev-variant-refactor) · [Retained code](#source-dev-variant-retained).
