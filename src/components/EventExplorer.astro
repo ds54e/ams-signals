@@ -83,13 +83,6 @@ const kindLabels: Record<EventEntry['data']['kind'], string> = {
 };
 const kindOrder = ['technical', 'organizational'] as const;
 
-const normalizeSearch = (value: string) => value
-  .normalize('NFKC')
-  .toLocaleLowerCase('en')
-  .replace(/[\p{P}\p{S}]+/gu, ' ')
-  .replace(/\s+/g, ' ')
-  .trim();
-
 const searchFields = (event: EventEntry) => [
   { label: 'headline', value: event.data.headline },
   { label: 'fact', value: event.data.fact },
@@ -132,7 +125,6 @@ const serialized = newestFirst.map((event) => {
       archiveUrl: source.archiveUrl ?? '',
     })),
     searchFields: fields,
-    search: normalizeSearch(fields.map((field) => field.value).join(' ')),
     eventUrl: sitePath(`events/${event.data.id}/`),
   };
 });
@@ -580,6 +572,15 @@ const matrixMarkLabel = (event: EventEntry) => (
 </section>
 
 <script>
+  import {
+    createSearchIndex,
+    matchingSearchFields,
+    normalizeSearchText,
+    searchIndexMatches,
+    searchSnippet,
+    searchTerms,
+  } from '../lib/search';
+
   const root = document.querySelector('[data-event-explorer-root]');
 
   if (root && !root.hasAttribute('data-initialized')) {
@@ -621,18 +622,11 @@ const matrixMarkLabel = (event: EventEntry) => (
       ['business', 'organizational'],
     ]);
 
-    const normalize = (value) => String(value || '')
-      .normalize('NFKC')
-      .toLocaleLowerCase('en')
-      .replace(/[\p{P}\p{S}]+/gu, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-
-    const termsFor = (value) => normalize(value).split(' ').filter(Boolean);
-    const tokensFor = (value) => new Set(termsFor(value));
-    const hasTerm = (tokens, term) => term.length <= 2
-      ? tokens.has(term)
-      : [...tokens].some((token) => token.startsWith(term));
+    // Matching, field attribution and snippets share src/lib/search.ts with build time and catalogs.
+    const searchIndexById = new Map(events.map((event) => [
+      event.id,
+      createSearchIndex(event.searchFields.map((field) => field.value)),
+    ]));
     const unique = (values) => [...new Set(values)];
     const precisionLabel = (precision) => `${precision.charAt(0).toUpperCase()}${precision.slice(1)} precision`;
     const visibleEventIdsForMark = (mark) => (
@@ -683,32 +677,7 @@ const matrixMarkLabel = (event: EventEntry) => (
       });
     };
 
-    const matchingFields = (event, terms) => {
-      if (!terms.length) return [];
-      return event.searchFields.filter((field) => {
-        const tokens = tokensFor(field.value);
-        return terms.some((term) => hasTerm(tokens, term));
-      });
-    };
-
-    const snippet = (value, term) => {
-      const clean = String(value).replace(/\s+/g, ' ').trim();
-      const normalizedValue = normalize(clean);
-      const normalizedTerm = normalize(term);
-      const normalizedTokens = normalizedValue.split(' ');
-      const tokenIndex = normalizedTokens.findIndex((token) => normalizedTerm.length <= 2
-        ? token === normalizedTerm
-        : token.startsWith(normalizedTerm));
-      const normalizedIndex = tokenIndex < 0
-        ? -1
-        : normalizedTokens.slice(0, tokenIndex).join(' ').length + (tokenIndex > 0 ? 1 : 0);
-      if (normalizedIndex < 0 || clean.length <= 170) return clean;
-      const ratio = normalizedIndex / Math.max(normalizedValue.length, 1);
-      const center = Math.round(clean.length * ratio);
-      const start = Math.max(center - 62, 0);
-      const end = Math.min(start + 154, clean.length);
-      return `${start > 0 ? '…' : ''}${clean.slice(start, end).trim()}${end < clean.length ? '…' : ''}`;
-    };
+    const matchingFields = (event, terms) => matchingSearchFields(event.searchFields, terms);
 
     const addLinkedNames = (container, entries) => {
       container.replaceChildren();
@@ -779,12 +748,10 @@ const matrixMarkLabel = (event: EventEntry) => (
         const labelKey = `${field.label}:${field.value}`;
         if (shown.includes(labelKey) || shown.length >= 4) return;
         shown.push(labelKey);
-        const fieldTokens = tokensFor(field.value);
-        const matchingTerm = terms.find((term) => hasTerm(fieldTokens, term)) || terms[0];
         const item = document.createElement('li');
         const label = document.createElement('strong');
         label.textContent = `${field.label}: `;
-        item.append(label, document.createTextNode(snippet(field.value, matchingTerm)));
+        item.append(label, document.createTextNode(searchSnippet(field.value, terms)));
         list.append(item);
       });
       match.hidden = shown.length === 0;
@@ -830,7 +797,7 @@ const matrixMarkLabel = (event: EventEntry) => (
         activeMark = [...root.querySelectorAll('[data-event-mark]')]
           .find((mark) => markIsRendered(mark) && visibleEventIdsForMark(mark).includes(id)) ?? null;
       }
-      renderDetail(byId.get(id), termsFor(search.value));
+      renderDetail(byId.get(id), searchTerms(search.value));
       updateActiveMarks();
     };
 
@@ -848,10 +815,10 @@ const matrixMarkLabel = (event: EventEntry) => (
     };
 
     const filterCompanyOptions = () => {
-      const query = normalize(companySearch?.value);
+      const query = normalizeSearchText(companySearch?.value);
       let visibleCount = 0;
       companyOptions.forEach((option) => {
-        const matches = !query || normalize(option.getAttribute('data-company-name')).includes(query);
+        const matches = !query || normalizeSearchText(option.getAttribute('data-company-name')).includes(query);
         option.hidden = !matches;
         if (matches) visibleCount += 1;
       });
@@ -927,13 +894,12 @@ const matrixMarkLabel = (event: EventEntry) => (
     };
 
     const apply = () => {
-      const terms = termsFor(search.value);
+      const terms = searchTerms(search.value);
       const kindValue = kind?.value || 'all';
       const selected = selectedCompanyIds();
       const allCompaniesSelected = selected.size === companyChecks.length;
       const visibleEvents = events.filter((event) => {
-        const eventTokens = tokensFor(event.search);
-        const matchesText = terms.every((term) => hasTerm(eventTokens, term));
+        const matchesText = searchIndexMatches(searchIndexById.get(event.id), terms);
         const matchesKind = kindValue === 'all' || event.kind === kindValue;
         const matchesCompany = !supportsCompanyFilter
           || (event.companies.length === 0
@@ -958,10 +924,7 @@ const matrixMarkLabel = (event: EventEntry) => (
         if (terms.length && visibleIds.has(id)) {
           const fields = matchingFields(byId.get(id), terms);
           const labels = unique(fields.map((field) => field.label));
-          const firstField = fields[0];
-          const firstFieldTokens = tokensFor(firstField?.value);
-          const matchingTerm = terms.find((term) => hasTerm(firstFieldTokens, term)) || terms[0];
-          matchNote.textContent = `Matched in ${labels.join(', ')}: ${snippet(firstField?.value || '', matchingTerm)}`;
+          matchNote.textContent = `Matched in ${labels.join(', ')}: ${searchSnippet(fields[0]?.value || '', terms)}`;
           matchNote.hidden = false;
         } else {
           matchNote.hidden = true;
@@ -995,7 +958,7 @@ const matrixMarkLabel = (event: EventEntry) => (
       updateUrl(selected, kindValue);
 
       if (isTimeline) {
-        const detailTerms = termsFor(search.value);
+        const detailTerms = searchTerms(search.value);
         if (isActivityMatrix) {
           if (!activeId || !representedTimelineIds.has(activeId)) {
             const selection = firstVisibleMatrixSelection();

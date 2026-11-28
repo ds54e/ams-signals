@@ -30,6 +30,8 @@ Timeline always shows the combined Company + Person Matrix and both Technical an
 
 Events exposes Search and Signal type for complete factual reading. Search includes Company names and canonical predecessor names; there is no Company picker on this surface. Unsupported `companies` parameters, including `companies=none`, are removed on Events and from links targeting Events. They must never silently narrow its records. Shared navigation state must not carry controls that the destination does not support. Normalize supported URL aliases and preserve company predecessor search, one-record handling of shared Events and inspector selection. Catalog Search/Scope remains entirely independent.
 
+Search on both surfaces requires every term across an Event's headline, fact, source titles and summaries, and linked Company/Person names. It shares tokenization and matching with the catalogs through `src/lib/search.ts`, as defined in [catalog Search](catalog/CONTRACT.md#search-and-scope-filtering): compound terms such as `Verilog-A` stay whole, so the article "a" never matches, one/two-character terms match whole words and longer terms match inside words. Result match notes and Inspector excerpts name only fields that match under the same rule; phrases never cross fields.
+
 ## Terminology
 
 An **Event** is one factual indexed occurrence. **Signal type** is its coarse Technical or Organizational classification. **Evidence** means the supporting public sources; one **source** is a supporting item with availability metadata. An **Entity** is a Company or Person. **Record** refers naturally to the complete factual corpus, not a competing name for each clickable Event.

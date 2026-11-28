@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { catalogFixture, catalogIndexTests, catalogSearchRegression } from './catalog-index';
+import { catalogExactSearch, catalogFixture, catalogIndexTests, catalogSearchRegression, VERILOG_A_MENTION } from './catalog-index';
 import { installBrowserErrorGuards } from './release-helpers.mjs';
 
 installBrowserErrorGuards(test);
@@ -33,6 +33,14 @@ catalogSearchRegression(fixture, {
   sp2bool: ['lctime'],
   Xyce: ['xyce', 'qucs-s'],
 });
+
+// Verilog-A is one term: no article "a" matches and no Verilog-AMS-only project. spice also finds
+// HSPICE/ngspice/LTspice spellings inside longer words.
+catalogExactSearch(fixture, [
+  { query: 'Verilog-A', mentions: VERILOG_A_MENTION, includes: ['evas', 'openvaf-reloaded', 'verilog-a-sim'], excludes: ['gnucap-modelgen-verilog'] },
+  { query: 'ｖｅｒｉｌｏｇ－ａ', mentions: VERILOG_A_MENTION, includes: ['evas'] },
+  { query: 'spice', mentions: /spice/u, includes: ['ngspice', 'analog-design-bench', 'spicebind'] },
+]);
 
 test('Analog search matches authored aliases without changing the displayed names', async ({ page }) => {
   await page.goto('./analog/');

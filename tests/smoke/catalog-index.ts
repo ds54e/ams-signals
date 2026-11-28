@@ -54,6 +54,33 @@ export function catalogSearchRegression(fixture: Awaited<ReturnType<typeof catal
   });
 }
 
+// Verilog-A spelled with a hyphen or slash (any word may precede it), or as VerilogA.
+export const VERILOG_A_MENTION = /verilog[-/]a(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])veriloga(?![\p{L}\p{N}])/u;
+
+interface ExactSearchCase { query: string; mentions: RegExp; includes?: string[]; excludes?: string[] }
+
+// Exact result sets for compound and partial-word queries, derived from authored name, aliases and
+// description. `includes`/`excludes` pin durable positive and negative examples of the rule.
+export function catalogExactSearch(fixture: Awaited<ReturnType<typeof catalogFixture>>, cases: ExactSearchCase[]) {
+  test(`${fixture.domain} compound and partial-word searches find exactly the projects naming them`, async ({ page }) => {
+    await page.goto(`./${fixture.domain}/`);
+    const search = page.getByRole('searchbox', { name: 'Search projects' });
+    const text = (project: Record<string, unknown>) => [project.name, ...((project.aliases as string[] | undefined) ?? []), project.description]
+      .join(' ').normalize('NFKC').toLocaleLowerCase('en').replace(/[\u2010\u2011]/gu, '-');
+    for (const { query, mentions, includes = [], excludes = [] } of cases) {
+      await test.step(query, async () => {
+        const expected = fixture.projects.filter((project) => mentions.test(text(project))).map(({ id }) => id).sort();
+        expect(expected).toEqual(expect.arrayContaining(includes));
+        for (const id of excludes) expect(expected).not.toContain(id);
+        await search.fill(query);
+        await expect.poll(async () => (await fixture.rows(page).filter({ visible: true }).evaluateAll(
+          (nodes, attribute) => nodes.map((node) => node.getAttribute(attribute)), fixture.attribute,
+        )).sort(), { message: `${fixture.domain}: ${query}` }).toEqual(expected);
+      });
+    }
+  });
+}
+
 export function catalogIndexTests(fixture: Awaited<ReturnType<typeof catalogFixture>>, scopeStageLabels: Record<string, string>, inspect: string[]) {
   const { domain, attribute, projects, ordered, activity, rows, row } = fixture;
   const label = domain === 'analog' ? 'Analog' : 'Digital';

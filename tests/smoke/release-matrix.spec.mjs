@@ -8,6 +8,7 @@
 
 import { expect, test } from '@playwright/test';
 import { buildActivityMatrixGeometry } from '../../src/lib/activityMatrix.ts';
+import { createSearchIndex, searchIndexMatches, searchTerms } from '../../src/lib/search.ts';
 import { loadGoldenCorpus } from '../golden/corpus.ts';
 import {
   captureSmokeEvidence,
@@ -213,13 +214,11 @@ test('Event bundles retain direct Event interaction and reduce cleanly under fil
   await expectExplorerReady(page);
   const corpus = await viewerCorpus(page);
   const eventById = new Map(corpus.events.map((event) => [event.id, event]));
-  const normalizeToken = (value) => String(value).normalize('NFKC').toLocaleLowerCase('en')
-    .replace(/[\p{P}\p{S}]+/gu, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-  // Mirrors the documented search rule so filtering expectations are derived, not pinned.
-  const matchesTerm = (searchText, term) => normalizeToken(searchText).split(' ')
-    .some((token) => (term.length <= 2 ? token === term : token.startsWith(term)));
+  // The viewer's own shared search module derives filtering expectations; nothing is pinned.
+  const matchesTerm = (id, term) => searchIndexMatches(
+    createSearchIndex(eventById.get(id).searchFields.map((field) => field.value)),
+    [term],
+  );
 
   const bands = await page.locator('[data-activity-time-band]').evaluateAll((nodes) => nodes.map((node) => ({
     key: node.getAttribute('data-time-band'),
@@ -307,11 +306,10 @@ test('Event bundles retain direct Event interaction and reduce cleanly under fil
   // Filtering reduces the bundle to exactly the matching members, and to one member — centred
   // in its bundle — for a term only that member carries.
   const isolating = bundledIds
-    .flatMap((id) => normalizeToken(`${eventById.get(id).headline} ${eventById.get(id).fact}`)
-      .split(' ')
+    .flatMap((id) => searchTerms(`${eventById.get(id).headline} ${eventById.get(id).fact}`)
       .filter((token) => token.length >= 8)
       .map((token) => ({ token, id })))
-    .find(({ token }) => bundledIds.filter((other) => matchesTerm(eventById.get(other).search, token)).length === 1);
+    .find(({ token }) => bundledIds.filter((other) => matchesTerm(other, token)).length === 1);
   expect(isolating, 'the fixture bundle must expose a term that isolates one member').toBeTruthy();
 
   await page.locator('[data-search]').fill(isolating.token);
@@ -328,7 +326,7 @@ test('Event bundles retain direct Event interaction and reduce cleanly under fil
   expect(centeredSingle).toBeLessThanOrEqual(1);
 
   const absentToken = ['nomatchprobezz', 'qzqxqzqx', 'zxzxzxzx']
-    .find((candidate) => bundledIds.every((id) => !matchesTerm(eventById.get(id).search, candidate)));
+    .find((candidate) => bundledIds.every((id) => !matchesTerm(id, candidate)));
   expect(absentToken, 'a term absent from the bundle must exist').toBeTruthy();
   await page.locator('[data-search]').fill(absentToken);
   await expect.poll(async () => JSON.parse(await bundle.getAttribute('data-visible-event-ids'))).toEqual([]);

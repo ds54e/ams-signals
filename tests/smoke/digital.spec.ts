@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { catalogFixture, catalogIndexTests, catalogSearchRegression } from './catalog-index';
+import { catalogExactSearch, catalogFixture, catalogIndexTests, catalogSearchRegression, VERILOG_A_MENTION } from './catalog-index';
 import { installBrowserErrorGuards } from './release-helpers.mjs';
 
 installBrowserErrorGuards(test);
@@ -47,6 +47,12 @@ catalogSearchRegression(fixture, {
   coverage: ['pyucis'],
   testplan: ['pyucis'],
 });
+
+// SystemVerilog/Verilog descriptions that merely contain the article "a" are not Verilog-A matches.
+catalogExactSearch(fixture, [
+  { query: 'Verilog-A', mentions: VERILOG_A_MENTION, excludes: ['icarus-verilog', 'verilator'] },
+  { query: 'spice', mentions: /spice/u },
+]);
 
 test('Digital release points retain source provenance without fabricated repository history', async ({ page }) => {
   await page.goto('./digital/');

@@ -391,3 +391,45 @@ test('Events clears unsupported Company state while company-name search and kind
    await page.locator('[data-kind]').selectOption('all');
    await expect(page.locator('[data-event-result]:visible')).toHaveCount(corpus.total);
  });
+
+test('Events Search keeps compound terms whole and finds SPICE-family spellings', async ({ page }) => {
+  const { events, companies, people } = await loadGoldenCorpus();
+  const companyName = new Map(companies.map(({ data }) => [data.id, data.name]));
+  const personName = new Map(people.map(({ data }) => [data.id, data.name]));
+  // The same searchable values the viewer serializes: headline, fact, sources and linked names.
+  const searchable = ({ data }) => [
+    data.headline,
+    data.fact,
+    ...data.sources.flatMap((source) => [source.title, source.summary]),
+    ...data.companies.map((id) => companyName.get(id) ?? id),
+    ...data.people.map((id) => personName.get(id) ?? id),
+  ].join('\n').normalize('NFKC').toLocaleLowerCase('en').replace(/[\u2010\u2011]/gu, '-');
+  const verilogA = /verilog[-/]a(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])veriloga(?![\p{L}\p{N}])/u;
+  const idsWhere = (predicate) => events.filter((event) => predicate(searchable(event)))
+    .map(({ data }) => data.id).sort();
+
+  const verilogAIds = idsWhere((text) => verilogA.test(text));
+  // Records naming Verilog and the article "a" without Verilog-A were the previous false positives.
+  const articleDecoys = idsWhere((text) => /verilog/u.test(text)
+    && /(?<![\p{L}\p{N}])a(?![\p{L}\p{N}-])/u.test(text) && !verilogA.test(text));
+  const spiceIds = idsWhere((text) => text.includes('spice'));
+  const embeddedSpice = idsWhere((text) => /[\p{L}\p{N}]spice/u.test(text));
+  expect(verilogAIds.length, 'the corpus mentions Verilog-A').toBeGreaterThan(0);
+  expect(articleDecoys.length, 'the corpus supplies Verilog-plus-article decoys').toBeGreaterThan(0);
+  expect(embeddedSpice.length, 'the corpus supplies HSPICE/ngspice-style spellings').toBeGreaterThan(0);
+
+  for (const [query, expected] of [['Verilog-A', verilogAIds], ['ｖｅｒｉｌｏｇ－ａ', verilogAIds], ['spice', spiceIds]]) {
+    await page.goto(`./events/?q=${encodeURIComponent(query)}`);
+    await expectExplorerReady(page, 'events');
+    await expect.poll(() => visibleListedEventIds(page), { message: query }).toEqual(expected);
+    // Every listed match explains itself with a field label and a non-empty excerpt.
+    const notes = await page.locator('[data-event-result]:visible [data-result-match]').allTextContents();
+    expect(notes).toHaveLength(expected.length);
+    for (const note of notes) expect(note).toMatch(/^Matched in [a-z ,]+: \S/);
+  }
+  await page.goto(`./events/?q=${encodeURIComponent('Verilog-A')}`);
+  await expectExplorerReady(page, 'events');
+  for (const id of articleDecoys.slice(0, 3)) {
+    await expect(page.locator(`[data-event-result][data-event-id="${id}"]`)).toBeHidden();
+  }
+});
