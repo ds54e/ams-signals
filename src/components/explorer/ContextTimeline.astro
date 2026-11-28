@@ -1,0 +1,108 @@
+---
+// Company and Person context Timeline: one lane per linked Company (or Person on a Person
+// page) on the horizontal geometry from src/lib/timeline.ts.
+// Marks are named only by their aria-label; the viewer sets aria-pressed when it initializes.
+import type { EventEntry } from '../../lib/content';
+import { eventKindLabel, formatWhen, sortEvents, sortEventsNewestFirst } from '../../lib/content';
+import type { ExplorerContext } from '../../lib/explorer-events';
+import { sitePath } from '../../lib/paths';
+import { buildTimelineGeometry } from '../../lib/timeline';
+
+interface Props {
+  events: EventEntry[];
+  companyIds: string[];
+  companyMap: Map<string, string>;
+  personMap: Map<string, string>;
+  context: ExplorerContext;
+}
+
+const { events, companyIds, companyMap, personMap, context } = Astro.props;
+const ordered = sortEvents(events);
+const byPersonName = (left: string, right: string) =>
+  (personMap.get(left) ?? left).localeCompare(personMap.get(right) ?? right, 'en');
+const personIds = [...new Set(ordered.flatMap((event) => event.data.people))].sort(byPersonName);
+const { segments, width, columns, positionByEventId } = buildTimelineGeometry(events);
+
+const marksForLane = (laneEvents: EventEntry[]) => sortEventsNewestFirst(laneEvents).map((event) => ({
+  event,
+  ...(positionByEventId.get(event.data.id) ?? {
+    x: 0,
+    segmentKey: '',
+    band: 0,
+    microSlot: 0,
+  }),
+}));
+
+const lanes = (type: 'company' | 'person') => (type === 'company' ? companyIds : personIds).map((entityId) => ({
+  entityId,
+  name: (type === 'company' ? companyMap : personMap).get(entityId) ?? entityId,
+  href: sitePath(`${type === 'company' ? 'companies' : 'people'}/${entityId}/`),
+  marks: marksForLane(ordered.filter((event) => (
+    type === 'company' ? event.data.companies : event.data.people
+  ).includes(entityId))),
+}));
+const companyLanes = lanes('company');
+const personLanes = lanes('person');
+---
+<div
+  class="timeline-scroll"
+  data-timeline-scroll
+  role="region"
+  aria-label="Timeline"
+  tabindex="0"
+>
+  <div
+    class="desktop-timeline"
+    data-timeline-width={width}
+    style={`--timeline-width:${width}px;--timeline-columns:${columns}`}
+  >
+    <div class="timeline-axis">
+      <div class="lane-label axis-label" aria-hidden="true"></div>
+      <div class="axis-track" data-timeline-axis>
+        {segments.map((segment) => (
+          <span
+            class="timeline-segment"
+            data-timeline-segment
+            data-segment-key={segment.key}
+            data-segment-label={segment.label}
+            data-segment-width={segment.width}
+            data-event-count={segment.events.length}
+          ><b>{segment.label}</b></span>
+        ))}
+      </div>
+    </div>
+
+    {[
+      { group: 'companies', type: 'company', hidden: context === 'person', entries: companyLanes },
+      { group: 'people', type: 'person', hidden: context !== 'person', entries: personLanes },
+    ].map(({ group, type, hidden, entries }) => (
+      <div class="lane-group" data-group={group} hidden={hidden}>
+        {type === 'person' && entries.length === 0 ? (
+          <p class="empty-note">No people events match these filters.</p>
+        ) : entries.map(({ entityId, name, href, marks }) => (
+          <div class="timeline-lane" data-lane data-lane-type={type} data-entity-id={entityId}>
+            <a class="lane-label" href={href}>{name}</a>
+            <div class="lane-track">
+              <div class="timeline-segment-grid" aria-hidden="true">
+                {segments.map(() => <span></span>)}
+              </div>
+              {marks.map(({ event, x, band, microSlot }) => (
+                <button
+                  type="button"
+                  class={`timeline-mark event-mark event-kind-${event.data.kind}`}
+                  style={`--x:${x}px`}
+                  data-event-mark
+                  data-event-id={event.data.id}
+                  data-event-x={x}
+                  data-band={band}
+                  data-micro-slot={microSlot}
+                  aria-label={`${formatWhen(event)} · ${eventKindLabel(event.data.kind)} · ${event.data.headline}`}
+                ><span class="timeline-glyph"></span></button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

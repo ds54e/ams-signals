@@ -2,12 +2,15 @@
 // membership, packing and projection, activity row order, sticky-label paint order, and the
 // invariant that filtering never recomputes geometry. Corpus geometry and ordering
 // themselves are owned by tests/golden/activity-matrix*.test.ts and activity-order.test.ts.
+// The served Matrix exposes geometry only through CSS custom properties, so these tests
+// compare those inputs with the source geometry and measure the painted rectangles.
 //
 // Surface rendering lives in release-surfaces.spec.mjs, discovery controls in
 // release-discovery.spec.mjs, and cross-surface navigation in release-navigation.spec.mjs.
 
 import { expect, test } from '@playwright/test';
 import { buildActivityMatrixGeometry } from '../../src/lib/activityMatrix.ts';
+import { explorerSearchFields } from '../../src/lib/explorer-events.ts';
 import { createSearchIndex, searchIndexMatches, searchTerms } from '../../src/lib/search.ts';
 import { loadGoldenCorpus } from '../golden/corpus.ts';
 import {
@@ -17,10 +20,41 @@ import {
   expectExplorerReady,
   expectStickyLabelToOccludeActiveMark,
   installBrowserErrorGuards,
+  servedExplorerCorpus,
   viewerCorpus,
 } from './release-helpers.mjs';
 
 installBrowserErrorGuards(test);
+
+async function goldenGeometry() {
+  const corpus = await loadGoldenCorpus();
+  return buildActivityMatrixGeometry(corpus.events, corpus.companies, corpus.people);
+}
+
+// A bundle is addressed by its row and its position in that row, mirroring the source geometry.
+function matrixBundle(page, { row, index }) {
+  const [entityType, entityId] = row.split(':');
+  return page.locator(`[data-group="both"] [data-matrix-row][data-entity-type="${entityType}"][data-entity-id="${entityId}"]`)
+    .locator('[data-matrix-bundle]').nth(index);
+}
+
+function visibleMemberIds(bundle) {
+  return bundle.evaluate((node) => [...node.querySelectorAll('[data-matrix-mark]:not([hidden])')]
+    .map((mark) => mark.getAttribute('data-event-id')));
+}
+
+// Painted packing: members per painted row (columns) and the number of painted rows.
+function paintedBundleGrid(bundle) {
+  return bundle.evaluate((node) => {
+    const bounds = node.getBoundingClientRect();
+    const perRow = new Map();
+    for (const mark of node.querySelectorAll('[data-matrix-mark]')) {
+      const top = Math.round(mark.getBoundingClientRect().top);
+      perRow.set(top, (perRow.get(top) ?? 0) + 1);
+    }
+    return { width: bounds.width, height: bounds.height, rows: perRow.size, columns: Math.max(...perRow.values()) };
+  });
+}
 
 // Count entity rows, not packing slots or an assumed uniform pixel height.
 async function expectMatrixRowWindow(page, limit) {
@@ -40,7 +74,9 @@ test('Matrix row window measures variable rows across resize and full-corpus fil
     `${row.dataset.entityType}:${row.dataset.entityId}`
   )));
   const originalOrder = await rowKeys();
-  const fullCorpus = await page.locator('[data-events-json]').textContent();
+  const explorerRoot = page.locator('[data-event-explorer-root]');
+  const eventsSrc = await explorerRoot.getAttribute('data-events-src');
+  const fullCorpus = await servedExplorerCorpus(page);
 
   for (const [width, height] of [[1440, 900], [1280, 800], [1024, 768], [390, 844], [320, 568], [760, 844], [761, 844]]) {
     await page.setViewportSize({ width, height });
@@ -92,7 +128,7 @@ test('Matrix row window measures variable rows across resize and full-corpus fil
   const matchingIds = await scroller.locator('[data-matrix-mark]:visible').evaluateAll((marks) => (
     [...new Set(marks.map((mark) => mark.dataset.eventId))].sort()
   ));
-  const expectedIds = JSON.parse(fullCorpus).filter((event) => event.companies.some(({ id }) => id === lateCompany))
+  const expectedIds = fullCorpus.filter((event) => event.companies.some(({ id }) => id === lateCompany))
     .map(({ id }) => id).sort();
   expect(matchingIds).toEqual(expectedIds);
 
@@ -112,7 +148,8 @@ test('Matrix row window measures variable rows across resize and full-corpus fil
   });
   await expectMatrixRowWindow(page, 25);
   expect(await rowKeys()).toEqual(originalOrder);
-  expect(await page.locator('[data-events-json]').textContent()).toBe(fullCorpus);
+  await expect(explorerRoot).toHaveAttribute('data-events-src', eventsSrc);
+  expect(await servedExplorerCorpus(page)).toEqual(fullCorpus);
 });
 
 for (const [label, viewport] of [['PC', { width: 1440, height: 900 }], ['mobile', { width: 390, height: 844 }]]) {
@@ -213,68 +250,69 @@ test('Event bundles retain direct Event interaction and reduce cleanly under fil
   await page.goto('./timeline/');
   await expectExplorerReady(page);
   const corpus = await viewerCorpus(page);
+  const geometry = await goldenGeometry();
   const eventById = new Map(corpus.events.map((event) => [event.id, event]));
   // The viewer's own shared search module derives filtering expectations; nothing is pinned.
   const matchesTerm = (id, term) => searchIndexMatches(
-    createSearchIndex(eventById.get(id).searchFields.map((field) => field.value)),
+    createSearchIndex(explorerSearchFields(eventById.get(id)).map((field) => field.value)),
     [term],
   );
 
-  const bands = await page.locator('[data-activity-time-band]').evaluateAll((nodes) => nodes.map((node) => ({
-    key: node.getAttribute('data-time-band'),
-    startYear: node.hasAttribute('data-band-start-year')
-      ? Number(node.getAttribute('data-band-start-year'))
-      : undefined,
-    endYear: Number(node.getAttribute('data-band-end-year')),
-  })));
-
-  // The bundle fixture is derived from the rendered Matrix: bundle membership, packing and
-  // band sizing are owned by the Node geometry contracts, not by this browser test.
-  const renderedBundles = await page.locator('[data-group="both"] [data-matrix-bundle]').evaluateAll((nodes) => (
-    nodes.map((node) => ({
-      key: node.getAttribute('data-bundle-key'),
-      mode: node.getAttribute('data-bundle-mode'),
-      eventIds: JSON.parse(node.getAttribute('data-bundle-event-ids')),
-    }))
+  // The bundle fixture is derived from the rendered Matrix and the source geometry it renders:
+  // bundle membership, packing and band sizing are owned by the Node geometry contracts.
+  const renderedBundles = await page.locator('[data-group="both"] [data-matrix-row]').evaluateAll((rows) => (
+    rows.flatMap((row) => [...row.querySelectorAll('[data-matrix-bundle]')].map((bundle, index) => ({
+      row: `${row.dataset.entityType}:${row.dataset.entityId}`,
+      index,
+      eventIds: [...bundle.querySelectorAll('[data-matrix-mark]')].map((mark) => mark.dataset.eventId),
+    })))
   ));
-  const fixture = renderedBundles.find(({ mode, eventIds }) => mode === 'period' && eventIds.length >= 3);
+  const sourceBundles = geometry.combinedRows.flatMap((row) => row.bundles.map((bundle, index) => ({
+    row: `${row.entityType}:${row.entity.data.id}`,
+    index,
+    eventIds: bundle.eventIds,
+    source: bundle,
+  })));
+  expect(renderedBundles).toEqual(sourceBundles.map(({ row, index, eventIds }) => ({ row, index, eventIds })));
+  const fixture = sourceBundles.find(({ source }) => source.mode === 'period' && source.eventIds.length >= 3);
   expect(fixture, 'the corpus must supply a multi-member period bundle').toBeTruthy();
 
-  const bundle = page.locator(`[data-group="both"] [data-matrix-bundle][data-bundle-key="${fixture.key}"]`);
+  const bundle = matrixBundle(page, fixture);
   const bundledIds = fixture.eventIds;
   await expect(bundle).toBeVisible();
-  expect(JSON.parse(await bundle.getAttribute('data-visible-event-ids'))).toEqual(bundledIds);
-  await expect(bundle).toHaveAttribute('data-bundle-member-count', String(bundledIds.length));
-  await expect(bundle).toHaveAttribute('data-bundle-mode', 'period');
-  await expect(bundle).not.toHaveAttribute('data-bundle-window');
-  await expect(bundle).not.toHaveAttribute('data-bundle-window-px');
-  await expect(bundle.locator('[data-bundle-member]')).toHaveCount(bundledIds.length);
+  expect(await visibleMemberIds(bundle)).toEqual(bundledIds);
+  await expect(bundle.locator('[data-matrix-mark]')).toHaveCount(bundledIds.length);
   await expect(page.locator('[data-cluster-count], [data-detail-cluster], .is-cluster, .is-mixed')).toHaveCount(0);
 
-  // A period bundle sits inside the bucket band that contains every member year.
+  // A period bundle sits inside the bucket band that contains every member year: in the source
+  // geometry, and in the painted Matrix, where its centre falls inside that band's axis label.
   const bundledYears = bundledIds.map((id) => Number(eventById.get(id).start.slice(0, 4)));
-  const containingBand = bands.find(({ startYear, endYear }) => (startYear === undefined
+  const containingBand = geometry.timeBands.find(({ startYear, endYear }) => (startYear === undefined
     ? bundledYears.every((year) => year <= endYear)
     : bundledYears.every((year) => year >= startYear && year <= endYear)));
   expect(containingBand, `no current band contains ${bundledYears.join(', ')}`).toBeTruthy();
-  await expect(bundle).toHaveAttribute('data-time-band', containingBand.key);
+  expect(fixture.source.timeBandKeys).toEqual([containingBand.key]);
+  const bandBounds = await page.locator(`[data-activity-time-band][data-time-band="${containingBand.key}"]`).boundingBox();
+  const bundleBounds = await bundle.boundingBox();
+  const bundleCentre = bundleBounds.x + (bundleBounds.width / 2);
+  expect(bundleCentre, 'period bundle centre lies inside its band').toBeGreaterThanOrEqual(bandBounds.x - 1);
+  expect(bundleCentre, 'period bundle centre lies inside its band').toBeLessThanOrEqual(bandBounds.x + bandBounds.width + 1);
 
-  // Rendered member metadata stays internally coherent with the shared design constants.
-  const bundledColumns = Number(await bundle.getAttribute('data-bundle-columns'));
-  const bundledRows = Number(await bundle.getAttribute('data-bundle-rows'));
-  expect(bundledColumns).toBeGreaterThanOrEqual(1);
-  expect(bundledRows).toBe(Math.ceil(bundledIds.length / bundledColumns));
-  expect(Number(await bundle.getAttribute('data-bundle-width-px')))
-    .toBe((bundledColumns * 18) + ((bundledColumns - 1) * 2));
+  // The painted members form the packed grid at the shared design constants (18px cells, 2px gaps).
+  const painted = await paintedBundleGrid(bundle);
+  expect(painted.columns).toBe(fixture.source.columnCount);
+  expect(painted.rows).toBe(fixture.source.rowCount);
+  expect(painted.rows).toBe(Math.ceil(bundledIds.length / painted.columns));
+  expect(Math.abs(painted.width - ((painted.columns * 18) + ((painted.columns - 1) * 2)))).toBeLessThanOrEqual(0.5);
 
   const memberKinds = bundledIds.map((id) => eventById.get(id).kind);
-  await expect(bundle.locator('[data-bundle-member].event-kind-technical'))
+  await expect(bundle.locator('[data-matrix-mark].event-kind-technical'))
     .toHaveCount(memberKinds.filter((kind) => kind === 'technical').length);
-  await expect(bundle.locator('[data-bundle-member].event-kind-organizational'))
+  await expect(bundle.locator('[data-matrix-mark].event-kind-organizational'))
     .toHaveCount(memberKinds.filter((kind) => kind === 'organizational').length);
   const bundleKindShapes = await page.locator('[data-group="both"]').evaluate((group) => {
-    const technical = group.querySelector('[data-bundle-member].event-kind-technical .timeline-glyph');
-    const organizational = group.querySelector('[data-bundle-member].event-kind-organizational .timeline-glyph');
+    const technical = group.querySelector('[data-matrix-mark].event-kind-technical .timeline-glyph');
+    const organizational = group.querySelector('[data-matrix-mark].event-kind-organizational .timeline-glyph');
     return {
       technicalRadius: getComputedStyle(technical).borderRadius,
       organizationalRadius: getComputedStyle(organizational).borderRadius,
@@ -284,23 +322,22 @@ test('Event bundles retain direct Event interaction and reduce cleanly under fil
 
   // Every bundle member stays directly selectable.
   for (const id of bundledIds) {
-    const member = bundle.locator(`[data-bundle-member][data-event-id="${id}"]`);
+    const member = bundle.locator(`[data-matrix-mark][data-event-id="${id}"]`);
     await member.click();
     await expect(member).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('[data-detail-event]')).toHaveAttribute('href', `${basePath}events/${id}/`);
   }
 
-  const bundleGeometry = () => bundle.evaluate((node) => ({
-    eventIds: node.getAttribute('data-bundle-event-ids'),
-    x: node.getAttribute('data-bundle-x'),
-    rowStart: node.getAttribute('data-visual-row-start'),
-    rowEnd: node.getAttribute('data-visual-row-end'),
-    top: node.getAttribute('data-bundle-top'),
-    height: getComputedStyle(node).getPropertyValue('--bundle-height'),
-    width: node.getAttribute('data-bundle-width-px'),
-    columns: node.getAttribute('data-bundle-columns'),
-    rows: node.getAttribute('data-bundle-rows'),
-  }));
+  // CSS geometry inputs plus the painted rectangle relative to the bundle's own track.
+  const bundleGeometry = () => bundle.evaluate((node) => {
+    const bounds = node.getBoundingClientRect();
+    const track = node.closest('.activity-row-track').getBoundingClientRect();
+    const round = (value) => Math.round(value * 100) / 100;
+    return {
+      style: node.getAttribute('style'),
+      painted: [bounds.left - track.left, bounds.top - track.top, bounds.width, bounds.height].map(round),
+    };
+  });
   const immutableGeometry = await bundleGeometry();
 
   // Filtering reduces the bundle to exactly the matching members, and to one member — centred
@@ -313,14 +350,12 @@ test('Event bundles retain direct Event interaction and reduce cleanly under fil
   expect(isolating, 'the fixture bundle must expose a term that isolates one member').toBeTruthy();
 
   await page.locator('[data-search]').fill(isolating.token);
-  await expect.poll(async () => JSON.parse(await bundle.getAttribute('data-visible-event-ids')))
-    .toEqual([isolating.id]);
-  await expect(bundle).toHaveAttribute('data-visible-member-count', '1');
-  await expect(bundle.locator('[data-bundle-member]:visible')).toHaveCount(1);
+  await expect.poll(() => visibleMemberIds(bundle)).toEqual([isolating.id]);
+  await expect(bundle.locator('[data-matrix-mark]:visible')).toHaveCount(1);
   expect(await bundleGeometry()).toEqual(immutableGeometry);
   const centeredSingle = await bundle.evaluate((node) => {
     const bundleBounds = node.getBoundingClientRect();
-    const memberBounds = node.querySelector('[data-bundle-member]:not([hidden])').getBoundingClientRect();
+    const memberBounds = node.querySelector('[data-matrix-mark]:not([hidden])').getBoundingClientRect();
     return Math.abs((bundleBounds.left + bundleBounds.width / 2) - (memberBounds.left + memberBounds.width / 2));
   });
   expect(centeredSingle).toBeLessThanOrEqual(1);
@@ -329,11 +364,14 @@ test('Event bundles retain direct Event interaction and reduce cleanly under fil
     .find((candidate) => bundledIds.every((id) => !matchesTerm(id, candidate)));
   expect(absentToken, 'a term absent from the bundle must exist').toBeTruthy();
   await page.locator('[data-search]').fill(absentToken);
-  await expect.poll(async () => JSON.parse(await bundle.getAttribute('data-visible-event-ids'))).toEqual([]);
-  await expect(bundle).toHaveAttribute('data-visible-member-count', '0');
+  await expect.poll(() => visibleMemberIds(bundle)).toEqual([]);
+  await expect(bundle.locator('[data-matrix-mark]:visible')).toHaveCount(0);
   await expect(bundle).toBeHidden();
+  expect((await bundleGeometry()).style).toBe(immutableGeometry.style);
 
   await page.locator('[data-search]').fill('');
+  await expect(bundle).toBeVisible();
+  expect(await bundleGeometry()).toEqual(immutableGeometry);
   const sharedEventId = (await Promise.all(corpus.events
     .filter((event) => event.companies.length + event.people.length > 1)
     .map(async ({ id }) => ((await page.locator(`[data-matrix-mark][data-event-id="${id}"]:visible`).count()) > 1
@@ -349,7 +387,7 @@ test('Event bundles retain direct Event interaction and reduce cleanly under fil
   ))).toBe(true);
 
   const independentKindShapes = await bundle.evaluate((node) => {
-    const members = [...node.querySelectorAll('[data-bundle-member]')];
+    const members = [...node.querySelectorAll('[data-matrix-mark]')];
     members[1].classList.remove('event-kind-technical');
     members[1].classList.add('event-kind-organizational');
     return members.map((member) => {
@@ -364,18 +402,18 @@ test('Event bundles retain direct Event interaction and reduce cleanly under fil
 });
 
 test('recent-activity row ordering and alphabetical Company picker stay filter-stable', async ({ page }) => {
-  const { companies } = await loadGoldenCorpus();
+  const golden = await loadGoldenCorpus();
+  const { companies } = golden;
+  const geometry = buildActivityMatrixGeometry(golden.events, golden.companies, golden.people);
   await page.goto('./timeline/');
   await expectExplorerReady(page);
-  const viewerEvents = await page.locator('[data-events-json]').evaluate((node) => (
-    JSON.parse(node.textContent).map((event) => ({
-      id: event.id,
-      when: { start: event.start },
-      companies: event.companies.map(({ id }) => id),
-      people: event.people.map(({ id }) => id),
-      peopleWithNames: event.people,
-    }))
-  ));
+  const viewerEvents = (await viewerCorpus(page)).events.map((event) => ({
+    id: event.id,
+    when: { start: event.start },
+    companies: event.companies.map(({ id }) => id),
+    people: event.people.map(({ id }) => id),
+    peopleWithNames: event.people,
+  }));
   const viewerPeople = [...new Map(viewerEvents.flatMap((event) => event.peopleWithNames)
     .map((person) => [person.id, person])).values()];
   const latestYear = Math.max(...viewerEvents.map((event) => Number(event.when.start.slice(0, 4))));
@@ -455,12 +493,18 @@ test('recent-activity row ordering and alphabetical Company picker stay filter-s
   const combinedRowData = await combinedRows.evaluateAll((nodes) => nodes.map((node) => ({
     id: node.getAttribute('data-entity-id'),
     entityType: node.getAttribute('data-entity-type'),
-    recent3: Number(node.getAttribute('data-recent3')),
-    recent5: Number(node.getAttribute('data-recent5')),
-    latest: node.getAttribute('data-latest-start'),
-    total: Number(node.getAttribute('data-total-events')),
   })));
-  expect(combinedRowData).toEqual(expectedCombined.map(({
+  expect(combinedRowData).toEqual(expectedCombined.map(({ id, entityType }) => ({ id, entityType })));
+  // The ranking statistics are not echoed into the served markup. The geometry that renders this
+  // order must report exactly the statistics derived independently from the served corpus.
+  expect(geometry.combinedRows.map(({ entity, entityType, stats }) => ({
+    id: entity.data.id,
+    entityType,
+    recent3: stats.recent3,
+    recent5: stats.recent5,
+    latest: stats.latestStart,
+    total: stats.total,
+  }))).toEqual(expectedCombined.map(({
     id, entityType, recent3, recent5, latest, total,
   }) => ({ id, entityType, recent3, recent5, latest, total })));
   expect(new Set(combinedRowData.map(({ entityType }) => entityType))).toEqual(new Set(['company', 'person']));
@@ -499,89 +543,135 @@ test('global Activity Matrix renders the validated geometry without visual bundl
   await page.goto('./timeline/');
   await expectExplorerReady(page);
 
-  // Node contracts own projection, boundary grouping and packing. This checks the
-  // integration boundary: source geometry reaches the served DOM and CSS intact.
-  const matrix = page.locator('[data-activity-matrix-surface]');
-  await expect(matrix).toHaveAttribute('data-domain-oldest-year', String(geometry.domain.oldestYear));
-  await expect(matrix).toHaveAttribute('data-domain-latest-year', String(geometry.domain.latestYear));
-  await expect(matrix).toHaveAttribute('data-track-width', String(geometry.trackWidth));
-  await expect(matrix).toHaveAttribute('data-time-band-count', String(geometry.timeBands.length));
+  // Node contracts own projection, boundary grouping and packing (including member placement,
+  // bundle windows, displacement and collision widths). This checks the integration boundary:
+  // source geometry reaches the served CSS inputs intact and the browser paints it as modeled.
+  const percent = (pixels) => (pixels / geometry.trackWidth) * 100;
+  const close = (actual, expected, label) => expect(Math.abs(actual - expected), label).toBeLessThanOrEqual(1e-9);
+  const shell = await page.locator('.activity-matrix-shell').evaluate((node, count) => ({
+    trackWidth: node.style.getPropertyValue('--matrix-track-min-width').trim(),
+    guides: Array.from({ length: count }, (_, index) => (
+      Number.parseFloat(node.style.getPropertyValue(`--guide-${index + 1}`))
+    )),
+  }), geometry.boundaries.length);
+  expect(shell.trackWidth).toBe(`${geometry.trackWidth}px`);
+  shell.guides.forEach((value, index) => close(value, percent(geometry.boundaries[index].xPx), `guide ${index}`));
   await expect(page.locator('[data-timeline-segment]')).toHaveCount(0);
-  const bands = await page.locator('[data-activity-time-band]').evaluateAll((nodes) => nodes.map((node) => ({
-    key: node.getAttribute('data-time-band'),
-    label: node.getAttribute('data-band-label'),
-    ariaLabel: node.getAttribute('data-band-aria-label'),
-    startYear: node.hasAttribute('data-band-start-year') ? Number(node.getAttribute('data-band-start-year')) : undefined,
-    endYear: Number(node.getAttribute('data-band-end-year')),
-    widthPx: Number(node.getAttribute('data-band-width-px')),
-    maxEventsPerRow: Number(node.getAttribute('data-band-max-events-per-row')),
-    startPx: Number(node.getAttribute('data-band-start-px')),
-    endPx: Number(node.getAttribute('data-band-end-px')),
-    zone: node.getAttribute('data-time-zone'),
-    resolution: node.getAttribute('data-time-resolution'),
-  })));
-  expect(bands).toEqual(geometry.timeBands.map((band) => ({ ...band, startYear: band.startYear })));
-  await expect(page.locator('.activity-axis-track .activity-guides span')).toHaveCount(geometry.boundaries.length);
+
+  const axis = await page.locator('.activity-axis-track').evaluate((track) => {
+    const frame = track.getBoundingClientRect();
+    return {
+      width: frame.width,
+      bands: [...track.querySelectorAll('[data-activity-time-band]')].map((node) => {
+        const bounds = node.getBoundingClientRect();
+        return {
+          key: node.dataset.timeBand,
+          label: node.textContent,
+          ariaLabel: node.title,
+          start: Number.parseFloat(node.style.getPropertyValue('--band-start')),
+          width: Number.parseFloat(node.style.getPropertyValue('--band-width')),
+          paintedLeft: bounds.left - frame.left,
+          paintedWidth: bounds.width,
+        };
+      }),
+      guides: [...track.querySelectorAll('.activity-guides span')].map((guide) => guide.getBoundingClientRect().left - frame.left),
+    };
+  });
+  expect(axis.bands.map(({ key, label, ariaLabel }) => ({ key, label, ariaLabel })))
+    .toEqual(geometry.timeBands.map(({ key, label, ariaLabel }) => ({ key, label, ariaLabel })));
+  axis.bands.forEach((band, index) => {
+    const source = geometry.timeBands[index];
+    close(band.start, percent(source.startPx), `${band.key} start input`);
+    close(band.width, percent(source.widthPx), `${band.key} width input`);
+    expect(Math.abs(band.paintedLeft - ((percent(source.startPx) / 100) * axis.width)), `${band.key} painted left`).toBeLessThanOrEqual(1);
+    expect(Math.abs(band.paintedWidth - ((percent(source.widthPx) / 100) * axis.width)), `${band.key} painted width`).toBeLessThanOrEqual(1);
+  });
+  expect(axis.guides).toHaveLength(geometry.boundaries.length);
+  axis.guides.forEach((left, index) => {
+    expect(Math.abs(left - ((percent(geometry.boundaries[index].xPx) / 100) * axis.width)), `guide ${index} painted`).toBeLessThanOrEqual(1);
+  });
   await expect(page.locator('.activity-axis-track .activity-guides .is-zone-boundary, .activity-zone-label')).toHaveCount(0);
   await expect(page.locator('.activity-axis-track')).toHaveAttribute('aria-label',
     `Activity Matrix time bands: ${geometry.timeBands.map(({ ariaLabel }) => ariaLabel).join(', ')}. Newest is left.`);
 
-  const rows = await page.locator('[data-matrix-row]').evaluateAll((nodes) => nodes.map((node) => ({
-    lane: `${node.getAttribute('data-lane-type')}:${node.getAttribute('data-entity-id')}`,
-    visualRowCount: Number(node.getAttribute('data-visual-row-count')),
-    height: Number.parseFloat(node.style.getPropertyValue('--matrix-row-height')),
-    borderBottom: getComputedStyle(node).borderBottomWidth,
-    baselineContent: getComputedStyle(node.querySelector('[data-matrix-track]'), '::before').content,
-    bundles: [...node.querySelectorAll('[data-matrix-bundle]')].map((bundle) => ({
-      ids: JSON.parse(bundle.getAttribute('data-bundle-event-ids')),
-      x: Number(bundle.getAttribute('data-bundle-x')),
-      xPx: Number(bundle.getAttribute('data-bundle-x-px')),
-      minX: Number(bundle.getAttribute('data-min-original-event-x')),
-      maxX: Number(bundle.getAttribute('data-max-original-event-x')),
-      maxDisplacement: Number(bundle.getAttribute('data-max-original-displacement')),
-      columns: Number(bundle.getAttribute('data-bundle-columns')),
-      rowCount: Number(bundle.getAttribute('data-bundle-rows')),
-      bundleWidthPx: Number(bundle.getAttribute('data-bundle-width-px')),
-      collisionWidthPx: Number(bundle.getAttribute('data-collision-width-px')),
-      rowStart: Number(bundle.getAttribute('data-visual-row-start')),
-      rowEnd: Number(bundle.getAttribute('data-visual-row-end')),
-      top: Number(bundle.getAttribute('data-bundle-top')),
-      mode: bundle.getAttribute('data-bundle-mode'),
-      zone: bundle.getAttribute('data-time-zone'),
-      resolution: bundle.getAttribute('data-time-resolution'),
-      bandKeys: JSON.parse(bundle.getAttribute('data-time-band-keys')),
-      window: bundle.hasAttribute('data-bundle-window') ? Number(bundle.getAttribute('data-bundle-window')) : null,
-      windowPx: bundle.hasAttribute('data-bundle-window-px') ? Number(bundle.getAttribute('data-bundle-window-px')) : null,
-      members: [...bundle.querySelectorAll('[data-bundle-member]')].map((member) => ({
-        id: member.getAttribute('data-event-id'),
-        x: Number(member.getAttribute('data-original-event-x')),
-        timestamp: Number(member.getAttribute('data-original-placement-timestamp')),
-        band: member.getAttribute('data-time-band'),
-        zone: member.getAttribute('data-time-zone'),
-      })),
-    })),
-  })));
-  expect(rows).toEqual(geometry.combinedRows.map((row) => ({
+  const rows = await page.locator('[data-matrix-row]').evaluateAll((nodes) => nodes.map((node) => {
+    const track = node.querySelector('.activity-row-track');
+    const frame = track.getBoundingClientRect();
+    const visible = !node.hidden;
+    return {
+      lane: `${node.getAttribute('data-lane-type')}:${node.getAttribute('data-entity-id')}`,
+      visible,
+      height: Number.parseFloat(node.style.getPropertyValue('--matrix-row-height')),
+      paintedHeight: node.getBoundingClientRect().height,
+      borderBottom: getComputedStyle(node).borderBottomWidth,
+      baselineContent: getComputedStyle(track, '::before').content,
+      trackWidth: frame.width,
+      bundles: [...node.querySelectorAll('[data-matrix-bundle]')].map((bundle) => {
+        const bounds = bundle.getBoundingClientRect();
+        const marks = [...bundle.querySelectorAll('[data-matrix-mark]')];
+        const perRow = new Map();
+        const memberOutside = marks.some((mark) => {
+          const rect = mark.getBoundingClientRect();
+          const top = Math.round(rect.top);
+          perRow.set(top, (perRow.get(top) ?? 0) + 1);
+          return rect.left < bounds.left - 0.5 || rect.right > bounds.right + 0.5
+            || rect.top < bounds.top - 0.5 || rect.bottom > bounds.bottom + 0.5;
+        });
+        return {
+          ids: marks.map((mark) => mark.getAttribute('data-event-id')),
+          x: Number.parseFloat(bundle.style.getPropertyValue('--bundle-x')),
+          top: Number.parseFloat(bundle.style.getPropertyValue('--bundle-top')),
+          height: Number.parseFloat(bundle.style.getPropertyValue('--bundle-height')),
+          width: Number.parseFloat(bundle.style.getPropertyValue('--bundle-width')),
+          painted: visible ? {
+            centre: bounds.left + (bounds.width / 2) - frame.left,
+            top: bounds.top - frame.top,
+            width: bounds.width,
+            height: bounds.height,
+            columns: Math.max(...perRow.values()),
+            rows: perRow.size,
+            memberOutside,
+          } : null,
+        };
+      }),
+    };
+  }));
+  expect(rows.map(({ lane, height, borderBottom, baselineContent, bundles }) => ({
+    lane,
+    height,
+    borderBottom,
+    baselineContent,
+    bundles: bundles.map(({ ids, top, height: bundleHeight, width }) => ({ ids, top, height: bundleHeight, width })),
+  }))).toEqual(geometry.combinedRows.map((row) => ({
     lane: `${row.entityType}:${row.entity.data.id}`,
-    visualRowCount: row.visualRowCount,
     height: row.height,
     borderBottom: '1px',
     baselineContent: 'none',
     bundles: row.bundles.map((bundle) => ({
-      ids: bundle.eventIds, x: bundle.x, xPx: bundle.xPx,
-      minX: bundle.minOriginalX, maxX: bundle.maxOriginalX, maxDisplacement: bundle.maxOriginalDisplacement,
-      columns: bundle.columnCount, rowCount: bundle.rowCount,
-      bundleWidthPx: bundle.bundleWidthPx, collisionWidthPx: bundle.collisionWidthPx,
-      rowStart: bundle.rowStart, rowEnd: bundle.rowEnd, top: bundle.top,
-      mode: bundle.mode, zone: bundle.timeZone, resolution: bundle.timeResolution, bandKeys: bundle.timeBandKeys,
-      window: bundle.mode === 'proximity' ? (32 / geometry.trackWidth) * 100 : null,
-      windowPx: bundle.mode === 'proximity' ? 32 : null,
-      members: bundle.members.map((member) => ({
-        id: member.eventId, x: member.originalX, timestamp: member.placementTimestamp,
-        band: member.timeBandKey, zone: member.timeZone,
-      })),
+      ids: bundle.eventIds, top: bundle.top, height: bundle.height, width: bundle.bundleWidthPx,
     })),
   })));
+
+  let paintedBundles = 0;
+  rows.forEach((row, rowIndex) => {
+    const sourceRow = geometry.combinedRows[rowIndex];
+    if (row.visible) expect(Math.abs(row.paintedHeight - sourceRow.height), `${row.lane} painted height`).toBeLessThanOrEqual(0.5);
+    row.bundles.forEach((bundle, bundleIndex) => {
+      const source = sourceRow.bundles[bundleIndex];
+      const label = `${row.lane} bundle ${bundleIndex}`;
+      close(bundle.x, source.x, `${label} x input`);
+      if (!bundle.painted) return;
+      paintedBundles += 1;
+      expect(Math.abs(bundle.painted.centre - ((source.x / 100) * row.trackWidth)), `${label} painted centre`).toBeLessThanOrEqual(1);
+      expect(Math.abs(bundle.painted.top - source.top), `${label} painted top`).toBeLessThanOrEqual(0.5);
+      expect(Math.abs(bundle.painted.width - source.bundleWidthPx), `${label} painted width`).toBeLessThanOrEqual(0.5);
+      expect(Math.abs(bundle.painted.height - source.height), `${label} painted height`).toBeLessThanOrEqual(0.5);
+      expect(bundle.painted.columns, `${label} painted columns`).toBe(source.columnCount);
+      expect(bundle.painted.rows, `${label} painted rows`).toBe(source.rowCount);
+      expect(bundle.painted.memberOutside, `${label} members stay inside the bundle`).toBe(false);
+    });
+  });
+  expect(paintedBundles, 'the default Matrix paints bundles').toBeGreaterThan(0);
 
   const visualOverlaps = await page.locator('[data-group="both"] [data-matrix-row]:visible').evaluateAll((nodes) => (
     nodes.flatMap((row) => {
@@ -602,14 +692,53 @@ test('global Activity Matrix renders the validated geometry without visual bundl
     })
   ));
   expect(visualOverlaps).toEqual([]);
+
+  // The served Matrix carries only the hooks needed for selection, filtering and accessibility;
+  // geometry reaches the DOM through CSS custom properties, never debug attributes.
+  const attributes = await page.locator('[data-activity-matrix-surface]').evaluate((surface) => {
+    const names = (selector) => [...new Set([...document.querySelectorAll(selector)]
+      .flatMap((node) => node.getAttributeNames()))].filter((name) => name !== 'hidden').sort();
+    return {
+      bands: names('[data-activity-time-band]'),
+      rows: names('[data-matrix-row]'),
+      labels: names('.matrix-entity-label'),
+      bundles: names('[data-matrix-bundle]'),
+      marks: names('[data-matrix-mark]'),
+      hiddenDuplicates: surface.querySelectorAll('[data-matrix-mark] .visually-hidden').length,
+    };
+  });
+  expect(attributes).toEqual({
+    bands: ['class', 'data-activity-time-band', 'data-time-band', 'style', 'title'],
+    rows: ['class', 'data-entity-id', 'data-entity-type', 'data-lane', 'data-lane-type', 'data-matrix-row', 'data-singleton', 'style'],
+    labels: ['aria-label', 'class', 'href', 'title'],
+    bundles: ['class', 'data-matrix-bundle', 'style'],
+    marks: ['aria-label', 'aria-pressed', 'class', 'data-event-id', 'data-event-mark', 'data-matrix-mark', 'type'],
+    hiddenDuplicates: 0,
+  });
+
+  // Each mark's accessible name is its own aria-label, derived from the served Event.
+  const served = new Map((await viewerCorpus(page)).events.map((event) => [event.id, event]));
+  const markLabels = await page.locator('[data-matrix-mark]').evaluateAll((marks) => marks.map((mark) => ({
+    id: mark.getAttribute('data-event-id'),
+    label: mark.getAttribute('aria-label'),
+  })));
+  expect(markLabels.length).toBeGreaterThan(0);
+  for (const { id, label } of markLabels) {
+    const event = served.get(id);
+    expect(label, `${id} accessible name`).toBe(`${event.when} · ${event.kindLabel} · ${event.headline}`);
+  }
+  const sample = markLabels[0];
+  await expect(page.getByRole('button', { name: sample.label, exact: true }).first()).toHaveAttribute('data-event-id', sample.id);
 });
 
 test('global Matrix uses the corpus domain while context Timelines retain derived historical ranges', async ({ page }) => {
   await page.goto('./timeline/');
   await expectExplorerReady(page);
   const globalCorpus = await viewerCorpus(page);
-  await expect(page.locator('[data-activity-matrix-surface]'))
-    .toHaveAttribute('data-domain-oldest-year', String(globalCorpus.oldestYear));
+  // The Matrix domain is projected in Node from the source corpus; it must span exactly the
+  // served corpus years.
+  expect((await goldenGeometry()).domain)
+    .toEqual({ oldestYear: globalCorpus.oldestYear, latestYear: globalCorpus.latestYear });
   // The progressive band labels are derived from the current latest corpus year.
   await expect(page.locator('[data-activity-time-band]')).toHaveText([
     String(globalCorpus.latestYear),
@@ -642,40 +771,61 @@ test('Search and Company filter never change Matrix geometry or row order', asyn
   await page.goto('./timeline/');
   await expectExplorerReady(page);
 
-  const geometry = () => page.locator('[data-timeline-root]').evaluate((root) => ({
-    trackWidth: root.querySelector('[data-activity-matrix-surface]')?.getAttribute('data-track-width'),
-    domain: [
-      root.querySelector('[data-activity-matrix-surface]')?.getAttribute('data-domain-latest-year'),
-      root.querySelector('[data-activity-matrix-surface]')?.getAttribute('data-domain-oldest-year'),
-    ],
-    bands: [...root.querySelectorAll('[data-activity-time-band]')].map((band) => (
-      `${band.getAttribute('data-time-band')}:${band.getAttribute('data-band-start-px')}:${band.getAttribute('data-band-end-px')}`
-    )),
-    boundaries: [...root.querySelectorAll('.activity-axis-track .activity-guides span')]
-      .map((boundary) => boundary.getAttribute('style')),
-    lanes: [...root.querySelectorAll('[data-lane]')].map((lane) => ({
-      key: `${lane.getAttribute('data-lane-type')}:${lane.getAttribute('data-entity-id')}`,
-      order: lane.getAttribute('data-row-order'),
-      visualRows: lane.getAttribute('data-visual-row-count'),
-      style: lane.getAttribute('style'),
-    })),
-    bundles: [...root.querySelectorAll('[data-matrix-bundle]')].map((bundle) => ({
-      lane: bundle.closest('[data-lane]')?.getAttribute('data-entity-id'),
-      ids: bundle.getAttribute('data-bundle-event-ids'),
-      x: bundle.getAttribute('data-bundle-x'),
-      rowStart: bundle.getAttribute('data-visual-row-start'),
-      rowEnd: bundle.getAttribute('data-visual-row-end'),
-      top: bundle.getAttribute('data-bundle-top'),
-      height: getComputedStyle(bundle).getPropertyValue('--bundle-height'),
-      width: bundle.getAttribute('data-bundle-width-px'),
-      columns: bundle.getAttribute('data-bundle-columns'),
-      rows: bundle.getAttribute('data-bundle-rows'),
-      collisionWidth: bundle.getAttribute('data-collision-width-px'),
-      members: [...bundle.querySelectorAll('[data-bundle-member]')].map((member) => (
-        `${member.getAttribute('data-event-id')}:${member.getAttribute('data-original-event-x')}`
-      )),
-    })),
-  }));
+  // CSS geometry inputs for every node, plus painted rectangles relative to their own track
+  // for nodes that remain rendered. Filtering may hide nodes but never moves or resizes them.
+  const geometry = () => page.locator('[data-timeline-root]').evaluate((root) => {
+    const round = (value) => Math.round(value * 100) / 100;
+    const relative = (node, frame) => {
+      if (node.closest('[hidden]')) return null;
+      const bounds = node.getBoundingClientRect();
+      const origin = frame.getBoundingClientRect();
+      return [bounds.left - origin.left, bounds.top - origin.top, bounds.width, bounds.height].map(round);
+    };
+    const axis = root.querySelector('.activity-axis-track');
+    return {
+      shell: root.querySelector('.activity-matrix-shell').getAttribute('style'),
+      axisWidth: round(axis.getBoundingClientRect().width),
+      bands: [...root.querySelectorAll('[data-activity-time-band]')].map((band) => ({
+        key: band.getAttribute('data-time-band'),
+        style: band.getAttribute('style'),
+        painted: relative(band, axis),
+      })),
+      boundaries: [...axis.querySelectorAll('.activity-guides span')].map((boundary) => relative(boundary, axis)),
+      lanes: [...root.querySelectorAll('[data-lane]')].map((lane) => ({
+        key: `${lane.getAttribute('data-lane-type')}:${lane.getAttribute('data-entity-id')}`,
+        style: lane.getAttribute('style'),
+        painted: lane.hidden ? null : round(lane.getBoundingClientRect().height),
+        guides: [...lane.querySelectorAll('.activity-guides span')]
+          .map((guide) => relative(guide, lane.querySelector('.activity-row-track'))),
+      })),
+      bundles: [...root.querySelectorAll('[data-matrix-bundle]')].map((bundle) => ({
+        lane: bundle.closest('[data-lane]')?.getAttribute('data-entity-id'),
+        style: bundle.getAttribute('style'),
+        members: [...bundle.querySelectorAll('[data-matrix-mark]')].map((member) => member.getAttribute('data-event-id')),
+        painted: relative(bundle, bundle.closest('.activity-row-track')),
+      })),
+    };
+  });
+  // Compare painted values only where both states render the node; count what was compared.
+  const comparable = (state, other) => {
+    const both = (value, otherValue) => (value === null || otherValue === null ? null : value);
+    const guides = (values, otherValues) => values.map((value, index) => both(value, otherValues[index]));
+    return {
+      ...state,
+      lanes: state.lanes.map((lane, index) => ({
+        ...lane,
+        painted: both(lane.painted, other.lanes[index].painted),
+        guides: guides(lane.guides, other.lanes[index].guides),
+      })),
+      bundles: state.bundles.map((bundle, index) => ({ ...bundle, painted: both(bundle.painted, other.bundles[index].painted) })),
+    };
+  };
+  const expectInvariantGeometry = async (label) => {
+    const current = await geometry();
+    expect(comparable(current, initial), `${label}: geometry`).toEqual(comparable(initial, current));
+    const compared = comparable(current, initial).bundles.filter(({ painted }) => painted !== null).length;
+    expect(compared, `${label}: painted bundles compared`).toBeGreaterThan(0);
+  };
   const initial = await geometry();
   const fullCombinedOrder = await page.locator('[data-group="both"] [data-matrix-row]')
     .evaluateAll((rows) => rows.map((row) => (
@@ -689,16 +839,18 @@ test('Search and Company filter never change Matrix geometry or row order', asyn
     expect(visible).toEqual(fullCombinedOrder.filter((key) => visible.includes(key)));
   };
 
+  expect(initial.bundles.every(({ painted }) => painted === null || painted.every(Number.isFinite))).toBe(true);
+
   await page.locator('[data-search]').fill('RNM');
-  expect(await geometry()).toEqual(initial);
+  await expectInvariantGeometry('RNM');
   await expectStableCombinedSurvivors();
   await page.locator('[data-search]').fill('PLL');
-  expect(await geometry()).toEqual(initial);
+  await expectInvariantGeometry('PLL');
   await expectStableCombinedSurvivors();
 
   await page.locator('[data-company-picker] summary').click();
   await page.locator('[data-company-options] input[value="apple"]').uncheck();
-  expect(await geometry()).toEqual(initial);
+  await expectInvariantGeometry('without Apple');
   await expectStableCombinedSurvivors();
 });
 
@@ -706,7 +858,7 @@ test('Activity Matrix axis and rows share temporal-track geometry at every respo
   const measure = () => page.locator('.activity-matrix-shell').evaluate((shell) => {
     const axisTrack = shell.querySelector('.activity-axis-track').getBoundingClientRect();
     const row = shell.querySelector('[data-group="both"] [data-matrix-row]:not([hidden])');
-    const rowTrack = row.querySelector('[data-matrix-track]').getBoundingClientRect();
+    const rowTrack = row.querySelector('.activity-row-track').getBoundingClientRect();
     const label = row.querySelector('.matrix-entity-label').getBoundingClientRect();
     const newestBand = shell.querySelector('[data-activity-time-band][data-time-band="year-2026"]').getBoundingClientRect();
     const axisGuides = [...shell.querySelectorAll('.activity-axis-track .activity-guides span')]
@@ -749,14 +901,25 @@ test('Activity Matrix axis and rows share temporal-track geometry at every respo
     const bundles = await page.locator('[data-group="both"] [data-matrix-bundle]').evaluateAll((nodes) => (
       nodes.map((bundle) => ({
         entity: bundle.closest('[data-matrix-row]').getAttribute('data-entity-id'),
-        eventIds: bundle.getAttribute('data-bundle-event-ids'),
-        x: bundle.getAttribute('data-bundle-x'),
-        rowStart: bundle.getAttribute('data-visual-row-start'),
-        rowEnd: bundle.getAttribute('data-visual-row-end'),
+        eventIds: [...bundle.querySelectorAll('[data-matrix-mark]')].map((mark) => mark.getAttribute('data-event-id')),
+        style: bundle.getAttribute('style'),
       }))
     ));
     if (!referenceBundles) referenceBundles = bundles;
     else expect(bundles, `${viewport.width}px bundle geometry`).toEqual(referenceBundles);
+    // Painted bundles sit at their proportional track position at every width.
+    const misplaced = await page.locator('[data-group="both"] [data-matrix-row]:visible').evaluateAll((rows) => (
+      rows.flatMap((row) => {
+        const track = row.querySelector('.activity-row-track').getBoundingClientRect();
+        return [...row.querySelectorAll('[data-matrix-bundle]:not([hidden])')].flatMap((bundle) => {
+          const bounds = bundle.getBoundingClientRect();
+          const expected = (Number.parseFloat(bundle.style.getPropertyValue('--bundle-x')) / 100) * track.width;
+          const centre = bounds.left + (bounds.width / 2) - track.left;
+          return Math.abs(centre - expected) > 1 ? [row.getAttribute('data-entity-id')] : [];
+        });
+      })
+    ));
+    expect(misplaced, `${viewport.width}px painted bundle positions`).toEqual([]);
     const initial = await measure();
     expectAligned(initial, `${viewport.width}px initial`);
     expect(initial.newestBandLeft, `${viewport.width}px 2026 band clears label column`)
@@ -767,7 +930,7 @@ test('Activity Matrix axis and rows share temporal-track geometry at every respo
     if (viewport.width === 390) {
       const overlappingControls = await page.locator('[data-group="both"] [data-matrix-bundle]:visible')
         .evaluateAll((bundleNodes) => bundleNodes.flatMap((bundle) => {
-          const controls = [...bundle.querySelectorAll('[data-bundle-member]:not([hidden])')]
+          const controls = [...bundle.querySelectorAll('[data-matrix-mark]:not([hidden])')]
             .map((member) => member.getBoundingClientRect());
           const overlaps = [];
           for (let left = 0; left < controls.length; left += 1) {
@@ -775,7 +938,7 @@ test('Activity Matrix axis and rows share temporal-track geometry at every respo
               if (controls[left].left < controls[right].right
                 && controls[left].right > controls[right].left
                 && controls[left].top < controls[right].bottom
-                && controls[left].bottom > controls[right].top) overlaps.push(bundle.getAttribute('data-bundle-key'));
+                && controls[left].bottom > controls[right].top) overlaps.push(bundle.closest('[data-matrix-row]').getAttribute('data-entity-id'));
             }
           }
           return overlaps;
@@ -847,7 +1010,7 @@ test('Matrix fills available width, scrolls only its derived excess locally, and
   const medium = await scroller.evaluate((node) => {
     const shell = node.closest('.activity-matrix-shell');
     const labelWidth = Number.parseFloat(getComputedStyle(shell).getPropertyValue('--matrix-label-width'));
-    const trackWidth = Number(shell.getAttribute('data-matrix-track-width'));
+    const trackWidth = Number.parseFloat(shell.style.getPropertyValue('--matrix-track-min-width'));
     return {
       localOverflow: node.scrollWidth - node.clientWidth,
       expectedDerivedOverflow: Math.max(0, (labelWidth + trackWidth) - node.clientWidth),
@@ -951,7 +1114,7 @@ test('global Matrix is one accessible interleaved view with restrained entity co
   await expect(page.locator('.lane-group-row, .lane-group-label, [data-group-label]')).toHaveCount(0);
   const visualGrammar = await page.locator('[data-group="both"] [data-matrix-row]:visible').first().evaluate((row) => {
     const rowStyle = getComputedStyle(row);
-    const trackStyle = getComputedStyle(row.querySelector('[data-matrix-track]'), '::before');
+    const trackStyle = getComputedStyle(row.querySelector('.activity-row-track'), '::before');
     const guideStyle = getComputedStyle(row.querySelector('.activity-guides span'));
     const labelStyle = getComputedStyle(row.querySelector('.matrix-entity-label'));
     const mark = row.querySelector('[data-matrix-mark]');
@@ -999,10 +1162,10 @@ test('global Matrix is one accessible interleaved view with restrained entity co
     .first().locator('.matrix-entity-label');
   const personLabel = page.locator('[data-group="both"] [data-matrix-row][data-entity-type="person"]:visible')
     .first().locator('.matrix-entity-label');
-  await expect(companyLabel).toHaveAttribute('data-entity-type', 'company');
+  await expect(companyLabel).toHaveClass(/(^|\s)matrix-entity-company(\s|$)/);
   await expect(companyLabel).toHaveAttribute('aria-label', /^Company: /);
   await expect(companyLabel).toHaveAttribute('href', /\/companies\//);
-  await expect(personLabel).toHaveAttribute('data-entity-type', 'person');
+  await expect(personLabel).toHaveClass(/(^|\s)matrix-entity-person(\s|$)/);
   await expect(personLabel).toHaveAttribute('aria-label', /^Person: /);
   await expect(personLabel).toHaveAttribute('href', /\/people\//);
 

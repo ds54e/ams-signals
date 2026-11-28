@@ -1,0 +1,26 @@
+---
+// Static Evidence Inspector frame; src/scripts/event-explorer.ts fills it for the selected Event.
+---
+<aside class="event-detail" data-detail aria-label="Event evidence inspector" aria-live="polite" tabindex="-1">
+  <div class="detail-placeholder" data-detail-placeholder>
+    <p class="eyebrow">EVIDENCE INSPECTOR</p>
+    <h2>Select an event</h2>
+    <p>Choose a Timeline mark to inspect the event and its evidence.</p>
+  </div>
+  <div data-detail-content hidden>
+    <p class="event-meta" data-detail-meta></p>
+    <h2 data-detail-title></h2>
+    <div class="detail-context" data-detail-context></div>
+    <p class="detail-shared-note" data-detail-shared hidden></p>
+    <p class="detail-fact" data-detail-fact></p>
+    <div class="detail-match" data-detail-match hidden>
+      <h3>Why this matched</h3>
+      <ul data-detail-match-list></ul>
+    </div>
+    <div class="detail-sources">
+      <h3 data-detail-sources-heading>Evidence</h3>
+      <div data-detail-sources></div>
+    </div>
+    <a class="event-permalink" data-detail-event>Open event →</a>
+  </div>
+</aside>

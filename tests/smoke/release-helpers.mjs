@@ -11,6 +11,7 @@
 import { expect } from '@playwright/test';
 import { resolveSiteDeployment } from '../../src/lib/site-deployment.mjs';
 import { analyticsEnabledFor, isAnalyticsRequest } from '../../src/lib/analytics.mjs';
+import { eventsForExplorerContext } from '../../src/lib/explorer-events.ts';
 
 // The base path of the deployment under test. Defaults to the GitHub project
 // base /ams-signals/; override with BASE_URL to run the suite against a root
@@ -92,10 +93,28 @@ export async function visibleListedEventIds(page) {
   ));
 }
 
-// The viewer's own serialized factual corpus. Browser expectations derive their
-// counts and orderings from this current corpus instead of pinned totals.
+/**
+ * The served shared corpus asset named by `data-events-src`, exactly as the viewer fetches it
+ * (newest first, every Golden Event).
+ */
+export async function servedExplorerCorpus(page) {
+  return page.locator('[data-event-explorer-root]').evaluate(async (root) => {
+    const response = await fetch(root.getAttribute('data-events-src'));
+    if (!response.ok) throw new Error(`data-events-src returned HTTP ${response.status}`);
+    return response.json();
+  });
+}
+
+// The viewer's own serialized factual corpus for the current context: the shared asset,
+// narrowed to the context Company or Person with the viewer's own rule. Browser
+// expectations derive their counts and orderings from this current corpus instead of pinned totals.
 export async function viewerCorpus(page) {
-  const events = await page.locator('[data-events-json]').evaluate((node) => JSON.parse(node.textContent));
+  const root = page.locator('[data-event-explorer-root]');
+  const events = eventsForExplorerContext(
+    await servedExplorerCorpus(page),
+    await root.getAttribute('data-context'),
+    (await root.getAttribute('data-context-id')) ?? '',
+  );
   const ofKind = (kind) => events.filter((event) => event.kind === kind).length;
   return {
     events,

@@ -13,6 +13,11 @@ export const ACTIVITY_MATRIX_RECENT_WIDTH_BASE = 74;
 export const ACTIVITY_MATRIX_RECENT_WIDTH_PER_EVENT = 10;
 export const ACTIVITY_MATRIX_RECENT_MIN_WIDTH = 100;
 export const ACTIVITY_MATRIX_RECENT_MAX_WIDTH = 160;
+/**
+ * Band-boundary guide positions are published once per Matrix as `--guide-1`…`--guide-N` on
+ * the shell; src/styles/event-explorer.css maps that many guide slots onto every row.
+ */
+export const ACTIVITY_MATRIX_GUIDE_SLOTS = 8;
 
 export type ActivityEntityType = 'company' | 'person';
 export type ActivityMatrixTimeZone = 'recent' | 'earlier';

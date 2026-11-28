@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { captureSmokeEvidence, installBrowserErrorGuards } from './release-helpers.mjs';
 
 installBrowserErrorGuards(test);
+
+// The viewer fetches its shared corpus asynchronously; read filtered state only once it is applied.
+const expectViewerInitialized = (page: Page) => expect(page.locator('[data-event-explorer-root]'))
+  .toHaveAttribute('data-initialized', 'true');
 
 const selectionShadow = (_scheme: 'light' | 'dark') => 'rgb(255, 255, 255) 0px 0px 0px 2px, rgb(60, 101, 164) 0px 0px 0px 4px';
 
@@ -218,6 +222,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     for (const width of [1440, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('./timeline/?q=UVM-MS');
+      await expectViewerInitialized(page);
       const shared = page.locator('[data-event-mark][data-event-id="ecosystem-2025-02-uvm-ms-1-standard"]:visible');
       expect(await shared.count()).toBeGreaterThan(1);
       await shared.first().click();
@@ -337,6 +342,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
           await stripeCheck(true);
           await captureSmokeEvidence(page, info, `filtered-sticky-${viewport.width}-${colorScheme}.png`);
           await page.goto('./timeline/');
+          await expectViewerInitialized(page);
           expect(await rows.evaluateAll((nodes) => nodes.map((el) => el.getAttribute('data-entity-id') ?? el.getAttribute('data-lane-id')))).toEqual(originalOrder);
         }
         await captureSmokeEvidence(page, info, `palette-${route.replaceAll('/', '-')}-${viewport.width}-${colorScheme}.png`, { fullPage: true });

@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { exists, filesUnder, publicPathFor, readRecords } from './lib/built-site.mjs';
+import { eventsForExplorerContext } from '../src/lib/explorer-events.ts';
 import { resolveSiteDeployment } from '../src/lib/site-deployment.mjs';
 
 const projectRoot = process.cwd();
@@ -47,19 +48,62 @@ function requireHref(html, href, label) {
   if (!anchorHrefs(html).includes(href)) errors.push(`${label} is missing ${href}`);
 }
 
-function inspectorEventUrls(html, label) {
-  const match = html.match(/<script\b(?=[^>]*\bdata-events-json\b)[^>]*>([\s\S]*?)<\/script>/i);
-  if (!match) {
+function rootAttribute(tag, name) {
+  const match = tag.match(new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i'));
+  return match ? decodeHref(match[1] ?? match[2] ?? '') : null;
+}
+
+// Every viewer references one content-hashed corpus asset. Each distinct asset is read and its
+// eventUrl links are audited once; the result is shared by every page that references it.
+const corpusAssets = new Map();
+let inspectorUrlCount = 0;
+
+async function loadCorpusAsset(file, src, pagePath) {
+  let events;
+  try {
+    events = JSON.parse(await readFile(file, 'utf8'));
+  } catch (error) {
+    return { error: error.code === 'ENOENT' ? `points to a missing built asset: ${src}` : `has invalid JSON at ${src}: ${error.message}` };
+  }
+  if (!Array.isArray(events)) return { error: `is not an Event array at ${src}` };
+  for (const event of events) {
+    const resolved = typeof event?.eventUrl === 'string' ? resolveReference(event.eventUrl, pagePath) : null;
+    if (!resolved || !resolved.pathname.startsWith(siteBase)) {
+      errors.push(`Event inspector data ${src} has an eventUrl outside the configured base: ${event?.eventUrl}`);
+      continue;
+    }
+    inspectorUrlCount += 1;
+    if (!(await exists(outputTarget(resolved.pathname)))) {
+      errors.push(`Event inspector data ${src} points to a missing built target: ${event.eventUrl}`);
+    }
+  }
+  return { events };
+}
+
+// The eventUrl values a page's Event viewer can open: the shared corpus named by
+// data-events-src, narrowed to the viewer context with the viewer's own rule.
+async function inspectorEventUrls(html, pagePath, label) {
+  const root = html.match(/<[a-z]+\b(?=[^>]*\sdata-event-explorer-root\b)[^>]*>/i)?.[0];
+  const src = root ? rootAttribute(root, 'data-events-src') : null;
+  if (!src) {
     errors.push(`${label} is missing serialized Event inspector data`);
     return new Set();
   }
-
-  try {
-    return new Set(JSON.parse(match[1]).map((event) => event.eventUrl));
-  } catch (error) {
-    errors.push(`${label} has invalid serialized Event inspector data: ${error.message}`);
+  const resolved = resolveReference(src, pagePath);
+  if (!resolved || !resolved.pathname.startsWith(siteBase)) {
+    errors.push(`${label} references Event inspector data outside the configured base: ${src}`);
     return new Set();
   }
+  const file = outputTarget(resolved.pathname);
+  if (!corpusAssets.has(file)) corpusAssets.set(file, loadCorpusAsset(file, src, pagePath));
+  const asset = await corpusAssets.get(file);
+  if (asset.error) {
+    errors.push(`${label} serialized Event inspector data ${asset.error}`);
+    return new Set();
+  }
+  const context = rootAttribute(root, 'data-context') ?? 'global';
+  const events = eventsForExplorerContext(asset.events, context, rootAttribute(root, 'data-context-id') ?? '');
+  return new Set(events.map((event) => event.eventUrl));
 }
 
 function requireInspectorEvent(urls, href, label) {
@@ -130,14 +174,17 @@ const [events, companies, people] = await Promise.all([
 ]);
 const timelineHtml = await readFile(path.join(outputRoot, 'timeline', 'index.html'), 'utf8');
 const eventsIndexHtml = await readFile(path.join(outputRoot, 'events', 'index.html'), 'utf8');
-const timelineInspectorUrls = inspectorEventUrls(timelineHtml, 'Timeline');
+const timelineInspectorUrls = await inspectorEventUrls(timelineHtml, `${siteBase}timeline/`, 'Timeline');
 const activeCompanyIds = new Set(events.flatMap((event) => event.companies));
 const activePersonIds = new Set(events.flatMap((event) => event.people));
+
+const eventsIndexInspectorUrls = await inspectorEventUrls(eventsIndexHtml, `${siteBase}events/`, 'Events index');
 
 for (const event of events) {
   const eventPath = `${siteBase}events/${event.id}/`;
   requireHref(eventsIndexHtml, eventPath, 'Events index');
   requireInspectorEvent(timelineInspectorUrls, eventPath, 'Timeline inspector data');
+  requireInspectorEvent(eventsIndexInspectorUrls, eventPath, 'Events index inspector data');
 }
 for (const company of companies) {
   if (activeCompanyIds.has(company.id)) {
@@ -164,7 +211,7 @@ for (const company of companies) {
   const companyHtml = await readFile(path.join(outputRoot, 'companies', company.id, 'index.html'), 'utf8');
   const companyEvents = events.filter((entry) => entry.companies.includes(company.id));
   const companyInspectorUrls = companyEvents.length > 0
-    ? inspectorEventUrls(companyHtml, `Company ${company.id}`)
+    ? await inspectorEventUrls(companyHtml, `${siteBase}companies/${company.id}/`, `Company ${company.id}`)
     : new Set();
   for (const event of companyEvents) {
     requireInspectorEvent(companyInspectorUrls, `${siteBase}events/${event.id}/`, `Company ${company.id} inspector data`);
@@ -175,7 +222,7 @@ for (const person of people) {
   const personHtml = await readFile(path.join(outputRoot, 'people', person.id, 'index.html'), 'utf8');
   const personEvents = events.filter((entry) => entry.people.includes(person.id));
   const personInspectorUrls = personEvents.length > 0
-    ? inspectorEventUrls(personHtml, `Person ${person.id}`)
+    ? await inspectorEventUrls(personHtml, `${siteBase}people/${person.id}/`, `Person ${person.id}`)
     : new Set();
   for (const event of personEvents) {
     requireInspectorEvent(personInspectorUrls, `${siteBase}events/${event.id}/`, `Person ${person.id} inspector data`);
@@ -189,7 +236,8 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Validated ${internalLinkCount} internal anchor(s) and ${internalAssetCount} same-site asset reference(s) `
+  `Validated ${internalLinkCount} internal anchor(s), ${internalAssetCount} same-site asset reference(s) `
+  + `and ${inspectorUrlCount} Event inspector link(s) in ${corpusAssets.size} shared corpus asset(s) `
   + `across ${htmlFiles.length} built HTML page(s) at ${origin}${siteBase}, `
   + 'including Timeline, Events, Event, Company, and People relationships.',
 );

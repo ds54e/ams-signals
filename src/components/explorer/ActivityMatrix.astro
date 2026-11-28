@@ -1,0 +1,121 @@
+---
+// Global Activity Matrix. Geometry is computed once by src/lib/activityMatrix.ts and reaches
+// the DOM only through CSS custom properties; the served markup carries the minimal hooks the
+// viewer needs for selection, filtering and accessibility. Exact geometry is owned by the
+// Node contracts in tests/golden/activity-matrix*.test.ts.
+// Marks are named only by their aria-label (glyphs and guides are empty); the viewer sets
+// aria-pressed when it initializes.
+import type { CompanyEntry, EventEntry, PersonEntry } from '../../lib/content';
+import { eventKindLabel, formatWhen } from '../../lib/content';
+import {
+  ACTIVITY_MATRIX_BUNDLE_GAP,
+  ACTIVITY_MATRIX_GUIDE_SLOTS,
+  buildActivityMatrixGeometry,
+} from '../../lib/activityMatrix';
+import { sitePath } from '../../lib/paths';
+
+interface Props {
+  goldenEvents: EventEntry[];
+  companies: CompanyEntry[];
+  people: PersonEntry[];
+}
+
+const { goldenEvents, companies, people } = Astro.props;
+const geometry = buildActivityMatrixGeometry(goldenEvents, companies, people);
+const { timeBands, boundaries, combinedRows, trackWidth } = geometry;
+const percent = (pixels: number) => (trackWidth > 0 ? (pixels / trackWidth) * 100 : 0);
+const axisDescription = timeBands.map((band) => band.ariaLabel).join(', ');
+const markLabel = (event: EventEntry) => `${formatWhen(event)} · ${eventKindLabel(event.data.kind)} · ${event.data.headline}`;
+if (boundaries.length > ACTIVITY_MATRIX_GUIDE_SLOTS) {
+  throw new Error(`Activity Matrix has ${boundaries.length} band boundaries; the stylesheet maps ${ACTIVITY_MATRIX_GUIDE_SLOTS}.`);
+}
+// Guide positions are published once on the shell; every guide row repeats only empty spans.
+const guideVariables = boundaries.map((boundary, index) => `;--guide-${index + 1}:${percent(boundary.xPx)}%`).join('');
+---
+<div
+  class="activity-matrix-shell"
+  style={`--matrix-track-min-width:${trackWidth}px;--bundle-gap:${ACTIVITY_MATRIX_BUNDLE_GAP}px${guideVariables}`}
+>
+  <div class="activity-matrix-axis-viewport">
+    <div class="activity-matrix-axis">
+      <div class="matrix-axis-spacer" aria-hidden="true">Company / Person</div>
+      <div
+        class="activity-axis-track"
+        data-activity-axis
+        role="img"
+        aria-label={`Activity Matrix time bands: ${axisDescription}. Newest is left.`}
+      >
+        <div class="activity-guides">
+          {boundaries.map(() => <span></span>)}
+        </div>
+        <div class="activity-axis-bands" aria-hidden="true">
+          {timeBands.map((band) => (
+            <span
+              class="activity-band-label"
+              style={`--band-start:${percent(band.startPx)}%;--band-width:${percent(band.widthPx)}%`}
+              title={band.ariaLabel}
+              data-activity-time-band
+              data-time-band={band.key}
+            >{band.label}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    class="activity-matrix-scroll"
+    data-timeline-scroll
+    role="region"
+    aria-label="Activity Matrix"
+    tabindex="0"
+  >
+    <div class="activity-matrix" data-activity-matrix-surface>
+      <div class="activity-matrix-group" data-group="both">
+        {combinedRows.length === 0 ? (
+          <p class="empty-note">No events match these filters.</p>
+        ) : combinedRows.map((row) => (
+          <div
+            class="activity-matrix-row"
+            style={`--matrix-row-height:${row.height}px`}
+            data-lane
+            data-matrix-row
+            data-lane-type={row.entityType}
+            data-entity-type={row.entityType}
+            data-entity-id={row.entity.data.id}
+            data-singleton={String(row.stats.total === 1)}
+          >
+            <a
+              class:list={['matrix-entity-label', `matrix-entity-${row.entityType}`]}
+              href={sitePath(`${row.entityType === 'company' ? 'companies' : 'people'}/${row.entity.data.id}/`)}
+              title={row.entity.data.name}
+              aria-label={`${row.entityType === 'company' ? 'Company' : 'Person'}: ${row.entity.data.name}`}
+            >{row.entity.data.name}</a>
+            <div class="activity-row-track">
+              <div class="activity-guides">
+                {boundaries.map(() => <span></span>)}
+              </div>
+              {row.bundles.map((bundle) => (
+                <div
+                  class="activity-bundle"
+                  style={`--bundle-x:${bundle.x}%;--bundle-top:${bundle.top}px;--bundle-height:${bundle.height}px;--bundle-width:${bundle.bundleWidthPx}px`}
+                  data-matrix-bundle
+                >
+                  {bundle.members.map((member) => (
+                    <button
+                      type="button"
+                      class={`timeline-mark activity-mark event-kind-${member.kind}`}
+                      data-event-mark
+                      data-matrix-mark
+                      data-event-id={member.eventId}
+                      aria-label={markLabel(member.event)}
+                    ><span class="timeline-glyph"></span></button>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>

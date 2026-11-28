@@ -14,7 +14,7 @@ import {
 import { loadGoldenCorpus } from './corpus.ts';
 
 /**
- * Shared search contract for Timeline/Events (src/components/EventExplorer.astro) and the
+ * Shared search contract for Timeline/Events (src/scripts/event-explorer.ts) and the
  * Analog/Digital/Lab catalogs (src/scripts/catalog-filter.ts). Browser tests own the wiring;
  * this file owns tokenization, matching, field attribution and snippets.
  */
@@ -25,7 +25,7 @@ const once = <T>(load: () => Promise<T>) => {
   return () => (pending ??= load());
 };
 
-/** The searchable values EventExplorer serializes per Event, in display order. */
+/** The searchable values the Event viewer derives per Event (src/lib/explorer-events.ts), in display order. */
 const eventSearchRecords = once(async () => {
   const { events, companies, people } = await loadGoldenCorpus();
   const companyName = new Map(companies.map(({ data }) => [data.id, data.name]));

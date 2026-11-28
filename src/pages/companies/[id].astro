@@ -5,17 +5,25 @@ import EventExplorer from '../../components/EventExplorer.astro';
 import { sitePath } from '../../lib/paths';
 
 export async function getStaticPaths() {
-  const companies = await getCollection('companies');
-  return companies.map((company) => ({ params: { id: company.data.id }, props: { company } }));
+  // Resolve the collections once for every Company page instead of once per page.
+  const [events, companies, people] = await Promise.all([
+    getCollection('events'),
+    getCollection('companies'),
+    getCollection('people'),
+  ]);
+  return companies.map((company) => ({
+    params: { id: company.data.id },
+    props: {
+      company,
+      companyEvents: events.filter((event) => event.data.companies.includes(company.data.id)),
+      events,
+      companies,
+      people,
+    },
+  }));
 }
 
-const { company } = Astro.props;
-const [events, companies, people] = await Promise.all([
-  getCollection('events'),
-  getCollection('companies'),
-  getCollection('people'),
-]);
-const companyEvents = events.filter((event) => event.data.companies.includes(company.data.id));
+const { company, companyEvents, events, companies, people } = Astro.props;
 ---
 <BaseLayout
   title={`${company.data.name} · AMS Signals`}
@@ -31,7 +39,7 @@ const companyEvents = events.filter((event) => event.data.companies.includes(com
     <p class="entity-note">Public events shown here describe observable source material, not total internal activity.</p>
   </header>
   {companyEvents.length > 0 ? (
-    <EventExplorer events={companyEvents} goldenEvents={events} companies={companies} people={people} context="company" />
+    <EventExplorer events={companyEvents} goldenEvents={events} companies={companies} people={people} context="company" entityId={company.data.id} />
   ) : (
     <section class="entity-empty-state" aria-labelledby="sparse-heading">
       <h2 id="sparse-heading">No events are currently indexed</h2>

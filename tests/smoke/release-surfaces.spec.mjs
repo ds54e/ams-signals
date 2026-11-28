@@ -8,6 +8,7 @@
 
 import { expect, test } from '@playwright/test';
 import { catalogFixture } from './catalog-index.ts';
+import { buildActivityMatrixGeometry } from '../../src/lib/activityMatrix.ts';
 import { sortEventsNewestFirst } from '../../src/lib/content.ts';
 import { loadGoldenCorpus } from '../golden/corpus.ts';
 import {
@@ -196,34 +197,31 @@ test('Lunlun remains a normal two-Event viewer trajectory', async ({ page }) => 
   );
   await expect(row).toBeVisible();
   await expect(row).toHaveAttribute('data-singleton', 'false');
-  // recent3/recent5 depend on the corpus clock, so derive them from the current latest year
-  // and the fixture's own two Events.
+  // Row statistics are no longer echoed into the DOM. The served geometry source must report
+  // them for the fixture's two Events (recent3/recent5 depend on the corpus clock, so they are
+  // derived from the current latest year); the browser checks exactly those Events render.
   const viewerCorpusCounts = await viewerCorpus(page);
   const fixtureYears = events.map(({ date }) => Number(date.slice(0, 4)));
-  await expect(row).toHaveAttribute('data-recent3', String(
-    fixtureYears.filter((year) => year >= viewerCorpusCounts.latestYear - 2).length,
-  ));
-  await expect(row).toHaveAttribute('data-recent5', String(
-    fixtureYears.filter((year) => year >= viewerCorpusCounts.latestYear - 4).length,
-  ));
-  await expect(row).toHaveAttribute('data-latest-start', '2025-08-04');
-  await expect(row).toHaveAttribute('data-total-events', '2');
+  const golden = await loadGoldenCorpus();
+  const lunlunRow = buildActivityMatrixGeometry(golden.events, golden.companies, golden.people).combinedRows
+    .find((entry) => entry.entityType === 'person' && entry.entity.data.id === 'lunlun');
+  expect(lunlunRow?.stats).toMatchObject({
+    recent3: fixtureYears.filter((year) => year >= viewerCorpusCounts.latestYear - 2).length,
+    recent5: fixtureYears.filter((year) => year >= viewerCorpusCounts.latestYear - 4).length,
+    latestStart: '2025-08-04',
+    total: 2,
+  });
   const marks = row.locator('[data-matrix-mark]');
   await expect(marks).toHaveCount(2);
   expect(await marks.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-event-id')).sort()))
     .toEqual(eventIds);
-  for (const event of events) {
-    await expect(row.locator(`[data-matrix-mark][data-event-id="${event.id}"]`))
-      .toHaveAttribute('data-event-date', event.date);
-  }
-  // The deliberate two-Event fixture is the whole Lunlun trajectory: no mark lies outside it.
-  const fixtureDates = events.map(({ date }) => date);
-  const expectedDateOrder = [...fixtureDates].sort((left, right) => right.localeCompare(left));
-  expect(await marks.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-event-date'))))
-    .toEqual(expectedDateOrder);
-  expect(await marks.evaluateAll((nodes, dates) => nodes.every((node) => (
-    dates.includes(node.getAttribute('data-event-date'))
-  )), fixtureDates)).toBe(true);
+  // The deliberate two-Event fixture is the whole Lunlun trajectory, served with its dates and
+  // rendered newest first; no mark lies outside it.
+  const servedStart = new Map(viewerCorpusCounts.events.map((event) => [event.id, event.start]));
+  for (const event of events) expect(servedStart.get(event.id)).toBe(event.date);
+  const expectedIdOrder = [...events].sort((left, right) => right.date.localeCompare(left.date)).map(({ id }) => id);
+  expect(await marks.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-event-id'))))
+    .toEqual(expectedIdOrder);
 
   await page.locator('[data-search]').fill('Lunlun');
   const newestMark = row.locator(`[data-matrix-mark][data-event-id="${events[1].id}"]`);
@@ -247,9 +245,7 @@ test('Lunlun remains a normal two-Event viewer trajectory', async ({ page }) => 
   await expectExplorerReady(page);
   await expect(page.locator('.entity-header h1')).toHaveText('Lunlun');
   await expect(page.locator('.entity-meta')).toHaveText('2 indexed events');
-  const personEventIds = await page.locator('[data-events-json]').evaluate((node) => (
-    JSON.parse(node.textContent).map(({ id }) => id).sort()
-  ));
+  const personEventIds = (await viewerCorpus(page)).events.map(({ id }) => id).sort();
   expect(personEventIds).toEqual(eventIds);
 
   await page.goto('./events/');

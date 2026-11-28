@@ -14,7 +14,7 @@ AMS Signals is a text-first technical research index. Equivalent information sha
 | `dashboard.css` | Home cards, activity chart and recent project updates |
 | `catalog.css` | One catalog presentation loaded by CatalogIndex; no second domain stylesheet |
 
-CSS owns implemented values. Keep this contract aligned when values deliberately change, without cloning literals into unrelated components. Shared catalog markup uses `CatalogIndex.astro`; catalogs and factual Event pages use shared primitives while retaining their own semantics. No remote webfonts, frontend framework or runtime data fetching is introduced for styling.
+CSS owns implemented values. Keep this contract aligned when values deliberately change, without cloning literals into unrelated components. Shared catalog markup uses `CatalogIndex.astro`; catalogs and factual Event pages use shared primitives while retaining their own semantics. No remote webfonts, frontend framework or runtime data fetching is introduced for styling. The Event viewer may fetch its own build-generated, content-hashed static JSON corpus asset from the same origin; no other runtime data source is used.
 
 ## Typography and rhythm
 

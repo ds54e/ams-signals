@@ -470,6 +470,16 @@
   bottom: 0;
   border-left: 1px solid var(--matrix-guide-color);
 }
+/* Guide positions are published once on .activity-matrix-shell (ActivityMatrix.astro) instead
+   of being repeated inline on every row; slots cover ACTIVITY_MATRIX_GUIDE_SLOTS. */
+.activity-guides span:nth-child(1) { --boundary-x: var(--guide-1); }
+.activity-guides span:nth-child(2) { --boundary-x: var(--guide-2); }
+.activity-guides span:nth-child(3) { --boundary-x: var(--guide-3); }
+.activity-guides span:nth-child(4) { --boundary-x: var(--guide-4); }
+.activity-guides span:nth-child(5) { --boundary-x: var(--guide-5); }
+.activity-guides span:nth-child(6) { --boundary-x: var(--guide-6); }
+.activity-guides span:nth-child(7) { --boundary-x: var(--guide-7); }
+.activity-guides span:nth-child(8) { --boundary-x: var(--guide-8); }
 .activity-matrix-row {
   height: var(--matrix-row-height);
   min-height: 28px;

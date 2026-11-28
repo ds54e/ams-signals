@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
 const auditScript = fileURLToPath(new URL('../../tools/internal-link-check.mjs', import.meta.url));
+const corpusRoute = '_astro/golden-events.0123456789ab.json';
 
 async function fixture(t, siteBase = '/') {
   const projectRoot = await mkdtemp(path.join(tmpdir(), 'ams-signals-internal-links-test-'));
@@ -26,16 +27,23 @@ async function fixture(t, siteBase = '/') {
   }
   await write('src/data/events/event-one.json', JSON.stringify(event));
   const href = (route) => `<a href="${siteBase}${route}">${route}</a>`;
-  const inspector = `<script type="application/json" data-events-json>${JSON.stringify([
-    { eventUrl: `${siteBase}events/event-one/` },
-  ])}</script>`;
-  await write('dist/timeline/index.html', href('companies/company-one/') + href('people/person-one/') + inspector);
-  await write('dist/events/index.html', href('events/event-one/'));
+  // The shared corpus asset as the viewer serializes it (only the audited fields).
+  const corpusEvent = (source) => ({
+    eventUrl: `${siteBase}events/${source.id}/`,
+    companies: source.companies.map((id) => ({ id })),
+    people: source.people.map((id) => ({ id })),
+  });
+  const writeCorpus = (events) => write(`dist/${corpusRoute}`, JSON.stringify(events.map(corpusEvent)));
+  await writeCorpus([event]);
+  const viewer = (context = 'global', id = '') => `<section class="event-explorer" data-event-explorer-root `
+    + `data-context="${context}"${id ? ` data-context-id="${id}"` : ''} data-events-src="${siteBase}${corpusRoute}"></section>`;
+  await write('dist/timeline/index.html', href('companies/company-one/') + href('people/person-one/') + viewer());
+  await write('dist/events/index.html', href('events/event-one/') + viewer());
   await write('dist/events/event-one/index.html', href('companies/company-one/') + href('people/person-one/'));
   for (const collection of ['companies', 'people']) {
     const active = collection === 'companies' ? 'company-one' : 'person-one';
     const empty = collection === 'companies' ? 'empty-company' : 'empty-person';
-    await write(`dist/${collection}/${active}/index.html`, inspector);
+    await write(`dist/${collection}/${active}/index.html`, viewer(collection === 'companies' ? 'company' : 'person', active));
     await write(`dist/${collection}/${empty}/index.html`, '<h1>No events are currently indexed</h1>');
   }
   const audit = () => {
@@ -47,14 +55,15 @@ async function fixture(t, siteBase = '/') {
     assert.ifError(result.error);
     return { status: result.status, output: result.stdout + result.stderr };
   };
-  return { write, read, audit, event, href, inspector };
+  return { write, read, audit, event, href, viewer, writeCorpus };
 }
 
-for (const siteBase of ['/', '/a+b/']) {
-  test(`internal-link audit accepts empty Company and Person pages at ${siteBase}`, async (t) => {
+for (const siteBase of ['/', '/ams-signals/', '/a+b/']) {
+  test(`internal-link audit accepts the shared corpus asset and empty Company and Person pages at ${siteBase}`, async (t) => {
     const f = await fixture(t, siteBase);
     const result = f.audit();
     assert.equal(result.status, 0, result.output);
+    assert.match(result.output, /1 Event inspector link\(s\) in 1 shared corpus asset\(s\)/);
   });
 }
 
@@ -74,16 +83,59 @@ test('internal-link audit still requires active Person inspector data', async (t
   assert.match(result.output, /Person person-one is missing serialized Event inspector data/);
 });
 
+test('internal-link audit requires the referenced corpus asset to be built', async (t) => {
+  const f = await fixture(t, '/ams-signals/');
+  await f.write('dist/timeline/index.html', (await f.read('dist/timeline/index.html'))
+    .replace(corpusRoute, '_astro/golden-events.missing.json'));
+  const result = f.audit();
+  assert.equal(result.status, 1);
+  assert.match(result.output, /Timeline serialized Event inspector data points to a missing built asset: \/ams-signals\/_astro\/golden-events\.missing\.json/);
+});
+
+test('internal-link audit rejects a corpus asset outside the configured base', async (t) => {
+  const f = await fixture(t, '/ams-signals/');
+  await f.write('dist/events/index.html', (await f.read('dist/events/index.html'))
+    .replace(`/ams-signals/${corpusRoute}`, `/${corpusRoute}`));
+  const result = f.audit();
+  assert.equal(result.status, 1);
+  assert.match(result.output, /Events index references Event inspector data outside the configured base/);
+});
+
+test('internal-link audit requires every Event in the corpus asset and every eventUrl to resolve', async (t) => {
+  const f = await fixture(t);
+  await f.writeCorpus([]);
+  const missing = f.audit();
+  assert.equal(missing.status, 1);
+  assert.match(missing.output, /Timeline inspector data is missing \/events\/event-one\//);
+  assert.match(missing.output, /Events index inspector data is missing \/events\/event-one\//);
+  assert.match(missing.output, /Company company-one inspector data is missing \/events\/event-one\//);
+
+  await f.writeCorpus([f.event, { id: 'ghost-event', companies: [], people: [] }]);
+  const dangling = f.audit();
+  assert.equal(dangling.status, 1);
+  assert.match(dangling.output, /points to a missing built target: \/events\/ghost-event\//);
+});
+
+test('context viewers are audited against their own Company or Person', async (t) => {
+  const f = await fixture(t);
+  await f.write('dist/companies/company-one/index.html', f.viewer('company', 'empty-company'));
+  const result = f.audit();
+  assert.equal(result.status, 1);
+  assert.match(result.output, /Company company-one inspector data is missing \/events\/event-one\//);
+});
+
 test('an empty Person becomes subject to link and inspector checks when evidence is added', async (t) => {
   const f = await fixture(t);
-  await f.write('src/data/events/event-one.json', JSON.stringify({ ...f.event, people: [...f.event.people, 'empty-person'] }));
+  const linked = { ...f.event, people: [...f.event.people, 'empty-person'] };
+  await f.write('src/data/events/event-one.json', JSON.stringify(linked));
+  await f.writeCorpus([linked]);
   await f.write('dist/events/event-one/index.html', (await f.read('dist/events/event-one/index.html')) + f.href('people/empty-person/'));
   const failed = f.audit();
   assert.equal(failed.status, 1);
   assert.match(failed.output, /Timeline is missing \/people\/empty-person\//);
   assert.match(failed.output, /Person empty-person is missing serialized Event inspector data/);
   await f.write('dist/timeline/index.html', (await f.read('dist/timeline/index.html')) + f.href('people/empty-person/'));
-  await f.write('dist/people/empty-person/index.html', f.inspector);
+  await f.write('dist/people/empty-person/index.html', f.viewer('person', 'empty-person'));
   const repaired = f.audit();
   assert.equal(repaired.status, 0, repaired.output);
 });

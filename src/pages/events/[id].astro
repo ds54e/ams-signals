@@ -5,21 +5,22 @@ import { eventKindLabel, formatWhen } from '../../lib/content';
 import { sitePath } from '../../lib/paths';
 
 export async function getStaticPaths() {
-  const events = await getCollection('events');
+  // Resolve the collections and name lookups once for every Event page.
+  const [events, companies, people] = await Promise.all([
+    getCollection('events'),
+    getCollection('companies'),
+    getCollection('people'),
+  ]);
+  const companyMap = new Map(companies.map((company) => [company.data.id, company.data.name]));
+  const personMap = new Map(people.map((person) => [person.data.id, person.data.name]));
 
   return events.map((event) => ({
     params: { id: event.data.id },
-    props: { event },
+    props: { event, companyMap, personMap },
   }));
 }
 
-const { event } = Astro.props;
-const [companies, people] = await Promise.all([
-  getCollection('companies'),
-  getCollection('people'),
-]);
-const companyMap = new Map(companies.map((company) => [company.data.id, company.data.name]));
-const personMap = new Map(people.map((person) => [person.data.id, person.data.name]));
+const { event, companyMap, personMap } = Astro.props;
 ---
 <BaseLayout
   title={`${event.data.headline} · AMS Signals`}
