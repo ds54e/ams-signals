@@ -32,7 +32,6 @@ sources:
 - id: retained
   title: Current implementation at review
   url: https://github.com/tub-msc/ordec/blob/897a2635ea661c2c35bf2c4de8d4d5b481a08dd8/src/ordec/lsp/analysis/parser_pass.py
-summary: Experimental custom-IC design platform using the ORD language with schematic, ngspice and layout workflows.
 ---
 
 ### Implementation and selection

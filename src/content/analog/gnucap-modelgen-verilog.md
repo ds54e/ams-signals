@@ -1,6 +1,5 @@
 ---
 name: Gnucap Modelgen-Verilog
-summary: Verilog-AMS behavioral-model compiler that generates C++ plugins for Gnucap, with analog operators and mixed-signal event support under active development.
 description: Verilog-AMS behavioral-model compiler that generates C++ plugins for Gnucap, with analog operators and mixed-signal event support under active development. Recent fixes address pending soft-event evaluation and delayed signals; execution requires a compatible Gnucap build, and language support remains partial.
 scope:
   simulation:

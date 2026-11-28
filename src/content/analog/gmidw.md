@@ -26,7 +26,6 @@ sources:
 - id: retained
   title: Current implementation at review
   url: https://github.com/Scouren/GmIdW/blob/69ee7a9cec2e24dacd72603403f975ff563afe75/src/lut.rs
-summary: MOSFET characterization and lookup-table sizing using gm/Id or Id/W, with ngspice and ESPice integration.
 ---
 
 ### Implementation and selection

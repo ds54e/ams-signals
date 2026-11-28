@@ -1,7 +1,6 @@
 ---
 name: "tpt-electronics"
 aliases: ["TPT Electronics"]
-summary: "Reusable Rust electronic-system modeling libraries for PDN, electrothermal and RF circuit evaluation and filter synthesis."
 description: "Modular Rust electronic-system analysis libraries with lumped PDN impedance, decoupling selection, coupled conduction and Joule heating, and RF filter synthesis. The electrical and thermal models expose reusable native APIs and selected WASM interfaces; simplified component and geometry assumptions limit their use as signoff models."
 scope: {"design":{"ai":false},"simulation":{"ai":false}}
 access: "MIT OR Apache-2.0 for reviewed library crates; Rust toolchain and appropriate input models are required. Selected WASM and Python interfaces have separate build prerequisites."

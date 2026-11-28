@@ -1,6 +1,5 @@
 ---
 name: RSpice
-summary: Rust circuit simulator with schematic editing, SPICE netlist execution and waveform analysis through desktop, browser, CLI and Python interfaces.
 description: "Rust SPICE and mixed-signal simulator with schematic editing, Verilog-AMS/wreal, circuit assertions, autonomous PSS phase-noise and eye/jitter analysis. SystemVerilog lacks custom real-net resolution functions; dual-Dirac BER estimates are extrapolated, and its personal-use license restricts commercial evaluation, prototyping and redistribution."
 scope:
   design:

@@ -1,7 +1,6 @@
 ---
 name: "Circulax"
 aliases: []
-summary: "Differentiable electronic and photonic circuit simulation with gradient-based parameter-design examples."
 description: "JAX-based electronic and photonic circuit simulator for DC, transient, small-signal, S-parameter and harmonic-balance analyses, with gradient-based parameter optimization examples. It compiles component equations and netlists into differentiable numerical solvers; optional Verilog-A and file-input paths require additional model, compiler or parser dependencies."
 scope:
   design:

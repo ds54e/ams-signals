@@ -2,7 +2,6 @@
 {
   "name": "verilog-a-sim",
   "aliases": [],
-  "summary": "Pure-Rust Verilog-A compilation and circuit simulation with automatic differentiation.",
   "description": "Pure-Rust Verilog-A simulator with automatic differentiation and MNA/Newton execution for DC, transient, AC and noise analysis. Source builds include pseudo-transient DC recovery and band-limited transient flicker-noise synthesis; digital events, wreal, connectmodule and periodic-noise analysis remain outside its supported scope.",
   "scope": {
     "simulation": {

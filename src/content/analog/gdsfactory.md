@@ -1,7 +1,6 @@
 ---
 name: "GDSFactory"
 aliases: []
-summary: "Python library for parametric chip-layout generation, hierarchical composition and electrical or photonic routing."
 description: "Python library for parametric chip-layout generation, hierarchical composition and electrical or photonic routing. A released agent skill guides model-driven component generation and visual iteration; geometry export remains in the core library, while electromagnetic simulation and commercial extensions are separate integrations."
 scope:
   layout:

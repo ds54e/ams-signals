@@ -1,7 +1,6 @@
 ---
 name: "KiPI"
 aliases: ["KiCad Power Integrity"]
-summary: "PCB power integrity analysis for DC voltage drop, AC rail impedance and coupled switching noise."
 description: "PCB power-integrity analyzer using KiCad or supported imported board geometry. It computes DC rail and return-path voltage drops, current density and optional board heating, AC PDN impedance with capacitor and package models, and estimates switching-regulator noise coupled into selected signal nets."
 scope:
   simulation: { ai: false }

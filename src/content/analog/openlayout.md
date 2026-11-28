@@ -1,7 +1,6 @@
 ---
 name: "OpenLayout"
 aliases: []
-summary: "Custom-IC environment connecting xschem, ngspice, KLayout and FasterCap through a shared workspace and command interface."
 description: "Custom-IC environment connecting xschem, ngspice, KLayout and FasterCap through a shared workspace and command interface. It exposes schematic editing, simulation, DRC, LVS and post-layout netlisting for ASAP7, with calibrated extraction geometry and idealized supply nets limiting the current flow."
 scope:
   design:

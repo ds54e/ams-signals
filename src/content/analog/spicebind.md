@@ -1,6 +1,5 @@
 ---
 name: SpiceBind
-summary: HDL-first mixed-signal co-simulation bridge embedding ngspice circuits in Verilog through VPI.
 description: HDL-first mixed-signal co-simulation bridge embedding ngspice circuits in Verilog through VPI. A time barrier coordinates HDL events with adaptive analog steps, including step cuts or retries at intervening digital changes; the early implementation is tested upstream with Icarus Verilog and Verilator, while other simulators require qualification.
 scope:
   simulation:

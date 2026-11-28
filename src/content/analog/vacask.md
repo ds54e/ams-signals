@@ -1,7 +1,6 @@
 ---
 name: "VACASK"
 aliases: ["Verilog-A Circuit Analysis Kernel"]
-summary: "Loads compiled Verilog-A models for scripted analog circuit analyses."
 description: "Analog simulator loading compiled Verilog-A models through OSDI for DC, AC, transient, noise and periodic analyses, with scripted controls and file-driven stimuli. Periodic noise uses a driven-circuit algorithm rather than oscillator phase-noise analysis; SPICE/Spectre import remains experimental, and model compilation requires OpenVAF-Reloaded."
 scope:
   simulation:

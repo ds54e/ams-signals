@@ -1,7 +1,6 @@
 ---
 name: "Open-Source Analog Circuit Sizing Benchmark Suite"
 aliases: ["opensource-analog-circuits","MC-aware sizing"]
-summary: "Benchmarks analog circuit sizing with ngspice and a dedicated mismatch-aware ASAP7 LDO evaluation path."
 description: "Parameterized analog circuit sizing benchmark with ngspice evaluators and optional Gaussian-process optimization comparisons. Five ASAP7 LDO tasks provide size-dependent threshold-mismatch sampling, common random numbers, independent validation seeds and yield confidence intervals; their mismatch coefficients are engineering assumptions rather than calibrated process data."
 scope: {"design":{"ai":true},"simulation":{"ai":false}}
 access: "Public Python and circuit source; no repository-wide license was established in the reviewed tree. ngspice is required; ASAP7 tasks use the documented OSDI/Docker setup, and optional Bayesian comparisons require separately installed TuRBO or HEBO."

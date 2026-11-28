@@ -1,7 +1,6 @@
 ---
 name: "CharLib"
 aliases: []
-summary: "SPICE-based standard-cell characterization tool producing Liberty timing and power data from YAML configurations."
 description: "SPICE-based standard-cell characterization tool producing Liberty timing and power data from YAML configurations. It evaluates combinational and sequential cells through a modified PySpice backend with ngspice or Xyce; supported procedures and model quality constrain the resulting library characterization."
 scope:
   simulation:

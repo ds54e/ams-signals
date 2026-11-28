@@ -37,7 +37,6 @@ sources:
 - id: release-history
   title: Published optimizer releases and their changes
   url: https://github.com/chloeyntu-byte/crescendo/releases
-summary: Analog sizing optimizer integrated with Cadence Maestro and Spectre or ALPS measurement flows.
 developmentEvidence:
   summary: The reviewed implementation commit credits Claude for native-log scoping and checkpoint/diagnostic corrections. The attributed executable changes are integrated and retained in the pinned source; this does not attribute unrelated project code.
   sources:

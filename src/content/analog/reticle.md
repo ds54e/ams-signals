@@ -1,7 +1,6 @@
 ---
 name: "Reticle"
 aliases: []
-summary: "Browser and native IC-layout editor with incremental geometric DRC and programmatic editing."
 description: "Browser and native IC-layout editor with incremental geometric DRC and programmatic editing. An optional model-driven propose–verify–correct workflow edits layouts against bounded checks; its SKY130 rule subset and internal comparison APIs do not constitute a product-level LVS or tape-out signoff flow."
 scope:
   layout:

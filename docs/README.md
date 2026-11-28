@@ -8,7 +8,7 @@ Read the guide and sections needed for the task. Each document owns one current 
 | Product purpose and research boundaries | [Product Context](../PROJECT_CONTEXT.md) |
 | Agent working rules and task routing | [Root guidance](../AGENTS.md) |
 | Golden selection, evidence, hiring, dates and attribution | [Golden evidence contract](GOLDEN.md) |
-| Golden editing and record validation | [Golden guidance](../src/data/AGENTS.md) / [content schema](../src/content.config.ts) |
+| Golden editing and record validation | [Golden guidance](../src/data/AGENTS.md) / [Golden schema](../src/lib/golden-schema.mjs) |
 | Timeline, Events, Company/Person behavior | [Timeline contract](TIMELINE.md) |
 | Catalog selection, retention, evidence, activity and interaction | [Catalog contract](catalog/CONTRACT.md) |
 | Domain-specific stages and schema differences | [Analog](analog/README.md) / [Digital](digital/README.md) / [Lab](lab/README.md) |

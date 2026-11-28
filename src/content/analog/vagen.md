@@ -1,6 +1,5 @@
 ---
 name: vagen
-summary: Python library for generating Verilog-A testbench stimulus and behavioral models, including voltage/current sources, clocks, digital buses and timed sequences.
 description: Python library for generating Verilog-A testbench stimulus and behavioral models, including voltage/current sources, clocks, digital buses and timed sequences. It emits Verilog-A source for an external simulator; typed validation and sequence construction help author repeatable analog-IP verification setups without providing a numerical solver.
 scope:
   simulation:
@@ -43,4 +42,4 @@ High-level sequence compilation and behavioral source generation materially serv
 
 ### Reviewed activity
 
-The meaningful checkpoint is `d580b43f9e4baece3d7b013de0f9efe30c094597` (2026-09-23 UTC), verified in the captured canonical default branch's first-parent history. Latest activity and twelve UTC monthly buckets are recorded separately; the current month is partial. [Meaningful change](#source-activity).
+The meaningful checkpoint is `d580b43f9e4baece3d7b013de0f9efe30c094597` (2026-09-23 UTC), verified in the captured canonical default branch's first-parent history. Latest activity and twelve UTC monthly buckets are recorded separately; the current month is partial. Raw counts include cosmetic, automated and bulk-import commits, so they do not independently establish freshness. [Meaningful change](#source-activity).

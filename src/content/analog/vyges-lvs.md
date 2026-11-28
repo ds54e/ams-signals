@@ -1,7 +1,6 @@
 ---
 name: "Vyges LVS"
 aliases: []
-summary: "Experimental layout-versus-schematic netlist comparator with structural refinement, explicit device/net bijection and divergence diagnostics."
 description: "Experimental layout-versus-schematic netlist comparator with structural refinement, explicit device/net bijection and divergence diagnostics. It checks supported SPICE primitives and shared device parameters, while extraction coverage, parameter availability and matching assumptions limit its use as an independent development-time comparison path."
 scope:
   layout:

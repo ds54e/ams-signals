@@ -1,6 +1,5 @@
 ---
 name: Gnucap
-summary: Modular analog and mixed-signal circuit simulation with language and device plugins.
 description: "Modular analog and mixed-signal circuit simulator with numerical analyses, device plugins and logic integration. Recent logic changes separate acceptance-queue handling from timestep review and move connection rules into the logic plugin; behavioral-model compilation is provided separately by Modelgen-Verilog, and Verilog-AMS support remains partial."
 scope:
   simulation:

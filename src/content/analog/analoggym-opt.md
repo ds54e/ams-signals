@@ -1,7 +1,6 @@
 ---
 name: "AnalogGym-Opt"
 aliases: []
-summary: "Optimizes fixed-topology analog circuits with GRPO sizing and ngspice evaluation."
 description: "Sizes fixed-topology amplifier and LDO circuits with a relational-GNN GRPO policy, multi-objective rewards and Pareto tracking, using ngspice and SKY130. Optional PVT proxies guide candidate selection before corner checks; released CLI, skills and MCP tools expose evaluation and optimization workflows."
 scope:
   design:
@@ -71,7 +70,7 @@ MIT. Python 3.10+, PyTorch, torch-geometric and ngspice; bundled SKY130 model re
 
 ## Reviewed public activity
 
-The meaningful checkpoint is 860c3e4996ff28d30205ecca433846313941341a (2026-09-16 UTC), verified on the captured default branch's first-parent chain. The [implementation update](#source-integration-checkpoint) supports the meaningful date; the latest head is separately retained for activity ordering.
+The meaningful checkpoint is 860c3e4996ff28d30205ecca433846313941341a (2026-09-16 UTC), verified on the captured default branch's first-parent chain. The [implementation update](#source-integration-checkpoint) supports the meaningful date; the latest head is separately retained for activity ordering. Raw activity counts use the actual default branch's committer history in UTC.
 
 ### Development provenance
 

@@ -1,7 +1,6 @@
 ---
 name: "spicelib"
 aliases: []
-summary: "Edits SPICE circuits, automates simulator batches and processes electrical results from Python."
 description: "Python toolkit for SPICE netlist and schematic editing, parameter sweeps, tolerance analysis and waveform/log processing. Its simulation runner schedules external LTspice, ngspice, QSPICE or Xyce processes with concurrency and timeout controls; circuit models and the selected simulator remain separate requirements."
 scope:
   design:
@@ -85,4 +84,4 @@ The reviewed Copilot contributions add agent guidance and a dependency constrain
 
 ### Activity capture
 
-The activity record pins the actual main head and counts UTC committer dates along its complete first-parent chain to the root, reconstructed from public GitHub commit metadata. The reviewed meaningful checkpoint is the October 4 include/runner integration, not the later release-preparation merge merely because it is the head. Merge integrations count once, side branches are excluded, and the partial November cell does not prove inactivity. [Canonical repository](#source-code) · [Meaningful integration](#source-activity)
+The activity record pins the actual main head and counts UTC committer dates along its complete first-parent chain to the root, reconstructed from public GitHub commit metadata. The reviewed meaningful checkpoint is the October 4 include/runner integration, not the later release-preparation merge merely because it is the head. Merge integrations count once, side branches are excluded, and the partial November cell does not prove inactivity. Commit timestamps are not independently verified push times. [Canonical repository](#source-code) · [Meaningful integration](#source-activity)

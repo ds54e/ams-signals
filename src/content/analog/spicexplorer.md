@@ -1,7 +1,6 @@
 ---
 name: "SpiceXplorer"
 aliases: ["Analog-DB", "analog-db"]
-summary: "Analog circuit database, sizing and simulation platform with agent-driven schematic/layout co-design."
 description: "Analog circuit database and Python platform for gm/ID sizing, numerical and Bayesian optimization, SPICE evaluation and parameterized layout, with agent-guided schematic/layout co-design. The published source uses PolyForm Noncommercial terms; live SPICE is opt-in, and physical or EM workflows require their separate tools and PDK setup."
 scope:
   design:
@@ -91,7 +90,7 @@ The September 1 EM-verification commit credits Claude Opus and introduces the ac
 
 ### Current implementation and operating boundaries
 
-The October 9 integration refreshes the database, packages and Studio and adds capless-LDO collateral. October 10 adds a pinned 250 Hz fourth-order fully differential IHP SG13G2 filter/AFE design example alongside the PAM-4 driver, and changes notebook/report storage into executable Python plus plain data. [Platform/database refresh](#source-review-20261011-1) · [Second worked design](#source-review-20261011-2) · [Capless LDO collateral](#source-review-20261011-3)
+The October 9 integration refreshes the database, packages and Studio and adds capless-LDO collateral. October 10 adds a pinned 250 Hz fourth-order fully differential IHP SG13G2 filter/AFE design example alongside the PAM-4 driver, and changes notebook/report storage into executable Python plus plain data. The reviewed implementation checkpoint f6f3f92 also adds a Docker Hub pull retry and stores notebooks and recorded outputs as Python, not HTML or ipynb. [Platform/database refresh](#source-review-20261011-1) · [Second worked design](#source-review-20261011-2) · [Capless LDO collateral](#source-review-20261011-3)
 
 The filter is a separately pinned submodule. Its parent-repository README establishes the link and release integration, not a new independently reproduced success rate. Existing AI Design / Simulation / AI Layout already covers this flow; no automatic stage expansion is warranted.
 

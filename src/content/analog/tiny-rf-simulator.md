@@ -1,6 +1,5 @@
 ---
 name: "Tiny RF Simulator"
-summary: "Modular RF-chain simulation with spectra, receiver requirements and model-based cascade budgets."
 description: "Interactive RF signal-chain simulator for cascaded amplifiers, filters, mixers and ADCs, with spectra, gain, noise and receiver checks. Its RF budget evaluates per-mode SNR and out-of-band suppression from component models; SNR requires an input level and noise bandwidth, and the measured Requirements view does not yet supply SNR."
 scope:
   design:
@@ -62,7 +61,7 @@ sources:
 
 The canonical repository implements modular RF-chain editing and electrical signal/noise evaluation, rather than only illustrative spectra. It is distinct from the catalog's RF libraries and field solvers. Separate integrated changes add out-of-band suppression checks and SNR limits with persistence, validation and executable regression coverage. The October coherent-tone correction is another substantive correctness change. These support ongoing implementation and maintenance rather than a one-off release. [Overview](#source-readme) · [Out-of-band feature](#source-oob-change) · [SNR integration](#source-activity) · [Tone correction](#source-credited-code)
 
-The meaningful first-parent checkpoint is the November 12 SNR merge. The later raw tip is release preparation; reviewed master is identical to v0.31.1. SNR is computed as input level minus thermal noise at the configured bandwidth minus cumulative noise figure. Gain cancels; missing input level produces an incomplete result. The measured Requirements view has no SNR series, so a configured SNR limit leaves that view's overall result incomplete. Upstream test reports were reviewed but not rerun. [Merged PR and boundary](#source-snr-limits) · [Retained calculation](#source-budget-code) · [Release](#source-release)
+The meaningful first-parent checkpoint is the November 12 SNR merge. The later raw tip is release preparation; reviewed master is identical to v0.31.1. SNR is computed as input level minus thermal noise at the configured bandwidth minus cumulative noise figure. Gain cancels; missing input level produces an incomplete result. The measured Requirements view has no SNR series, so a configured SNR limit leaves that view's overall result incomplete. Upstream test reports were reviewed but not rerun. The history predates GitHub repository creation, so committer dates are not verified public landing times. [Merged PR and boundary](#source-snr-limits) · [Retained calculation](#source-budget-code) · [Release](#source-release)
 
 ### Scope, provenance and limits
 

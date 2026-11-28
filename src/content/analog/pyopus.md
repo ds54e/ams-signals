@@ -1,7 +1,6 @@
 ---
 name: "PyOPUS"
 aliases: []
-summary: "Integrates numerical analog sizing with circuit simulation, performance extraction and variation analysis."
 description: "Python library and GUI for analog circuit sizing and simulation-driven optimization across process corners. Simulator adapters and performance extraction connect numerical search with sensitivity analysis, worst-case methods and yield-oriented design, integrating circuit evaluation with sizing decisions."
 scope:
   design:

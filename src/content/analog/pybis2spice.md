@@ -1,7 +1,6 @@
 ---
 name: "pybis2spice"
 aliases: ["IBIS to SPICE"]
-summary: "Converts selected IBIS buffer models into executable SPICE subcircuit files."
 description: "Python tool converting supported IBIS buffer data into generic, LTspice or ngspice subcircuits. The current implementation uses I-V tables, edge waveforms or ramp data and package parasitics, with corner selection and programmatic or GUI export; it does not extract IBIS data from transistor-level circuits."
 scope:
   simulation: { ai: false }

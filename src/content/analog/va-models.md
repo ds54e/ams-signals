@@ -6,7 +6,6 @@ scope: {"simulation": {"ai": false}}
 access: "Public model sources; individual licenses and compiler/simulator support vary. The reviewed BSIM4 source carries CC BY-NC 4.0 terms."
 addedAt: "2026-11-24"
 reviewedAt: "2026-11-24"
-summary: "Portable Verilog-A compact-model implementations and simulator examples."
 sources:
   - id: code
     title: "Canonical public implementation"

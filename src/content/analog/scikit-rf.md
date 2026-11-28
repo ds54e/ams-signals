@@ -1,7 +1,6 @@
 ---
 name: "scikit-rf"
 aliases: ["skrf"]
-summary: "Processes RF network data and builds rational equivalent models for circuit simulation."
 description: "Python toolkit for measured or simulated N-port RF networks, including S-parameter operations, calibration and transmission-line models. Vector fitting produces rational models with SPICE export for fitted S-parameters, while development-source circuit analysis propagates modeled noise to external network ports."
 scope:
   simulation:

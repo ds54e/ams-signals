@@ -1,6 +1,5 @@
 ---
 name: "Masala-CHAI"
-summary: "Schematic-image reconstruction into SPICE netlists."
 description: "Reconstructs SPICE netlists from schematic images using component detection and multimodal connectivity reasoning. Its V2 agent loop revises candidates from judge feedback and can author analysis directives and use ngspice results to diagnose them, with model endpoints and simulator setup supplied separately."
 scope:
   design:
@@ -60,4 +59,4 @@ Multimodal agents reconstruct connectivity and netlists, giving AI Design. The V
 
 ### Development provenance
 
-The attributed diff implements executable agent orchestration, stage-specific refinement, judging and conflict handling across the v2 package. It establishes executable software implementation independently of using LLMs to generate or inspect circuit netlists at runtime. [Implementation](#source-development-audit-implementation) · [Retained code](#source-development-audit-retained)
+The attributed diff implements executable agent orchestration, stage-specific refinement, judging and conflict handling across the v2 package. It establishes executable software implementation independently of using LLMs to generate or inspect circuit netlists at runtime. The reviewed implementation checkpoint is c112eda, the merge of pull request #11 from the jitendra-bhandari/subhash branch; cosmetic and automated commits do not establish freshness. [Reviewed checkpoint](#source-meaningful-implementation) [Implementation](#source-development-audit-implementation) · [Retained code](#source-development-audit-retained)

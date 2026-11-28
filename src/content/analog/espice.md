@@ -1,6 +1,5 @@
 ---
 name: ESPice
-summary: Zig circuit simulator using VerA-compiled Verilog-A device kernels for operating-point, transient and frequency-domain analyses.
 description: "Zig circuit simulator using VerA-compiled Verilog-A kernels for operating-point, transient and frequency-domain analyses, with runtime HDL loading and CPU or optional GPU execution. Simulator code is Apache-2.0, but the bundled BSIM4 model retains CC BY-NC 4.0 terms; backend dependencies and numerical coverage vary."
 scope:
   simulation:

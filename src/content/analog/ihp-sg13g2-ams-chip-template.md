@@ -1,7 +1,6 @@
 ---
 name: "IHP SG13G2 AMS Chip Template"
 aliases: ["ihp-sg13g2-ams-chip-template"]
-summary: "Makefile-driven open-source reference flow for complete mixed-signal chips in IHP SG13G2."
 description: "AMS chip-design template integrating analog schematics and simulation, digital verification, macro hardening, top-level assembly and DRC/LVS/PEX for IHP SG13G2. Project-creation targets and process-specific tool recipes organize a reusable flow, while external engines and PDK versions determine checking and extraction coverage."
 scope:
   design:
@@ -10,7 +9,6 @@ scope:
     ai: false
   layout:
     ai: false
-targets: "Mixed-signal chips using the IHP SG13G2 Open-PDK and the IIC-OSIC-TOOLS environment."
 access: "Public template and tutorial; documented baseline is IIC-OSIC-TOOLS 2026.08 or newer with the IHP SG13G2 Open-PDK."
 addedAt: "2026-09-14"
 reviewedAt: '2026-10-23'
@@ -39,7 +37,7 @@ sources:
 
 ### Integrated flow
 
-The template combines open-source analog and digital tools behind one Makefile-oriented project structure. Its documented path covers schematics and SPICE testbenches, RTL verification and hardening, chip assembly, physical checks and extracted/post-layout analysis. [Reviewed source](#source-readme).
+The template combines open-source analog and digital tools behind one Makefile-oriented project structure. Its documented path covers schematics and SPICE testbenches, RTL verification and hardening, chip assembly, physical checks and extracted/post-layout analysis. It targets mixed-signal chips built with the IHP SG13G2 Open-PDK and the IIC-OSIC-TOOLS environment. [Reviewed source](#source-readme).
 
 ### Release boundary
 

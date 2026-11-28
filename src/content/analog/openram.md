@@ -1,7 +1,6 @@
 ---
 name: "OpenRAM"
 aliases: []
-summary: "Transistor-level SRAM compiler generating circuit netlists, physical layouts and integration views for ASIC memory macros."
 description: "Transistor-level SRAM compiler generating circuit netlists, physical layouts and integration views for ASIC memory macros. Its Python flow connects process-specific cell construction, DRC/LVS and SPICE timing/power characterization; supported technologies and external verification tools bound the generated macros."
 scope:
   design:

@@ -1,7 +1,6 @@
 ---
 name: "SignalIntegrity"
 aliases: []
-summary: "Evaluates linear package, board and fixture networks from S-parameters and circuit models."
 description: "Models linear signal paths using S-parameters and schematic or programmatic network definitions. Time-domain response, de-embedding, eye visualization and linear noise contributions help evaluate packages, boards and fixtures without treating those models as measurements."
 scope:
   simulation: { ai: false }

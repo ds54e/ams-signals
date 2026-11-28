@@ -1,7 +1,6 @@
 ---
 name: "vaBench"
 aliases: ["behavioral-veriloga-eval","Behavioral Verilog-A benchmark"]
-summary: "Behavioral Verilog-A model, repair and testbench tasks."
 description: "Benchmarks AI agents on behavioral Verilog-A model generation, bug repair and testbench writing across 400 circuit families and 1,200 tasks. A task-isolated Bash/EVAS runtime supports visible tests and a matched no-EVAS comparison; testbench tasks require agents to design stimulus and transient-analysis setup."
 scope:
   design:
@@ -58,7 +57,7 @@ The captured v4/r53 manifest and task index contain 400 families in three forms:
 
 The public runtime gives an agent Bash and EVAS for visible tests; a matched no-EVAS arm also exists. Simulation is therefore a user-facing tool-track operation, not merely an evaluator-only assumption. EVAS is a separately maintained simulator/package and receives its own catalog entry. [Runtime](#source-benchmark-vabench-release-v4-public-agent-runtime-readme-md)
 
-The root README and legacy dashboard describe older releases; the dashboard's 300 rows must not replace r53's task counts. r53 reuses source-bound certification and does not claim a fresh full-suite simulation or Spectre gate. No current r53 model leaderboard was verified, so the catalog does not expose legacy dashboard data as current Results. [Release note](#source-benchmark-vabench-release-v4-r53-release-certification-md) · [Legacy dashboard](#source-docs-data-site-summary-json)
+The root README and legacy dashboard describe older releases; the dashboard's 300 rows must not replace r53's task counts. r53 reuses source-bound certification and does not claim a fresh full-suite simulation or Spectre gate. No current r53 model leaderboard was verified, so the catalog does not expose legacy dashboard data as current Results. The reviewed implementation, task and result checkpoint is the r53 promotion on EVAS 0.8.7 (#507, `7b5616dc52195ec275ec6d21c71d7763613702cd`); cosmetic and automated commits do not establish freshness. [Release note](#source-benchmark-vabench-release-v4-r53-release-certification-md) · [Legacy dashboard](#source-docs-data-site-summary-json)
 
 ### Scope classification
 

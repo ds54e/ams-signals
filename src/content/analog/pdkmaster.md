@@ -6,7 +6,6 @@ scope: {"design": {"ai": false}, "layout": {"ai": false}}
 access: "Public Python framework; requires an applicable technology definition. The API is still changing."
 addedAt: "2026-11-24"
 reviewedAt: "2026-11-24"
-summary: "Technology-defined analog circuits and physical layouts from Python."
 sources:
   - id: code
     title: "Canonical public implementation"

@@ -1,7 +1,6 @@
 ---
 name: "CVC"
 aliases: ["Circuit Validity Checker","Voltage-aware ERC"]
-summary: "Checks transistor-level CDL netlists for voltage, leakage, and connectivity violations across configured operating modes."
 description: "Static voltage-aware electrical rule checker for transistor-level CDL netlists. Configured power states and device limits drive voltage propagation and checks for terminal overstress, leakage paths, floating inputs and expected voltage values; the analysis is not transient SPICE or physical latch-up simulation."
 scope: {"simulation":{"ai":false}}
 access: "GPL-3.0. Native C++ checker with a configured CDL netlist, device model settings and power definitions for each verification mode; build and optional results GUI have separate prerequisites."

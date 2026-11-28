@@ -1,7 +1,6 @@
 ---
 name: "EMerge"
 aliases: []
-summary: "Full-wave electromagnetic finite-element modeling and simulation from Python."
 description: "Python-driven full-wave electromagnetic finite-element solver for models such as RF interconnects, filters and packaging structures. Geometry, mesh, material and port definitions feed frequency-domain solves and S-parameter extraction; reference planes, conductor models and mesh convergence must be checked for the structure being analyzed."
 scope: {"simulation": {"ai": false}, "aiDevelopment": "assisted"}
 developmentEvidence:

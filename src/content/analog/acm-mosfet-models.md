@@ -1,7 +1,6 @@
 ---
 name: "ACM MOSFET Models"
 aliases: ["ACM2", "ACM3", "Advanced Compact MOSFET"]
-summary: "Design-oriented charge-based MOSFET models with parameter extraction and circuit examples."
 description: "Charge-based ACM2 and ACM3 Verilog-A MOSFET models with five and eight DC parameters respectively, companion I-V fitting notebooks, and IHP SG13G2 model cards. Device and circuit examples exercise the models in ngspice; the supplied temperature, flicker-noise and mismatch coefficients have not been extracted."
 scope:
   simulation: { ai: false }

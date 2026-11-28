@@ -1,7 +1,6 @@
 ---
 name: "DEVSIM"
 aliases: ["DEVSIM TCAD"]
-summary: "Solves semiconductor device equations on finite-volume meshes for electrical characterization."
 description: "Finite-volume semiconductor device simulator for Python-controlled DC, small-signal AC and transient studies. User-defined physical equations and one- to three-dimensional meshes support device-characteristic and compact-model reference work, with geometry, material parameters, boundary conditions and calibration supplied by the user."
 scope:
   simulation:

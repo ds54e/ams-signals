@@ -1,7 +1,6 @@
 ---
 name: "OpenSIPI"
 aliases: ["Open SI PI"]
-summary: "Table-driven automation of SI/PI extraction and Touchstone reporting."
 description: "Python workflow for table-driven PCB signal- and power-integrity extraction, generating tool scripts, launching simulations and producing Touchstone or DC-resistance reports. PDN and low-speed IO use Cadence PowerSI, high-speed IO uses Clarity, and resistance extraction uses PowerDC; the public code is orchestration rather than a replacement solver."
 scope:
   simulation: { ai: false }

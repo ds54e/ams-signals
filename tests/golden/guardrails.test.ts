@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -179,4 +179,37 @@ test('Golden CLI accepts one through five sources and rejects zero or six', asyn
       }
     }
   });
+});
+
+test('Golden CLI shares the content schema: kind, unknown fields, URL protocols and affiliation references', async () => {
+  await withFixture(async ({ root, eventPath, event }) => {
+    const cases: [Record<string, unknown>, RegExp][] = [
+      [{ kind: 'editorial' }, /unsupported kind/],
+      [{ unexpected: true }, /unrecognized key/i],
+      [{ headline: 'x'.repeat(161) }, /headline/],
+      [{ sources: [{ ...event.sources[0], url: 'ftp://example.org/acme' }] }, /source URL must use http or https/],
+      [{ sources: [{ ...event.sources[0], archiveUrl: 'javascript:alert(1)' }] }, /archive URL must use http or https/],
+      [{ affiliationChange: { person: 'nobody', from: null, to: 'missing-company' } }, /unknown affiliationChange person nobody/],
+      [{ affiliationChange: { person: 'nobody', from: null, to: 'missing-company' } }, /unknown affiliationChange company missing-company/],
+      [{ people: ['nobody'] }, /unknown person id nobody/],
+    ];
+    for (const [change, message] of cases) {
+      await writeJson(eventPath, { ...event, ...change });
+      const rejected = run(validateScript, root);
+      assert.notEqual(rejected.status, 0, JSON.stringify(change));
+      assert.match(rejected.stderr, message);
+    }
+    await writeJson(eventPath, { ...event, id: 'other-id' });
+    assert.match(run(validateScript, root).stderr, /id must match the filename/);
+  });
+});
+
+test('Astro collections and the Golden CLI import one Golden schema owner', async () => {
+  const [config, cli] = await Promise.all([
+    readFile(new URL('../../src/content.config.ts', import.meta.url), 'utf8'),
+    readFile(validateScript, 'utf8'),
+  ]);
+  assert.match(config, /from '\.\/lib\/golden-schema\.mjs'/);
+  assert.match(cli, /from '\.\.\/src\/lib\/golden-schema\.mjs'/);
+  for (const source of [config, cli]) assert.doesNotMatch(source, /golden-dates|z\.object|isValidWhen|isCalendarDate/);
 });

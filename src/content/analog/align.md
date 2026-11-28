@@ -1,7 +1,6 @@
 ---
 name: "ALIGN"
 aliases: []
-summary: "Generates placed and routed analog layouts from circuit netlists and constraints."
 description: "Generates hierarchical analog layouts from SPICE netlists and circuit constraints. The flow annotates circuit hierarchy, builds parameterized primitive cells and assembles placed and routed GDSII geometry using technology-specific layout rules."
 scope:
   layout:

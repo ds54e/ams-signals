@@ -1,7 +1,6 @@
 ---
 name: "tt-vco-adc"
 aliases: ["Tiny Tapeout VCO ADC","VCO delta-sigma ADC"]
-summary: "SKY130 pseudo-differential second-order closed-loop VCO delta-sigma ADC reference design."
 description: "SKY130 Tiny Tapeout reference design for a pseudo-differential second-order closed-loop VCO delta-sigma ADC. Includes behavioral models, transistor netlists, parametric Magic layout generation, DRC/LVS and extracted-netlist transient benches with digital decoding and reported pre-silicon results."
 scope:
   design: { ai: false }
@@ -13,7 +12,6 @@ developmentEvidence:
   sources: ["s13","transient"]
   reviewedAt: "2026-11-28"
 access: "Public design and simulation sources; requires SKY130A, ngspice, Magic and Netgen for the documented electrical and physical workflow."
-notice: "The reported V2 DRC, LVS and post-layout simulation results are author-reported pre-silicon evidence, not silicon measurements or independent signoff."
 addedAt: "2026-11-28"
 reviewedAt: "2026-11-28"
 sources:
@@ -53,6 +51,6 @@ Each pseudo-differential half combines an OTA-C integrator, seven-stage current-
 
 ### Follow-through and limits
 
-The November 22 S13 implementation and November 28 V2 revision show concrete technical follow-through after the first usable design: V2 changes the OTA, adds an active clamp and isolates the feedback path from output loading. The V2 report states 0 Magic DRC errors, matching LVS, 16/16 Tiny Tapeout prechecks and 69.0–70.6 dB SNDR over six reported flat transistor-level C-only PEX cases at 10 MHz sampling and a 50 kHz analysis bandwidth. These results have not been independently reproduced, do not establish extracted resistance coverage or fabricated-silicon performance, and should not be generalized beyond the stated test conditions. [S13](#source-s13) · [V2](#source-activity) · [Verification](#source-verification) · [LVS](#source-lvs).
+The November 22 S13 implementation and November 28 V2 revision show concrete technical follow-through after the first usable design: V2 changes the OTA, adds an active clamp and isolates the feedback path from output loading. The V2 report states 0 Magic DRC errors, matching LVS, 16/16 Tiny Tapeout prechecks and 69.0–70.6 dB SNDR over six reported flat transistor-level C-only PEX cases at 10 MHz sampling and a 50 kHz analysis bandwidth. These results are author-reported pre-silicon evidence, not independent signoff; they have not been independently reproduced, do not establish extracted resistance coverage or fabricated-silicon performance, and should not be generalized beyond the stated test conditions. [S13](#source-s13) · [V2](#source-activity) · [Verification](#source-verification) · [LVS](#source-lvs).
 
 The short project-specific public history is a limitation; the second implementation campaign addresses specific observed circuit and verification problems rather than merely updating documentation. The raw repository history includes inherited Tiny Tapeout template commits from before the ADC project, which are not evidence of ADC development. Design, Simulation and Layout cover conventional executable operations. The separately credited November 22 changes support AI-assisted development; no implemented runtime model operation is established. The chip-test scripts do not justify a second Lab listing without a distinct maintained physical-measurement workflow.

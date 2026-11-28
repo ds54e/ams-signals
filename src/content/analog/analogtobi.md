@@ -1,6 +1,5 @@
 ---
 name: "AnalogToBi"
-summary: "Circuit-type-conditioned generation of device-net graphs."
 description: "Generates transistor-level circuit topologies from circuit-type tokens with a grammar-constrained language model. Device-net graphs undergo structural checks, while a separate released testbench flow converts supported categories to Spectre and measures electrical performance using configured models and simulator access."
 scope:
   design:

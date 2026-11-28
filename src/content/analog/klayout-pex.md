@@ -1,7 +1,6 @@
 ---
 name: "KPEX"
 aliases: ["KLayout-PEX"]
-summary: "Connects layout connectivity and process stacks to parasitic extraction and interconnect-model exchange."
 description: "Layout parasitic extraction infrastructure combining KLayout connectivity and process stacks with Magic, FasterCap and an internal 2.5D engine. PEX25D exchange, RC partitioning and field-solver calibration patterns support extraction development; collecting raw capacitance matrices does not establish coefficient fitting or foundry-qualified accuracy."
 scope:
   layout:

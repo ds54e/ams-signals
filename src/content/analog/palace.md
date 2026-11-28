@@ -1,7 +1,6 @@
 ---
 name: "Palace"
 aliases: []
-summary: "Parallel finite-element electromagnetic solver for eigenmode, driven-frequency, transient, electrostatic and magnetostatic analyses."
 description: "Parallel finite-element electromagnetic solver for eigenmode, driven-frequency, transient, electrostatic and magnetostatic analyses. Configured meshes, materials and boundary conditions yield field responses and capacitance or inductance matrices, with explicit geometry preparation and numerical convergence requirements separating it from automatic layout signoff."
 scope:
   simulation:

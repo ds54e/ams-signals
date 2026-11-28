@@ -1,7 +1,6 @@
 ---
 name: "EMI Analyzer"
 aliases: ["PCB ESD analyzer","EMC analyzer"]
-summary: "Checks PCB electromagnetic compatibility and compares ESD protection layouts using board-derived transient circuit models."
 description: "PCB electromagnetic compatibility analysis with board-derived ngspice ESD transient models, clamp topology comparisons and power-rail impedance checks. The ESD workflow compares the routed design with relocated clamps and reduced ground inductance using generic or supplied protection models; it does not establish IC-level HBM/CDM ratings or product immunity compliance."
 scope: {"simulation":{"ai":false},"aiDevelopment":"assisted"}
 developmentEvidence: {"summary":"Claude Opus 5.5 is co-credited for correcting generic clamp subcircuit ground-port naming to preserve the modeled ground path and adding transient regression tests. The current parts.py retains the correction.","sources":["activity","parts"],"reviewedAt":"2026-11-25"}
@@ -48,4 +47,4 @@ The electrical evaluation path derives routed interconnect, protection and gener
 
 ## Reviewed maintenance and provenance
 
-September 28 adds board-routing checks around antennas and ESD clamps. November 7 fixes a circuit-generation problem in which a generic subcircuit's ground pin was interpreted as global node zero by ngspice, bypassing the modeled ground-path inductance. The fix retains a distinct ref port and adds regression cases; the change credits Claude Opus 5.5. November 17 automated dependency updates remain the later raw activity date, not a new meaningful checkpoint. No simulator or immunity test was independently reproduced. [September change](#source-earlier) · [November correction](#source-activity) · [Retained implementation](#source-parts) · [Tests](#source-tests).
+September 28 adds board-routing checks around antennas and ESD clamps. November 7 fixes a circuit-generation problem in which a generic subcircuit's ground pin was interpreted as global node zero by ngspice, bypassing the modeled ground-path inductance. The fix retains a distinct ref port and adds native ngspice regression cases; the change credits Claude Opus 5.5. November 17 automated dependency updates remain the later raw activity date, not a new meaningful checkpoint. No simulator or immunity test was independently reproduced. [September change](#source-earlier) · [November correction](#source-activity) · [Retained implementation](#source-parts) · [Tests](#source-tests).

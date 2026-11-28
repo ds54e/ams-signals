@@ -1,6 +1,5 @@
 ---
 name: "EVAS"
-summary: "An event-driven simulator for behavioral Verilog-A."
 description: "Event-driven behavioral Verilog-A simulator that accepts Spectre-style testbenches and produces transient waveforms and machine-readable lint diagnostics. Its Rust engine evaluates voltage-mode behavioral models; it does not solve transistor-level SPICE networks through KCL/MNA."
 scope:
   simulation:
@@ -64,4 +63,4 @@ Event-driven behavioral Verilog-A execution is conventional Simulation. Being av
 
 ### Development provenance
 
-Claude is credited on merged voltage-contribution classification code and a repair to the executable parser tests. The corrected implementation and tests remain in the canonical project. [Claude-credited driven-node classification repair](#source-development-fix) · [Claude-credited executable parser-test repair](#source-development-test-fix) · [Retained driven-node classification implementation](#source-development-retained).
+Claude is credited on merged voltage-contribution classification code and a repair to the executable parser tests. The corrected implementation and tests remain in the canonical project. The reviewed implementation checkpoint is 5a39251, the merge of pull request #122 (Spectre event-timer residual fix); cosmetic and automated commits do not establish freshness. [Reviewed checkpoint](#source-meaningful-implementation) [Claude-credited driven-node classification repair](#source-development-fix) · [Claude-credited executable parser-test repair](#source-development-test-fix) · [Retained driven-node classification implementation](#source-development-retained).

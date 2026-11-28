@@ -1,6 +1,5 @@
 ---
 name: "general-simulator"
-summary: "Rust PWL circuit and control-block simulation with measured-waveform comparison."
 description: "Simulates piecewise-linear circuits and control-block systems in Rust, using a linear-complementarity solver for device conduction states. It can replay measured waveforms and compare modeled outputs with captured traces; ideal diodes and switches support converter and control-loop studies, with semiconductor compact-model physics outside the implemented device scope."
 scope:
   simulation:

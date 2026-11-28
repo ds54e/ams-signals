@@ -1,6 +1,5 @@
 ---
 name: MorphNet
-summary: Python circuit model and bidirectional netlist translation library supporting SPICE-family dialects and Verilog-AMS.
 description: Python circuit model and netlist interchange library for supported SPICE-family and structural Verilog-AMS constructs. Parsers and writers share a schema, but the Verilog-AMS path currently loses symbolic and string parameter values and treats analog bodies as opaque text; converted output needs review before simulation.
 scope:
   design:
@@ -50,4 +49,4 @@ More concretely, `pvalue_ident` and `pvalue_string` return empty `ParameterValue
 
 ### Reviewed activity
 
-The meaningful checkpoint is `63c7868826fe0c2ac7b9112aaa1ff7b6847694f8` (2026-10-14 UTC), verified in the captured canonical default branch's first-parent history. Latest activity and twelve UTC monthly buckets are recorded separately; the current month is partial. [Meaningful change](#source-activity).
+The meaningful checkpoint is `63c7868826fe0c2ac7b9112aaa1ff7b6847694f8` (2026-10-14 UTC), verified in the captured canonical default branch's first-parent history. It is the manually reviewed merge of pull request #8 (update-schema); raw commit counts include cosmetic, automated and bulk-import commits and do not independently establish freshness. Latest activity and twelve UTC monthly buckets are recorded separately; the current month is partial. [Meaningful change](#source-activity).

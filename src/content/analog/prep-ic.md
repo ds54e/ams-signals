@@ -24,7 +24,6 @@ sources:
 - id: retained
   title: Current implementation at review
   url: https://github.com/iic-jku/prep-ic/blob/cbf049eca0ea204a4e75b7b5b0385171a8224f97/src/prep_ic/model/layout.py
-summary: Pad-ring and early floorplan planning for analog, mixed-signal and RF ICs.
 ---
 
 ### Implementation and selection

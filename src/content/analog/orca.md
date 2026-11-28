@@ -1,6 +1,5 @@
 ---
 name: "ORCA"
-summary: "RFIC geometry-to-S-parameter surrogate training with parametric GDS generation and full-wave EM data."
 description: "RFIC component modeling pipeline that generates parametric GDS layouts, runs full-wave EM simulations and trains neural surrogates to predict S-parameters from geometry and frequency. It exports ONNX models and evaluates held-out geometries; circuit optimization is delegated to the separate COBRA project."
 scope:
   simulation:

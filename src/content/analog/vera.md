@@ -1,6 +1,5 @@
 ---
 name: VerA
-summary: Verilog-A/AMS compiler producing Zig device code, shared libraries and OSDI 0.4 models for host simulators.
 description: Verilog-A/AMS compiler producing Zig device code, shared libraries and OSDI 0.4 models for host simulators. Its fixture runner also exercises analog and mixed-signal models, but uses a declared time grid; adaptive circuit simulation and event-time accuracy depend on the host and supported interface.
 scope:
   simulation:

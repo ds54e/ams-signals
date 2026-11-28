@@ -1,6 +1,5 @@
 ---
 name: "IC Design Studio"
-summary: "Desktop IC workspace connecting schematic capture, analog optimization, simulation and physical verification."
 description: "Open-source Qt workspace combining hierarchical schematics, analog sizing and optimization, SPICE/RTL experiments, and editable IC layouts with external DRC/LVS/extraction engines. Optional Gaussian-process search learns from simulated candidates to guide design choices; the engineering preview retains process-specific verification limits, and its bounded ngspice/Icarus bridge does not provide general Verilog-AMS support."
 scope:
   design:
@@ -87,7 +86,7 @@ The SAR bridge couples local ngspice and Icarus in bounded clocked experiments. 
 
 ### Reviewed activity
 
-The activity strip records the canonical repository's main first-parent committer history only. The October 2 merge fixes setup-dialog cancellation and slow example imports, including implementation and regression changes; October 4 documentation is the raw latest commit. [Meaningful main activity](#source-activity)
+The activity strip records the canonical repository's main first-parent committer history only. The October 2 merge fixes setup-dialog cancellation and slow example imports, including implementation and regression changes; October 4 documentation is the raw latest commit. The November 19 captured head verifies the Windows checkpoint download before extracting release evidence. Non-landed experimental commits and PR refs are excluded from the counts, and historical experimental work is not attributed to the main-branch package. [Meaningful main activity](#source-activity)
 
 Development continues separately on experimental: the October 12 commit expands SKY130 rule checking and conductor connectivity under draft PR 68. This is evidence of ongoing public implementation, not a main merge or a newly qualified public package. Its commits are not added to main's activity buckets. [Development PR](#source-experimental-pr) · [Reviewed experimental implementation](#source-experimental-activity)
 

@@ -10,24 +10,30 @@ import { parseFrontmatter } from 'astro/markdown';
 import { scopeStageIds, scopeStageLabels, sortProjects } from '../../src/lib/analog/catalog.ts';
 import { hasRepositoryHistory, activityMonths, countActivity, freshnessCutoff, type PublicActivity } from '../../src/lib/analog/activity.ts';
 import { analogSchema, activitySchema, validateCatalog, validateActivity } from '../../src/lib/analog/schema.ts';
+import { activitySchema as digitalActivitySchema } from '../../src/lib/digital/schema.ts';
+import { activitySchema as labActivitySchema } from '../../src/lib/lab/schema.ts';
+import { strictCatalogContract } from '../../src/lib/strict-catalog-contract.ts';
 
 
 const stages = (scope: Record<string, unknown>) => Object.keys(scope).filter((stage) => stage !== 'aiDevelopment');
 
 const valid = () => ({
-  name: 'Sample', summary: 'Evaluates circuit structure.', access: 'Requires Python.',
+  name: 'Sample', access: 'Requires Python.',
   description: 'Compares netlist connectivity and device ratios against reference circuits.',
   scope: { design: { ai: false } },
   addedAt: '2026-09-05', reviewedAt: '2026-09-05',
-  sources: [{ id: 'code', title: 'Official code', url: 'https://github.com/levantlabs/circuitrubric-bench', purpose: 'code' }],
+  sources: [
+    { id: 'code', title: 'Official code', url: 'https://github.com/levantlabs/circuitrubric-bench', purpose: 'code' },
+    { id: 'activity', title: 'Reviewed implementation commit', url: `https://github.com/levantlabs/circuitrubric-bench/commit/${'b'.repeat(40)}` },
+  ],
 });
 const entry = () => ({ id: 'sample', data: valid(), body: '### Evaluation\n\nReviewed public material. [Source](#source-code)' });
 const snapshot = () => ({
   reviewedAt: '2026-09-05', capturedAt: '2026-09-05T03:00:00Z', method: 'first-parent-committer-utc',
   months: ['2025-10', '2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09'],
   projects: { sample: {
-    kind: 'github', repository: 'levantlabs/circuitrubric-bench', defaultBranch: 'main', headSha: 'a'.repeat(40),
-    commits: [0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0], lastCommitAt: '2026-06-23', lastMeaningfulCommitAt: '2026-06-23',
+    kind: 'github', repository: 'levantlabs/circuitrubric-bench', repositoryId: 1234, defaultBranch: 'main', headSha: 'a'.repeat(40),
+    commits: [0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0], lastCommitAt: '2026-06-23', lastMeaningfulCommitAt: '2026-06-23', lastMeaningfulCommitSha: 'b'.repeat(40),
   } },
 });
 
@@ -77,7 +83,8 @@ test('catalog schema preserves calendar dates, source protocols and source ident
     { ...valid(), sources: [...valid().sources, { ...valid().sources[0], id: 'second' }] },
   ]) assert.equal(analogSchema.safeParse(data).success, false, JSON.stringify(data));
   assert.ok(analogSchema.safeParse({ ...valid(), addedAt: '2024-02-29' }).success);
-  assert.ok(analogSchema.safeParse({ ...valid(), reviewedAt: '2026-09-04' }).success);
+  assert.ok(analogSchema.safeParse({ ...valid(), addedAt: '2026-09-04', reviewedAt: '2026-09-04' }).success);
+  assert.equal(analogSchema.safeParse({ ...valid(), reviewedAt: '2026-09-04' }).success, false, 'review cannot precede addition');
 });
 
 test('Analog requires a public Code link independently of papers, websites and results', () => {
@@ -91,7 +98,7 @@ test('Analog requires a public Code link independently of papers, websites and r
 });
 
 test('removed classification metadata is rejected instead of kept as hidden state', () => {
-  for (const fields of [{ roles: ['benchmark'] }, { aiBuilt: true }, { ai: 'ai-enabled' }]) {
+  for (const fields of [{ roles: ['benchmark'] }, { aiBuilt: true }, { ai: 'ai-enabled' }, { summary: 'Short summary.' }, { targets: 'Op-amps' }, { notice: 'Author-reported.' }]) {
     assert.equal(analogSchema.safeParse({ ...valid(), ...fields }).success, false);
   }
 });
@@ -103,8 +110,11 @@ test('Analog domain membership, baseline scopes and moved provenance validate as
     return { id: file.slice(0, -3), data: analogSchema.parse(frontmatter), body: content };
   }));
   const activity = JSON.parse(await readFile(new URL('../../src/data/analog-activity.json', import.meta.url), 'utf8'));
-  validateCatalog(projects, []); validateActivity(projects, activity);
+  validateCatalog(projects); validateActivity(projects, activity);
   assert.ok(projects.length > 0);
+  // Retired editorial fields leave no hidden state: the strict schema rejects them, and the unused update list is gone.
+  assert.ok(!(await readdir(new URL('../../src/data/', import.meta.url))).includes('analog-updates.json'));
+  assert.ok(Object.values(activity.projects).every((record: any) => !('notes' in record)));
   assert.equal(new Set(projects.map((project) => project.id)).size, projects.length);
   assert.deepEqual(Object.keys(activity.projects).sort(), projects.map((project) => project.id).sort());
   const baselines = {
@@ -156,21 +166,35 @@ test('Analog accepts Lcapy’s verified legacy GitHub owner and still requires m
   for (const invalid of ['owner-/lcapy', 'mph-/different', 'mph-/..', '-mph/lcapy']) {
     assert.equal(activitySchema.safeParse({ ...state, projects: { sample: { ...activity, repository: invalid } } }).success, false);
   }
+  // The allowance is an exact Analog-only repository, not a relaxed owner rule.
+  const accepts = (schema: typeof activitySchema, repository: string) =>
+    schema.safeParse({ ...state, projects: { sample: { ...activity, repository } } }).success;
+  assert.ok(accepts(activitySchema, repository));
+  for (const other of [digitalActivitySchema, labActivitySchema, strictCatalogContract('Other', ['design']).activitySchema]) {
+    assert.equal(accepts(other as typeof activitySchema, repository), false);
+  }
+  const custom = strictCatalogContract('Custom', ['design'], { allowedRepositories: ['legacy-/tool'] });
+  assert.ok(accepts(custom.activitySchema as typeof activitySchema, 'legacy-/tool'));
+  assert.equal(accepts(custom.activitySchema as typeof activitySchema, 'legacy-/other'), false);
+  assert.equal(accepts(custom.activitySchema as typeof activitySchema, repository), false);
 });
 
-test('optional pinned activity evidence preserves transferred identity and requires its source', () => {
-  const s = snapshot();
-  const record = { ...s.projects.sample, repositoryId: 123, lastMeaningfulCommitSha: 'b'.repeat(40) };
-  const value = { ...s, projects: { sample: record } };
-  assert.throws(() => validateActivity([entry()], value), /meaningful commit requires/);
-  const sample = entry();
-  const project = { ...sample, data: { ...sample.data, sources: [...sample.data.sources, {
-    id: 'activity', title: 'Substantive commit', url: `https://github.com/${record.repository}/commit/${record.lastMeaningfulCommitSha}`,
-  }] } };
-  assert.ok(validateActivity([project], value));
-  for (const change of [{ repositoryId: -1 }, { repositoryId: 0.5 }, { lastMeaningfulCommitSha: 'branch' }, { lastMeaningfulCommitAt: '2026-05-01' }]) {
-    assert.equal(activitySchema.safeParse({ ...s, projects: { sample: { ...record, ...change } } }).success, false);
+test('pinned activity identity and meaningful-commit evidence are required and tied to a source', () => {
+  const value = snapshot();
+  const record = value.projects.sample;
+  assert.ok(validateActivity([entry()], value));
+  const uncited = { ...entry(), data: { ...valid(), sources: [valid().sources[0]] } };
+  assert.throws(() => validateActivity([uncited], value), /meaningful commit requires/);
+  for (const change of [
+    { repositoryId: undefined }, { lastMeaningfulCommitSha: undefined }, { repositoryId: -1 }, { repositoryId: 0.5 },
+    { lastMeaningfulCommitSha: 'branch' }, { lastMeaningfulCommitAt: '2026-05-01' }, { notes: 'Editorial explanation belongs in the project article.' },
+  ]) {
+    assert.equal(activitySchema.safeParse({ ...value, projects: { sample: { ...record, ...change } } }).success, false, JSON.stringify(change));
   }
+  // Other capture kinds reject notes as well.
+  const point = { kind: 'public-update', lastPublicUpdateType: 'paper', lastPublicUpdateAt: '2026-07-15', lastPublicUpdateSource: 'paper' };
+  assert.ok(activitySchema.safeParse({ ...value, projects: { sample: point } }).success);
+  assert.equal(activitySchema.safeParse({ ...value, projects: { sample: { ...point, notes: 'x' } } }).success, false);
 });
 
 test('Analog Scope reflects reviewed design, evaluation and layout operations', async () => {
@@ -193,7 +217,7 @@ test('Analog Scope reflects reviewed design, evaluation and layout operations', 
 
 test('catalog rejects placeholders and coupling to factual or editorial records', () => {
   for (const data of [
-    { ...valid(), summary: 'TODO: add summary' }, { ...valid(), relatedEvents: ['event-a'] },
+    { ...valid(), description: 'TODO: add description' }, { ...valid(), relatedEvents: ['event-a'] },
     { ...valid(), companies: ['company-a'] }, { ...valid(), people: ['person-a'] }, { ...valid(), confidence: 0.9 },
     ...['https://example.com/paper', 'https://demo.invalid/', 'https://github.com/TODO/project'].map((url) => ({ ...valid(), sources: [{ ...valid().sources[0], url }] })),
   ]) assert.equal(analogSchema.safeParse(data).success, false);
@@ -201,17 +225,11 @@ test('catalog rejects placeholders and coupling to factual or editorial records'
   assert.throws(() => validateCatalog([{ ...entry(), body: '[Source](#source-missing)' }], []), /unknown source reference/);
 });
 
-test('stable slugs and bounded updates validate independently of re-review', () => {
-  assert.deepEqual(validateCatalog([entry()], []), []);
-  assert.throws(() => validateCatalog([entry(), entry()], []), /Duplicate catalog slug/);
-  assert.throws(() => validateCatalog([{ ...entry(), id: 'Sample_Name' }], []));
-  const update = { project: 'sample', date: '2026-09-05', kind: 'added', summary: 'Initial entry' };
-  assert.deepEqual(validateCatalog([entry()], [update]), [update]);
-  assert.throws(() => validateCatalog([entry()], [{ ...update, project: 'absent' }]), /Unknown catalog update project/);
-  assert.throws(() => validateCatalog([entry()], [{ ...update, date: '2026-13-01' }]));
-  assert.throws(() => validateCatalog([entry()], Array(4).fill(update)));
-  assert.throws(() => validateCatalog([], [update]));
-  assert.deepEqual(validateCatalog([], []), []);
+test('stable slugs validate independently of re-review and the catalog must not be empty', () => {
+  assert.doesNotThrow(() => validateCatalog([entry()]));
+  assert.throws(() => validateCatalog([entry(), entry()]), /Duplicate catalog slug/);
+  assert.throws(() => validateCatalog([{ ...entry(), id: 'Sample_Name' }]));
+  assert.throws(() => validateCatalog([]), /must not be empty/);
 });
 
 test('Analog Scope requires stage presence and explicit AI booleans, with no strength model', () => {
@@ -259,6 +277,7 @@ test('activity validates identities, refs, timestamps, nonnegative integer count
   const good = snapshot().projects.sample;
   for (const record of [
     { ...good, commits: [] }, ...[-1, 1.5, NaN, Infinity].map((count) => ({ ...good, commits: [count, ...good.commits.slice(1)] })),
+    { ...good, repositoryId: undefined }, { ...good, lastMeaningfulCommitSha: undefined }, { ...good, notes: 'Editorial note.' },
     { ...good, repository: 'missing-owner' }, { ...good, repository: 'owner/..' }, { ...good, headSha: 'branch-name' },
     ...['', '-main', 'foo..bar', 'foo/bar.lock', 'a b', 'main@{1}'].map((defaultBranch) => ({ ...good, defaultBranch })),
     { ...good, lastCommitAt: '2026-02-30' }, { ...good, lastCommitAt: '2026-09-06' },
@@ -286,7 +305,7 @@ test('point records require reviewed provenance and never store fabricated repos
   ] } }];
   const record = { kind: 'public-update', lastPublicUpdateType: 'paper', lastPublicUpdateAt: '2026-07-15', lastPublicUpdateSource: 'paper' };
   assert.equal(hasRepositoryHistory(record), false);
-  assert.throws(() => validateActivity([entry()], { ...snapshot(), projects: { sample: record } }), /requires a repository activity record/);
+  assert.throws(() => validateActivity([entry()], { ...snapshot(), projects: { sample: record } }), /GitHub Code requires repository activity/);
   assert.ok(validateActivity(projects, { ...snapshot(), projects: { sample: record } }));
   // All three reviewed public-signal types remain accepted.
   for (const type of ['paper', 'release', 'public-update']) {
@@ -345,18 +364,18 @@ test('rolling meaningful freshness remains inclusive independently of the displa
   // still governed by the reviewed substantive date, inclusively.
   const record = { ...snapshot().projects.sample, lastMeaningfulCommitAt: '2025-09-05' };
   assert.ok(validateActivity([entry()], { ...snapshot(), projects: { sample: record } }));
-  assert.throws(() => validateActivity([entry()], { ...snapshot(), projects: { sample: { ...record, lastMeaningfulCommitAt: '2025-09-04' } } }), /on or after 2025-09-05/);
+  assert.throws(() => validateActivity([entry()], { ...snapshot(), projects: { sample: { ...record, lastMeaningfulCommitAt: '2025-09-04' } } }), /Stale meaningful activity/);
   // A recent cosmetic/bot commit may affect ordering, but cannot rescue a stale project.
-  assert.throws(() => validateActivity([entry()], { ...snapshot(), projects: { sample: { ...snapshot().projects.sample, lastMeaningfulCommitAt: '2025-09-04' } } }), /requires verified meaningful activity/);
+  assert.throws(() => validateActivity([entry()], { ...snapshot(), projects: { sample: { ...snapshot().projects.sample, lastMeaningfulCommitAt: '2025-09-04' } } }), /Stale meaningful activity/);
   const paper = { ...entry(), data: { ...valid(), sources: [
     { id: 'code', title: 'Public source implementation', url: 'https://codeberg.org/arpadbuermen/VACASK', purpose: 'code' },
     { id: 'paper', title: 'Paper', url: 'https://arxiv.org/abs/2607.14165v1', purpose: 'paper' },
   ] } };
   const publicUpdate = { kind: 'public-update', lastPublicUpdateType: 'paper', lastPublicUpdateAt: '2025-09-05', lastPublicUpdateSource: 'paper' };
   assert.throws(() => validateActivity([paper], { ...snapshot(), projects: { sample: publicUpdate } }), /reviewed signal in the twelve displayed months/);
-  assert.throws(() => validateActivity([paper], { ...snapshot(), projects: { sample: { ...publicUpdate, lastPublicUpdateAt: '2025-09-04' } } }), /requires verified meaningful activity/);
+  assert.throws(() => validateActivity([paper], { ...snapshot(), projects: { sample: { ...publicUpdate, lastPublicUpdateAt: '2025-09-04' } } }), /Stale meaningful activity/);
   // Advancing the snapshot requires curation even if no source files changed.
-  assert.throws(() => validateActivity([paper], { ...snapshot(), reviewedAt: '2026-09-06', capturedAt: '2026-09-06T03:00:00Z', projects: { sample: publicUpdate } }), /on or after 2025-09-06/);
+  assert.throws(() => validateActivity([paper], { ...snapshot(), reviewedAt: '2026-09-06', capturedAt: '2026-09-06T03:00:00Z', projects: { sample: publicUpdate } }), /Stale meaningful activity/);
 });
 
 test('Analog removes confirmed all-zero bands while missing or malformed captures stay errors', () => {

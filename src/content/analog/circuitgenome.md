@@ -1,7 +1,6 @@
 ---
 name: "CircuitGenome"
 aliases: []
-summary: "Enumerates, recognizes and sizes modular op-amp circuits, then checks candidates with ngspice."
 description: "Python toolkit for modular op-amp topology enumeration, structural recognition and transistor sizing using analytical and gm/Id methods. Its designer exports sized SPICE netlists and accepts candidates against ngspice-measured specifications; supported templates and technology models bound the search, and ngspice is supplied separately."
 scope:
   design:

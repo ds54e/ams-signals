@@ -1,6 +1,5 @@
 ---
 name: "RustSpice"
-summary: "Rust circuit simulation with sparse-solver specialization and DC adjoint sensitivity."
 description: "Rust circuit simulator with topology-specialized sparse solvers, adaptive transient analysis and adjoint sensitivities at converged DC operating points. Its CLI compares supported SPICE decks with ngspice; current device coverage includes diodes and Level-1 MOSFETs, while published extracted-interconnect benchmarks cover RC networks and do not establish full-chip transistor-model support."
 scope:
   simulation:

@@ -1,7 +1,6 @@
 ---
 name: "gf180-efuse-otp"
 aliases: ["2AM Logic eFuse OTP", "GF180 OTP array"]
-summary: "GF180MCU eFuse array reference design, electrical verification benches and layout generation."
 description: "Reference implementation of a 32-by-8 eFuse OTP array on GF180MCU, including programming and sensing circuits, controller RTL, corner and Monte Carlo benches, and layout-generation scripts with physical verification records. Sense results depend on assumed fuse-resistance distributions; full array LVS and silicon characterization remain open."
 scope:
   design: { ai: false }

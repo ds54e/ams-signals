@@ -1,7 +1,6 @@
 ---
 name: "Mosplot"
 aliases: ["gmid","gm/ID"]
-summary: "Device lookup-table characterization and residual-equation multicorner analog sizing."
 description: "Python gm/ID framework that builds transistor lookup tables with ngspice, HSPICE or Spectre, plots interpolated device characteristics, and sizes parameterized analog circuits against multicorner specifications. Its residual-equation optimizer freezes geometry across corners, reports operating points and produces netlists for separate electrical verification."
 scope:
   design: { ai: false }

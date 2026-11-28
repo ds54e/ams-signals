@@ -6,7 +6,6 @@ scope: {"simulation": {"ai": false}}
 access: "Public Python source with inconsistent license metadata; model files and compatible simulators are separate, and Spectre requires licensed access."
 addedAt: "2026-11-24"
 reviewedAt: "2026-11-24"
-summary: "Calibrates compact-device models with simulator-backed electrical parameter fitting."
 sources:
   - id: code
     title: "Canonical public implementation"

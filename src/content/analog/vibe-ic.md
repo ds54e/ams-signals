@@ -1,6 +1,5 @@
 ---
 name: Vibe-IC
-summary: Claude Code analog-design skills and deterministic EDA gates within a broader IC workflow.
 description: Combines Claude Code skills with EDA tools for analog topology selection, transistor sizing, testbench generation, PVT simulation and physical implementation. Model-guided layout and verification workflows use Magic, Netgen and ngspice; the broader digital/AMS framework requires a configured EDA container and PDK, and its published gates do not establish general autonomous design success.
 scope:
   design:
@@ -79,7 +78,7 @@ A green topology-only LVS gate does not prove matched physical placement. The la
 
 The September 29 first-parent integration adds layout-netlist identity checks, atomic refusal of stale layouts before LVS, and post-layout resimulation provenance. This establishes recent analog implementation activity; the repository-wide latest date also includes digital and infrastructure work. [Meaningful activity](#source-activity)
 
-The default physical flow retains completed rows and their inputs through final layout evidence, and its signoff/fill/stream ordering has targeted fixes. Failure handling, retained evidence and process-specific physical acceptance remain separate. The Analog and Digital entries keep their own domain coverage while sharing one canonical repository history. [Reviewed implementation integration](#source-review-20261011-1)
+The default physical flow retains completed rows and their inputs through final layout evidence, and its signoff/fill/stream ordering has targeted fixes. Failure handling, retained evidence and process-specific physical acceptance remain separate. The Analog and Digital entries keep their own domain coverage while sharing one canonical repository history. The reviewed implementation is commit a1157e9aee3fd3c959f9f15767aedb437b7b30d9, which retains completed Default rows through final layout evidence; the latest raw history remains separate from this meaningful implementation evidence. [Reviewed implementation integration](#source-review-20261011-1)
 
 Source and regression evidence was inspected; external EDA/model/conformance experiments were not rerun.
 

@@ -1,7 +1,6 @@
 ---
 name: "pqwave"
 aliases: ["pqwave waveform viewer", "Monte Carlo correlation analysis"]
-summary: "Analog simulation waveform analysis with Monte Carlo statistics and correlated parameter generation."
 description: "Scriptable analog simulation waveform viewer and analysis toolkit for raw outputs from several SPICE simulators. Its Monte Carlo workbench computes yield, worst cases and parameter sensitivity, and generates correlated Gaussian model-parameter samples or ngspice control scripts from supplied nominal values and covariance assumptions."
 scope:
   simulation: { ai: false }

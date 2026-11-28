@@ -1,7 +1,6 @@
 ---
 name: "Xschem"
 aliases: []
-summary: "Edits hierarchical schematics and emits simulator-ready netlists."
 description: "Captures hierarchical custom-IC schematics, emits SPICE/Verilog/VHDL netlists and integrates simulator control and backannotation. Embedded waveform tools include Smith charts for complex S-parameter or impedance data, with reference-impedance conversion and frequency cursors; numerical analyses run through separately configured simulators and PDKs."
 scope:
   design:

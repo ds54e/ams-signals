@@ -1,7 +1,6 @@
 ---
 name: "uberWAVE"
 aliases: []
-summary: "Visualizes large analog simulation datasets with decimation and hierarchical signal caches."
 description: "Open-source waveform viewer for inspecting large ngspice analog simulation datasets, with RAW/UwRaw loading, multi-pane plots and cursor measurements. Its WP5 alpha adds Spectre PSF/PSFXL import and uses native memory-mapped access, min/max decimation and hierarchical caching; mixed-signal acceptance and automated rise/fall measurements remain pending."
 scope:
   simulation:

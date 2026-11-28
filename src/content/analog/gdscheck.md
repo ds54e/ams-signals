@@ -1,7 +1,6 @@
 ---
 name: "gdscheck"
 aliases: []
-summary: "Experimental Rust design-rule checker for GDSII layouts with declarative YAML rule decks."
 description: "Experimental Rust design-rule checker for GDSII layouts with declarative YAML rule decks, including IHP, GF180 and predictive ASAP7 checks. Its CLI supports directional spacing, enclosure and routing-track checks; process-specific exclusions and unqualified results limit its use to development and regression workflows."
 scope:
   layout:

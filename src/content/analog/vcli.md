@@ -1,7 +1,6 @@
 ---
 name: "vcli"
 aliases: ["Virtuoso CLI","virtuoso-cli"]
-summary: "A Rust CLI and daemon for multi-session Virtuoso control, schematic operations, Maestro runs, and Spectre results."
 description: "Rust CLI for concurrent Virtuoso sessions, schematic edits, Maestro/Spectre runs, PSF results and SKILL layout helpers. Repository-shipped agent skills add model-guided sizing and schematic workflows; an Evidence Loop records human GUI corrections, verifies follow-up evidence and extracts reusable rule candidates for human review."
 scope:
   design:
@@ -15,7 +14,6 @@ developmentEvidence:
   summary: "A Claude-credited campaign implemented OCEAN simulation automation and integrated setup, run, measurement, sweep and corner commands into the Rust CLI. The current simulation commands still use that OCEAN layer."
   sources: ["development-1", "development-2"]
   reviewedAt: "2026-09-07"
-targets: "SKILL, schematics, Maestro ADE, Spectre jobs, and PSF results"
 access: "Rust implementation and setup guides are public. Users provide licensed Cadence tools, circuit assets, a PDK, and local or SSH access; Maestro commands target IC23.1+ Explorer views."
 addedAt: "2026-09-05"
 reviewedAt: "2026-11-28"

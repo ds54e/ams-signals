@@ -1,7 +1,6 @@
 ---
 name: "FasterCap"
 aliases: ["IIC-JKU FasterCap"]
-summary: "Extracts electrostatic capacitance matrices from discretized conductors and dielectric boundaries."
 description: "Boundary-element solver for extracting electrostatic capacitance matrices from conductors and dielectric interfaces. The maintained IIC-JKU implementation supports geometry discretization and iterative solution for capacitance extraction workflows, including use with separate layout-to-geometry tooling."
 scope:
   layout: { ai: false }

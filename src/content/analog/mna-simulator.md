@@ -1,7 +1,6 @@
 ---
 name: "MNA Simulation"
 aliases: ["MNA-Simulator", "mna-simulation"]
-summary: "Circuit simulation with selected-output linear and nonlinear model-order reduction."
 description: "Circuit simulator with a Python front end and C++ numerical core, including selected-output rational Krylov reduction for AC and linearized transient analyses and trajectory piecewise-linear/POD reduction for nonlinear transients. Reduced models execute internally; selected outputs, reference trajectories and error validation bound their applicability."
 scope:
   simulation: { ai: false }

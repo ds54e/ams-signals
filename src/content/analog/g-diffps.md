@@ -1,6 +1,5 @@
 ---
 name: "G-DiffPS"
-summary: "Graph-conditioned RF phase-shifter synthesis."
 description: "Selects among six RF phase-shifter topologies and predicts component values with a graph-conditioned flow policy. Analytic circuit priors and ngspice evaluations guide training and candidate checking against phase, loss and matching targets; deployed predictions depend on the trained policy and covered specification range."
 scope:
   design:
@@ -61,6 +60,6 @@ The trained graph-conditioned policy selects RF topology and continuous componen
 
 ### Retention and branch boundary
 
-The default branch remains a curated August research release. Its separate dev/nuerips_workshop branch contains subsequent executable circuit-encoder, coordinate, area-reward and inference-bound corrections; the reviewed training-bound repair is dated September 13, 2026. Those inspected development changes support retention under the same selection rule used for new projects; they are not promoted into default-branch monthly counts or claimed as released capabilities. The September 15 branch tip changes IDE/commit-policy files. A separate November 20 working-tree backup is also unmerged; neither that backup date nor the later review date establishes a newer released implementation. The existing description and Scope remain on their integrated evidence. [Development implementation](#source-review-20261103-development) · [Separate backup](#source-unmerged-backup).
+The default branch remains a curated August research release. Its separate dev/nuerips_workshop branch contains subsequent executable circuit-encoder, coordinate, area-reward and inference-bound corrections; the reviewed training-bound repair is dated September 13, 2026. Those inspected development changes support retention under the same selection rule used for new projects; they are not promoted into default-branch monthly counts or claimed as released capabilities. The substantive implementation, task and result activity on the default branch was reviewed at the merge of pull request #1 from release/mlcad-code (496fb22). The September 15 branch tip changes IDE/commit-policy files. A separate November 20 working-tree backup is also unmerged; neither that backup date nor the later review date establishes a newer released implementation. The existing description and Scope remain on their integrated evidence. [Development implementation](#source-review-20261103-development) · [Separate backup](#source-unmerged-backup).
 
 The September SKY130 harness and input changes supply an additional example of executable work on that development line. [SKY130 harness](#source-development-branch).

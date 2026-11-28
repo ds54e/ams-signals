@@ -1,7 +1,6 @@
 ---
 name: "KairoQ"
 aliases: ["PCB fabrication analysis"]
-summary: "Board electrical and thermal analysis from PCB fabrication exports."
 description: "C++ and Python board-analysis tools importing IPC-2581, ODB++, Gerber and drill data into a common geometry model. It computes DC drop, thermal fields, PDN impedance, channel S-parameters and time-domain waveforms with selected IBIS buffer behavior; separate Elmer and openEMS exports provide external solver workflows."
 scope:
   simulation: { ai: false }

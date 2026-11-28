@@ -1,6 +1,5 @@
 ---
 name: klayout-tools
-summary: Headless IC toolkit for parametric layout, DRC/LVS/extraction, ngspice corner simulation and gm/Id sizing, with JSON CLI/MCP interfaces.
 description: Headless IC toolkit for parametric layout, DRC/LVS/extraction, ngspice corner simulation and gm/Id sizing, with JSON CLI/MCP interfaces. Bundled agent skills guide topology and physical-layout decisions; deterministic kernels perform execution, while process coverage, optional native extensions and development-versus-release capabilities remain explicit.
 scope:
   design:

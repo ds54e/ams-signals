@@ -1,6 +1,5 @@
 ---
 name: Agentic AI Analog IC Auto-Designer
-summary: Released Claude Code agents for analog sizing, layout repair and pre/post-layout verification.
 description: Provides Claude Code agents for transistor sizing, layout construction and repair, and pre/post-layout verification using ngspice, Magic and Netgen. Four of six planned roles are released; the newer Miller OTA mechanism example explicitly does not demonstrate design convergence, and GF180 support remains unverified alongside the SKY130 default.
 scope:
   design:

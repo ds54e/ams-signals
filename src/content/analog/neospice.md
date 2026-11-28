@@ -1,5 +1,4 @@
 ---
-summary: "Programmable C++ SPICE engine with a browser schematic editor."
 name: neospice
 description: "C++ SPICE engine with C++/Python analysis APIs and a browser Circuit Lab for editing schematics, probes and saved projects. The editor exports runnable netlists, while parallel sweeps and gradient APIs support circuit exploration; published reference comparisons cover only part of the device-by-analysis matrix."
 scope:

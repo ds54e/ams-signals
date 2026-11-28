@@ -1,7 +1,6 @@
 ---
 name: "XicTools"
 aliases: []
-summary: "Integrated electronic-design tools combining Xic schematic and layout editing with WRspice circuit simulation."
 description: "Integrated electronic-design tools combining Xic schematic and layout editing with WRspice circuit simulation. Xic supplies process-dependent design-rule checking and extraction, while the shared repository also maintains simulator and support components with platform-specific build and device-model requirements."
 scope:
   design:

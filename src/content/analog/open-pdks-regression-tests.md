@@ -1,7 +1,6 @@
 ---
 name: "Open-PDKs Regression Tests"
 aliases: []
-summary: "Executable DRC, LVS and parasitic-extraction regression suites for selected open PDKs."
 description: "Executable DRC, LVS and parasitic-extraction regression suites for selected open PDKs. Make targets and Python checks compare positive and negative layouts with documented expectations and pinned extraction results; SKY130 includes runnable KLayout LVS, but coverage varies by process and agreement does not establish silicon accuracy."
 scope:
   layout:

@@ -1,7 +1,6 @@
 ---
 name: "Netgen"
 aliases: []
-summary: "Netlist comparison tool for layout-versus-schematic checking of SPICE and Verilog circuits."
 description: "Netlist comparison tool for layout-versus-schematic checking of SPICE and Verilog circuits. Its Tcl interface compares connectivity and device properties using process-specific setup rules; layout extraction is supplied by other tools such as Magic or KLayout."
 scope:
   layout:

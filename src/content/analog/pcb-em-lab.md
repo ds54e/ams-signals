@@ -1,7 +1,6 @@
 ---
 name: "PCB EM Lab"
 aliases: ["KiCad Palace workflow"]
-summary: "KiCad-to-Palace electromagnetic simulation and network extraction for PCB geometries."
 description: "File-based workflow for PCB electromagnetic analysis using KiCad, Gmsh and Palace. Configured board geometry, ports and materials are converted into solver inputs; driven cases yield network data and circuit-simulation handoffs, with independent mesh and numerical controls."
 scope:
   simulation: { ai: false }

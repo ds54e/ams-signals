@@ -1,7 +1,6 @@
 ---
 name: "lctime"
 aliases: []
-summary: "SPICE-based timing characterization and transistor-level Boolean function recognition."
 description: "Characterizes standard-cell SPICE netlists into Liberty timing data and can infer combinational Boolean functions from transistor connectivity with sp2bool. Characterization depends on the models, test conditions and supported cell structures; Boolean identification alone does not validate sequential timing or a complete library."
 scope: {"simulation": {"ai": false}}
 access: "Public Python implementation; characterization requires SPICE models, cell netlists and a compatible simulation setup."

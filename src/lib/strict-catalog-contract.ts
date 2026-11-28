@@ -21,7 +21,15 @@ const sourceUrl = z.string().url().refine((value) => {
     && !/(^|\.)(?:example\.(?:com|org|net)|localhost)$|\.(?:invalid|test)$/i.test(url.hostname);
 }, 'Use a public HTTP(S) source URL');
 
-export function strictCatalogContract<const Stage extends string>(domain: string, stages: readonly Stage[]) {
+export type StrictCatalogContractOptions = {
+  /** Exact owner/repository spellings accepted in addition to the general GitHub owner rule. */
+  allowedRepositories?: readonly string[];
+};
+
+export function strictCatalogContract<const Stage extends string>(
+  domain: string, stages: readonly Stage[], options: StrictCatalogContractOptions = {},
+) {
+  const allowedRepositories = new Set((options.allowedRepositories ?? []).map((value) => value.toLowerCase()));
   const functionalScope = Object.fromEntries(stages.map((stage) => [stage, stageScopeSchema.optional()])) as
     Record<Stage, ReturnType<typeof stageScopeSchema.optional>>;
   const schema = z.object({
@@ -76,7 +84,9 @@ export function strictCatalogContract<const Stage extends string>(domain: string
   }
 
   const sha = z.string().regex(/^[a-f0-9]{40}$/);
-  const repository = text.regex(/^[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\/[a-zA-Z0-9_.-]+$/)
+  // General GitHub owners never end in a hyphen; a verified legacy spelling needs an explicit allowance.
+  const repository = text.refine((value) => allowedRepositories.has(value.toLowerCase())
+    || /^[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\/[a-zA-Z0-9_.-]+$/.test(value), 'Use an explicit owner/repository')
     .refine((value) => !['.', '..'].includes(value.split('/')[1]), 'Use an explicit owner/repository');
   const branch = text.refine((value) => !/^[./-]|[/.]$|\.\.|@\{|[\s~^:?*\[\\\x00-\x1f\x7f]|\/\//u.test(value)
     && !value.split('/').some((part) => part.startsWith('.') || part.endsWith('.lock')) && value !== '@', 'Invalid default branch');

@@ -1,7 +1,6 @@
 ---
 name: "Ngspice + OpenVAF Enhancements"
 aliases: []
-summary: "Extends SPICE and Verilog-A with circuit optimization, correlated Monte Carlo and high-sigma failure-probability analysis."
 description: "Extends ngspice and OpenVAF with Gaussian-process Bayesian circuit optimization, correlated Monte Carlo and high-sigma failure-probability estimation. Scaled-sigma importance sampling and worst-case-distance analysis supplement conventional SPICE evaluation; these enhancements belong to the combined development tree, not automatically to either upstream project."
 scope:
   design:

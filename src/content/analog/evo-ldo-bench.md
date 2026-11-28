@@ -1,16 +1,13 @@
 ---
 name: "EvoLDO-Bench"
 aliases: ["EvoLDO","ldo_benchmark_for_agent"]
-summary: "Benchmarks LDO reasoning separately from controlled SKY130/ngspice circuit-repair and tool-agent tasks."
 description: "Benchmarks LLM reasoning about low-dropout regulators (LDOs), with separate SKY130/ngspice tasks for circuit edits, simulation setup and failure diagnosis. The reasoning track grades structured answers without tools; controlled tool tracks also evaluate execution and evidence handling."
 scope:
   design:
     ai: true
   simulation:
     ai: true
-targets: "LDO constraint calculations, diagnosis, workflow planning, and SKY130 circuit repair"
 access: "Task packages, structured answer contracts, graders, and runners are public. Tool tracks additionally require a fixed SKY130 revision, ngspice, and an evaluator isolated from the model workspace."
-notice: "The reasoning track does not run SPICE. This is a public development benchmark; formal rankings still require hidden isomorphic variants and independent expert review."
 addedAt: "2026-09-05"
 reviewedAt: "2026-11-28"
 sources:
@@ -41,7 +38,7 @@ Six EDA tool-agent tasks supplement the earlier circuit-design tasks. The model 
 
 ### Reported status
 
-Developers report native ngspice 46 replay of reference candidates; this is not an LLM performance result. The public repository contains evaluator-side artifacts that must not be mounted into official model workspaces. Expert review and release qualification remain distinct from implementation and reference replay. [Status and trust boundary](#source-tools)
+Developers report native ngspice 46 replay of reference candidates; this is not an LLM performance result. The public repository contains evaluator-side artifacts that must not be mounted into official model workspaces. Expert review and release qualification remain distinct from implementation and reference replay. This is a public development benchmark: formal rankings still require hidden isomorphic variants and independent expert review. The reviewed implementation checkpoint adds scoped formal benchmark reports. [Status and trust boundary](#source-tools)
 
 ### Scope classification
 

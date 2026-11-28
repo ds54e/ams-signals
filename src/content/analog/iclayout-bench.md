@@ -1,5 +1,4 @@
 ---
-summary: Benchmark framework for AI agents generating IC layouts from transistor netlists and process constraints.
 name: ICLayout-Bench
 description: Benchmark framework for AI agents generating IC layouts from transistor netlists and process constraints. It isolates EDA execution and independently evaluates submitted geometry with DRC, LVS, extraction and electrical measurements; the public dataset and available toolchains cover a subset of the broader reported study.
 scope:

@@ -1,6 +1,5 @@
 ---
 name: "gds2palace"
-summary: "Builds electromagnetic simulation geometry, mesh, excitation ports and configuration from GDS layout and an XML process stack."
 description: "Builds electromagnetic simulation geometry, mesh, excitation ports and configuration from GDS layout and an XML process stack. The Python workflow provides examples for IHP SG13G2 and chiplet/interposer structures, with Palace as an external FEM solver."
 scope:
   simulation:

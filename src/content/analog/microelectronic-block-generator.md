@@ -1,6 +1,5 @@
 ---
 name: Microelectronic Block Generator
-summary: "Generates GF180 layouts from supplied SPICE subcircuits and runs simulation, verification and extraction."
 description: "Generates layouts from supplied flat SPICE subcircuits and runs circuit simulation, DRC/LVS and parasitic extraction. Its current Basic/Intermediate edition exposes conventional placement, routing and checked CLI/MCP operations for supported GF180MCU-D structures, with configured devices, tools and PDK revisions bounding results."
 scope:
   simulation:
@@ -56,4 +55,4 @@ The earlier full-auto skill is absent from the reviewed current tree. Its replac
 
 Supported GF180MCU-D structures and explicit device dimensions constrain the physical flow. Generated macro views and uncharacterized Liberty templates do not establish measured timing characterization or foundry signoff. Preserved voltage-reference/Chipathon artifacts are examples, not evidence that removed autonomous workflows remain implemented. [Feature contract](#source-review-20261124-features).
 
-The historical October integration provides typed tool dispatch and profile-aware connectivity checks. Its canonical implementation remains the recorded activity basis; current-scope review does not re-sample activity counts or manufacture a new freshness checkpoint. Review was static and did not rerun external EDA tools or circuit validation. [Recorded integration](#source-review-20261031-agent) · [Netlist checking](#source-review-20261031-netlist).
+The historical October integration provides typed tool dispatch and profile-aware connectivity checks. Its canonical implementation remains the recorded activity basis; current-scope review does not re-sample activity counts or manufacture a new freshness checkpoint. Canonical first-parent history rewrote the previously recorded c09fd766 checkpoint to 64487f52; the reviewed replacement 44e7b8c implements the agent tool dispatch, PDK profiles and connectivity validation, and the circuit results produced by the author were not independently reproduced. Review was static and did not rerun external EDA tools or circuit validation. [Recorded integration](#source-review-20261031-agent) · [Netlist checking](#source-review-20261031-netlist).

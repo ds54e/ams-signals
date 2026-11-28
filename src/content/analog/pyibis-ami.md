@@ -1,7 +1,6 @@
 ---
 name: "PyIBIS-AMI"
 aliases: ["PyAMI"]
-summary: "Inspects IBIS/AMI models and evaluates supported buffer data and compiled model interfaces."
 description: "Python tooling for inspecting IBIS and AMI models, evaluating IBIS I-V data and exercising compatible compiled AMI model interfaces. It supports model preparation and testing separately from a complete bit-error-rate or channel simulation application."
 scope:
   simulation: { ai: false }

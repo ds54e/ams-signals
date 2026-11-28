@@ -1,7 +1,6 @@
 ---
 name: "sindr"
 aliases: ["sindr-rs"]
-summary: "Embeddable typed Rust analog solver with externally stepped transient sessions."
 description: "Embeddable Rust circuit simulator with typed circuit and result APIs, SPICE-subset import, DC, transient, AC, noise and sensitivity analyses. An externally stepped transient session supports changing inputs and stopping at threshold crossings; device ratings and specification checks are exposed, but MOSFET models are Level 1 rather than BSIM."
 scope:
   simulation: { ai: false }

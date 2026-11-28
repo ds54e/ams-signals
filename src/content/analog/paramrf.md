@@ -1,6 +1,5 @@
 ---
 name: "ParamRF"
-summary: "Builds differentiable RF network models in JAX and fits parametric circuit and transmission-line models to measured or simulated S-parameters."
 description: "Builds differentiable RF circuit models in JAX and fits their parameters to measured or simulated S-parameters. An optional Gaussian-process discrepancy model learns residual electrical responses and predicts their frequency dependence with uncertainty; prediction quality depends on the fitted data, frequency coverage and kernel assumptions."
 scope:
   design:

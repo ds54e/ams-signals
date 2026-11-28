@@ -1,6 +1,5 @@
 ---
 name: SerDesSystemCProject
-summary: Behavioral SerDes link simulation in SystemC and SystemC-AMS, with transmitter, channel, equalizer and clock/data-recovery models.
 description: "Behavioral SerDes link simulator in SystemC/SystemC-AMS, covering transmitter, channel, equalization and clock/data recovery. Recent work applies modeled channel transport delay and adds phase/noise BER exploration; per-input MIMO delay skew remains approximated, and numerical link studies do not establish transistor-level accuracy or protocol compliance."
 scope:
   simulation:

@@ -1,7 +1,6 @@
 ---
 name: "virtuoso-bridge-lite"
 aliases: ["VirtuosoBridgeLite","Virtuoso-Bridge"]
-summary: "Exposes Python and CLI primitives for Virtuoso schematic, layout, Maestro, and Spectre operations."
 description: "Python, CLI and optional MCP bridge for Virtuoso schematic/layout editing, Maestro engine and Spectre X preset configuration, asynchronous simulation jobs, standalone Spectre execution and PSF parsing. A bundled model-driven netlist skill repairs circuit/testbench structure; licensed EDA installations and PDKs remain user-supplied."
 scope:
   design:
@@ -15,7 +14,6 @@ developmentEvidence:
   summary: "Claude-credited development added the doctor diagnostic subsystem and CLI integration. Its retained implementation analyzes connection identity, configuration, session blockers, host permissions and EDA availability, with structured findings and guarded read-only checks."
   sources: ["development-doctor-implementation", "development-doctor-retained"]
   reviewedAt: "2026-10-18"
-targets: "Schematics, layout, Maestro, Spectre, PSF, and remote sessions"
 access: "Bridge, Python APIs, CLI, and operating guides are public. Users supply licensed Virtuoso or Spectre installations and the required PDK and circuit assets."
 addedAt: "2026-09-05"
 reviewedAt: "2026-11-28"

@@ -1,7 +1,6 @@
 ---
 name: "PCB Thermal Lab"
 aliases: ["KiCad Elmer workflow"]
-summary: "PCB heat-conduction simulation with KiCad geometry, Gmsh meshes and Elmer FEM."
 description: "PCB thermal simulation workflow that converts KiCad geometry and configured heat sources into Gmsh meshes and Elmer finite-element inputs. It supports steady and transient heat conduction, explicit copper and via detail near selected resistor sources, and effective material properties outside the detailed region."
 scope:
   simulation: { ai: false }

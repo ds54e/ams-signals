@@ -1,7 +1,6 @@
 ---
 name: "spicefault"
 aliases: []
-summary: "Runs recorded SPICE fault and tolerance campaigns for reliability analysis and test selection."
 description: "Runs reproducible ngspice fault-injection and tolerance campaigns to measure detectability, diagnostic ambiguity and yield. Recorded samples feed statistical reports and optional test selection or plans constrained by hardware cost; faults operate on the top-level netlist, and simulated coverage depends on the supplied circuit, fault universe and operating conditions."
 scope:
   simulation:

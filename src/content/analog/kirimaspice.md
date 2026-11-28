@@ -1,7 +1,6 @@
 ---
 name: "kirimaspice"
 aliases: ["KirimaSPICE"]
-summary: "C++23 SPICE simulator using KLU with explicit reference-comparison and device-model limitations."
 description: "Early C++23 SPICE simulator using SuiteSparse KLU for operating-point, DC sweep, transient, AC, transfer-function and small-signal noise analyses. Includes compact-model implementations and ngspice comparison tests; device-model coverage varies, and the CLI still skips some parsed analyses including Monte Carlo and sensitivity."
 scope:
   simulation: { ai: false }

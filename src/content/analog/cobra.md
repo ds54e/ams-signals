@@ -1,7 +1,6 @@
 ---
 name: "COBRA"
 aliases: []
-summary: "Surrogate-driven RF circuit optimization with circuit simulation and fixed-EM retuning."
 description: "RFIC circuit optimizer that consumes learned ORCA component models, patches a circuit netlist and evaluates simulated responses against design goals. The reviewed source also supports retuning with fixed full-wave models; feasible surrogate inputs, simulator success and comparison with an independent reference remain separate checks."
 scope: {"design": {"ai": true}, "simulation": {"ai": true}}
 access: "Public Python implementation; circuit runs need Xyce or compatible VACASK setup and the relevant component models."

@@ -1,7 +1,6 @@
 ---
 name: "openEMS"
 aliases: []
-summary: "Electromagnetic field solver using the EC-FDTD method, with Python and Octave/Matlab interfaces."
 description: "Electromagnetic field solver using the EC-FDTD method, with Python and Octave/Matlab interfaces. Geometry, materials, excitations and ports define RF analyses and network responses; device or interconnect studies require explicit meshing and boundary setup rather than automatic foundry-qualified GDS extraction."
 scope:
   simulation:

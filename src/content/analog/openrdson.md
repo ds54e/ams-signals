@@ -1,6 +1,5 @@
 ---
 name: "OpenRdson"
-summary: "Rust extraction of power-device on-resistance from layout and process data."
 description: "Extracts power-MOSFET on-resistance from layout, process-stack data and device connectivity using a Rust 2.5D sheet-resistance network. It resolves metal, via and bias-dependent channel contributions and exports field plots; the input flow needs compatible CCI/ICT data, and published validation is limited."
 scope:
   layout:

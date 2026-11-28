@@ -28,7 +28,6 @@ sources:
 - id: retained
   title: Current implementation at review
   url: https://github.com/ldapx/ice/blob/1005261b1436fb74371732225b72144a0677eccb/src/icelib/operations.cpp
-summary: Experimental integrated IC design environment combining schematic capture, layout editing, ngspice simulation and Python procedural geometry.
 ---
 
 ### Implementation and selection
@@ -37,7 +36,7 @@ Recent hierarchical port-name netlisting and PDK initialization fixes include co
 
 ### Review boundary
 
-Canonical default-branch history was checked, including first-parent integration of the reviewed implementation. Activity capture is separate from this substantive review. Code and tests were inspected; upstream EDA runs, benchmark results and numerical accuracy were not independently reproduced. [Integration](#source-activity).
+Canonical default-branch history was checked, including first-parent integration of the reviewed implementation. Activity capture is separate from this substantive review. Code and tests were inspected; upstream EDA runs, benchmark results and numerical accuracy were not independently reproduced. The previously reviewed checkpoint is absent from the current default-branch first-parent history. [Integration](#source-activity).
 
 ### November 19, 2026 review
 

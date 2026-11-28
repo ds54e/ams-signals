@@ -1,6 +1,5 @@
 ---
 name: ShapeIC
-summary: Rust platform for hierarchical analog circuit exploration using device lookup tables, small-signal models and propagated circuit requirements.
 description: Rust platform for hierarchical analog circuit exploration using device lookup tables, small-signal models and propagated circuit requirements. Electrical evaluation and a bounded OTA layout/PEX workflow support comparisons with ngspice; supported PDKs, generated tables and fixed layout policies constrain the demonstrated coverage.
 scope:
   design:

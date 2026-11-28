@@ -38,7 +38,6 @@ sources:
 - id: release-history
   title: Published release history
   url: https://github.com/chloeyntu-byte/tank-scan-lab/releases
-summary: RF analysis toolkit for LC tanks, switched-capacitor arrays and transconductance cores using simulator measurements.
 developmentEvidence:
   summary: The reviewed implementation commit credits Claude for port-two register validation and its regression tests. The attributed executable changes are integrated and retained in the pinned source; this does not attribute unrelated project code.
   sources:

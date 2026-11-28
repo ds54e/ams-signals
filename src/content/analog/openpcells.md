@@ -1,6 +1,5 @@
 ---
 name: openPCells
-summary: Technology-independent parametric layout generator using Lua cells and a C geometry/export engine for analog, RF and mixed-signal ICs.
 description: Technology-independent parametric layout generator using Lua cells and a C geometry/export engine for analog, RF and mixed-signal ICs. It generates devices, matched structures and hierarchical circuits into GDSII/OASIS and other formats; technology mappings and process-specific physical verification remain the user's responsibility.
 scope:
   layout:

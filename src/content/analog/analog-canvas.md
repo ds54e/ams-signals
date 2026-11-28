@@ -1,6 +1,5 @@
 ---
 name: Analog Canvas
-summary: Agent-editable hierarchical schematic workbench with native simulation-source authoring.
 description: "Agent-guided hierarchical schematic editor with native testbench authoring and SPICE/Spectre/RNL interchange. SKY130/ngspice experiments run locally in the browser; hosted SG13G2/VACASK execution is restricted to the project team, while exported testbenches can use separately configured simulators and PDKs."
 scope:
   design:

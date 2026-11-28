@@ -1,7 +1,6 @@
 ---
 name: "stat-sim"
 aliases: ["hot-spot","hotspot"]
-summary: "Generates variability-aware behavioral models and screens interconnect electromigration from extracted geometry and simulated currents."
 description: "Mixed-signal behavioral-model generation and interconnect electromigration screening. Its hot-spot flow instruments distributed SPEF parasitics, evaluates average, RMS and peak segment currents with SPICE and reports current-limit violations using geometry and PDK rules; the bundled SKY130 limits are estimates, not foundry signoff data."
 scope: {"simulation":{"ai":false},"layout":{"ai":false},"aiDevelopment":"assisted"}
 developmentEvidence: {"summary":"Claude Opus 4.8 is co-credited for implementing the hot-spot SPEF instrumentation and current-density checks. The retained hotspot.py includes the credited screening path.","sources":["em-integration","hotspot"],"reviewedAt":"2026-11-25"}

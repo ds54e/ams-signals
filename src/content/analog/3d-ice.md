@@ -1,7 +1,6 @@
 ---
 name: "3D-ICE"
 aliases: ["3D Interlayer Cooling Emulator"]
-summary: "Compact steady and transient thermal simulation for IC stacks and floorplans."
 description: "C-based compact thermal simulator for 2D and stacked IC structures. Stack descriptions, material properties, floorplan power inputs and cooling boundary conditions determine steady-state or transient temperatures. Uniform and nonuniform thermal discretization paths support device and package temperature studies."
 scope:
   simulation: { ai: false }

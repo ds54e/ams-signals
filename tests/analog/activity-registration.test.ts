@@ -63,3 +63,22 @@ test('an unfetched catalog entry validates without inventing a public activity d
     ...snapshot, projects: { rnl: { ...record, commits: Array(12).fill(0) } },
   }));
 });
+
+test('Analog registers Lcapy’s hyphenated GitHub owner like any canonical Code source', () => {
+  const lcapy = { id: 'lcapy', data: { sources: [
+    { purpose: 'code', url: 'https://github.com/mph-/lcapy' },
+    { id: 'activity', url: `https://github.com/mph-/lcapy/commit/${'c'.repeat(40)}` },
+  ] } };
+  const [planned] = planActivityRegistration([lcapy], { capturedAt: snapshot.capturedAt, projects: {} });
+  assert.equal(planned.repository, 'mph-/lcapy');
+  assert.equal(planned.meaningfulSha, 'c'.repeat(40));
+});
+
+test('Analog manual refresh and validation use the shared strict catalog entrypoints', async () => {
+  const [refresh, validate] = await Promise.all(['refresh-analog-activity', 'validate-analog'].map(
+    (name) => readFile(new URL(`../../tools/${name}.mjs`, import.meta.url), 'utf8'),
+  ));
+  assert.match(refresh, /refreshStrictCatalog\(\{ \.\.\.contract, domain: 'analog' \}\)/);
+  assert.match(refresh, /src\/lib\/analog\/schema\.ts/);
+  assert.doesNotMatch(`${refresh}\n${validate}`, /analog-updates|updates/);
+});

@@ -1,16 +1,13 @@
 ---
 name: "Analog Design Bench"
 aliases: ["Analog Design Bench V2"]
-summary: "Benchmarks agents that edit circuit files and iterate with simulation to meet analog and RF electrical specifications."
 description: "Benchmarks long-horizon AI agents on 50 transistor-level analog, RF and mixed-signal design tasks. Public SKY130 task packages combine editable netlists and development benches with isolated, specification-based ngspice verifiers, including task-specific PVT sweeps and Monte Carlo checks."
 scope:
   design:
     ai: true
   simulation:
     ai: false
-targets: "References, LDOs, amplifiers, ADCs, DACs, oscillators, RF blocks and mixed-signal circuits"
 access: "All 50 task directories, development benches, verifiers and environment definitions are public, with a Hugging Face dataset mirror. Tasks require ngspice, SKY130 models and the specified container environment; software is Apache-2.0 and benchmark content is CC BY-NC 4.0."
-notice: "Paper and website results are author-reported. Public task availability does not establish independent reproduction of the reported agent evaluations."
 addedAt: "2026-09-05"
 reviewedAt: "2026-11-28"
 sources:
@@ -70,7 +67,7 @@ On timeout, the evaluator uses the deliverable as it stands; missing or empty fi
 
 ### Coverage and results
 
-The frozen V2 manifest and public task tree both contain 50 tasks; the previous 16-directory public-subset limitation is no longer current. Software and benchmark-content licenses differ. [Manifest](#source-manifest) · [Release](#source-release)
+The frozen V2 manifest and public task tree both contain 50 tasks; the previous 16-directory public-subset limitation is no longer current. Software and benchmark-content licenses differ. Task circuits span references, LDOs, amplifiers, ADCs, DACs, oscillators, RF blocks and mixed-signal circuits. [Manifest](#source-manifest) · [Release](#source-release)
 
 Some tasks include PVT or fixed-seed Monte Carlo checks, with task-specific limits. The bandgap robustness screen is not a production-yield claim. Website scores are author-reported evaluations; the catalog has not reproduced them. [Public tasks](#source-tasks) · [Results](#source-site)
 

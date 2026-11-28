@@ -1,7 +1,6 @@
 ---
 name: "Razavi-Bench"
 aliases: ["Razavi Bench"]
-summary: "Benchmarks reasoning about analog circuit diagrams through direct QA, agentic answers, and an experimental simulator-assisted mode."
 description: "Benchmarks LLM answers to 50 analog-circuit questions through direct QA, workspace-agent and experimental ngspice-assisted modes. Harbor workspace exports omit task titles and source-article figure numbers while keeping reference answers in a separate verifier; the published leaderboard grades direct-QA explanations rather than circuit-performance closure."
 scope:
   design:
@@ -13,9 +12,7 @@ developmentEvidence:
   summary: "Claude-credited implementation added the per-model results explorer with rollout scores, responses, judge rationales, task navigation and shared cost calculations. The current site retains this results-browsing application."
   sources: ["development-audit-implementation", "development-audit-retained"]
   reviewedAt: "2026-10-12"
-targets: "MOS devices, small-signal circuits, feedback, oscillators, comparators, LNAs and TIAs"
 access: "Prompts, figures, reference answers, grading guidance, evaluator scripts, model outputs, and supporting netlists are public. Answer and judge models are supplied separately; code and benchmark materials have different usage terms."
-notice: "Reference-assisted netlists are curation artifacts, not permitted inputs to official runs."
 addedAt: "2026-09-05"
 reviewedAt: "2026-11-28"
 sources:
@@ -78,7 +75,7 @@ sources:
 ---
 ### Inputs and modes
 
-Direct QA sends instructions and figures to the model. Agentic QA places those inputs in a workspace and collects an answer file. The experimental ngspice-SKY130 treatment adds a simulator, a limited model subset, and an operating guide. The subset is not a complete PDK; simulation supports reasoning on qualitative or underspecified questions. [Mode contract](#source-modes)
+Direct QA sends instructions and figures to the model. Agentic QA places those inputs in a workspace and collects an answer file. The experimental ngspice-SKY130 treatment adds a simulator, a limited model subset, and an operating guide. The subset is not a complete PDK; simulation supports reasoning on qualitative or underspecified questions. Questions cover MOS devices, small-signal circuits, feedback, oscillators, comparators, LNAs and TIAs. Reference-assisted netlists are curation artifacts, not permitted inputs to official runs. [Mode contract](#source-modes)
 
 ### Evaluation
 

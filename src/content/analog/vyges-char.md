@@ -28,7 +28,6 @@ sources:
 - id: retained
   title: Current implementation at review
   url: https://github.com/vyges-tools/char/blob/f37564573069561614fd440bc0f527c9ae452ad0/src/macro_cell.rs
-summary: SPICE-based standard-cell timing characterization producing Liberty models.
 ---
 
 ### Implementation and selection

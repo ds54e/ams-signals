@@ -1,7 +1,6 @@
 ---
 name: "TCADOpt"
 aliases: ["TCAD Optimization Engine"]
-summary: "Optimizes semiconductor device designs and extracts compact models with identifiability and curve-level checks."
 description: "Bayesian optimization engine for TCAD device design and staged compact-model extraction. It fits electrical reference curves through simulator-backed evaluations, checks parameter identifiability and per-curve degradation, and reports trade-offs between current and capacitance fits; the documented BSIM-CMG extraction uses commercial simulators."
 scope: {"design":{"ai":true},"simulation":{"ai":false}}
 access: "MIT. Python, NumPy and SciPy; optional BoTorch/PyTorch backend. The documented GAA extraction uses Sentaurus reference curves and PrimeSim HSPICE; simulator installations and device inputs are separate."

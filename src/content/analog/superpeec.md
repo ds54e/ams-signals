@@ -1,7 +1,6 @@
 ---
 name: "SuperPEEC"
 aliases: []
-summary: "PEEC extractor for frequency-dependent parasitic impedance of voxelized interconnects and passive structures."
 description: "Extracts frequency-dependent parasitic impedance from TOML-defined conductor and dielectric geometry using a PEEC formulation. Port definitions, voxel discretization and solver settings control its R/L/Z results, with CPU and GPU backends available for interconnect and passive-structure analysis."
 scope:
   layout:

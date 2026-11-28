@@ -1,6 +1,5 @@
 ---
 name: "OpenADA"
-summary: "Model-hosted circuit reasoning, SPICE characterization and incremental custom-layout review through local EDA operations."
 description: "Agent-hosted workflows for circuit interpretation, analog characterization and incremental custom-layout review. Skills choose supported SPICE analyses, interpret typed measurement evidence and diagnose geometry through implemented ngspice/Xyce, KLayout and Netgen operations; native toolchains and PDKs remain required, with unavailable metrics and extraction capabilities kept explicit."
 scope:
   design:

@@ -1,7 +1,6 @@
 ---
 name: "PCB Power Integrity Lab"
 aliases: ["PCB PI Lab","KiCad Elmer PDN"]
-summary: "Combines PCB resistance extraction, steady electrothermal coupling and ngspice rail impedance and load-transient evaluation."
 description: "KiCad-based power integrity workflow using Gmsh, Elmer and ngspice. It extracts a terminal resistance network, iterates copper heating and temperature-dependent resistance, then evaluates driving-point and transfer impedance and load transients; inductance, capacitance and mounting parasitics remain explicit circuit inputs."
 scope: {"simulation":{"ai":false}}
 access: "Apache-2.0. Requires compatible KiCad, Gmsh, Elmer and ngspice environments; optional CUDA/AMGX accelerates electrical and thermal linear solves, not circuit simulation."

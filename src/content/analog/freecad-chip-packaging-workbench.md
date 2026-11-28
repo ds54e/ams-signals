@@ -1,7 +1,6 @@
 ---
 name: "FreeCAD Chip-Packaging Workbench"
 aliases: ["DI-PASSIONATE Chip-Packaging Workbench"]
-summary: "Builds chip-package assemblies from PDK-aware GDS geometry, wire bonds and conductor routing with package-specific geometric checks."
 description: "FreeCAD workbench for PDK-aware GDSII import, package assemblies, stacked dies, wire bonding and conductor routing, with geometry and clearance checks. The related DI-PASSIONATE DesignStudio separately integrates EM simulation setup and circuit-model generation; those capabilities are not attributed to this workbench."
 scope: {"layout":{"ai":false},"aiDevelopment":"assisted"}
 developmentEvidence: {"summary":"Claude Opus 5 is co-credited for implementing GDS layer/cell-based bond-pad selection, including hierarchy traversal and handling of repeated placements. The canonical workbench retains the pad extraction implementation and regression tests.","sources":["activity","pads","pad-tests"],"reviewedAt":"2026-11-25"}

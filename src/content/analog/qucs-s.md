@@ -1,7 +1,6 @@
 ---
 name: "Qucs-S"
 aliases: []
-summary: "Combines schematic editing, simulator setup and result visualization in a multi-backend circuit GUI."
 description: "Qt GUI for schematic capture, circuit-analysis setup and result visualization using ngspice, Xyce, SpiceOpus or Qucsator backends. Current-branch net-name overlays and a Net Properties display help relate schematics to generated node names; available analyses and device support depend on the selected engine."
 scope:
   design:
@@ -65,6 +64,8 @@ The September 1 implementation, merged September 4, applies structural checks on
 Later `current` merges add Monte Carlo parameter variation and validation, then replace HDL simulator shell/batch wrappers with QProcess stages and configurable Icarus/GHDL executables. These changes are development-branch behavior beyond stable 26.1.1. [Monte Carlo implementation](#source-monte-carlo); [simulation execution](#source-activity-refresh).
 
 The November 15 review reconfirmed 26.1.1 as the latest stable release and inspected the November 13 `current` integration. It computes names for connected nets, draws overlays for otherwise unlabeled nets and exposes the corresponding name in Net Properties. This is implemented schematic inspection, not a new simulation engine or electrical-correctness guarantee, and is not claimed as shipped in 26.1.1. The November 13 integration is the new meaningful-activity checkpoint. [Integrated diff](#source-net-name-integration) · [Retained implementation](#source-net-name-implementation) · [Stable release](#source-release)
+
+Same-month activity buckets extend the previously pinned history by the verified first-parent suffix through its unchanged ancestor, so side branches are not counted again. Commit timestamps are not independently verified push times.
 
 The checked source header grants GPL version 2 or later; the repository includes the GPL version 2 text. Backend executables and circuit/device models remain separate dependencies. [Source header](#source-net-name-implementation) · [License text](#source-license)
 

@@ -6,7 +6,6 @@ scope: {"layout": {"ai": false}, "aiDevelopment": "assisted"}
 access: "MIT-licensed Rust implementation with a CLI for supported FastHenry input decks."
 addedAt: "2026-11-24"
 reviewedAt: "2026-11-24"
-summary: "Extracts frequency-dependent resistance and inductance from three-dimensional conductor models."
 developmentEvidence: {"summary": "Claude is co-credited on graded contact-region refinement for plane meshing. The reviewed Rust implementation retains local mesh grading and executable mesh checks.", "sources": ["credited", "retained"], "reviewedAt": "2026-11-24"}
 sources:
   - id: code

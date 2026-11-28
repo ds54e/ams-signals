@@ -40,8 +40,7 @@
       ],
       "lastCommitAt": "2026-09-26",
       "lastMeaningfulCommitAt": "2026-09-15",
-      "lastMeaningfulCommitSha": "83f7b8780add7b00ee9204c78811411f15de73e9",
-      "notes": "September 15 publishes the executable 50-task V2 benchmark package. September 26 corrects a reference-result power-limit label without changing the task, verifier or score; the later dataset link is documentation. Preserve both as raw history, not a new engineering checkpoint."
+      "lastMeaningfulCommitSha": "83f7b8780add7b00ee9204c78811411f15de73e9"
     },
     "analogcoder-pro": {
       "kind": "github",
@@ -66,8 +65,7 @@
       ],
       "lastCommitAt": "2026-10-30",
       "lastMeaningfulCommitAt": "2026-10-30",
-      "lastMeaningfulCommitSha": "45364540b6d1feab8ba640e0ed471c9f4edcc38a",
-      "notes": "Reviewed October 30 sizing implementation, automatic runner integration and plain-Python response handling with regression tests. Scripted model replies and selected real-ngspice smoke tests do not reproduce live-model quality or paper performance."
+      "lastMeaningfulCommitSha": "45364540b6d1feab8ba640e0ed471c9f4edcc38a"
     },
     "analogtobi": {
       "kind": "github",
@@ -92,8 +90,7 @@
       ],
       "lastCommitAt": "2026-11-07",
       "lastMeaningfulCommitAt": "2026-11-07",
-      "lastMeaningfulCommitSha": "89446afdcbe4c5601c83855b61e8bbfffebf81d7",
-      "notes": "October 27 releases camera-ready implementation and evaluation; November 7 replaces the classifier checkpoint and training recipe, reconstructs a circuit-level data split and checks hashes. Structural and classifier metrics are not electrical closure."
+      "lastMeaningfulCommitSha": "89446afdcbe4c5601c83855b61e8bbfffebf81d7"
     },
     "behavioral-veriloga-eval": {
       "kind": "github",
@@ -118,8 +115,7 @@
       ],
       "lastCommitAt": "2026-07-28",
       "lastMeaningfulCommitAt": "2026-07-28",
-      "lastMeaningfulCommitSha": "7b5616dc52195ec275ec6d21c71d7763613702cd",
-      "notes": "Substantive implementation/task/result activity reviewed at 7b5616dc52195ec275ec6d21c71d7763613702cd: Promote r53 on EVAS 0.8.7 (#507). Cosmetic and automated commits remain in the raw strip but do not establish freshness."
+      "lastMeaningfulCommitSha": "7b5616dc52195ec275ec6d21c71d7763613702cd"
     },
     "evas": {
       "kind": "github",
@@ -144,8 +140,7 @@
       ],
       "lastCommitAt": "2026-07-28",
       "lastMeaningfulCommitAt": "2026-07-28",
-      "lastMeaningfulCommitSha": "5a3925103bb6d8cc7c0a60541b98d0160c4d607d",
-      "notes": "Substantive implementation/task/result activity reviewed at 5a3925103bb6d8cc7c0a60541b98d0160c4d607d: Merge pull request #122 from BucketSran/fix/spectre-event-timer-residuals. Cosmetic and automated commits remain in the raw strip but do not establish freshness."
+      "lastMeaningfulCommitSha": "5a3925103bb6d8cc7c0a60541b98d0160c4d607d"
     },
     "evo-ldo-bench": {
       "kind": "github",
@@ -170,8 +165,7 @@
       ],
       "lastCommitAt": "2026-09-03",
       "lastMeaningfulCommitAt": "2026-09-03",
-      "lastMeaningfulCommitSha": "fa54a6615dd0dc26ea19fd28d7ae3433f92768ff",
-      "notes": "Substantive implementation/task/result activity reviewed at fa54a6615dd0dc26ea19fd28d7ae3433f92768ff: Support scoped formal benchmark reports. Cosmetic and automated commits remain in the raw strip but do not establish freshness."
+      "lastMeaningfulCommitSha": "fa54a6615dd0dc26ea19fd28d7ae3433f92768ff"
     },
     "g-diffps": {
       "kind": "github",
@@ -196,8 +190,7 @@
       ],
       "lastCommitAt": "2026-08-21",
       "lastMeaningfulCommitAt": "2026-08-21",
-      "lastMeaningfulCommitSha": "496fb22a85000a2cbf30ecc8a6326021596ed576",
-      "notes": "Substantive implementation/task/result activity reviewed at 496fb22a85000a2cbf30ecc8a6326021596ed576: Merge pull request #1 from ACADLab/release/mlcad-code. Cosmetic and automated commits remain in the raw strip but do not establish freshness."
+      "lastMeaningfulCommitSha": "496fb22a85000a2cbf30ecc8a6326021596ed576"
     },
     "gmoverid-skill": {
       "kind": "github",
@@ -222,8 +215,7 @@
       ],
       "lastCommitAt": "2026-11-21",
       "lastMeaningfulCommitAt": "2026-11-21",
-      "lastMeaningfulCommitSha": "e9d829823eae6eac7a16613c2b78a9cfd38889d7",
-      "notes": "November 21 executable Spectre-style source converter extends PWL, TRRANDOM, TRNOISE and supported bsource forms; the subsequent documentation-only change is counted in raw activity but does not establish freshness."
+      "lastMeaningfulCommitSha": "e9d829823eae6eac7a16613c2b78a9cfd38889d7"
     },
     "masala-chai": {
       "kind": "github",
@@ -248,8 +240,7 @@
       ],
       "lastCommitAt": "2026-10-26",
       "lastMeaningfulCommitAt": "2026-05-09",
-      "lastMeaningfulCommitSha": "c112eda98baa5c5fdfa6dbbed0c3f27a48765c1b",
-      "notes": "Substantive implementation/task/result activity reviewed at c112eda98baa5c5fdfa6dbbed0c3f27a48765c1b: Merge pull request #11 from jitendra-bhandari/subhash. Cosmetic and automated commits remain in the raw strip but do not establish freshness."
+      "lastMeaningfulCommitSha": "c112eda98baa5c5fdfa6dbbed0c3f27a48765c1b"
     },
     "razavi-bench": {
       "kind": "github",
@@ -274,8 +265,7 @@
       ],
       "lastCommitAt": "2026-11-10",
       "lastMeaningfulCommitAt": "2026-11-10",
-      "lastMeaningfulCommitSha": "4820fe4ff4ea9d7de20c762a2c3461873f0fa44e",
-      "notes": "November 10 corrects the Harbor export input boundary and adds executable regressions. The later leaderboard and presentation commits remain raw activity. The checkpoint is inside the existing capture; no independent agent evaluation was performed."
+      "lastMeaningfulCommitSha": "4820fe4ff4ea9d7de20c762a2c3461873f0fa44e"
     },
     "vcli": {
       "kind": "github",
@@ -300,8 +290,7 @@
       ],
       "lastCommitAt": "2026-11-28",
       "lastMeaningfulCommitAt": "2026-10-06",
-      "lastMeaningfulCommitSha": "66119da2460b0b92534c7f89a2c9b1bb5993c72d",
-      "notes": "October 5 Evidence Loop and October 6 Candidates review report remain the meaningful engineering checkpoint. November 23 comment-governance gate, November 25 documentation and November 28 toolchain/dependency-age pinning are recorded in raw activity, not new circuit-design capabilities. First-parent extension verified to the previous head."
+      "lastMeaningfulCommitSha": "66119da2460b0b92534c7f89a2c9b1bb5993c72d"
     },
     "virtuoso-agent": {
       "kind": "github",
@@ -326,8 +315,7 @@
       ],
       "lastCommitAt": "2026-07-03",
       "lastMeaningfulCommitAt": "2026-07-03",
-      "lastMeaningfulCommitSha": "54974c33c5f5a6d380b216ea12750aff6ee8bc99",
-      "notes": "Substantive implementation/task/result activity reviewed at 54974c33c5f5a6d380b216ea12750aff6ee8bc99: Release: SABLE framework snapshot. Cosmetic and automated commits remain in the raw strip but do not establish freshness."
+      "lastMeaningfulCommitSha": "54974c33c5f5a6d380b216ea12750aff6ee8bc99"
     },
     "virtuoso-bridge-lite": {
       "kind": "github",
@@ -352,8 +340,7 @@
       ],
       "lastCommitAt": "2026-11-26",
       "lastMeaningfulCommitAt": "2026-11-26",
-      "lastMeaningfulCommitSha": "2cc3d066b27455258bd0517f4e24e4fc9f710d8d",
-      "notes": "November 26 remote transport and wrapper reliability integration is the reviewed meaningful first-parent checkpoint; technical source changes inspected, not independently run."
+      "lastMeaningfulCommitSha": "2cc3d066b27455258bd0517f4e24e4fc9f710d8d"
     },
     "ngspice-openvaf-enhancements": {
       "kind": "github",
@@ -378,8 +365,7 @@
       ],
       "lastCommitAt": "2026-11-07",
       "lastMeaningfulCommitAt": "2026-11-07",
-      "lastMeaningfulCommitSha": "2a1ec83239b11c3c8d7a1e36f70b0112cfea088c",
-      "notes": "October 22 corrects compiled-model options and convergence. November 7 excludes failed candidates from NSGA-II Pareto fronts and repairs the GNU Readline/X11 end-of-input hang with tests. Subsequent binary publishing remains raw activity; these changes are fork-specific."
+      "lastMeaningfulCommitSha": "2a1ec83239b11c3c8d7a1e36f70b0112cfea088c"
     },
     "xyce": {
       "kind": "github",
@@ -404,8 +390,7 @@
       ],
       "lastCommitAt": "2026-11-16",
       "lastMeaningfulCommitAt": "2026-11-16",
-      "lastMeaningfulCommitSha": "369a7be860d0d55b147d7fe5defd47c992439859",
-      "notes": "November 16 removes the obsolete REST experiment while retaining the existing direct Python-interface Simulink S-function. October expression, allocation and Xyce-PyMi fixes remain separate reviewed evidence. The saved November 19 capture and current first-parent history are preserved; no independent MATLAB/Xyce run."
+      "lastMeaningfulCommitSha": "369a7be860d0d55b147d7fe5defd47c992439859"
     },
     "xschem": {
       "kind": "github",
@@ -430,8 +415,7 @@
       ],
       "lastCommitAt": "2026-11-27",
       "lastMeaningfulCommitAt": "2026-11-27",
-      "lastMeaningfulCommitSha": "8d8999f9f6fd73cd14ed34e4d61b613f69e88574",
-      "notes": "November 25 wire-coordinate boundary and wire-trim regressions plus November 27 executable attribute/comparison optimization reviewed."
+      "lastMeaningfulCommitSha": "8d8999f9f6fd73cd14ed34e4d61b613f69e88574"
     },
     "openvaf-reloaded": {
       "kind": "github",
@@ -456,8 +440,7 @@
       ],
       "lastCommitAt": "2026-11-02",
       "lastMeaningfulCommitAt": "2026-11-02",
-      "lastMeaningfulCommitSha": "2b5909bccd17b1cdc01a3ebced8ca7b3833c8a5c",
-      "notes": "Canonical mob history was rewritten again; the former 9a75d3d cache-key checkpoint is absent. Reviewed replacement 2b5909b reconciles lowering and tests with OSDI 0.5, retaining the cache fix and unscheduled-event warnings on the new lineage. First-parent committer counts are not verified push times."
+      "lastMeaningfulCommitSha": "2b5909bccd17b1cdc01a3ebced8ca7b3833c8a5c"
     },
     "klayout": {
       "kind": "github",
@@ -482,8 +465,7 @@
       ],
       "lastCommitAt": "2026-11-21",
       "lastMeaningfulCommitAt": "2026-11-21",
-      "lastMeaningfulCommitSha": "cc261172b8fbeb7eb9c7eadea31cc5ca47a0f430",
-      "notes": "The clipped DRC path adjusts hierarchical result back-annotation and can skip empty cells in its remapping. This is a default-branch correction, not a new layout claim."
+      "lastMeaningfulCommitSha": "cc261172b8fbeb7eb9c7eadea31cc5ca47a0f430"
     },
     "magic": {
       "kind": "github",
@@ -508,8 +490,7 @@
       ],
       "lastCommitAt": "2026-11-20",
       "lastMeaningfulCommitAt": "2026-11-20",
-      "lastMeaningfulCommitSha": "1d42dfcdf6cd91df7a59198477324c2ca78ba439",
-      "notes": "The maintainer applied credited patches to extraction, including overlap-area handling for rectangular and split-tile geometry. The catalog makes no quantitative extraction-accuracy claim."
+      "lastMeaningfulCommitSha": "1d42dfcdf6cd91df7a59198477324c2ca78ba439"
     },
     "align": {
       "kind": "github",
@@ -534,15 +515,13 @@
       ],
       "lastCommitAt": "2026-09-15",
       "lastMeaningfulCommitAt": "2026-09-15",
-      "lastMeaningfulCommitSha": "a1025151d27963e926712c3d9e8866cdf21675cc",
-      "notes": "September 15 corrects cascode DUT input polarity in the universal OTA wrapper, after September 10 GDS path and polygon-hole conversion support. The following README merge remains the raw ordering tip."
+      "lastMeaningfulCommitSha": "a1025151d27963e926712c3d9e8866cdf21675cc"
     },
     "ngspice": {
       "kind": "public-update",
       "lastPublicUpdateAt": "2026-08-11",
       "lastPublicUpdateSource": "release",
-      "lastPublicUpdateType": "release",
-      "notes": "Canonical upstream source is hosted on SourceForge. The ngspice 47 release adds device-model, code-model noise and periodic-state changes; the band records this release signal without a GitHub mirror or fabricated repository history."
+      "lastPublicUpdateType": "release"
     },
     "klayout-pex": {
       "kind": "github",
@@ -567,8 +546,7 @@
       ],
       "lastCommitAt": "2026-11-19",
       "lastMeaningfulCommitAt": "2026-11-19",
-      "lastMeaningfulCommitSha": "2a7c8ed75d0c7c2a0a51212cb0300dbe805a62f8",
-      "notes": "November 18 prepares finite PEX25D calibration patterns; November 19 integrates bounded FasterCap execution and typed raw matrix collection. The following parallel-regression synchronization is the captured head. Numerical qualification and coefficient fitting are separate; later upstream activity has not been recaptured."
+      "lastMeaningfulCommitSha": "2a7c8ed75d0c7c2a0a51212cb0300dbe805a62f8"
     },
     "pyopus": {
       "kind": "repository",
@@ -594,7 +572,6 @@
       "lastCommitAt": "2026-11-11",
       "lastMeaningfulCommitAt": "2026-10-19",
       "lastMeaningfulCommitSha": "677211e837b5dc84d0e07d7323ce33ad7e281ffb",
-      "notes": "Canonical Codeberg identity and complete first-parent history recaptured. The meaningful checkpoint adds executable offscreen PySide6 GUI coverage; later installation and README changes remain raw activity.",
       "lastMeaningfulCommitSource": "activity-reviewed-20261022"
     },
     "scikit-rf": {
@@ -645,8 +622,7 @@
       ],
       "lastCommitAt": "2026-11-13",
       "lastMeaningfulCommitAt": "2026-11-13",
-      "lastMeaningfulCommitSha": "941b4b2a2774d5db581dfb3538c0b4f83165dcfc",
-      "notes": "November 13 integrates net-name overlays and Net Properties display on current, beyond stable 26.1.1. Same-month buckets extend the prior pinned history by the verified first-parent suffix through its unchanged ancestor; side branches are not counted again. Commit timestamps are not independently verified push times."
+      "lastMeaningfulCommitSha": "941b4b2a2774d5db581dfb3538c0b4f83165dcfc"
     },
     "ihp-sg13g2-ams-chip-template": {
       "kind": "github",
@@ -696,8 +672,7 @@
       ],
       "lastCommitAt": "2026-11-09",
       "lastMeaningfulCommitAt": "2026-11-09",
-      "lastMeaningfulCommitSha": "63cc1d70c5f001b9188be9656112d9b345d8539e",
-      "notes": "November 9 integrates headless notebook execution and timeout-handling corrections, following the August physical geometry work. This is executable verification maintenance, not expanded PDK support."
+      "lastMeaningfulCommitSha": "63cc1d70c5f001b9188be9656112d9b345d8539e"
     },
     "vibe-analog": {
       "kind": "github",
@@ -722,8 +697,7 @@
       ],
       "lastCommitAt": "2026-10-13",
       "lastMeaningfulCommitAt": "2026-10-13",
-      "lastMeaningfulCommitSha": "14210e73f1974db3e7adee4155e3bb36c64354c5",
-      "notes": "October 13 integrates a public PDK recursive checkout compatibility correction with executable offline regression; earlier September ERC changes remain distinct. This does not establish new process support or electrical qualification."
+      "lastMeaningfulCommitSha": "14210e73f1974db3e7adee4155e3bb36c64354c5"
     },
     "spicexplorer": {
       "kind": "github",
@@ -748,8 +722,7 @@
       ],
       "lastCommitAt": "2026-10-26",
       "lastMeaningfulCommitAt": "2026-10-10",
-      "lastMeaningfulCommitSha": "f6f3f92246cc4dbe2763155b375c34aeec7dd39d",
-      "notes": "Substantive implementation reviewed at f6f3f92246cc4dbe2763155b375c34aeec7dd39d: Docker Hub pull retry; notebooks and recorded outputs stored as Python, no HTML/ipynb; second worked design example (#12). Latest raw history remains separate from meaningful implementation evidence."
+      "lastMeaningfulCommitSha": "f6f3f92246cc4dbe2763155b375c34aeec7dd39d"
     },
     "analog-canvas": {
       "kind": "github",
@@ -774,8 +747,7 @@
       ],
       "lastCommitAt": "2026-11-28",
       "lastMeaningfulCommitAt": "2026-11-28",
-      "lastMeaningfulCommitSha": "214540fe612c1e67807af6d05e09c28c00454343",
-      "notes": "November 25 ERC integration and November 28 simulation/renderer corrections reviewed in source and tests; meaningful checkpoint is the November 28 integrated implementation."
+      "lastMeaningfulCommitSha": "214540fe612c1e67807af6d05e09c28c00454343"
     },
     "vibe-ic": {
       "kind": "github",
@@ -800,8 +772,7 @@
       ],
       "lastCommitAt": "2026-11-19",
       "lastMeaningfulCommitAt": "2026-10-11",
-      "lastMeaningfulCommitSha": "a1157e9aee3fd3c959f9f15767aedb437b7b30d9",
-      "notes": "Substantive implementation reviewed at a1157e9aee3fd3c959f9f15767aedb437b7b30d9: fix: retain completed Default rows through final layout evidence. Latest raw history remains separate from meaningful implementation evidence."
+      "lastMeaningfulCommitSha": "a1157e9aee3fd3c959f9f15767aedb437b7b30d9"
     },
     "agentic-ai-analog-ic-auto-designer": {
       "kind": "github",
@@ -826,8 +797,7 @@
       ],
       "lastCommitAt": "2026-09-08",
       "lastMeaningfulCommitAt": "2026-09-08",
-      "lastMeaningfulCommitSha": "54c8d699b0f2f87e5a2013dde50596c506ec3aaf",
-      "notes": "New baseline captured 2026-10-01T12:07:57Z from the complete canonical main first-parent committer history in UTC. Existing project captures retain their previous timestamps; this addition does not refresh them. Meaningful activity is the reviewed implementation commit; cosmetic and release commits remain in the raw counts."
+      "lastMeaningfulCommitSha": "54c8d699b0f2f87e5a2013dde50596c506ec3aaf"
     },
     "vacask": {
       "kind": "repository",
@@ -853,7 +823,6 @@
       "lastCommitAt": "2026-11-16",
       "lastMeaningfulCommitAt": "2026-11-06",
       "lastMeaningfulCommitSha": "0727a6061c719387f0e95e91fae27f8f2d375580",
-      "notes": "Reviewed implementation/validation at 0727a6061c719387f0e95e91fae27f8f2d375580. Project Markdown records the inspected code, regression evidence and limitations; upstream EDA/model results were not independently reproduced. Raw counts retain cosmetic and automated commits without promoting them into meaningful activity.",
       "lastMeaningfulCommitSource": "review-20261107-pnoise"
     },
     "chipjev": {
@@ -879,8 +848,7 @@
       ],
       "lastCommitAt": "2026-10-01",
       "lastMeaningfulCommitAt": "2026-10-01",
-      "lastMeaningfulCommitSha": "6389189d8cc40393eca97e8776638aaba5038b95",
-      "notes": "Canonical public implementation and meaningful first-parent checkpoint reviewed; raw counts use the actual default branch's committer history in UTC."
+      "lastMeaningfulCommitSha": "6389189d8cc40393eca97e8776638aaba5038b95"
     },
     "analoggym-opt": {
       "kind": "github",
@@ -905,8 +873,7 @@
       ],
       "lastCommitAt": "2026-09-16",
       "lastMeaningfulCommitAt": "2026-09-16",
-      "lastMeaningfulCommitSha": "860c3e4996ff28d30205ecca433846313941341a",
-      "notes": "Canonical public implementation and meaningful first-parent checkpoint reviewed; raw counts use the actual default branch's committer history in UTC."
+      "lastMeaningfulCommitSha": "860c3e4996ff28d30205ecca433846313941341a"
     },
     "ic-design-studio": {
       "kind": "github",
@@ -931,8 +898,7 @@
       ],
       "lastCommitAt": "2026-11-19",
       "lastMeaningfulCommitAt": "2026-10-02",
-      "lastMeaningfulCommitSha": "f954c3c1c837c5ff88733a292a163cd2982b504f",
-      "notes": "Captured counts use only canonical main first-parent UTC history, excluding non-landed experimental commits and PR refs. The October 2 setup-cancellation and import-correctness integration remains the reviewed meaningful checkpoint. The November 19 captured head verifies the Windows checkpoint download before extracting release evidence; historical experimental work is not attributed to the main-branch package."
+      "lastMeaningfulCommitSha": "f954c3c1c837c5ff88733a292a163cd2982b504f"
     },
     "rspice": {
       "kind": "github",
@@ -957,8 +923,7 @@
       ],
       "lastCommitAt": "2026-11-28",
       "lastMeaningfulCommitAt": "2026-11-28",
-      "lastMeaningfulCommitSha": "937adda8c1df82364d0c8b88221c4a4ffedd742e",
-      "notes": "November 24 crossing-histogram dual-Dirac jitter fit and clock-triggered multi-level eye measurements; November 28 integrated retained spectral densities when summaries omit integrated noise and clarified absent metrics. First-parent delta verified; raw counts include refactoring and tests."
+      "lastMeaningfulCommitSha": "937adda8c1df82364d0c8b88221c4a4ffedd742e"
     },
     "revolution-eda": {
       "kind": "github",
@@ -983,8 +948,7 @@
       ],
       "lastCommitAt": "2026-11-15",
       "lastMeaningfulCommitAt": "2026-11-09",
-      "lastMeaningfulCommitSha": "33f5b0329b3ad842f59e82bc75e124e1933fa698",
-      "notes": "Substantive implementation and regression evidence reviewed November 12, 2026: VACASK model-library and hierarchical current-save correctness. Existing stage and development-provenance classifications are preserved; source review is not an independent upstream test run."
+      "lastMeaningfulCommitSha": "33f5b0329b3ad842f59e82bc75e124e1933fa698"
     },
     "morphnet": {
       "kind": "github",
@@ -1009,8 +973,7 @@
       ],
       "lastCommitAt": "2026-10-14",
       "lastMeaningfulCommitAt": "2026-10-14",
-      "lastMeaningfulCommitSha": "63c7868826fe0c2ac7b9112aaa1ff7b6847694f8",
-      "notes": "Meaningful activity manually reviewed: Merge pull request #8 from das-dias/dev/update-schema. Raw counts include cosmetic, automated and bulk-import commits; they do not independently establish freshness."
+      "lastMeaningfulCommitSha": "63c7868826fe0c2ac7b9112aaa1ff7b6847694f8"
     },
     "serdes-systemc": {
       "kind": "github",
@@ -1035,8 +998,7 @@
       ],
       "lastCommitAt": "2026-10-18",
       "lastMeaningfulCommitAt": "2026-10-18",
-      "lastMeaningfulCommitSha": "3095b58badecf22a1ec0f64d0a7206881cea5e96",
-      "notes": "Substantive implementation and regression evidence reviewed 2026-10-31; project Markdown records exact changes and limits. Latest commits and raw counts remain independent of meaningful activity."
+      "lastMeaningfulCommitSha": "3095b58badecf22a1ec0f64d0a7206881cea5e96"
     },
     "microelectronic-block-generator": {
       "kind": "github",
@@ -1061,8 +1023,7 @@
       ],
       "lastCommitAt": "2026-11-17",
       "lastMeaningfulCommitAt": "2026-10-28",
-      "lastMeaningfulCommitSha": "44e7b8c04a9b6e884f45d4d7d40732c636c1dd32",
-      "notes": "Canonical first-parent history rewrote the previous c09fd766 checkpoint to 64487f52. Reviewed replacement 44e7b8c implements agent tool dispatch, PDK profiles and connectivity validation; author-produced circuit results were not independently reproduced."
+      "lastMeaningfulCommitSha": "44e7b8c04a9b6e884f45d4d7d40732c636c1dd32"
     },
     "vagen": {
       "kind": "github",
@@ -1087,8 +1048,7 @@
       ],
       "lastCommitAt": "2026-09-24",
       "lastMeaningfulCommitAt": "2026-09-23",
-      "lastMeaningfulCommitSha": "d580b43f9e4baece3d7b013de0f9efe30c094597",
-      "notes": "Meaningful activity manually reviewed: improvements in code structure using AI. Raw counts include cosmetic, automated and bulk-import commits; they do not independently establish freshness."
+      "lastMeaningfulCommitSha": "d580b43f9e4baece3d7b013de0f9efe30c094597"
     },
     "gnucap": {
       "kind": "repository",
@@ -1114,7 +1074,6 @@
       "lastCommitAt": "2026-11-05",
       "lastMeaningfulCommitAt": "2026-11-05",
       "lastMeaningfulCommitSha": "e09ea75d1e0c04c4d861259ebdf125728e9f346b",
-      "notes": "Reviewed implementation/validation at e09ea75d1e0c04c4d861259ebdf125728e9f346b. Project Markdown records the inspected code, regression evidence and limitations; upstream EDA/model results were not independently reproduced. Raw counts retain cosmetic and automated commits without promoting them into meaningful activity.",
       "lastMeaningfulCommitSource": "review-20261107-implementation"
     },
     "rnl": {
@@ -1140,8 +1099,7 @@
       ],
       "lastCommitAt": "2026-11-28",
       "lastMeaningfulCommitAt": "2026-11-28",
-      "lastMeaningfulCommitSha": "d9b0b70aa87c7f52d5b3f914ed709b136919b193",
-      "notes": "November 25 stale-include solve/save repair and November 28 explicit Solve-control regression reviewed. Viewer 0.6.3 release establishes only its documented released capabilities."
+      "lastMeaningfulCommitSha": "d9b0b70aa87c7f52d5b3f914ed709b136919b193"
     },
     "cace": {
       "kind": "github",
@@ -1216,8 +1174,7 @@
       ],
       "lastCommitAt": "2026-11-09",
       "lastMeaningfulCommitAt": "2026-11-09",
-      "lastMeaningfulCommitSha": "c130cb5e73546423082cde624e4c99ddbbe02933",
-      "notes": "November 9 adds predictive ASAP7 rule decks and retained generated-fixture regressions; the subsequent version update remains the raw latest date in this capture. Later upstream activity has not been recaptured."
+      "lastMeaningfulCommitSha": "c130cb5e73546423082cde624e4c99ddbbe02933"
     },
     "gdsfactory": {
       "kind": "github",
@@ -1242,8 +1199,7 @@
       ],
       "lastCommitAt": "2026-11-16",
       "lastMeaningfulCommitAt": "2026-11-12",
-      "lastMeaningfulCommitSha": "596617d115aaddda8424888b34b685f5a9750c9e",
-      "notes": "PDK reactivation restores enum layer indexes while preserving geometry and locked-cell state, with regressions for occupied, swapped and duplicate registrations. Reviewed on development main, separately from v9.51.0."
+      "lastMeaningfulCommitSha": "596617d115aaddda8424888b34b685f5a9750c9e"
     },
     "gsim": {
       "kind": "github",
@@ -1268,8 +1224,7 @@
       ],
       "lastCommitAt": "2026-11-17",
       "lastMeaningfulCommitAt": "2026-11-17",
-      "lastMeaningfulCommitSha": "46253ac33783f71787cdfbfa1b5dc08ccc0d9c7a",
-      "notes": "November 11 adds magnetostatic inductance matrices; November 17 fixes complex boundary-mode impedances with regressions. Legacy scalar input cannot recover missing phase. Later documentation remains raw activity."
+      "lastMeaningfulCommitSha": "46253ac33783f71787cdfbfa1b5dc08ccc0d9c7a"
     },
     "netgen": {
       "kind": "github",
@@ -1294,8 +1249,7 @@
       ],
       "lastCommitAt": "2026-11-17",
       "lastMeaningfulCommitAt": "2026-11-07",
-      "lastMeaningfulCommitSha": "9f31fb288e85e7d2a5fa01c74e2dcc960925dd88",
-      "notes": "Substantive implementation evidence reviewed November 12, 2026: Mixed-language netlist case matching and bus-delimiter correction. Existing stage and development-provenance classifications are preserved; source review is not an independent upstream test run."
+      "lastMeaningfulCommitSha": "9f31fb288e85e7d2a5fa01c74e2dcc960925dd88"
     },
     "open-pdks-regression-tests": {
       "kind": "github",
@@ -1345,8 +1299,7 @@
       ],
       "lastCommitAt": "2026-11-19",
       "lastMeaningfulCommitAt": "2026-11-19",
-      "lastMeaningfulCommitSha": "ce1ae2c93419956246d7567008a52f863ad53c00",
-      "notes": "November 19 improves material coefficient storage and dense fallback, then adds a minimum-memory preflight with cgroup-aware available memory and regression. This is not a peak-memory guarantee."
+      "lastMeaningfulCommitSha": "ce1ae2c93419956246d7567008a52f863ad53c00"
     },
     "openlayout": {
       "kind": "github",
@@ -1396,8 +1349,7 @@
       ],
       "lastCommitAt": "2026-10-27",
       "lastMeaningfulCommitAt": "2026-10-21",
-      "lastMeaningfulCommitSha": "5e1a45d52bf1c5bbb808b188c4423c49dc67eec4",
-      "notes": "Canonical stable branch first-parent lineage changed after merging development history. Reviewed SKY130 profile correction removes unsupported narrow-model declarations; the AI-credited generic transistor model-lookup code remains retained. Later packaging/version changes are raw activity."
+      "lastMeaningfulCommitSha": "5e1a45d52bf1c5bbb808b188c4423c49dc67eec4"
     },
     "palace": {
       "kind": "github",
@@ -1422,8 +1374,7 @@
       ],
       "lastCommitAt": "2026-11-19",
       "lastMeaningfulCommitAt": "2026-11-19",
-      "lastMeaningfulCommitSha": "0ed2f3306d0ca4755296a2edcd5c6e0635b3e623",
-      "notes": "November 19 integrates adaptive PROM certification with full-order fallback and regression tests after parallel nonconforming mesh I/O. Later Lookahead build maintenance remains raw activity."
+      "lastMeaningfulCommitSha": "0ed2f3306d0ca4755296a2edcd5c6e0635b3e623"
     },
     "reticle": {
       "kind": "github",
@@ -1473,8 +1424,7 @@
       ],
       "lastCommitAt": "2026-11-18",
       "lastMeaningfulCommitAt": "2026-11-18",
-      "lastMeaningfulCommitSha": "b0db91d696fc81ce66d9d447550694558a9d1db9",
-      "notes": "November 18 integrates bounded-real convex refit of residues and constant term with state limits and later regression/diagnostic corrections. Optional DC overlay has separate sampled acceptance."
+      "lastMeaningfulCommitSha": "b0db91d696fc81ce66d9d447550694558a9d1db9"
     },
     "superpeec": {
       "kind": "github",
@@ -1580,8 +1530,7 @@
       "kind": "public-update",
       "lastPublicUpdateAt": "2026-10-22",
       "lastPublicUpdateSource": "release",
-      "lastPublicUpdateType": "release",
-      "notes": "WP5 Alpha 1 evaluation release published October 22, 2026; reviewed October 26 against tagged source 53480275199affda8d86dba6a60110dc37bb3b5a. This is point release evidence, not monthly repository history. Existing project captures are retained unchanged."
+      "lastPublicUpdateType": "release"
     },
     "gnucap-modelgen-verilog": {
       "kind": "repository",
@@ -1607,7 +1556,6 @@
       "lastCommitAt": "2026-10-29",
       "lastMeaningfulCommitAt": "2026-10-29",
       "lastMeaningfulCommitSha": "284ca0939301370ea99517d61fb60e43f6569ade",
-      "notes": "Canonical Codeberg identity and develop branch verified directly; complete first-parent committer history captured. GitHub mirror activity is not substituted. Technical implementation and evidence limits are recorded in project Markdown.",
       "lastMeaningfulCommitSource": "activity"
     },
     "espice": {
@@ -1633,8 +1581,7 @@
       ],
       "lastCommitAt": "2026-11-05",
       "lastMeaningfulCommitAt": "2026-11-05",
-      "lastMeaningfulCommitSha": "9578555f68b1af9cdc252113beffdc5f3ae55d4e",
-      "notes": "November 3 deterministic parallel device stamping, tied-terminal bypass replay and worker progress regressions; November 5 HSPICE line continuation and .dc sweep diagnostic fixes. Both are integrated in the already captured head. No bucket or captured-head change."
+      "lastMeaningfulCommitSha": "9578555f68b1af9cdc252113beffdc5f3ae55d4e"
     },
     "shapeic": {
       "kind": "github",
@@ -1709,8 +1656,7 @@
       ],
       "lastCommitAt": "2026-11-23",
       "lastMeaningfulCommitAt": "2026-11-15",
-      "lastMeaningfulCommitSha": "ca18ac9d1e44132f7b25a911ba0947356a3d74a6",
-      "notes": "The canonical repository ID is unchanged, but the previously captured head is not on the current first-parent chain. Recaptured all 41 first-parent commits from the current root rather than extending or combining the older series. November 15 changes simulator-specific oracles and strict JSON writing; the FFT numeric expectation is retained, though explanatory prose still disagrees in a fixture. Later result-only commits are raw activity."
+      "lastMeaningfulCommitSha": "ca18ac9d1e44132f7b25a911ba0947356a3d74a6"
     },
     "vera": {
       "kind": "github",
@@ -1810,8 +1756,7 @@
       ],
       "lastCommitAt": "2026-11-18",
       "lastMeaningfulCommitAt": "2026-11-18",
-      "lastMeaningfulCommitSha": "048184d7d080d0e6d526a3d94a871741dac8443a",
-      "notes": "November 18 integrates pseudo-transient DC recovery, partial-sweep failure diagnostics and band-limited transient flicker-noise synthesis. Tabulated transient noise remains excluded. Source and published test cases reviewed; independent numerical validation not performed."
+      "lastMeaningfulCommitSha": "048184d7d080d0e6d526a3d94a871741dac8443a"
     },
     "spicelib": {
       "kind": "github",
@@ -1836,8 +1781,7 @@
       ],
       "lastCommitAt": "2026-10-04",
       "lastMeaningfulCommitAt": "2026-10-04",
-      "lastMeaningfulCommitSha": "68ae68585a05e7df09cc449b44ead73b98bba7f9",
-      "notes": "Complete pinned main first-parent history reconstructed to the root from public GitHub metadata; merges count once. The October 4 include-file and runner repairs establish meaningful activity; the release-preparation head is not automatically meaningful. Commit timestamps are not independently verified push times."
+      "lastMeaningfulCommitSha": "68ae68585a05e7df09cc449b44ead73b98bba7f9"
     },
     "circulax": {
       "kind": "github",
@@ -1887,8 +1831,7 @@
       ],
       "lastCommitAt": "2026-11-26",
       "lastMeaningfulCommitAt": "2026-11-26",
-      "lastMeaningfulCommitSha": "8011e46ad3dd7f9c872ac92a36b07abe65d08314",
-      "notes": "November 25 separates the existing open-loop model from analytical equations. November 26 adds executable RNMC damping and nulling-resistor reference regressions. The later RnmcLoop API refactor is recorded as raw activity; no new solver or measured optimization result is inferred."
+      "lastMeaningfulCommitSha": "8011e46ad3dd7f9c872ac92a36b07abe65d08314"
     },
     "circuitrf": {
       "kind": "github",
@@ -1913,8 +1856,7 @@
       ],
       "lastCommitAt": "2026-11-26",
       "lastMeaningfulCommitAt": "2026-11-26",
-      "lastMeaningfulCommitSha": "dc60fd73233439694cc8fedeee6a253b350b7d19",
-      "notes": "November 24 load-termination-aware LC mask search, measured-wave loadpull metrics and labeled off-grid interpolation; November 26 integrated multi-trace marker table with regressions. First-parent extension verified to previous captured head; older imported history is not a verified public landing timeline."
+      "lastMeaningfulCommitSha": "dc60fd73233439694cc8fedeee6a253b350b7d19"
     },
     "orca": {
       "kind": "github",
@@ -1939,8 +1881,7 @@
       ],
       "lastCommitAt": "2026-11-24",
       "lastMeaningfulCommitAt": "2026-11-23",
-      "lastMeaningfulCommitSha": "65e851a7fe65892efc696c3d04061d0fc1a628f8",
-      "notes": "November 23 center-tap impedance termination implementation with independent Schur-complement test references supersedes the October transformer-range checkpoint. November 24 release and documentation commits remain raw activity. Earlier de-embedding and geometry changes remain separate reviewed evidence."
+      "lastMeaningfulCommitSha": "65e851a7fe65892efc696c3d04061d0fc1a628f8"
     },
     "tiny-rf-simulator": {
       "kind": "github",
@@ -1965,8 +1906,7 @@
       ],
       "lastCommitAt": "2026-11-19",
       "lastMeaningfulCommitAt": "2026-11-12",
-      "lastMeaningfulCommitSha": "3167a43baa63277d937f67dc4c63842e248980ee",
-      "notes": "Meaningful review: integrated per-mode SNR requirement validation, kTB/cumulative-NF budget calculation and tests. Budget SNR is model prediction; measured Requirements SNR is incomplete. Default master equals v0.31.1. History predates GitHub repository creation; committer dates are not verified public landing times."
+      "lastMeaningfulCommitSha": "3167a43baa63277d937f67dc4c63842e248980ee"
     },
     "qucsator-rf": {
       "kind": "github",
@@ -1991,8 +1931,7 @@
       ],
       "lastCommitAt": "2026-10-20",
       "lastMeaningfulCommitAt": "2026-10-20",
-      "lastMeaningfulCommitSha": "e1fcb7df4784226f7aba8c6c592d85e597673674",
-      "notes": "Meaningful review: integrated optional ADMS sequential generation fix; separate saveCVs lifetime/regression and Windows name-lookup fixes establish maintenance. Actual default is develop, ahead of standalone 1.0.7. Counts use only its full first-parent history, not Qucs-S or side-branch totals; latest Mac CI attempt is not the meaningful checkpoint."
+      "lastMeaningfulCommitSha": "e1fcb7df4784226f7aba8c6c592d85e597673674"
     },
     "analog-layout-diff": {
       "kind": "github",
@@ -2042,8 +1981,7 @@
       ],
       "lastCommitAt": "2026-11-18",
       "lastMeaningfulCommitAt": "2026-11-18",
-      "lastMeaningfulCommitSha": "cb4c9e6ad5cf647dfef3b220718a186c08ec48b2",
-      "notes": "Verified first-parent 1.4.5 implementation and regressions for Pareto views, schematic export and batched native evaluation."
+      "lastMeaningfulCommitSha": "cb4c9e6ad5cf647dfef3b220718a186c08ec48b2"
     },
     "gator": {
       "kind": "github",
@@ -2068,8 +2006,7 @@
       ],
       "lastCommitAt": "2026-11-12",
       "lastMeaningfulCommitAt": "2026-11-12",
-      "lastMeaningfulCommitSha": "3157d5373e074e022816b4e079a4984ad8493b7b",
-      "notes": "November 12 integrates fresh-checkout CI including ngspice tests and explicit retry/skip boundaries, plus a filesystem-fixture repair. This is test maintenance after connection-gating fixes, not an independently reproduced sizing result."
+      "lastMeaningfulCommitSha": "3157d5373e074e022816b4e079a4984ad8493b7b"
     },
     "gmidw": {
       "kind": "github",
@@ -2119,8 +2056,7 @@
       ],
       "lastCommitAt": "2026-11-19",
       "lastMeaningfulCommitAt": "2026-11-19",
-      "lastMeaningfulCommitSha": "e222cf370632a85bfdb5b64b4577e48c85a97524",
-      "notes": "Verified first-parent hierarchical SPICE/HDL composition and text-netlist LVS, including mixed-signal and LVS regressions. The previous reviewed checkpoint is absent from current default-branch first-parent history."
+      "lastMeaningfulCommitSha": "e222cf370632a85bfdb5b64b4577e48c85a97524"
     },
     "iclayout-bench": {
       "kind": "github",
@@ -2997,8 +2933,7 @@
       ],
       "lastCommitAt": "2026-08-23",
       "lastMeaningfulCommitAt": "2026-08-19",
-      "lastMeaningfulCommitSha": "b75d0264c1f4ce33cd632efcaf18e2fe7c1737eb",
-      "notes": "Canonical successor to kamratia1/pybis2spice with shared older history; the August 2026 v1.3.0 release-candidate integration adds ngspice export and refactors the model interface. Follow-up executable distribution fixes are retained. The renewed public maintenance period is short; the predecessor is not a second project or activity record."
+      "lastMeaningfulCommitSha": "b75d0264c1f4ce33cd632efcaf18e2fe7c1737eb"
     },
     "pexengine": {
       "kind": "github",
@@ -3023,8 +2958,7 @@
       ],
       "lastCommitAt": "2026-10-21",
       "lastMeaningfulCommitAt": "2026-10-20",
-      "lastMeaningfulCommitSha": "b1bbf83af9218590ff47bb6c8c31482a1dd03bb0",
-      "notes": "October 20 implements controlled standard parasitic parsing and writing with cumulative resource accounting. October 19 introduces public dependency pins and source-bound native extraction; October 21 dependency alignment is the later raw activity. Actual builds and accuracy were not independently verified."
+      "lastMeaningfulCommitSha": "b1bbf83af9218590ff47bb6c8c31482a1dd03bb0"
     },
     "acm-mosfet-models": {
       "kind": "github",
@@ -3049,8 +2983,7 @@
       ],
       "lastCommitAt": "2026-10-07",
       "lastMeaningfulCommitAt": "2026-10-05",
-      "lastMeaningfulCommitSha": "f1daa8225cc9ae66c0eae13f70cd1b98c2d5e22e",
-      "notes": "May 28 updates executable ACM2 LNA design notebook; October 5 integrates the new unified ACM2/ACM3 Verilog-A models, extracted IHP cards and fit notebooks. October 7 model-page integration is the later raw activity date."
+      "lastMeaningfulCommitSha": "f1daa8225cc9ae66c0eae13f70cd1b98c2d5e22e"
     },
     "gspice": {
       "kind": "github",
@@ -3075,8 +3008,7 @@
       ],
       "lastCommitAt": "2026-08-29",
       "lastMeaningfulCommitAt": "2026-08-29",
-      "lastMeaningfulCommitSha": "ae2dfcba271ccda22be6272ec0a40cb4105629bf",
-      "notes": "June correctness diagnostics and August integrated voltage-source initialization and AC phase corrections demonstrate substantive follow-through. DAE audit is implemented; RF execution and qualification remain experimental. External compiled-model loaders were removed in August."
+      "lastMeaningfulCommitSha": "ae2dfcba271ccda22be6272ec0a40cb4105629bf"
     },
     "pqwave": {
       "kind": "github",
@@ -3101,8 +3033,7 @@
       ],
       "lastCommitAt": "2026-11-21",
       "lastMeaningfulCommitAt": "2026-11-21",
-      "lastMeaningfulCommitSha": "a5d204596b495a81f1202357a66588c127e3f37d",
-      "notes": "May correlation engine, July worst-case analysis, September API and test repairs, and November startup crash repair are substantive maintenance. The latest same-day theme compatibility repair is retained separately as raw activity."
+      "lastMeaningfulCommitSha": "a5d204596b495a81f1202357a66588c127e3f37d"
     },
     "mna-simulator": {
       "kind": "github",
@@ -3152,8 +3083,7 @@
       ],
       "lastCommitAt": "2026-11-25",
       "lastMeaningfulCommitAt": "2026-11-24",
-      "lastMeaningfulCommitSha": "9494dee471f469c481c77246cb5110ecd32073ec",
-      "notes": "First-parent committer history includes development predating the repository's reviewed public availability; it does not establish historical public landing dates."
+      "lastMeaningfulCommitSha": "9494dee471f469c481c77246cb5110ecd32073ec"
     },
     "tcadopt": {
       "kind": "github",
@@ -3178,8 +3108,7 @@
       ],
       "lastCommitAt": "2026-11-19",
       "lastMeaningfulCommitAt": "2026-11-19",
-      "lastMeaningfulCommitSha": "ad6db019492d0caeb56259a78ecbb10369562daa",
-      "notes": "September 11 integrates staged BSIM-CMG extraction, HSPICE evaluation and identifiability; November 19 merges v1.2.0 with per-curve guards, dependency analysis and shared-parameter trade-off scans."
+      "lastMeaningfulCommitSha": "ad6db019492d0caeb56259a78ecbb10369562daa"
     },
     "stat-sim": {
       "kind": "github",
@@ -3204,8 +3133,7 @@
       ],
       "lastCommitAt": "2026-11-25",
       "lastMeaningfulCommitAt": "2026-11-25",
-      "lastMeaningfulCommitSha": "d6545dd08ba045c135174f2daa65c17946a96878",
-      "notes": "July 11 adds SPEF-based EM screening and LEF rule import; November 25 integrates RF behavioral frontend and timing changes. The later November 25 documentation commit is the raw activity date; project-level maintenance is not EM-specific maintenance."
+      "lastMeaningfulCommitSha": "d6545dd08ba045c135174f2daa65c17946a96878"
     },
     "analog-circuit-sizing-benchmark": {
       "kind": "github",
@@ -3230,8 +3158,7 @@
       ],
       "lastCommitAt": "2026-08-05",
       "lastMeaningfulCommitAt": "2026-08-05",
-      "lastMeaningfulCommitSha": "3a6a1f9a6157f3cfbb6f13d1a3589026b7e13055",
-      "notes": "July 25 adds ASAP7 LDO benchmark migration and simulator setup; August 5 adds the mismatch-aware sizing driver and validation workflow. Later August 5 documentation changes are the raw activity date."
+      "lastMeaningfulCommitSha": "3a6a1f9a6157f3cfbb6f13d1a3589026b7e13055"
     },
     "cvc": {
       "kind": "github",
@@ -3256,8 +3183,7 @@
       ],
       "lastCommitAt": "2026-04-09",
       "lastMeaningfulCommitAt": "2026-04-09",
-      "lastMeaningfulCommitSha": "23c3867bb9c227ec395e2812b318379ffb9a0df9",
-      "notes": "December 25 2025 integrates inverter-loop and interactive port-display fixes; April 9 2026 changes the Autoconf lexer check for Flex compatibility. Vibe-IC derivative history is not included in upstream counts."
+      "lastMeaningfulCommitSha": "23c3867bb9c227ec395e2812b318379ffb9a0df9"
     },
     "emi-analyzer": {
       "kind": "github",
@@ -3282,8 +3208,7 @@
       ],
       "lastCommitAt": "2026-11-17",
       "lastMeaningfulCommitAt": "2026-11-07",
-      "lastMeaningfulCommitSha": "13c3583cd2416dcb527d2e5ffd8447ae727fa129",
-      "notes": "September 28 adds routing checks around antennas and ESD clamps. November 7 corrects clamp ground-port naming and adds native ngspice regressions; November 17 dependency updates are the later raw checkpoint."
+      "lastMeaningfulCommitSha": "13c3583cd2416dcb527d2e5ffd8447ae727fa129"
     },
     "pcb-pi-lab": {
       "kind": "github",
@@ -3308,8 +3233,7 @@
       ],
       "lastCommitAt": "2026-11-15",
       "lastMeaningfulCommitAt": "2026-11-15",
-      "lastMeaningfulCommitSha": "8b57a4f70e175a6f37477bf7a177d2b9454e33b4",
-      "notes": "November 7 publishes standalone PDN and electrothermal workflow; November 15 adds CUDA field solves and backend validation. Short public history."
+      "lastMeaningfulCommitSha": "8b57a4f70e175a6f37477bf7a177d2b9454e33b4"
     },
     "tpt-electronics": {
       "kind": "github",
@@ -3334,8 +3258,7 @@
       ],
       "lastCommitAt": "2026-09-26",
       "lastMeaningfulCommitAt": "2026-09-26",
-      "lastMeaningfulCommitSha": "e234d1ee5e6686721777ad6118303b633e08cf1c",
-      "notes": "September 15 publishes multi-crate implementation, September 25 adds CLI/WASM analysis paths, September 26 adds elliptic synthesis and reference checks. Later CI changes are the raw checkpoint."
+      "lastMeaningfulCommitSha": "e234d1ee5e6686721777ad6118303b633e08cf1c"
     },
     "freecad-chip-packaging-workbench": {
       "kind": "github",
@@ -3360,8 +3283,7 @@
       ],
       "lastCommitAt": "2026-09-23",
       "lastMeaningfulCommitAt": "2026-09-23",
-      "lastMeaningfulCommitSha": "65cb17b2403a692f99757b8fa6f11da031b61bad",
-      "notes": "July 10 adds wire-bond profiles, rendering and test infrastructure; August 5 adds package DRC; September 17 adds stacked die checks and September 23 adds GDS pad selection. Later September 23 stack visualization is the raw checkpoint. Related DesignStudio and non-default branches are excluded from the count."
+      "lastMeaningfulCommitSha": "65cb17b2403a692f99757b8fa6f11da031b61bad"
     },
     "ams-skills": {
       "kind": "github",
@@ -3436,8 +3358,7 @@
       ],
       "lastCommitAt": "2026-11-28",
       "lastMeaningfulCommitAt": "2026-11-28",
-      "lastMeaningfulCommitSha": "69998f2aaabf1f16d9d853119a80cfc1e8912636",
-      "notes": "Raw first-parent history includes inherited Tiny Tapeout template commits; only the November 28 V2 ADC implementation is the reviewed meaningful checkpoint."
+      "lastMeaningfulCommitSha": "69998f2aaabf1f16d9d853119a80cfc1e8912636"
     },
     "mosplot": {
       "kind": "github",

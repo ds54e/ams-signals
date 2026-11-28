@@ -1,6 +1,5 @@
 ---
 name: Revolution EDA
-summary: Custom-IC workspace with hierarchical symbol, schematic and layout editors, parameterized cells and SPICE netlist import/export.
 description: "Custom-IC workspace with hierarchical symbol, schematic and layout editors, parameterized cells and SPICE netlist import/export. The public core adds correspondence-based cross-probing between layout and LVS-extracted schematics; commercial AI and integration plugins retain separate availability and licensing boundaries."
 scope:
   design:
@@ -78,4 +77,4 @@ The maintained core stamps/persists layout-instance correspondence in LVS-extrac
 
 ### November 12, 2026 implementation review
 
-The November 9 implementation tracks section-specific and unsectioned library includes separately and resolves quoted, vector and hierarchical current targets when generating VACASK input. Formatter regressions accompany the changes, alongside canceled-wire undo/redo and edit-in-place ghost-net fixes. Saveable currents remain constrained by the variables exposed by each VACASK device or subcircuit. Netlist formatting does not add Simulation; existing Design, Layout and provenance boundaries remain unchanged. [Integrated activity](#source-review-20261112-activity). [VACASK include and current-target formatting](#source-review-20261112-implementation) · [Executable VACASK formatter regressions](#source-review-20261112-tests).
+The November 9 implementation tracks section-specific and unsectioned library includes separately and resolves quoted, vector and hierarchical current targets when generating VACASK input. Formatter regressions accompany the changes, alongside canceled-wire undo/redo and edit-in-place ghost-net fixes. Saveable currents remain constrained by the variables exposed by each VACASK device or subcircuit. Netlist formatting does not add Simulation; existing Design, Layout and provenance boundaries remain unchanged. The source and regression evidence were reviewed, not independently run as an upstream test suite. [Integrated activity](#source-review-20261112-activity). [VACASK include and current-target formatting](#source-review-20261112-implementation) · [Executable VACASK formatter regressions](#source-review-20261112-tests).

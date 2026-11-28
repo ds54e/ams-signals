@@ -1,13 +1,11 @@
 ---
 name: "Substrate 2"
 aliases: [Substrate]
-summary: "Rust framework for typed analog circuit, layout and simulator-backed testbench generators."
 description: "Rust framework for parametric analog generators that create typed schematics and layouts, run simulator-backed testbenches, and coordinate physical verification. Its SKY130 example connects sizing and extraction to ngspice, Magic and Netgen; users supply the PDK and external tools, and the APIs are still evolving."
 scope:
   design: { ai: false }
   simulation: { ai: false }
   layout: { ai: false }
-targets: "Reusable analog circuit generators, PDK mappings and pre/post-layout characterization, with an executable SKY130 inverter workflow."
 access: "BSD-3-Clause Rust source. Requires Rust and the Substrate Cargo registry; the open SKY130 workflow additionally requires PDK installations, ngspice, Magic and Netgen. Other simulator integrations have their own access requirements."
 addedAt: "2026-11-24"
 reviewedAt: "2026-11-24"
@@ -42,7 +40,7 @@ sources:
 
 ### Engineering workflow
 
-Substrate supplies reusable typed schematic and layout generators rather than only a file parser or simulator binding. The public inverter example sweeps PMOS width, runs transient simulation, measures transition times, and selects a size. Its extracted path writes GDS and invokes the supported Magic/Netgen extraction flow before simulating the resulting circuit. These executable workflows establish Design, Simulation and Layout. [Sizing and extracted simulation](#source-testbench); [Layout, DRC and LVS](#source-layout).
+Substrate supplies reusable typed schematic and layout generators rather than only a file parser or simulator binding. The public inverter example sweeps PMOS width, runs transient simulation, measures transition times, and selects a size, and it targets SKY130. Its extracted path writes GDS and invokes the supported Magic/Netgen extraction flow before simulating the resulting circuit. These executable workflows establish Design, Simulation and Layout. [Sizing and extracted simulation](#source-testbench); [Layout, DRC and LVS](#source-layout).
 
 This offers a Rust circuit-generator and PDK-integration route alongside Python layout generators and standalone simulators. The selected PDK, simulator and physical-verification tools remain external dependencies. The review inspected implementation and regression sources without running the PDK-dependent examples or claiming foundry-qualified results. APIs are explicitly under development. [Setup and tutorial](#source-official); [Project boundaries](#source-readme).
 

@@ -1,12 +1,10 @@
 ---
 name: "gLayout"
 aliases: ["Glayout"]
-summary: "PDK-aware Python framework for analog layout generation with an LLM-oriented PCell code path."
 description: "Generates analog layouts from reusable Python primitives, placement and routing utilities, with an optional LLM path for PCell code generation and repair. Mapped planar PDKs are joined by an experimental ASAP7 FinFET backend with grid, threshold-flavor and extracted-connectivity checks; its partial rule deck and uncalibrated MOM capacitors limit physical verification."
 scope:
   layout:
     ai: true
-targets: "Analog layout generators and PCells for mapped open PDKs including SKY130, GF180 and IHP130, plus an experimental ASAP7 FinFET mapping."
 access: "MIT-licensed public Python source; core layout generation is installable without an LLM, while the LLM path requires the documented model/inference environment."
 addedAt: "2026-09-14"
 reviewedAt: "2026-11-25"

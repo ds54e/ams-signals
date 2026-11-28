@@ -1,7 +1,6 @@
 ---
 name: "snp2le"
 aliases: []
-summary: "GUI and batch converter from Touchstone S-parameters to SPICE or VACASK circuit macromodels."
 description: "GUI and batch converter from Touchstone S-parameters to ngspice, Xyce or VACASK circuit macromodels. Vector fitting, convex passivity refitting and structure-specific fitting support RF modeling; bandwidth, model identifiability, optional DC correction and thermal-noise conditions bound the approximation."
 scope:
   simulation:

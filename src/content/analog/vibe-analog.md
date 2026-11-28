@@ -1,6 +1,5 @@
 ---
 name: "vibe-analog"
-summary: "Agent-native schematic and SPICE workbench for natural-language circuit design."
 description: "Turns natural-language circuit requirements into editable schematics and SPICE artifacts. Its agent authors verification plans, analysis directives and measurements before ngspice execution; analog-IC mode adds PDK/model binding and device-parameter audits, while PCB layout, IC mask layout and production signoff remain outside the core workflow."
 scope:
   design:

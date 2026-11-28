@@ -1,7 +1,6 @@
 ---
 name: "repath"
 aliases: []
-summary: "Browser-local schematic editor and coupled analog/digital simulator with automatic bridges."
 description: "Browser-local schematic editor and Rust/WASM mixed-signal circuit simulator. Couples modified nodal analog analysis with event-driven digital components using threshold and ramp-based domain bridges; supports DC, AC and transient experiments, but lacks sparse solving, noise/distortion analysis and advanced compact MOS models."
 scope:
   design: { ai: false }

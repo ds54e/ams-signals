@@ -17,7 +17,7 @@ Resolve repository moves against the canonical metadata and numeric identity; ol
 
 ## Distinguish editorial review from recapture
 
-For an updated checkpoint inside the existing captured first-parent history, follow the shared activity contract: edit the meaningful date/SHA and matching primary source, preserving the raw counts, head and timestamps. Keep historical source IDs used by article links or development evidence. A source revision beyond the captured head may be discussed in the article but needs a verified recapture before advancing the stored checkpoint. Digital and Lab do not accept activity-record `notes`; retain reasoning in the article. Analog's optional notes are not a shared capture field.
+For an updated checkpoint inside the existing captured first-parent history, follow the shared activity contract: edit the meaningful date/SHA and matching primary source, preserving the raw counts, head and timestamps. Keep historical source IDs used by article links or development evidence. A source revision beyond the captured head may be discussed in the article but needs a verified recapture before advancing the stored checkpoint. No catalog accepts activity-record `notes`; retain reasoning in the article.
 
 For existing Digital/Lab entries, the current validator requires the article review date not to follow the snapshot review date. When a later-day editorial update would exceed that date, capture first against the previously valid article and checkpoint, then apply the reviewed metadata and meaningful-source update. Do not backdate a review or relabel a capture to bypass the constraint.
 

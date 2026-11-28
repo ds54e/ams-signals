@@ -1,7 +1,6 @@
 ---
 name: "QucsatorRF"
 aliases: ["Qucsator-RF"]
-summary: "Independent command-line RF/microwave circuit simulation kernel used by Qucs-S."
 description: "Command-line RF and microwave circuit simulator that reads netlists and produces Qucs datasets, with the companion QucsconvRF format converter. It provides the numerical engine used by the separate Qucs-S GUI; recent development fixes S-parameter characteristic export and optional ADMS builds beyond release 1.0.7."
 scope:
   simulation:

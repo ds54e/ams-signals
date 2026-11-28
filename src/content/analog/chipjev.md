@@ -1,7 +1,6 @@
 ---
 name: "ChipJev"
 aliases: []
-summary: "Selects analog circuit topologies and device sizes, with model-guided SKY130 physical design."
 description: "Uses a typed decision model and GPU Bayesian search to select circuit topologies and size devices, with ngspice evaluation on PTM 45 nm and SKY130. A model-guided SKY130 Magic flow proposes layout changes and accepts them through DRC, LVS, RC extraction and post-layout simulation."
 scope:
   design:

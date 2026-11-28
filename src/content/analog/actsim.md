@@ -1,6 +1,5 @@
 ---
 name: "ACTsim"
-summary: "Simulates asynchronous ACT models at behavioral and production-rule levels."
 description: "Mixed-signal ACT simulator coupling behavioral and production-rule digital models with transistor-level Xyce blocks. Its optional Xyce integration exchanges events and voltages with selected external SPICE subcircuits, including extracted netlists; it requires an ACT setup and compatible solver build."
 scope:
   simulation:

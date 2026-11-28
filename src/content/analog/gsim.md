@@ -1,7 +1,6 @@
 ---
 name: "gsim"
 aliases: []
-summary: "Simulation interface connecting GDSFactory layouts to electromagnetic solvers through geometry, meshing and port setup."
 description: "Connects GDSFactory layouts to electromagnetic solvers through geometry, meshes, ports, network responses and capacitance/inductance matrices. Palace and Meep support local execution with suitable runtimes; authenticated cloud jobs remain separate. The reviewed package requires GDSFactory 9, with optional FEMwell and DEVSIM workflows."
 scope:
   simulation:

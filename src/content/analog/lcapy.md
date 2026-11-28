@@ -6,7 +6,6 @@ scope: {"design": {"ai": false}, "simulation": {"ai": false}}
 access: "Public Python source; symbolic and numerical capabilities have different model limits."
 addedAt: "2026-11-24"
 reviewedAt: "2026-11-24"
-summary: "Symbolic circuit equations, transfer functions and passive-network synthesis."
 sources:
   - id: code
     title: "Canonical public implementation"

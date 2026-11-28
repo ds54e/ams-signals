@@ -1,7 +1,6 @@
 ---
 name: "GSPICE"
 aliases: ["GSpice"]
-summary: "Experimental circuit solver with runtime DAE derivative and charge-conservation auditing."
 description: "Experimental C++ SPICE-like simulator for operating-point, transient, AC and other limited analyses, with finite-difference audits of device residual Jacobians and charge conservation. Native device coverage and RF analyses remain experimental; current Apache builds do not provide a general external compiled-model loader."
 scope:
   simulation: { ai: false }
@@ -43,7 +42,7 @@ sources:
 
 The project provides a standalone circuit solver rather than a model-verification harness for arbitrary simulators. Its distinctive audit path finite-differences F and Q residuals against supplied device Jacobians at an operating point, checks terminal-charge and charge-Jacobian balance, and reports checked and skipped devices separately. Only devices admitted as audit-safe participate. The included native BSIM4 fixture checks charge and derivative sums at a selected bias; it does not establish a qualified BSIM4 implementation or acceptance of arbitrary PDK model cards. [Audit implementation](#source-audit) · [Runtime dispatch](#source-execution) · [Audit deck](#source-audit-deck) · [Model fixture](#source-model-test).
 
-The current README disables external compiled-model plugins. The limitations document describes periodic analysis as unvalidated; the retained source nevertheless includes experimental PSS execution and a PNOISE branch evaluating small-signal noise using the stored periodic state. This branch is not evidence of a general time-periodic sideband-noise or autonomous oscillator phase-noise solver. The documented Monte Carlo path varies an independent source in operating-point analysis, not arbitrary correlated process and mismatch parameters. [Overview](#source-overview) · [Execution source](#source-execution) · [Limitations](#source-limitations).
+The current README disables external compiled-model plugins. The limitations document describes periodic analysis as unvalidated; the retained source nevertheless includes experimental PSS execution and a PNOISE branch evaluating small-signal noise using the stored periodic state. This branch is not evidence of a general time-periodic sideband-noise or autonomous oscillator phase-noise solver. The documented Monte Carlo path varies an independent source in operating-point analysis, not arbitrary correlated process and mismatch parameters. External compiled-model loaders were removed in August, and RF execution and qualification remain experimental. [Overview](#source-overview) · [Execution source](#source-execution) · [Limitations](#source-limitations).
 
 ## Reviewed maintenance
 

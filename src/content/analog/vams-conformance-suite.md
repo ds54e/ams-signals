@@ -1,6 +1,5 @@
 ---
 name: VAMS Conformance Suite
-summary: Verilog-A/AMS and SPICE compatibility test suite with a C harness, tool adapters and numerical-output oracles.
 description: Verilog-A/AMS and SPICE compatibility test suite with a C harness, tool adapters and numerical-output oracles. It separates compile acceptance, execution, skips and expected failures across selected fixtures; the infrastructure compares model and simulator behavior without certifying full language conformance or serving as a standalone circuit simulator.
 scope:
   simulation:

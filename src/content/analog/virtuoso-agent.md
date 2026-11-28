@@ -1,6 +1,5 @@
 ---
 name: "virtuoso-agent"
-summary: "Runs an LLM parameter-tuning loop for existing circuits using specification checks from Maestro/Spectre or remote HSpice."
 description: "LLM-driven parameter optimization for existing analog circuits using Virtuoso/Maestro/Spectre or remote HSpice. The Maestro path supports configured PVT corners and worst-verdict gating with separate per-corner evidence; optional model-authored simulation setup and spec-derived evaluation have distinct execution contracts."
 scope:
   design:
@@ -12,7 +11,6 @@ developmentEvidence:
   summary: "Claude-credited development added the HSpice backend, including remote execution, measurement parsing, netlist rewriting and CLI integration. The backend extends the existing Maestro/Spectre workflow."
   sources: ["development-1", "development-2", "development-3"]
   reviewedAt: "2026-09-07"
-targets: "Existing analog/AMS circuits; public specification examples use LC VCOs"
 access: "Agent, spec evaluator, execution wrappers, and configuration examples are public. Users supply EDA licenses, PDK, DUT, testbench, specification, host access, and model."
 addedAt: "2026-09-05"
 reviewedAt: "2026-11-28"
@@ -61,7 +59,7 @@ A Markdown specification defines goals, tunable variables, and measurement rules
 
 ### Implementation boundary
 
-The Virtuoso path builds on virtuoso-bridge-lite, adding specification evaluation and LLM control. An LC VCO specification template is neither a supplied circuit nor a measured design result. Public tests include mocks; integration requires an accessible EDA host. The repository does not establish unrestricted topology synthesis or verified operation across arbitrary PDKs and circuits. [Prerequisites and tests](#source-review)
+The Virtuoso path builds on virtuoso-bridge-lite, adding specification evaluation and LLM control. An LC VCO specification template is neither a supplied circuit nor a measured design result. Public tests include mocks; integration requires an accessible EDA host. The repository does not establish unrestricted topology synthesis or verified operation across arbitrary PDKs and circuits. It targets existing analog/AMS circuits, and its public specification examples use LC VCOs. [Prerequisites and tests](#source-review)
 
 ### Scope classification
 

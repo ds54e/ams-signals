@@ -1,7 +1,6 @@
 ---
 name: "CACE"
 aliases: []
-summary: "Characterization framework for analog and mixed-signal circuits, including condition sweeps, Monte Carlo analysis and datasheet generation."
 description: "Characterization framework for analog and mixed-signal circuits, including condition sweeps, Monte Carlo analysis and datasheet generation. The maintained FOSSi implementation also orchestrates process-dependent DRC, LVS, antenna checks and extracted-netlist preparation through external simulation and layout tools."
 scope:
   simulation:

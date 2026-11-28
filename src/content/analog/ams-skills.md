@@ -1,7 +1,6 @@
 ---
 name: "ams-skills"
 aliases: ["sar-adc-skills","AMS IC design skills"]
-summary: "Domain-specific agent skills with behavioral models, Spectre testbenches and result analyzers."
 description: "Agent skills for architecture selection, sizing and electrical verification across ten analog and mixed-signal circuit domains. Includes Verilog-A models, reusable Spectre X/RF testbenches and Python PSF analyzers for ADCs, DACs, PLLs, oscillators, SerDes, amplifiers, regulators, references and supervisors."
 scope:
   design: { ai: true }
@@ -12,7 +11,6 @@ developmentEvidence:
   sources: ["activity","mc-analyzer"]
   reviewedAt: "2026-11-28"
 access: "Public skill, model, testbench and Python analyzer source; execution requires the appropriate licensed Spectre engine and DUT/model includes. Bundled generic models are not foundry signoff models."
-notice: "Author-reported smoke checks are not independently reproduced; the supplied decks are templates, not proof of production signoff."
 addedAt: "2026-11-28"
 reviewedAt: "2026-11-28"
 sources:
@@ -57,4 +55,4 @@ Formerly sar-adc-skills, the repository provides separately installable circuit-
 
 The released agent instructions choose architectures, sizing and verification phases and guide circuit-specific analysis selection, supporting AI Design and AI Simulation; Spectre and Python analysis remain conventional. The November 24 oscillator integration extends the earlier skill collection, followed on November 27 by new OTA stability, settling and noise decks and executable Monte Carlo pooling. These are substantive public implementations rather than only prompt templates. The credited Monte Carlo implementation remains at the reviewed head. [Oscillator integration](#source-oscillator-integration) · [OTA deck](#source-ota-deck) · [Monte Carlo analyzer](#source-mc-analyzer) · [Activity](#source-activity).
 
-The separate ngspice/PTM collection offers related single-block experiments and does not inherit these Spectre capabilities or activity. [Related collection](#source-related-ngspice). No Spectre or foundry signoff campaign was independently executed.
+The separate ngspice/PTM collection offers related single-block experiments and does not inherit these Spectre capabilities or activity. [Related collection](#source-related-ngspice). No Spectre or foundry signoff campaign was independently executed. The smoke checks are author-reported and not independently reproduced, and the supplied decks are templates rather than proof of production signoff.

@@ -1,7 +1,6 @@
 ---
 name: "Vyges EM-IR"
 aliases: []
-summary: "Physical power-grid IR-drop, bounded transient-droop and segment-current analysis."
 description: "Analyzes physical power grids for static IR drop, bounded transient droop and segment-current limits. It accepts resistor networks or supported DEF/LEF extraction with external loads; dynamic estimates use prescribed triangular switching pulses and a fixed-step RC solve, so they do not establish general supply-noise or foundry-signoff accuracy."
 scope:
   layout:

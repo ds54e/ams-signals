@@ -1,7 +1,6 @@
 ---
 name: "PyBERT"
 aliases: []
-summary: "Serial-link eye, jitter and BER estimation using channel and Tx/Rx models."
 description: "Serial-link simulation and analysis tool that combines channel models with transmitter and receiver behavior, including supported IBIS-AMI models. It estimates eye, jitter and BER and can optimize transmitter/receiver equalizer settings. These are modeled results, not measured BER or oscillator phase noise."
 scope: {"design": {"ai": false}, "simulation": {"ai": false}, "aiDevelopment": "assisted"}
 developmentEvidence:

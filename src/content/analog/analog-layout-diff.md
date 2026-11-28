@@ -24,7 +24,6 @@ sources:
 - id: retained
   title: Current implementation at review
   url: https://github.com/nekomona/analog-layout-diff/blob/5a5deded1be31657a4fcc6d62eb63bccb7c6aa22/layoutdiff/eda/virtuoso/adapter.py
-summary: Layout versioning and review for Virtuoso and KLayout, with structured snapshots, semantic differences and three-way merging.
 ---
 
 ### Implementation and selection

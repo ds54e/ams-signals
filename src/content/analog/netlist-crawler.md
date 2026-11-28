@@ -1,7 +1,6 @@
 ---
 name: "Netlist Crawler"
 aliases: ["netlist-crawler","analog-netlist-crawl"]
-summary: "Structural netlist analysis, dialect translation and parasitic-network reduction."
 description: "Python CLI for SPICE/Spectre hierarchy and connectivity queries, analog pattern detection and structured circuit IR. Converts supported netlist dialect subsets with structural consistency checks, and derives effective-resistance and coupling-capacitance prescriptions from extracted netlists for schematic injection."
 scope:
   design: { ai: false }
