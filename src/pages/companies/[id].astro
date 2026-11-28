@@ -60,7 +60,7 @@ const predecessors = company.data.predecessors ?? [];
   {predecessors.length > 0 && (
     <section class="entity-lineage" aria-labelledby="predecessors-heading" data-company-predecessors>
       <h2 id="predecessors-heading">Historical predecessors</h2>
-      <p class="entity-note">{PREDECESSOR_NOTE}</p>
+      <p class="entity-lineage-note">{PREDECESSOR_NOTE}</p>
       <ul aria-label="Historical predecessors">
         {predecessors.map((predecessor) => (
           <li data-predecessor={predecessor.id ?? predecessor.name}>

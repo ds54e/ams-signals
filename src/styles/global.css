@@ -46,7 +46,7 @@
   overflow-wrap: anywhere;
 }
 .entity-meta { margin: 0; }
-.entity-note { max-width: var(--layout-reading); margin: 7px 0 0; color: var(--muted); font-size: var(--type-ui); line-height: 1.55; }
+.entity-note, .entity-lineage-note { max-width: var(--layout-reading); margin: 7px 0 0; color: var(--muted); font-size: var(--type-ui); line-height: 1.55; }
 .entity-empty-state {
   max-width: 720px;
   padding: 24px 0;

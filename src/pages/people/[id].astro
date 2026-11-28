@@ -51,7 +51,7 @@ const affiliations = person.data.affiliations ?? [];
   {affiliations.length > 0 && (
     <section class="entity-lineage" aria-labelledby="affiliations-heading" data-person-affiliations>
       <h2 id="affiliations-heading">Public affiliations</h2>
-      <p class="entity-note">{AFFILIATION_NOTE}</p>
+      <p class="entity-lineage-note">{AFFILIATION_NOTE}</p>
       <ul aria-label="Public affiliations">
         {affiliations.map((affiliation) => {
           const period = affiliationPeriod(affiliation);

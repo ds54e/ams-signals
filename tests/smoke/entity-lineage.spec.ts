@@ -30,7 +30,7 @@ for (const company of withPredecessors) {
     await page.goto(`./companies/${company.id}/`);
     const section = page.locator('[data-company-predecessors]');
     await expect(section.getByRole('heading', { level: 2, name: 'Historical predecessors' })).toBeVisible();
-    await expect(section.locator('.entity-note')).toHaveText(PREDECESSOR_NOTE);
+    await expect(section.locator('.entity-lineage-note')).toHaveText(PREDECESSOR_NOTE);
     const items = section.locator('li');
     await expect(items).toHaveCount(company.predecessors!.length);
     for (const [index, predecessor] of company.predecessors!.entries()) {
@@ -53,7 +53,7 @@ for (const person of withAffiliations) {
     await page.goto(`./people/${person.id}/`);
     const section = page.locator('[data-person-affiliations]');
     await expect(section.getByRole('heading', { level: 2, name: 'Public affiliations' })).toBeVisible();
-    await expect(section.locator('.entity-note')).toHaveText(AFFILIATION_NOTE);
+    await expect(section.locator('.entity-lineage-note')).toHaveText(AFFILIATION_NOTE);
     const items = section.locator('li');
     await expect(items).toHaveCount(person.affiliations!.length);
     for (const [index, affiliation] of person.affiliations!.entries()) {
