@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 const viewports = [
   { width: 1440, height: 900 }, { width: 1280, height: 800 },
   { width: 1024, height: 768 }, { width: 390, height: 844 }, { width: 320, height: 568 },
@@ -63,18 +63,18 @@ async function indexStyles(page: Page) {
   });
 }
 
-test('shared index hierarchy and functional widths across breakpoints', async ({ context }) => {
+async function expectSharedIndexLayout(context: BrowserContext, breakpoints: typeof viewports) {
   // Each route renders one document; these assertions exercise actual CSS
   // breakpoints, not navigation. Reuse each document instead of starting a
-  // new page and reloading all four surfaces at every width.
+  // new page and reloading all surfaces at every width.
   const pages = new Map<string, Page>();
-  for (const surface of [...indexes, 'timeline']) {
+  await Promise.all([...indexes, 'timeline'].map(async (surface) => {
     const page = await context.newPage();
-    await page.setViewportSize(viewports[0]);
+    await page.setViewportSize(breakpoints[0]);
     await open(page, surface);
     pages.set(surface, page);
-  }
-  for (const viewport of viewports) await test.step(`${viewport.width}px`, async () => {
+  }));
+  for (const viewport of breakpoints) await test.step(`${viewport.width}px`, async () => {
     const resize = async (surface: string) => {
       const page = pages.get(surface)!;
       await page.setViewportSize(viewport);
@@ -159,6 +159,15 @@ test('shared index hierarchy and functional widths across breakpoints', async ({
     for (const edge of edges) expect(edge).toEqual({ x: timelineBox.x, width: timelineBox.width });
     expect(timelineSearch.x).toBe(timelineBox.x);
   });
+}
+
+// Split by breakpoint group so each test stays well inside the default timeout on 2-core CI runners.
+test('shared index hierarchy and functional widths across desktop breakpoints', async ({ context }) => {
+  await expectSharedIndexLayout(context, viewports.slice(0, 3));
+});
+
+test('shared index hierarchy and functional widths across narrow breakpoints', async ({ context }) => {
+  await expectSharedIndexLayout(context, viewports.slice(3));
 });
 
 // Headless Chromium normally hides scrollbars, masking route-height shifts.
