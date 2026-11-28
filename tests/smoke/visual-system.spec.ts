@@ -3,7 +3,8 @@ const viewports = [
   { width: 1440, height: 900 }, { width: 1280, height: 800 },
   { width: 1024, height: 768 }, { width: 390, height: 844 }, { width: 320, height: 568 },
 ];
-const indexes = ['analog', 'digital', 'events'];
+const catalogs = ['analog', 'digital', 'lab'];
+const indexes = [...catalogs, 'events'];
 
 async function open(page: Page, surface: string) {
   expect((await page.goto(`./${surface ? `${surface}/` : ''}`))!.ok()).toBe(true);
@@ -116,7 +117,7 @@ test('shared index hierarchy and functional widths across breakpoints', async ({
         const s = getComputedStyle(el);
         return { size: s.fontSize, weight: s.fontWeight, color: s.color, line: s.lineHeight, numeric: s.fontVariantNumeric };
       }));
-      const content = page.locator(surface === 'analog' || surface === 'digital' ? '.catalog' : '[data-event-explorer-root]');
+      const content = page.locator(catalogs.includes(surface) ? '.catalog' : '[data-event-explorer-root]');
       const max = 1200;
       const box = (await content.boundingBox())!;
       edges.push({ x: box.x, width: box.width });
@@ -138,10 +139,10 @@ test('shared index hierarchy and functional widths across breakpoints', async ({
     expect(new Set(edges.map((r) => JSON.stringify(r))).size).toBe(1);
     expect(new Set(counts.map((r) => JSON.stringify(r))).size).toBe(1);
     expect(counts[0]).toMatchObject({ size: '12px', weight: '400', numeric: 'tabular-nums' });
-    expect(reports[0]).toEqual(reports[1]); // One Catalog presentation path.
+    for (const report of reports.slice(1, catalogs.length)) expect(report).toEqual(reports[0]); // One Catalog presentation path.
     if (viewport.width >= 1280) {
       expect(reports[0].copyWidth).toBe(1040);
-      expect(reports[2].copyWidth).toBe(1040);
+      expect(reports.at(-1)!.copyWidth).toBe(1040);
     }
 
     const page = await resize('timeline');
@@ -184,7 +185,7 @@ scrollbarTest.describe('shared shell with visible scrollbars', () => {
       await open(page, '');
       const reference = await shell();
       let searchReference;
-      for (const surface of ['timeline', 'events', 'analog', 'digital']) {
+      for (const surface of ['timeline', 'events', ...catalogs]) {
         await open(page, surface);
         const search = page.locator('[data-search], [data-catalog-search]');
         await expect(search).toBeVisible();
@@ -274,7 +275,15 @@ for (const colorScheme of ['light', 'dark'] as const) {
       expect(badge.transform).toBe('none');
     }
     const palettes: Record<string, Record<string, number[]>> = {};
-    for (const surface of ['analog', 'digital']) {
+    // Each catalog maps its own stages onto the shared five-color family: Design green; Simulation,
+    // Verification and Acquisition blue; Synthesis and Control gold; Layout and Test rust; Lab Analysis
+    // purple, which deliberately shares the provenance hue (provenance is an outline, not a fill).
+    const stageSelectors: Record<string, Record<string, string>> = {
+      analog: { blue: '.scope-simulation', synthesis: '.scope-synthesis', layout: '.scope-layout' },
+      digital: { blue: '.scope-verification', synthesis: '.scope-synthesis', layout: '.scope-layout' },
+      lab: { blue: '.scope-acquisition', synthesis: '.scope-control', layout: '.scope-test', analysis: '.scope-analysis' },
+    };
+    for (const surface of catalogs) {
       await open(page, surface);
       const scope = await badgeStyles('.catalog-scope .category-label:not([data-ai-development])');
       expect(scope.length).toBeGreaterThan(0);
@@ -282,31 +291,39 @@ for (const colorScheme of ['light', 'dark'] as const) {
         expect(badge.typography).toEqual(events[0].typography);
         expect(badge.transform).toBe('none');
       }
-      const palette = await page.locator('.catalog').evaluate((el, stage) => {
+      const palette = await page.locator('.catalog').evaluate((el, selectors) => {
         const rgb = (selector: string, property: 'backgroundColor' | 'color' = 'color') => {
           const node = el.querySelector(selector);
           return node ? getComputedStyle(node)[property].match(/[\d.]+/g)!.slice(0, 3).map(Number) : null;
         };
-        return Object.fromEntries(Object.entries({ design: rgb('.scope-design'), blue: rgb(`.scope-${stage}`),
-          synthesis: rgb('.scope-synthesis'), layout: rgb('.scope-layout'), provenance: rgb('[data-ai-development]', 'color') }).filter(([, value]) => value));
-      }, surface === 'analog' ? 'simulation' : 'verification') as Record<string, number[]>;
+        return Object.fromEntries(Object.entries({ design: rgb('.scope-design'),
+          ...Object.fromEntries(Object.entries(selectors).map(([stage, selector]) => [stage, rgb(selector)])),
+          provenance: rgb('[data-ai-development]', 'color') }).filter(([, value]) => value));
+      }, stageSelectors[surface]) as Record<string, number[]>;
       palettes[surface] = palette;
       // Review the full system: green, blue, yellow-olive, copper and purple.
       // Broad hue families allow tuning without allowing the warm categories to merge.
-      const families = { design: [145, 180], blue: [195, 220], synthesis: [43, 65], layout: [10, 30], provenance: [275, 295] };
+      const families = { design: [145, 180], blue: [195, 220], synthesis: [43, 65], layout: [10, 30], analysis: [275, 295], provenance: [275, 295] };
       for (const [stage, color] of Object.entries(palette)) {
         const h = hue(color), [min, max] = families[stage as keyof typeof families];
         expect(h, `${surface} ${stage} hue`).toBeGreaterThanOrEqual(min);
         expect(h, `${surface} ${stage} hue`).toBeLessThanOrEqual(max);
       }
-      const hues = Object.values(palette).map(hue);
-      for (let i = 0; i < hues.length; i++) for (let j = i + 1; j < hues.length; j++) {
-        const distance = Math.abs(hues[i] - hues[j]);
-        expect(Math.min(distance, 360 - distance), 'Scope hue separation').toBeGreaterThanOrEqual(24);
+      const entries = Object.entries(palette).map(([stage, color]) => [stage, hue(color)] as const);
+      for (let i = 0; i < entries.length; i++) for (let j = i + 1; j < entries.length; j++) {
+        if ([entries[i][0], entries[j][0]].sort().join() === 'analysis,provenance') continue;
+        const distance = Math.abs(entries[i][1] - entries[j][1]);
+        expect(Math.min(distance, 360 - distance), `${surface} Scope hue separation: ${entries[i][0]}/${entries[j][0]}`).toBeGreaterThanOrEqual(24);
       }
     }
-    // Equivalent stages use the same palette, including Analog Simulation and Digital Verification.
-    for (const [stage, color] of Object.entries(palettes.analog)) expect(color).toEqual(palettes.digital[stage]);
+    // Equivalent stages use the same palette across all three catalogs, including Analog Simulation,
+    // Digital Verification and Lab Acquisition.
+    for (const surface of ['analog', 'lab']) {
+      for (const [stage, color] of Object.entries(palettes[surface])) {
+        if (stage in palettes.digital) expect(color, `${surface} ${stage}`).toEqual(palettes.digital[stage]);
+      }
+    }
+    expect(palettes.lab.analysis).toEqual(palettes.lab.provenance);
   });
 
   test(`text hierarchy and quiet activity retain contrast in ${colorScheme} mode`, async ({ page }) => {
@@ -329,7 +346,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         if (!value || key === 'bg') continue;
         expect(contrast(value, palette.bg), `${surface} ${key} contrast`).toBeGreaterThanOrEqual(['active', 'inactive'].includes(key) ? 3 : 4.5);
       }
-      if (surface === 'analog' || surface === 'digital') {
+      if (catalogs.includes(surface)) {
         const styles = await page.locator('.catalog-project').first().evaluate((row) => {
           const size = (selector: string) => getComputedStyle(row.querySelector(selector)!).fontSize;
           const cells = [...row.querySelectorAll('.activity-strip li')].map((el) => {

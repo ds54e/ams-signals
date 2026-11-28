@@ -22,7 +22,7 @@ export async function expectScopeLabels(scope: Locator, forcedColors = false) {
     if (item.development) assert.strictEqual(item.development, 'assisted', context + ': item.development');
     assert.deepStrictEqual(item.classes, ['category-label', 'scope-label', item.development ? `scope-ai-${item.development}` : `scope-${item.id}`], context + ': item.classes');
     if (item.development) assert.strictEqual(item.text, 'AI-ASSISTED', context + ': item.text');
-    else assert.match(item.text, /^(?:Design|Simulation|Synthesis|Verification|Layout)$/, context + ': item.text');
+    else assert.match(item.text, /^(?:Design|Simulation|Synthesis|Verification|Layout|Control|Acquisition|Analysis|Test)$/, context + ': item.text');
     assert.strictEqual(item.transform, 'none', context + ': item.transform');
     assert.strictEqual(item.renderedText, item.text, context + ': item.renderedText');
     assert.doesNotMatch(item.text, /core|supporting|[●○◐]/i, context + ': item.text');

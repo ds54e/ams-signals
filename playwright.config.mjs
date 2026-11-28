@@ -16,9 +16,13 @@ const isCI = Boolean(process.env.CI);
 // Equal test counts put most layout-heavy specs on the last native shard.
 // Group the large suites by measured work; integration also picks up every
 // newly added spec automatically, so an omitted filename cannot skip tests.
+// Analog, Digital and Lab each run the same shared catalog suite (about 21
+// layout-heavy tests apiece): Analog pairs with the Timeline visuals, Digital and
+// Lab with the shared visual system. That leaves integration with the release
+// specs and the palette spec, roughly 45 / 65 / 52 tests across the three lanes.
 const lanes = new Map([
   ['analog-timeline', ['**/analog.spec.ts', '**/timeline-visual.spec.ts']],
-  ['digital-layout', ['**/digital.spec.ts', '**/visual-system.spec.ts']],
+  ['digital-layout', ['**/digital.spec.ts', '**/lab.spec.ts', '**/visual-system.spec.ts']],
 ]);
 const lane = process.env.SMOKE_CI_LANE;
 if (lane && lane !== 'integration' && !lanes.has(lane)) throw new Error(`Unknown smoke CI lane: ${lane}`);

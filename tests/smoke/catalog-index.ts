@@ -6,7 +6,15 @@ import { captureSmokeEvidence, basePath } from './release-helpers.mjs';
 import { isAnalyticsRequest } from '../../src/lib/analytics.mjs';
 
 const linkLabels = { official: 'Website', paper: 'Paper', code: 'Code', results: 'Results' };
-export async function catalogFixture(domain: 'analog' | 'digital' | 'lab') {
+type CatalogDomain = 'analog' | 'digital' | 'lab';
+// One entry per catalog: the shared suite below reads every domain-specific literal from here, so a
+// new catalog assertion is symmetric across Analog, Digital and Lab by construction.
+const catalogDomains: Record<CatalogDomain, { label: string; placeholder: string; searchTarget: string; searchWord: string }> = {
+  analog: { label: 'Analog', placeholder: 'Design, Simulation, AI', searchTarget: 'ngspice', searchWord: 'device-model' },
+  digital: { label: 'Digital', placeholder: 'Design, Verification, AI', searchTarget: 'surfer', searchWord: 'transaction' },
+  lab: { label: 'Lab', placeholder: 'Control, Analysis, Test', searchTarget: 'kibot', searchWord: 'fabrication' },
+};
+export async function catalogFixture(domain: CatalogDomain) {
   const directory = new URL(`../../src/content/${domain}/`, import.meta.url);
   const projects = await Promise.all((await readdir(directory)).filter((file) => file.endsWith('.md')).map(async (file) => ({
     id: file.slice(0, -3), ...parseFrontmatter(await readFile(new URL(file, directory), 'utf8')).frontmatter,
@@ -83,7 +91,7 @@ export function catalogExactSearch(fixture: Awaited<ReturnType<typeof catalogFix
 
 export function catalogIndexTests(fixture: Awaited<ReturnType<typeof catalogFixture>>, scopeStageLabels: Record<string, string>, inspect: string[]) {
   const { domain, attribute, projects, ordered, activity, rows, row } = fixture;
-  const label = domain === 'analog' ? 'Analog' : 'Digital';
+  const { label, placeholder, searchTarget, searchWord } = catalogDomains[domain];
   const core = `@core-${domain}`;
   const open = (page: Page) => page.goto(`./${domain}/`);
   const noOverflow = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -92,7 +100,7 @@ export function catalogIndexTests(fixture: Awaited<ReturnType<typeof catalogFixt
     expect((await open(page))!.ok()).toBe(true);
     const nav = page.getByRole('navigation', { name: 'Primary' });
     await expect(nav.getByRole('link')).toHaveText(['Home', 'Timeline', 'Events', 'Analog', 'Digital', 'Lab', 'GitHub ↗']);
-    await expect(page.locator('[data-catalog-search]')).toHaveAttribute('placeholder', domain === 'analog' ? 'Design, Simulation, AI' : 'Design, Verification, AI');
+    await expect(page.locator('[data-catalog-search]')).toHaveAttribute('placeholder', placeholder);
     await expect(nav.locator('[aria-current="page"]')).toHaveText(label);
     for (const [text, route] of [['Analog', 'analog'], ['Digital', 'digital'], ['Lab', 'lab']]) {
       await expect(nav.getByRole('link', { name: text, exact: true })).toHaveAttribute('href', `${basePath}${route}/`);
@@ -140,7 +148,7 @@ export function catalogIndexTests(fixture: Awaited<ReturnType<typeof catalogFixt
     }));
     const ids = await page.locator('[id]').evaluateAll((nodes) => nodes.map((el) => el.id));
     expect(new Set(ids).size).toBe(ids.length);
-    await expect(catalog.locator('a[href^="#"], a[href*="/analog/#"], a[href*="/digital/#"]')).toHaveCount(0);
+    await expect(catalog.locator('a[href^="#"], a[href*="/analog/#"], a[href*="/digital/#"], a[href*="/lab/#"]')).toHaveCount(0);
     expect(await catalog.locator('ol, ul').evaluateAll((nodes) => nodes.every((el) => getComputedStyle(el).listStyleType === 'none'))).toBe(true);
   });
 
@@ -172,10 +180,9 @@ export function catalogIndexTests(fixture: Awaited<ReturnType<typeof catalogFixt
     await search.press('Enter'); expect(new URL(page.url()).search).toBe('');
 
     // Names and descriptions are searchable; hidden evidence is not.
-    const target = ordered.find((p) => p.id === (domain === 'analog' ? 'ngspice' : 'surfer'))!;
+    const target = ordered.find((p) => p.id === searchTarget)!;
     await search.fill(target.name); await expect(row(page, target.id)).toBeVisible();
-    const word = domain === 'analog' ? 'device-model' : 'transaction';
-    await search.fill(word); await expect(row(page, target.id)).toBeVisible();
+    await search.fill(searchWord); await expect(row(page, target.id)).toBeVisible();
     await search.fill('Defining AI development provenance');
     await expect(rows(page).filter({ visible: true })).toHaveCount(0);
     await expect(page.getByRole('status')).toHaveText(`0 of ${projects.length} projects`);

@@ -70,12 +70,12 @@ Catalog Search is about 328px and Scope select 160px; the 12px normal-weight res
 | Token | Meaning | Color |
 | --- | --- | --- |
 | `--category-green` | Design | #226447 |
-| `--category-blue` | Simulation / Verification / Technical | #4b6d89 |
-| `--category-gold` | Synthesis | #787043 |
-| `--category-rust` | Layout / Organizational | #886454 |
-| `--category-purple` | Development provenance | #766281 |
+| `--category-blue` | Simulation / Verification / Acquisition / Technical | #4b6d89 |
+| `--category-gold` | Synthesis / Control | #787043 |
+| `--category-rust` | Layout / Test / Organizational | #886454 |
+| `--category-purple` | Analysis / Development provenance | #766281 |
 
-Category text uses its named palette token over a corresponding `--category-*-soft` fill. Light fills are #e3eee8 (green), #e5edf4 (blue), #f8f6e9 (gold) and #f7f0eb (rust). The light gold/rust fills are slightly paler to keep the approved small text readable. Keep small-text contrast at least 4.5:1; compute it against the rendered/composited background, not a transparent element alone. Timeline glyphs must remain discernible on page, stripe and hover backgrounds, with at least 3:1 contrast. Amber is a mark fill, not a small-text label color; category label text retains the original readable blue/rust tokens. Do not substitute the danger token for provenance.
+Category text uses its named palette token over a corresponding `--category-*-soft` fill. Light fills are #e3eee8 (green), #e5edf4 (blue), #f8f6e9 (gold), #f7f0eb (rust) and `--category-purple-soft` #f2ecf7 (purple, used only by the Lab Analysis fill and lightened so #766281 text keeps 4.5:1 contrast; the AI-ASSISTED label keeps a transparent background). Scope palette rules in `catalog.css` reference these foundation tokens and never hard-code a color. The light gold/rust fills are slightly paler to keep the approved small text readable. Keep small-text contrast at least 4.5:1; compute it against the rendered/composited background, not a transparent element alone. Timeline glyphs must remain discernible on page, stripe and hover backgrounds, with at least 3:1 contrast. Amber is a mark fill, not a small-text label color; category label text retains the original readable blue/rust tokens. Do not substitute the danger token for provenance.
 
 The AI-ASSISTED provenance label uses muted-purple text, a 1px light-purple border and transparent background through `[data-ai-development="assisted"]`, with opacity 1 and the shared label typography and interaction styling. Padding is 2px by 6px to account for the border; it retains the same 21.4px total height as functional labels. A 4px extra top margin creates an 8px gap after functional stages. Enhanced buttons have visible focus and a 3px hit-area extension on each edge.
 
