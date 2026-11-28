@@ -16,6 +16,7 @@ import {
 } from './search.ts';
 import { eventKindLabel, formatWhen, sortEventsNewestFirst, type EventEntry } from './content.ts';
 import { buildEntityDirectory, eventCountLabel } from './entity-directory.ts';
+import { companySearchNames, type CompanyLineageFields } from './entity-lineage.ts';
 
 export const SITE_SEARCH_CATALOGS = ['analog', 'digital', 'lab'] as const;
 export type SiteSearchCatalog = typeof SITE_SEARCH_CATALOGS[number];
@@ -52,6 +53,11 @@ export interface SiteSearchEntity {
   eventCount: number;
 }
 
+export interface SiteSearchCompany extends SiteSearchEntity {
+  /** Authored `aliases` then `predecessors[].name` (src/lib/entity-lineage.ts); often empty. */
+  aliases: string[];
+}
+
 export interface SiteSearchProject {
   id: string;
   url: string;
@@ -64,7 +70,7 @@ export interface SiteSearchProject {
 
 export interface SiteSearchData {
   events: SiteSearchEvent[];
-  companies: SiteSearchEntity[];
+  companies: SiteSearchCompany[];
   people: SiteSearchEntity[];
   analog: SiteSearchProject[];
   digital: SiteSearchProject[];
@@ -74,7 +80,7 @@ export interface SiteSearchData {
 /** The exact serialized keys of each record; anything else would be a duplicate or derived value. */
 export const SITE_SEARCH_KEYS: Readonly<Record<SiteSearchGroupId, readonly string[]>> = {
   events: ['id', 'url', 'when', 'kind', 'headline', 'fact', 'companies', 'people'],
-  companies: ['id', 'url', 'name', 'eventCount'],
+  companies: ['id', 'url', 'name', 'aliases', 'eventCount'],
   people: ['id', 'url', 'name', 'eventCount'],
   analog: ['id', 'url', 'name', 'aliases', 'description', 'stages'],
   digital: ['id', 'url', 'name', 'aliases', 'description', 'stages'],
@@ -98,7 +104,7 @@ export interface SiteSearchEventInput {
   people: readonly string[];
 }
 
-export interface SiteSearchEntityInput {
+export interface SiteSearchEntityInput extends CompanyLineageFields {
   id: string;
   name: string;
 }
@@ -136,6 +142,7 @@ export function buildSiteSearchData(
   const entities = (kind: 'companies' | 'people', records: readonly SiteSearchEntityInput[]) =>
     buildEntityDirectory(kind, records.map((data) => ({ data })), wrapped)
       .map(({ id, name, eventCount }): SiteSearchEntity => ({ id, url: path(`${kind}/${id}/`), name, eventCount }));
+  const companyAliases = new Map(companies.map((company) => [company.id, companySearchNames(company)]));
   const projects = (domain: SiteSearchCatalog) => catalogs[domain].map((project): SiteSearchProject => ({
     id: project.id,
     url: path(`${domain}/${project.id}/`),
@@ -155,7 +162,9 @@ export function buildSiteSearchData(
       companies: data.companies.map((id) => companyName.get(id) ?? id),
       people: data.people.map((id) => personName.get(id) ?? id),
     })),
-    companies: entities('companies', companies),
+    companies: entities('companies', companies).map(({ id, url, name, eventCount }): SiteSearchCompany => ({
+      id, url, name, aliases: companyAliases.get(id) ?? [], eventCount,
+    })),
     people: entities('people', people),
     analog: projects('analog'),
     digital: projects('digital'),
@@ -172,7 +181,7 @@ export interface SiteSearchField {
   value: string;
 }
 
-type GroupRecord = SiteSearchEvent | SiteSearchEntity | SiteSearchProject;
+type GroupRecord = SiteSearchEvent | SiteSearchEntity | SiteSearchCompany | SiteSearchProject;
 
 /** Searchable values of one record, in display order; phrases never cross fields. */
 export function siteSearchFields(group: SiteSearchGroupId, record: GroupRecord): SiteSearchField[] {
@@ -185,7 +194,14 @@ export function siteSearchFields(group: SiteSearchGroupId, record: GroupRecord):
       ...event.people.map((value): SiteSearchField => ({ label: 'person', value })),
     ];
   }
-  if (group === 'companies' || group === 'people') return [{ label: 'name', value: (record as SiteSearchEntity).name }];
+  if (group === 'companies') {
+    const company = record as SiteSearchCompany;
+    return [
+      { label: 'name', value: company.name },
+      ...company.aliases.map((value): SiteSearchField => ({ label: 'alias', value })),
+    ];
+  }
+  if (group === 'people') return [{ label: 'name', value: (record as SiteSearchEntity).name }];
   const project = record as SiteSearchProject;
   return [
     { label: 'name', value: project.name },

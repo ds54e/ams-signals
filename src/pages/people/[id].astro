@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EventExplorer from '../../components/EventExplorer.astro';
 import { sitePath } from '../../lib/paths';
+import { AFFILIATION_NOTE, affiliationPeriod } from '../../lib/entity-lineage';
 
 export async function getStaticPaths() {
   // Resolve the collections once for every Person page instead of once per page.
@@ -24,6 +25,8 @@ export async function getStaticPaths() {
 }
 
 const { person, personEvents, events, companies, people } = Astro.props;
+const companyName = new Map(companies.map((entry) => [entry.data.id, entry.data.name]));
+const affiliations = person.data.affiliations ?? [];
 ---
 <BaseLayout
   title={`${person.data.name} · AMS Signals`}
@@ -43,6 +46,28 @@ const { person, personEvents, events, companies, people } = Astro.props;
     <section class="entity-empty-state" aria-labelledby="person-empty-heading">
       <h2 id="person-empty-heading">No events are currently indexed</h2>
       <p>The current public-source record does not contain an indexed Event for this person.</p>
+    </section>
+  )}
+  {affiliations.length > 0 && (
+    <section class="entity-lineage" aria-labelledby="affiliations-heading" data-person-affiliations>
+      <h2 id="affiliations-heading">Public affiliations</h2>
+      <p class="entity-note">{AFFILIATION_NOTE}</p>
+      <ul aria-label="Public affiliations">
+        {affiliations.map((affiliation) => {
+          const period = affiliationPeriod(affiliation);
+          return (
+            <li data-affiliation-company={affiliation.company}>
+              <a href={sitePath(`companies/${affiliation.company}/`)}>{companyName.get(affiliation.company) ?? affiliation.company}</a>
+              <span class="quiet-meta">
+                {affiliation.role && <> · {affiliation.role}</>}{period && <> · {period}</>}
+                {' · '}{affiliation.source.status === 'unavailable'
+                  ? <span class="unavailable-source-title">{affiliation.source.title}</span>
+                  : <a href={affiliation.source.url} target="_blank" rel="noreferrer" data-affiliation-source>{affiliation.source.title} ↗</a>}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   )}
 </BaseLayout>

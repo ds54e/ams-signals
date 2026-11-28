@@ -40,6 +40,7 @@ test('the corpus asset serializes every Golden Event newest first without derive
 test('in-memory search fields equal the authored searchable values in display order', async () => {
   const { corpus, events } = await serialized();
   const companyName = new Map(corpus.companies.map(({ data }) => [data.id, data.name]));
+  const companyOtherNames = new Map(corpus.companies.map(({ data }) => [data.id, [...(data.aliases ?? []), ...(data.predecessors ?? []).map(({ name }) => name)]]));
   const personName = new Map(corpus.people.map(({ data }) => [data.id, data.name]));
   const source = new Map(corpus.events.map(({ data }) => [data.id, data]));
   for (const event of events) {
@@ -52,6 +53,7 @@ test('in-memory search fields equal the authored searchable values in display or
         { label: 'source summary', value: entry.summary },
       ]),
       ...data.companies.map((id) => ({ label: 'company', value: companyName.get(id) ?? id })),
+      ...data.companies.flatMap((id) => companyOtherNames.get(id) ?? []).map((value) => ({ label: 'company alias', value })),
       ...data.people.map((id) => ({ label: 'person', value: personName.get(id) ?? id })),
     ]);
   }

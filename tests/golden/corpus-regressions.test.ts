@@ -26,19 +26,28 @@ const eventById = (corpus: Awaited<ReturnType<typeof loadRecords>>, id: string) 
   return event;
 };
 
-// Acquired or renamed organizations must never reappear as canonical Companies.
-const LEGACY_COMPANY_IDS = [
-  'mentor-graphics',
-  'freescale-semiconductor',
-  'dialog-semiconductor',
-  'maxim-integrated',
-  'xilinx',
-  'lsi',
-  'qorvo',
-];
+// Retired organization IDs and their canonical successors are derived from Company records: a
+// sourced `predecessors[].id` retires that ID under the record that lists it. Each legacy ID in
+// this fixture has no in-corpus lineage source yet, so its retirement stays an explicit editorial
+// fixture tied to the successor alias that keeps its historical name searchable. Move an entry to
+// the successor's `predecessors` once a verified source supports the lineage; never just delete it.
+const UNSOURCED_LEGACY_COMPANIES: Record<string, { successor: string; alias: string }> = {
+  'mentor-graphics': { successor: 'siemens-eda', alias: 'Mentor Graphics' },
+  'freescale-semiconductor': { successor: 'nxp', alias: 'Freescale Semiconductor' },
+  'dialog-semiconductor': { successor: 'renesas', alias: 'Dialog Semiconductor' },
+  'maxim-integrated': { successor: 'analog-devices', alias: 'Maxim Integrated' },
+  xilinx: { successor: 'amd', alias: 'Xilinx' },
+  lsi: { successor: 'broadcom', alias: 'LSI' },
+};
 
-// The canonical groups that replaced those legacy identities.
-const CANONICAL_SUCCESSORS = ['siemens-eda', 'nxp', 'renesas', 'analog-devices', 'amd', 'broadcom', 'skyworks'];
+type Corpus = Awaited<ReturnType<typeof loadRecords>>;
+
+/** Retired ID → canonical successor: sourced predecessors from data, then the unsourced fixture. */
+const retiredCompanyIds = (corpus: Corpus) => new Map<string, string>([
+  ...corpus.companies.flatMap(({ id, predecessors = [] }) =>
+    predecessors.flatMap((predecessor) => (predecessor.id ? [[predecessor.id, id] as [string, string]] : []))),
+  ...Object.entries(UNSOURCED_LEGACY_COMPANIES).map(([legacyId, { successor }]) => [legacyId, successor] as [string, string]),
+]);
 
 // Canonical public display names that are deliberate product naming, not raw source titles.
 const CANONICAL_DISPLAY_NAMES: Record<string, string> = {
@@ -88,14 +97,41 @@ test('retired legacy Company IDs stay absent from canonical records and Event re
   const corpus = await loadRecords();
   const companyIds = new Set(corpus.companies.map(({ id }) => id));
   const referencedCompanyIds = new Set(corpus.events.flatMap(({ companies }) => companies));
+  const retired = retiredCompanyIds(corpus);
+  const sourced = [...retired.keys()].filter((id) => !(id in UNSOURCED_LEGACY_COMPANIES));
+  assert.ok(sourced.length > 0, 'at least one retirement must be derived from a sourced Company predecessor');
 
-  for (const legacyId of LEGACY_COMPANY_IDS) {
+  for (const [legacyId, successorId] of retired) {
     assert.equal(companyIds.has(legacyId), false, `${legacyId} must not be a canonical Company`);
     assert.equal(referencedCompanyIds.has(legacyId), false, `${legacyId} must not appear in Event company references`);
-  }
-
-  for (const successorId of CANONICAL_SUCCESSORS) {
     assert.ok(companyIds.has(successorId), `${successorId} must remain a canonical Company`);
+  }
+});
+
+test('unsourced legacy retirements stay searchable through their successor aliases', async () => {
+  const corpus = await loadRecords();
+  const byId = new Map(corpus.companies.map((company) => [company.id, company]));
+  for (const [legacyId, { successor, alias }] of Object.entries(UNSOURCED_LEGACY_COMPANIES)) {
+    const company = byId.get(successor);
+    assert.ok(company, `${successor} must remain the canonical successor of ${legacyId}`);
+    assert.ok(company.aliases?.includes(alias), `${successor} must keep the alias ${alias} for ${legacyId}`);
+    assert.ok(!company.predecessors?.some(({ id }) => id === legacyId), `${legacyId} is sourced now; remove it from the unsourced fixture`);
+  }
+});
+
+test('Events grouped under a sourced predecessor keep the successor association', async () => {
+  const corpus = await loadRecords();
+  for (const company of corpus.companies) {
+    for (const predecessor of company.predecessors ?? []) {
+      if (!predecessor.id) continue;
+      const named = corpus.events.filter(({ id }) => id.startsWith(`${predecessor.id}-`));
+      for (const event of named) {
+        assert.ok(event.companies.includes(company.id), `${event.id} must stay grouped under ${company.id}`);
+      }
+      // The lineage source must already support an Event in the corpus (no free-standing lineage URL).
+      assert.ok(corpus.events.some(({ sources }) => sources.some(({ url }) => url === predecessor.source.url)),
+        `${company.id} predecessor ${predecessor.name} must reuse a source already verified on a Golden Event`);
+    }
   }
 });
 

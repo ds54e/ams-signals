@@ -10,6 +10,7 @@ import {
 } from '../lib/content';
 import type { ExplorerContext, ExplorerSurface } from '../lib/explorer-events';
 import { explorerDataset } from '../lib/explorer-dataset';
+import { companySearchNames } from '../lib/entity-lineage';
 import { sitePath } from '../lib/paths';
 import { sourceKindFilters } from '../lib/source-kinds.mjs';
 import { TIMELINE_HIT_SIZE } from '../lib/timeline';
@@ -34,6 +35,8 @@ if (context !== 'global' && !entityId) throw new Error(`A ${context} Event viewe
 const { url: eventsSrc } = await explorerDataset();
 const newestFirst = sortEventsNewestFirst(events);
 const companyMap = new Map(companies.map((entry) => [entry.data.id, entry.data.name]));
+// The picker filter also matches Company aliases and predecessor names; rows and order are unchanged.
+const companyOtherNames = new Map(companies.map((entry) => [entry.data.id, companySearchNames(entry.data).join('|')]));
 const personMap = new Map(people.map((entry) => [entry.data.id, entry.data.name]));
 const activeCompanyIds = new Set(events.flatMap((event) => event.data.companies));
 const countOrderedCompanyRecords = orderCompaniesByGoldenEventCount(companies, goldenEvents);
@@ -119,7 +122,7 @@ const kindLegend = [
             </label>
             <div data-company-options role="group" aria-label="Companies included by this filter">
               {companyIds.map((companyId) => (
-                <label data-company-option data-company-name={companyMap.get(companyId) ?? companyId}>
+                <label data-company-option data-company-name={companyMap.get(companyId) ?? companyId} data-company-other-names={companyOtherNames.get(companyId) || undefined}>
                   <input type="checkbox" value={companyId} checked />
                   <span>{companyMap.get(companyId) ?? companyId}</span>
                   <small>{companyEventCount.get(companyId)}</small>

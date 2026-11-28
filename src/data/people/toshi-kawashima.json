@@ -1,4 +1,18 @@
 {
   "id": "toshi-kawashima",
-  "name": "Toshi Kawashima"
+  "name": "Toshi Kawashima",
+  "affiliations": [
+    {
+      "company": "apple",
+      "from": "2018-10",
+      "role": "Manager, DMS (Digital Mixed-Signal) Design Verification",
+      "source": {
+        "title": "Toshi Kawashima — LinkedIn",
+        "url": "https://jp.linkedin.com/in/toshi532",
+        "kind": "other",
+        "checkedAt": "2026-08-30",
+        "summary": "Kawashima's public professional profile dates his Apple DMS design-verification manager role to October 2018 and describes the team's verification and methodology responsibilities."
+      }
+    }
+  ]
 }

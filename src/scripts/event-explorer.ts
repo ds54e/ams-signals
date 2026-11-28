@@ -329,7 +329,8 @@ async function startExplorer(root: HTMLElement, events: ExplorerEvent[]): Promis
     const query = normalizeSearchText(companySearch?.value);
     let visibleCount = 0;
     companyOptions.forEach((option) => {
-      const matches = !query || normalizeSearchText(option.getAttribute('data-company-name')).includes(query);
+      const names = [option.getAttribute('data-company-name'), ...(option.dataset.companyOtherNames?.split('|') ?? [])];
+      const matches = !query || names.some((name) => normalizeSearchText(name).includes(query));
       option.hidden = !matches;
       if (matches) visibleCount += 1;
     });

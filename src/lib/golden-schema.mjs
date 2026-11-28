@@ -1,5 +1,5 @@
 import { z } from 'astro/zod';
-import { isCalendarDate, isValidWhen } from './golden-dates.mjs';
+import { isCalendarDate, isDateAtPrecision, isValidWhen } from './golden-dates.mjs';
 import { dateBases, sourceKinds } from './source-kinds.mjs';
 
 // Single owner of the Golden record contract. The Astro content collections
@@ -56,16 +56,54 @@ export const eventSchema = z.object({
   addedAt: z.string().refine(isCalendarDate, 'addedAt must be a valid YYYY-MM-DD calendar date.'),
 }).strict();
 
+const nonEmptyText = z.string().trim().min(1);
+const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'must be a lowercase kebab-case slug.');
+// A Golden partial date at its stated precision: YYYY, YYYY-MM or a valid YYYY-MM-DD calendar date.
+export const isPartialDate = (value) => ['year', 'month', 'day'].some((precision) => isDateAtPrecision(value, precision));
+const partialDate = z.string().refine(isPartialDate, 'must be a YYYY, YYYY-MM or valid YYYY-MM-DD date.');
+const uniqueText = (values) => new Set(values.map((value) => value.toLowerCase())).size === values.length;
+
+export const predecessorRelations = ['acquired', 'renamed', 'merged', 'spun-off'];
+
+// A sourced historical organization grouped under this canonical Company. `id` names a retired
+// Company ID that must never return as a canonical record or Event reference.
+export const predecessorSchema = z.object({
+  id: slug.optional(),
+  name: nonEmptyText,
+  relation: z.enum(predecessorRelations, { message: 'predecessor relation must be acquired, renamed, merged or spun-off.' }),
+  effective: partialDate.optional(),
+  source: sourceSchema,
+}).strict();
+
+// A dated public affiliation stated by one source. `to: null` means the source describes the
+// affiliation as current when checked; an omitted `to` means the source states no end.
+export const affiliationSchema = z.object({
+  company: slug,
+  from: partialDate.optional(),
+  to: partialDate.nullable().optional(),
+  role: nonEmptyText.optional(),
+  source: sourceSchema,
+}).strict();
+
 export const companySchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
   lastReviewed: z.string().refine(isCalendarDate, 'lastReviewed must be a valid YYYY-MM-DD calendar date.').optional(),
+  aliases: z.array(nonEmptyText).refine(uniqueText, 'aliases must not repeat.').optional(),
+  predecessors: z.array(predecessorSchema).optional(),
 }).strict();
 
 export const personSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
+  affiliations: z.array(affiliationSchema).optional(),
 }).strict();
+
+/** Partial dates compare at their shared precision, so `2018` is not before `2018-10`. */
+export const partialDateBefore = (left, right) => {
+  const length = Math.min(left.length, right.length);
+  return left.slice(0, length) < right.slice(0, length);
+};
 
 const formatIssue = (issue) => {
   const where = issue.path.length ? ` (${issue.path.join('.')})` : '';
@@ -104,6 +142,65 @@ export function validateGoldenCorpus({ companies = [], people = [], events = [] 
       if (!peopleIds.has(move.person)) errors.push(`${name}: unknown affiliationChange person ${move.person}.`);
       for (const company of [move.from, move.to].filter(Boolean)) {
         if (!companyIds.has(company)) errors.push(`${name}: unknown affiliationChange company ${company}.`);
+      }
+    }
+  }
+  errors.push(...validateEntityLineage({ companies, people, events }));
+  return errors;
+}
+
+const listOf = (value) => (Array.isArray(value) ? value : []);
+const nameKey = (value) => (typeof value === 'string' ? value.trim().toLowerCase() : '');
+
+/**
+ * Cross-record rules for Company `aliases`/`predecessors` and Person `affiliations`: retired
+ * predecessor IDs stay out of canonical Companies and Event references, historical and alternate
+ * names never collide with another canonical Company, and affiliations name canonical Companies
+ * in date order.
+ */
+export function validateEntityLineage({ companies = [], people = [], events = [] }) {
+  const errors = [];
+  const companyIds = new Set(companies.map(({ data }) => data?.id));
+  const referenced = new Set(events.flatMap(({ data }) => listOf(data?.companies)));
+  const canonicalNames = new Map(companies.map(({ data }) => [nameKey(data?.name), data?.id]));
+  const claimedNames = new Map();
+  const claimedIds = new Map();
+  for (const { name, data } of companies) {
+    const own = data?.id;
+    const otherNames = [
+      ...listOf(data?.aliases).map((value) => ['alias', value]),
+      ...listOf(data?.predecessors).map((predecessor) => ['predecessor name', predecessor?.name]),
+    ];
+    const ownKeys = new Set();
+    for (const [label, value] of otherNames) {
+      const key = nameKey(value);
+      if (!key) continue;
+      const owner = canonicalNames.get(key);
+      if (owner === own) errors.push(`${name}: ${label} ${value} repeats the Company's own name.`);
+      else if (owner) errors.push(`${name}: ${label} ${value} collides with canonical Company ${owner}.`);
+      const claimant = claimedNames.get(key);
+      if (claimant && claimant !== own) errors.push(`${name}: ${label} ${value} is already claimed by Company ${claimant}.`);
+      if (ownKeys.has(key) && label === 'predecessor name') errors.push(`${name}: ${label} ${value} repeats another alias or predecessor name.`);
+      ownKeys.add(key);
+      claimedNames.set(key, own);
+    }
+    for (const predecessor of listOf(data?.predecessors)) {
+      const id = predecessor?.id;
+      if (!id) continue;
+      if (companyIds.has(id)) errors.push(`${name}: predecessor id ${id} must not be a canonical Company.`);
+      if (referenced.has(id)) errors.push(`${name}: predecessor id ${id} must not appear in Event company references.`);
+      const claimant = claimedIds.get(id);
+      if (claimant) errors.push(`${name}: predecessor id ${id} is already claimed by Company ${claimant}.`);
+      claimedIds.set(id, own);
+    }
+  }
+  for (const { name, data } of people) {
+    for (const affiliation of listOf(data?.affiliations)) {
+      const company = affiliation?.company;
+      if (company && !companyIds.has(company)) errors.push(`${name}: unknown affiliation company ${company}.`);
+      const { from, to } = affiliation ?? {};
+      if (isPartialDate(from) && isPartialDate(to) && partialDateBefore(to, from)) {
+        errors.push(`${name}: affiliation with ${company} ends (${to}) before it starts (${from}).`);
       }
     }
   }

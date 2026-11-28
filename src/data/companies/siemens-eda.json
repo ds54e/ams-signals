@@ -1,5 +1,8 @@
 {
   "id": "siemens-eda",
   "name": "Siemens EDA",
-  "lastReviewed": "2026-09-25"
+  "lastReviewed": "2026-09-25",
+  "aliases": [
+    "Mentor Graphics"
+  ]
 }

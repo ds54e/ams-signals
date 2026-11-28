@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import EventExplorer from '../../components/EventExplorer.astro';
 import { sitePath } from '../../lib/paths';
 import { companyCatalogLinks, relationDisclaimer } from '../../lib/catalog-relations';
+import { formatPartialDate, PREDECESSOR_NOTE, predecessorRelationLabel } from '../../lib/entity-lineage';
 
 export async function getStaticPaths() {
   // Resolve the collections once for every Company page instead of once per page.
@@ -30,6 +31,7 @@ export async function getStaticPaths() {
 
 const { company, companyEvents, catalogLinks, events, companies, people } = Astro.props;
 const domainTitles = { analog: 'Analog', digital: 'Digital', lab: 'Lab' } as const;
+const predecessors = company.data.predecessors ?? [];
 ---
 <BaseLayout
   title={`${company.data.name} · AMS Signals`}
@@ -53,6 +55,25 @@ const domainTitles = { analog: 'Analog', digital: 'Digital', lab: 'Lab' } as con
       <h2 id="sparse-heading">No events are currently indexed</h2>
       <p>This means the current public-source review did not produce an event for the Timeline. It does not imply that {company.data.name} has no internal AMS, mixed-signal, analog modeling or AI-assisted analog design activity.</p>
       <a href={sitePath('timeline/')}>Return to Timeline →</a>
+    </section>
+  )}
+  {predecessors.length > 0 && (
+    <section class="entity-lineage" aria-labelledby="predecessors-heading" data-company-predecessors>
+      <h2 id="predecessors-heading">Historical predecessors</h2>
+      <p class="entity-note">{PREDECESSOR_NOTE}</p>
+      <ul aria-label="Historical predecessors">
+        {predecessors.map((predecessor) => (
+          <li data-predecessor={predecessor.id ?? predecessor.name}>
+            <strong>{predecessor.name}</strong>
+            <span class="quiet-meta">
+              {' · '}{predecessorRelationLabel(predecessor.relation)}{predecessor.effective && <> · {formatPartialDate(predecessor.effective)}</>}
+              {' · '}{predecessor.source.status === 'unavailable'
+                ? <span class="unavailable-source-title">{predecessor.source.title}</span>
+                : <a href={predecessor.source.url} target="_blank" rel="noreferrer" data-predecessor-source>{predecessor.source.title} ↗</a>}
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
   )}
   {catalogLinks.length > 0 && (

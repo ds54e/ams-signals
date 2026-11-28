@@ -29,6 +29,7 @@ const once = <T>(load: () => Promise<T>) => {
 const eventSearchRecords = once(async () => {
   const { events, companies, people } = await loadGoldenCorpus();
   const companyName = new Map(companies.map(({ data }) => [data.id, data.name]));
+  const companyOtherNames = new Map(companies.map(({ data }) => [data.id, [...(data.aliases ?? []), ...(data.predecessors ?? []).map(({ name }) => name)]]));
   const personName = new Map(people.map(({ data }) => [data.id, data.name]));
   return events.map(({ data }) => ({
     id: data.id,
@@ -40,6 +41,7 @@ const eventSearchRecords = once(async () => {
         { label: 'source summary', value: source.summary },
       ]),
       ...data.companies.map((id) => ({ label: 'company', value: companyName.get(id) ?? id })),
+      ...data.companies.flatMap((id) => companyOtherNames.get(id) ?? []).map((value) => ({ label: 'company alias', value })),
       ...data.people.map((id) => ({ label: 'person', value: personName.get(id) ?? id })),
     ],
   }));

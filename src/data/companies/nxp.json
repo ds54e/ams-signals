@@ -1,5 +1,8 @@
 {
   "id": "nxp",
   "name": "NXP",
-  "lastReviewed": "2026-10-15"
+  "lastReviewed": "2026-10-15",
+  "aliases": [
+    "Freescale Semiconductor"
+  ]
 }

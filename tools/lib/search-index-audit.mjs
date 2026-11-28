@@ -10,6 +10,7 @@ import { gzipSync } from 'node:zlib';
 import { exists, readRecords } from './built-site.mjs';
 import { readCatalogProjects } from './catalog-input.mjs';
 import { compareByNameThenId, formatWhen, sortEventsNewestFirst } from '../../src/lib/content.ts';
+import { companySearchNames } from '../../src/lib/entity-lineage.ts';
 import { scopeStageLabels as analogStages, sortProjects as sortAnalog } from '../../src/lib/analog/catalog.ts';
 import { scopeStageLabels as digitalStages, sortProjects as sortDigital } from '../../src/lib/digital/catalog.ts';
 import { scopeStageLabels as labStages, sortProjects as sortLab } from '../../src/lib/lab/catalog.ts';
@@ -85,7 +86,12 @@ export async function expectedSiteSearch(projectRoot) {
       companies: (data.companies ?? []).map((id) => companyNames.get(id) ?? id),
       people: (data.people ?? []).map((id) => personNames.get(id) ?? id),
     })),
-    companies: entities(companies, 'companies'),
+    companies: entities(companies, 'companies').map(({ id, name, eventCount }) => ({
+      id,
+      name,
+      aliases: companySearchNames(companies.find((company) => company.id === id)),
+      eventCount,
+    })),
     people: entities(people, 'people'),
     ...Object.fromEntries(SITE_SEARCH_CATALOGS.map((domain, index) => [domain, catalogs[index]])),
   };

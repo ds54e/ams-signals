@@ -4,6 +4,7 @@
 // being serialized a second time.
 import type { CompanyEntry, EventEntry, PersonEntry } from './content.ts';
 import { dateNumber, eventKindLabel, formatWhen, sortEventsNewestFirst } from './content.ts';
+import { companySearchNames } from './entity-lineage.ts';
 
 export type ExplorerContext = 'global' | 'company' | 'person';
 export type ExplorerSurface = 'timeline' | 'events';
@@ -12,6 +13,8 @@ export interface ExplorerEntityRef {
   id: string;
   name: string;
   url: string;
+  /** Company `aliases` and `predecessors[].name`, serialized only when present; search-only. */
+  otherNames?: string[];
 }
 
 export interface ExplorerSource {
@@ -41,7 +44,8 @@ export interface ExplorerEvent {
   eventUrl: string;
 }
 
-export type ExplorerSearchFieldLabel = 'headline' | 'fact' | 'source title' | 'source summary' | 'company' | 'person';
+export type ExplorerSearchFieldLabel =
+  | 'headline' | 'fact' | 'source title' | 'source summary' | 'company' | 'company alias' | 'person';
 
 export interface ExplorerSearchField {
   label: ExplorerSearchFieldLabel;
@@ -58,6 +62,7 @@ export function explorerSearchFields(event: ExplorerEvent): ExplorerSearchField[
       { label: 'source summary', value: source.summary },
     ]),
     ...event.companies.map(({ name }): ExplorerSearchField => ({ label: 'company', value: name })),
+    ...event.companies.flatMap(({ otherNames = [] }) => otherNames.map((value): ExplorerSearchField => ({ label: 'company alias', value }))),
     ...event.people.map(({ name }): ExplorerSearchField => ({ label: 'person', value: name })),
   ];
 }
@@ -86,6 +91,7 @@ export function serializeExplorerEvents(
   path: (route: string) => string,
 ): ExplorerEvent[] {
   const companyName = new Map(companies.map((entry) => [entry.data.id, entry.data.name]));
+  const companyOtherNames = new Map(companies.map((entry) => [entry.data.id, companySearchNames(entry.data)]));
   const personName = new Map(people.map((entry) => [entry.data.id, entry.data.name]));
   return sortEventsNewestFirst(events).map((event) => ({
     id: event.data.id,
@@ -97,11 +103,15 @@ export function serializeExplorerEvents(
     startTimestamp: dateNumber(event.data.when.start),
     when: formatWhen(event),
     precision: event.data.when.precision,
-    companies: event.data.companies.map((id) => ({
-      id,
-      name: companyName.get(id) ?? id,
-      url: path(`companies/${id}/`),
-    })),
+    companies: event.data.companies.map((id): ExplorerEntityRef => {
+      const otherNames = companyOtherNames.get(id) ?? [];
+      return {
+        id,
+        name: companyName.get(id) ?? id,
+        url: path(`companies/${id}/`),
+        ...(otherNames.length ? { otherNames } : {}),
+      };
+    }),
     people: event.data.people.map((id) => ({
       id,
       name: personName.get(id) ?? id,
