@@ -1,6 +1,9 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { exists, filesUnder, publicPathFor, readRecords } from './lib/built-site.mjs';
+import { auditCatalogDetails } from './lib/catalog-detail-audit.mjs';
+import { readCatalogProjects } from './lib/catalog-input.mjs';
 import { eventsForExplorerContext } from '../src/lib/explorer-events.ts';
 import { resolveSiteDeployment } from '../src/lib/site-deployment.mjs';
 
@@ -229,6 +232,26 @@ for (const person of people) {
   }
 }
 
+for (const domain of ['analog', 'digital', 'lab']) {
+  const contentDir = path.join(projectRoot, 'src/content', domain);
+  if (!(await exists(contentDir))) continue;
+  const projects = await readCatalogProjects(pathToFileURL(`${contentDir}${path.sep}`), {
+    recursive: domain === 'analog',
+  });
+  const indexFile = path.join(outputRoot, domain, 'index.html');
+  if (!(await exists(indexFile))) {
+    errors.push(`${domain} catalog index is missing built HTML`);
+    continue;
+  }
+  const indexHtml = await readFile(indexFile, 'utf8');
+  for (const project of projects) {
+    requireHref(indexHtml, `${siteBase}${domain}/${project.id}/`, `${domain} catalog index`);
+  }
+}
+
+const catalogAudit = await auditCatalogDetails({ projectRoot, outputRoot, origin, siteBase });
+errors.push(...catalogAudit.errors);
+
 if (errors.length > 0) {
   console.error(`Internal-link audit failed with ${errors.length} issue(s):`);
   for (const error of errors) console.error(`- ${error}`);
@@ -236,8 +259,9 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Validated ${internalLinkCount} internal anchor(s), ${internalAssetCount} same-site asset reference(s) `
-  + `and ${inspectorUrlCount} Event inspector link(s) in ${corpusAssets.size} shared corpus asset(s) `
+  `Validated ${internalLinkCount} internal anchor(s), ${internalAssetCount} same-site asset reference(s), `
+  + `${inspectorUrlCount} Event inspector link(s) in ${corpusAssets.size} shared corpus asset(s), `
+  + `and ${catalogAudit.stats.pages} catalog detail page(s) (${catalogAudit.stats.sourceAnchors} #source-* anchor(s), ${catalogAudit.stats.sources} source(s)) `
   + `across ${htmlFiles.length} built HTML page(s) at ${origin}${siteBase}, `
-  + 'including Timeline, Events, Event, Company, and People relationships.',
+  + 'including Timeline, Events, Event, Company, People and Catalog relationships.',
 );

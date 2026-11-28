@@ -204,3 +204,31 @@ test('a route cannot be both indexable and declared noindex', async (t) => {
   const f = await fixture(t, '/');
   await assert.rejects(auditIndexing({ ...f.options, noindexRoutes: [{ route: 'lab/' }] }), /declared both indexable and noindex/);
 });
+
+for (const siteBase of ['/', '/a+b/']) {
+  test(`catalog detail pages are registered indexable routes in deterministic sitemap order at ${siteBase}`, async (t) => {
+    const f = await fixture(t, siteBase);
+    for (const [domain, slugs] of [['analog', ['b-tool', 'a-tool']], ['digital', ['d-sim']], ['lab', ['l-bench']]]) {
+      for (const slug of slugs) {
+        await f.write(`src/content/${domain}/${slug}.md`, `---\nname: "${slug}"\n---\n`);
+        await f.page(`${domain}/${slug}/`);
+      }
+    }
+    const routes = [
+      '', 'timeline/', 'events/', 'events/event-one/',
+      'analog/', 'analog/a-tool/', 'analog/b-tool/',
+      'digital/', 'digital/d-sim/',
+      'lab/', 'lab/l-bench/',
+      'companies/company-one/', 'people/person-one/',
+    ];
+    await f.write('dist/sitemap.xml', f.sitemap(routes));
+    const accepted = await auditIndexing(f.options);
+    assert.deepEqual(accepted.errors, []);
+    assert.equal(accepted.stats.pages, routes.length);
+    assert.equal(accepted.stats.sitemapUrls, routes.length);
+
+    await rm(path.join(f.options.outputRoot, 'analog/b-tool/index.html'));
+    const missing = await auditIndexing(f.options);
+    assert(missing.errors.includes(`${siteBase}analog/b-tool/ is missing its generated indexable page`));
+  });
+}

@@ -8,10 +8,13 @@ import { sitePath } from '../lib/paths';
 const compareIds = (left: string, right: string) => (left < right ? -1 : left > right ? 1 : 0);
 
 export const GET: APIRoute = async ({ site }) => {
-  const [events, companies, people] = await Promise.all([
+  const [events, companies, people, analog, digital, lab] = await Promise.all([
     getCollection('events'),
     getCollection('companies'),
     getCollection('people'),
+    getCollection('analog'),
+    getCollection('digital'),
+    getCollection('lab'),
   ]);
 
   const origin = site ?? new URL('http://localhost');
@@ -21,6 +24,9 @@ export const GET: APIRoute = async ({ site }) => {
   const ids = (entries: { data: { id: string } }[]) => entries
     .map((entry) => entry.data.id)
     .sort(compareIds);
+  const slugs = (entries: { id: string }[]) => entries
+    .map((entry) => entry.id)
+    .sort(compareIds);
 
   const paths = [
     sitePath(''),
@@ -28,8 +34,11 @@ export const GET: APIRoute = async ({ site }) => {
     sitePath('events/'),
     ...ids(events).map((id) => sitePath(`events/${id}/`)),
     sitePath('analog/'),
+    ...slugs(analog).map((slug) => sitePath(`analog/${slug}/`)),
     sitePath('digital/'),
+    ...slugs(digital).map((slug) => sitePath(`digital/${slug}/`)),
     sitePath('lab/'),
+    ...slugs(lab).map((slug) => sitePath(`lab/${slug}/`)),
     ...ids(companies.filter((entry) => activeCompanies.has(entry.data.id))).map((id) => sitePath(`companies/${id}/`)),
     ...ids(people.filter((entry) => activePeople.has(entry.data.id))).map((id) => sitePath(`people/${id}/`)),
   ];

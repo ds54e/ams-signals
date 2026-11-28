@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
+import { parseFrontmatter } from 'astro/markdown';
 import { installBrowserErrorGuards, expectExplorerReady } from '../smoke/release-helpers.mjs';
 import { ANALYTICS_BEACON_SRC, ANALYTICS_SITE_TOKEN } from '../../src/lib/analytics.mjs';
 
@@ -11,15 +12,29 @@ const events = records('events');
 const companies = records('companies');
 const people = records('people');
 const representative = events[0];
-const diff = execFileSync('git', ['diff', '--name-status', '--no-renames', process.env.LIVE_PREVIOUS_SHA, process.env.LIVE_EXPECTED_SHA, '--', 'src/data/events', 'src/data/companies', 'src/data/people'], { encoding: 'utf8' });
+const diff = execFileSync('git', [
+  'diff', '--name-status', '--no-renames', process.env.LIVE_PREVIOUS_SHA, process.env.LIVE_EXPECTED_SHA, '--',
+  'src/data/events', 'src/data/companies', 'src/data/people',
+  'src/content/analog', 'src/content/digital', 'src/content/lab',
+], { encoding: 'utf8' });
 const changes = diff.trim().split('\n').filter(Boolean).map((line) => {
   const [status, path] = line.split('\t');
-  const match = path.match(/^src\/data\/(events|companies|people)\/([^/]+)\.json$/);
-  if (!match) return null;
-  const record = JSON.parse(status === 'D'
-    ? execFileSync('git', ['show', `${process.env.LIVE_PREVIOUS_SHA}:${path}`], { encoding: 'utf8' })
-    : readFileSync(path, 'utf8'));
-  return { status, kind: match[1], id: record.id, record, route: `${match[1]}/${record.id}/` };
+  const goldenMatch = path.match(/^src\/data\/(events|companies|people)\/([^/]+)\.json$/);
+  if (goldenMatch) {
+    const record = JSON.parse(status === 'D'
+      ? execFileSync('git', ['show', `${process.env.LIVE_PREVIOUS_SHA}:${path}`], { encoding: 'utf8' })
+      : readFileSync(path, 'utf8'));
+    return { status, kind: goldenMatch[1], id: record.id, record, route: `${goldenMatch[1]}/${record.id}/` };
+  }
+  const catalogMatch = path.match(/^src\/content\/(analog|digital|lab)\/(?!AGENTS\.md$|README\.md$)([^/]+)\.md$/);
+  if (catalogMatch) {
+    const slug = catalogMatch[2];
+    const record = status === 'D'
+      ? { id: slug }
+      : { id: slug, ...parseFrontmatter(readFileSync(path, 'utf8')).frontmatter };
+    return { status, kind: catalogMatch[1], id: slug, record, route: `${catalogMatch[1]}/${slug}/` };
+  }
+  return null;
 }).filter(Boolean);
 
 for (const route of ['', 'timeline/', 'events/', 'analog/', 'digital/', 'lab/']) {
@@ -51,7 +66,7 @@ test('retired export returns 404 and robots and sitemap reflect this release', a
   expect(sitemap).not.toContain('export.json');
   for (const change of changes) {
     if (change.status === 'D') expect(sitemap).not.toContain(`${origin}/${change.route}`);
-    else if (change.kind === 'events') expect(sitemap).toContain(`${origin}/${change.route}`);
+    else if (change.kind === 'events' || ['analog', 'digital', 'lab'].includes(change.kind)) expect(sitemap).toContain(`${origin}/${change.route}`);
   }
 });
 

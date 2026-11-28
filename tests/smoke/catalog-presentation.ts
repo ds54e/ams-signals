@@ -249,10 +249,10 @@ export async function expectTitleAndIndexGeometry(rows: Locator, width: number) 
       assert(badge.right <= row.rail.right, context + ': badge.right');
     }
     assert.strictEqual(row.justify, 'flex-start', context + ': row.justify');
-    assert.strictEqual(row.nameLinks, 0, context + ': row.nameLinks');
+    assert.strictEqual(row.nameLinks, 1, context + ': row.nameLinks');
     assert.doesNotMatch(row.nameText, /#/, context + ': row.nameText');
     assert(Math.abs(row.name.left - row.title.left) < 0.05, context + ': row.name.left');
-    assert.strictEqual(row.titleChildren.length, 2, context + ': row.titleChildren'); // Plain-text name immediately followed by external quick links.
+    assert.strictEqual(row.titleChildren.length, 2, context + ': row.titleChildren'); // Linked project H2 name immediately followed by external quick links.
     for (let index = 1; index < row.titleChildren.length; index++) {
       const previous = row.titleChildren[index - 1], current = row.titleChildren[index];
       if (current.top < previous.bottom - 1) {

@@ -1,0 +1,43 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CatalogProject from '../../components/CatalogProject.astro';
+import { scopeStageLabels } from '../../lib/analog/catalog';
+import { validateActivity } from '../../lib/analog/schema';
+import { catalogProjectView } from '../../lib/catalog-view';
+import activityData from '../../data/analog-activity.json';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('analog');
+  const activity = validateActivity(entries, activityData);
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      months: activity.months,
+      project: catalogProjectView(entry, activity, scopeStageLabels),
+    },
+  }));
+}
+
+const { entry, months, project } = Astro.props;
+const { Content } = await render(entry);
+---
+<BaseLayout
+  title={`${entry.data.name} · Analog · AMS Signals`}
+  description={entry.data.description}
+  lang="en"
+>
+  <CatalogProject
+    domain="analog"
+    domainTitle="Analog"
+    months={months}
+    project={project}
+    sources={entry.data.sources}
+    access={entry.data.access}
+    addedAt={entry.data.addedAt}
+    reviewedAt={entry.data.reviewedAt}
+  >
+    <Content />
+  </CatalogProject>
+</BaseLayout>

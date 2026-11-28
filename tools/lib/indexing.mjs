@@ -19,6 +19,14 @@ const ENTITY_COLLECTIONS = [
   ['companies', 'companies'],
   ['people', 'people'],
 ];
+const CATALOG_DOMAINS = ['analog', 'digital', 'lab'];
+
+async function readCatalogSlugs(directory) {
+  const files = await filesUnder(directory, '.md').catch(() => []);
+  return files
+    .map((file) => path.relative(directory, file).split(path.sep).join('/').replace(/\.md$/, ''))
+    .sort(compareIds);
+}
 
 /**
  * Pages that are deliberately built with `noindex, follow` and kept out of the
@@ -34,8 +42,16 @@ export const DECLARED_NOINDEX_ROUTES = [];
  * sitemap route list (by route kind); `noindex` maps every page allowed to
  * carry `noindex, follow` to why it is allowed and whether it must be built.
  */
-export function buildRouteTable({ siteBase, events, companies, people, noindexRoutes = DECLARED_NOINDEX_ROUTES }) {
+export function buildRouteTable({
+  siteBase,
+  events,
+  companies,
+  people,
+  catalogs = { analog: [], digital: [], lab: [] },
+  noindexRoutes = DECLARED_NOINDEX_ROUTES,
+}) {
   const ids = (records) => records.map((record) => record.id).sort(compareIds);
+  const slugs = (domain) => [...(catalogs[domain] ?? [])].sort(compareIds);
   const active = {
     companies: new Set(events.flatMap((event) => event.companies)),
     people: new Set(events.flatMap((event) => event.people)),
@@ -48,9 +64,10 @@ export function buildRouteTable({ siteBase, events, companies, people, noindexRo
     at('timeline/'),
     at('events/'),
     ...ids(events).map((id) => at(`events/${id}/`)),
-    at('analog/'),
-    at('digital/'),
-    at('lab/'),
+    ...CATALOG_DOMAINS.flatMap((domain) => [
+      at(`${domain}/`),
+      ...slugs(domain).map((slug) => at(`${domain}/${slug}/`)),
+    ]),
     ...ENTITY_COLLECTIONS.flatMap(([kind, segment]) => entityIds[kind]
       .filter((id) => active[kind].has(id)).map((id) => at(`${segment}/${id}/`))),
   ];
@@ -87,12 +104,14 @@ export async function auditIndexing({ projectRoot, outputRoot, origin, siteBase,
 
   expect(!(await exists(path.join(outputRoot, 'export.json'))), 'retired export.json was generated');
 
-  const [events, companies, people] = await Promise.all([
+  const [events, companies, people, ...catalogLists] = await Promise.all([
     readRecords(path.join(projectRoot, 'src/data/events')),
     readRecords(path.join(projectRoot, 'src/data/companies')),
     readRecords(path.join(projectRoot, 'src/data/people')),
+    ...CATALOG_DOMAINS.map((domain) => readCatalogSlugs(path.join(projectRoot, 'src/content', domain))),
   ]);
-  const routeTable = buildRouteTable({ siteBase, events, companies, people, noindexRoutes });
+  const catalogs = Object.fromEntries(CATALOG_DOMAINS.map((domain, index) => [domain, catalogLists[index]]));
+  const routeTable = buildRouteTable({ siteBase, events, companies, people, catalogs, noindexRoutes });
   const expectedIndexable = new Set(routeTable.indexable);
   const emptyEntityPaths = new Set(
     [...routeTable.noindex].filter(([, entry]) => entry.reason === 'empty-entity').map(([route]) => route),

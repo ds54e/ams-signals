@@ -1,0 +1,155 @@
+---
+import type { CatalogDomain } from '../lib/catalog-domains';
+import type { CatalogProjectView } from '../lib/catalog-view';
+import { monthLabel } from '../lib/catalog-activity-band';
+import { formatDate } from '../lib/date-format';
+import { sitePath } from '../lib/paths';
+import '../styles/catalog.css';
+
+const linkLabels = { official: 'Website', paper: 'Paper', code: 'Code', results: 'Results' } as const;
+const purposeOrder = Object.keys(linkLabels) as (keyof typeof linkLabels)[];
+
+interface CatalogSource {
+  id: string;
+  title: string;
+  url: string;
+  purpose?: keyof typeof linkLabels;
+}
+
+interface Props {
+  domain: CatalogDomain;
+  domainTitle: string;
+  months: readonly string[];
+  project: CatalogProjectView;
+  sources: readonly CatalogSource[];
+  access: string;
+  addedAt: string;
+  reviewedAt: string;
+}
+
+const { domain, domainTitle, months, project, sources, access, addedAt, reviewedAt } = Astro.props;
+const windowLabel = `${monthLabel(months[0])}–${monthLabel(months[11])} (oldest to newest)`;
+const quickLinks = sources
+  .filter((source): source is CatalogSource & { purpose: keyof typeof linkLabels } => Boolean(source.purpose))
+  .sort((left, right) => purposeOrder.indexOf(left.purpose) - purposeOrder.indexOf(right.purpose));
+const runtimeAiStages = project.scope.filter((item) => item.ai === true);
+const sourceById = new Map(sources.map((source) => [source.id, source]));
+---
+<article class="document-page catalog-detail" data-catalog-detail={domain} data-catalog-project={project.id}>
+  <header class="document-header catalog-detail-header">
+    <nav class="catalog-detail-nav" aria-label="Breadcrumb">
+      <a class="catalog-detail-back" href={sitePath(`${domain}/`)}>← All {domainTitle} projects</a>
+    </nav>
+    <h1>{project.name}</h1>
+    {project.aliases.length > 0 && (
+      <p class="quiet-meta catalog-detail-aliases">Also known as: {project.aliases.join(', ')}</p>
+    )}
+    <ul class="catalog-quicklinks index-links catalog-detail-quicklinks" aria-label={`${project.name} primary links`}>
+      {quickLinks.map((source) => (
+        <li><a href={source.url}>{linkLabels[source.purpose]}</a></li>
+      ))}
+    </ul>
+  </header>
+
+  <p class="record-fact catalog-detail-description">{project.description}</p>
+
+  <dl class="catalog-detail-meta">
+    <div class="catalog-detail-meta-row">
+      <dt>Activity</dt>
+      <dd>
+        <div class="catalog-activity catalog-detail-activity" data-activity-kind={project.activity.kind}>
+          <div class="catalog-detail-activity-band">
+            <p class="activity-latest">
+              {project.activity.date
+                ? <time class="index-date" datetime={project.activity.date} title={project.activity.provenance}>{formatDate(project.activity.date)}</time>
+                : <span class="index-date" title={project.activity.provenance}>Activity not fetched</span>}
+            </p>
+            <ul class="activity-strip" aria-label={`${project.name}: ${windowLabel}; ${project.activity.activeMonths} months with reviewed public activity; ${project.activity.provenance}`}>
+              {project.activity.cells.map((cell) => (
+                <li class:list={{ active: cell.active }} data-month={cell.month} data-signal={cell.signal} data-source={cell.source} data-commits={cell.commits} title={cell.detail}>
+                  <span class="visually-hidden">{cell.detail}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p class="catalog-detail-provenance-meta">{project.activity.provenance}</p>
+        </div>
+      </dd>
+    </div>
+
+    <div class="catalog-detail-meta-row">
+      <dt>Scope</dt>
+      <dd>
+        <ul class="catalog-scope catalog-detail-scope" aria-label={`${project.name} Scope`}>
+          {project.scope.map((item) => (
+            <li
+              class:list={['category-label', 'scope-label', item.aiDevelopment ? `scope-ai-${item.aiDevelopment}` : `scope-${item.id}`]}
+              data-scope-item={item.id}
+              data-ai={item.ai}
+              data-ai-development={item.aiDevelopment}
+            >
+              <span data-scope-label>{item.label}</span>
+            </li>
+          ))}
+        </ul>
+        {runtimeAiStages.length > 0 && (
+          <p class="catalog-detail-runtime-ai" data-runtime-ai-note>
+            Runtime AI in {runtimeAiStages.map((stage) => stage.label).join(', ')}.
+          </p>
+        )}
+      </dd>
+    </div>
+
+    <div class="catalog-detail-meta-row">
+      <dt>Access</dt>
+      <dd class="catalog-detail-access" data-catalog-access>{access}</dd>
+    </div>
+
+    <div class="catalog-detail-meta-row">
+      <dt>Review dates</dt>
+      <dd class="catalog-detail-dates">
+        <span>Added <time class="index-date" datetime={addedAt}>{formatDate(addedAt)}</time></span>
+        <span aria-hidden="true"> · </span>
+        <span>Reviewed <time class="index-date" datetime={reviewedAt}>{formatDate(reviewedAt)}</time></span>
+      </dd>
+    </div>
+  </dl>
+
+  {project.developmentEvidence && (
+    <section class="catalog-detail-provenance" aria-labelledby="development-provenance-heading" data-detail-provenance>
+      <h2 id="development-provenance-heading">Development provenance</h2>
+      <p class="catalog-detail-provenance-summary">{project.developmentEvidence.summary}</p>
+      <p class="quiet-meta catalog-detail-provenance-reviewed">
+        Provenance reviewed <time datetime={project.developmentEvidence.reviewedAt}>{formatDate(project.developmentEvidence.reviewedAt)}</time>
+      </p>
+      <ul class="catalog-provenance-sources index-links" aria-label={`${project.name} development sources`}>
+        {project.developmentEvidence.sources.map((id) => {
+          const source = sourceById.get(id)!;
+          return <li><a href={source.url}>{source.title}</a></li>;
+        })}
+      </ul>
+    </section>
+  )}
+
+  <section class="terminal-section catalog-detail-notes" aria-labelledby="notes-heading">
+    <h2 id="notes-heading">Review notes</h2>
+    <div class="catalog-detail-prose">
+      <slot />
+    </div>
+  </section>
+
+  <section class="terminal-section catalog-detail-sources-section" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources</h2>
+    <ol class="catalog-detail-sources">
+      {sources.map((source) => (
+        <li id={`source-${source.id}`} class="catalog-detail-source">
+          <div class="catalog-detail-source-head">
+            <a class="catalog-detail-source-link" href={source.url}>{source.title}</a>
+            {source.purpose && <span class="catalog-detail-source-purpose">{linkLabels[source.purpose]}</span>}
+          </div>
+          <p class="quiet-meta catalog-detail-source-url">{source.url}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+</article>
