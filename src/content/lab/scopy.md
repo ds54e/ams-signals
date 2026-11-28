@@ -9,6 +9,10 @@ scope:
 access: "GPL-3.0 family application; plugin and instrument requirements vary."
 addedAt: "2026-11-24"
 reviewedAt: "2026-11-28"
+relations:
+  - company: analog-devices
+    kind: maintained-by
+    source: code
 sources:
   - id: website
     title: "Project documentation"

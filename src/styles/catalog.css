@@ -116,6 +116,9 @@
 .catalog-detail-scope { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; }
 .catalog-detail-scope [data-ai-development="assisted"] { margin-top: 0; }
 .catalog-detail-runtime-ai { margin: 8px 0 0; color: var(--muted); font-size: var(--type-meta); line-height: var(--leading-meta); }
+.catalog-detail-relations { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.catalog-detail-relations li { overflow-wrap: anywhere; }
+.catalog-detail-relations .quiet-meta { font-size: var(--type-meta); line-height: var(--leading-meta); }
 .catalog-detail-dates { color: var(--muted); font-size: var(--type-meta); line-height: var(--leading-meta); }
 .catalog-detail-provenance {
   margin-top: 28px;

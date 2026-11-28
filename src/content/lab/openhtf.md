@@ -7,6 +7,10 @@ scope:
 access: "Apache-2.0."
 addedAt: "2026-11-24"
 reviewedAt: "2026-11-28"
+relations:
+  - company: google
+    kind: organization-named-in-source
+    source: code
 sources:
   - id: code
     title: "Canonical project source"

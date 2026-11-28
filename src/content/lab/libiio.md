@@ -13,6 +13,10 @@ developmentEvidence:
 access: "MIT, LGPL and GPL apply to different components; check the selected build."
 addedAt: "2026-11-24"
 reviewedAt: "2026-11-28"
+relations:
+  - company: analog-devices
+    kind: maintained-by
+    source: code
 sources:
   - id: website
     title: "Official project website or documentation"

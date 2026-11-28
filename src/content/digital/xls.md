@@ -17,6 +17,10 @@ developmentEvidence:
 access: "Public source implementation and rolling binary releases; the project documents experimental interfaces and build requirements."
 addedAt: "2026-09-06"
 reviewedAt: "2026-10-18"
+relations:
+  - company: google
+    kind: organization-named-in-source
+    source: code
 sources:
   - id: "official"
     title: "Official XLS documentation"

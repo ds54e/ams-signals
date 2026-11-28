@@ -3,19 +3,24 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EventExplorer from '../../components/EventExplorer.astro';
 import { sitePath } from '../../lib/paths';
+import { companyCatalogLinks, relationDisclaimer } from '../../lib/catalog-relations';
 
 export async function getStaticPaths() {
   // Resolve the collections once for every Company page instead of once per page.
-  const [events, companies, people] = await Promise.all([
+  const [events, companies, people, analog, digital, lab] = await Promise.all([
     getCollection('events'),
     getCollection('companies'),
     getCollection('people'),
+    getCollection('analog'),
+    getCollection('digital'),
+    getCollection('lab'),
   ]);
   return companies.map((company) => ({
     params: { id: company.data.id },
     props: {
       company,
       companyEvents: events.filter((event) => event.data.companies.includes(company.data.id)),
+      catalogLinks: companyCatalogLinks(company.data.id, { analog, digital, lab }),
       events,
       companies,
       people,
@@ -23,7 +28,8 @@ export async function getStaticPaths() {
   }));
 }
 
-const { company, companyEvents, events, companies, people } = Astro.props;
+const { company, companyEvents, catalogLinks, events, companies, people } = Astro.props;
+const domainTitles = { analog: 'Analog', digital: 'Digital', lab: 'Lab' } as const;
 ---
 <BaseLayout
   title={`${company.data.name} · AMS Signals`}
@@ -47,6 +53,25 @@ const { company, companyEvents, events, companies, people } = Astro.props;
       <h2 id="sparse-heading">No events are currently indexed</h2>
       <p>This means the current public-source review did not produce an event for the Timeline. It does not imply that {company.data.name} has no internal AMS, mixed-signal, analog modeling or AI-assisted analog design activity.</p>
       <a href={sitePath('timeline/')}>Return to Timeline →</a>
+    </section>
+  )}
+  {catalogLinks.length > 0 && (
+    <section class="entity-catalog-links" aria-labelledby="catalog-links-heading" data-company-catalog-links>
+      <h2 id="catalog-links-heading">Public projects naming this company in their sources</h2>
+      <p class="entity-note">{relationDisclaimer}</p>
+      {catalogLinks.map((group) => (
+        <div data-catalog-domain={group.domain}>
+          <h3>{domainTitles[group.domain]}</h3>
+          <ul aria-label={`${domainTitles[group.domain]} projects`}>
+            {group.items.map((item) => (
+              <li data-catalog-project={item.id}>
+                <a href={sitePath(`${group.domain}/${item.id}/`)}>{item.name}</a>
+                <span class="quiet-meta"> · {item.label} · <a href={`${sitePath(`${group.domain}/${item.id}/`)}#source-${item.source}`}>{item.sourceTitle}</a></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </section>
   )}
 </BaseLayout>

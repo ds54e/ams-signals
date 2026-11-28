@@ -63,6 +63,10 @@ Controls use whitespace rather than toolbar border rules, cards or shadows. Nati
 
 Catalog Search is about 328px and the Scope and Development selects are 160px each; the 12px normal-weight result count follows with 12px gaps. Search takes a full row below 760px while selects and count wrap naturally. Events and all three catalogs align search boxes at every breakpoint and the top list rule on single-row desktop toolbars; all three catalogs keep identical control and list-rule alignment across breakpoints. Grid labels eliminate inline baseline spacing; Events lets controls and count share the toolbar flow rather than reserving a separate nested row. All toolbars order controls, count/status, then any legend, wrapping naturally without pushing status to the far edge. `.index-count` is shared, muted and tabular.
 
+## Company relations
+
+Company pages append the "Public projects naming this company in their sources" section after the Event area (or the empty-state notice) without changing the page's index/noindex state. It uses a top rule, the muted fixed note, domain H3 groups in Analog, Digital, Lab order and plain name-ordered links with quiet relation labels and source links: no counts, badges, activity marks or ranking cues. Catalog detail pages show the same facts as a muted "Named organization" metadata row. Both wrap at 320px without horizontal overflow and read without JavaScript.
+
 ## Category labels and palette
 
 `.category-label` owns natural-case system-sans 11px/500, 1.4 line height, zero tracking, square corners and 3px by 7px padding. Catalog and Event labels share geometry and typography. Functional classes map `--category-fill` and `--category-text`. Each functional stage uses the same plain label and stage color regardless of the internal AI classification. Timeline legends remain lighter and retain category shapes.

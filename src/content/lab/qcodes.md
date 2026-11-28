@@ -15,6 +15,10 @@ developmentEvidence:
 access: "MIT; some drivers require vendor libraries or instruments."
 addedAt: "2026-11-24"
 reviewedAt: "2026-11-28"
+relations:
+  - company: microsoft
+    kind: organization-named-in-source
+    source: code
 sources:
   - id: website
     title: "Project documentation"

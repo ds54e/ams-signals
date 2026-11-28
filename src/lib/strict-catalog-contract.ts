@@ -3,6 +3,7 @@ import { hasRepositoryHistory, isRepositoryUrl, validateRepositorySources } from
 import { publicSignalTypes } from './catalog-activity-band.ts';
 import { z } from 'astro/zod';
 import { activityMonths, freshnessCutoff } from './catalog-activity-window.ts';
+import { maxRelationsPerProject, relationKinds } from './catalog-relations.ts';
 
 export const catalogSlug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use a stable lowercase hyphenated filename');
 const text = z.string().trim().min(1).refine(
@@ -48,12 +49,24 @@ export function strictCatalogContract<const Stage extends string>(
       id: catalogSlug, title: text, url: sourceUrl,
       purpose: z.enum(['official', 'paper', 'code', 'results']).optional(),
     }).strict()).min(1),
+    // One-way, source-grounded link to a canonical Golden Company (checked against the Golden corpus by the validators).
+    relations: z.array(z.object({
+      company: catalogSlug, kind: z.enum(relationKinds), source: catalogSlug,
+    }).strict()).max(maxRelationsPerProject).optional(),
   }).strict().superRefine((project, context) => {
     validateDevelopmentEvidence(project, context);
     if (!project.sources.some((source) => source.purpose === 'code')) {
       context.addIssue({ code: 'custom', path: ['sources'], message: 'A reviewed public Code source is required; paper-only projects are not eligible' });
     }
     if (project.addedAt > project.reviewedAt) context.addIssue({ code: 'custom', path: ['reviewedAt'], message: 'Review cannot precede addition' });
+    const sourceIds = new Set(project.sources.map((source) => source.id));
+    const seenRelations = new Set<string>();
+    project.relations?.forEach((relation, index) => {
+      if (!sourceIds.has(relation.source)) context.addIssue({ code: 'custom', path: ['relations', index, 'source'], message: 'Relation source must be one of the project sources' });
+      const key = `${relation.company}\0${relation.kind}`;
+      if (seenRelations.has(key)) context.addIssue({ code: 'custom', path: ['relations', index], message: 'Duplicate relation company and kind' });
+      seenRelations.add(key);
+    });
     for (const field of ['id', 'purpose'] as const) {
       const seen = new Set<string>();
       project.sources.forEach((source, index) => {

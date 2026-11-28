@@ -15,6 +15,10 @@ developmentEvidence:
 access: "Public source language, compiler and libraries with stable and nightly distributions; compiler builds include CIRCT and documented dependencies."
 addedAt: "2026-09-06"
 reviewedAt: '2026-10-23'
+relations:
+  - company: microsoft
+    kind: developed-by
+    source: paper
 sources:
   - id: "paper"
     title: "Wavefront Threading Enables Effective High-Level Synthesis, PLDI 2024"

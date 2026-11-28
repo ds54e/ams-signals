@@ -19,6 +19,10 @@ developmentEvidence:
 access: "Public source implementation; tool and environment requirements are documented by the project."
 addedAt: "2026-09-05"
 reviewedAt: "2026-10-18"
+relations:
+  - company: meta
+    kind: organization-named-in-source
+    source: code
 sources:
   - id: "code"
     title: "Canonical CoreSmith repository"

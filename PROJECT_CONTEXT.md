@@ -34,6 +34,8 @@ Entries require public implementation code, a canonical Code link and reviewed m
 
 [Shared catalog rules](docs/catalog/CONTRACT.md), [Analog](docs/analog/README.md), [Digital](docs/digital/README.md), [Lab](docs/lab/README.md) and [AI-development policy](docs/AI_DEVELOPMENT.md) own the domain contracts. Catalog work preserves Golden records, factual semantics, viewer state and the retired export route.
 
+Golden and the catalogs connect only through optional, source-grounded project `relations` to a Company, never to an Event. Company pages with at least one such project list them under "Public projects naming this company in their sources", by domain and project name, with a fixed note that the link records what the project's sources state about its organization and indicates no adoption, Event causation or internal capability. Absence of a relation is not evidence of no relationship.
+
 ## User experience and engineering
 
 Optimize for discovery and evidence inspection with readable hierarchy and the shared [visual system](docs/VISUAL_SYSTEM.md). Desktop is the reference for the horizontal Timeline; narrow screens retain usable evidence access with local visualization scrolling. Events owns textual chronological reading. Catalogs keep full descriptions and accessible links/disclosures at narrow widths.

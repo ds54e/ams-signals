@@ -8,6 +8,10 @@ scope:
 access: "Public Python implementation; a compatible Verible syntax executable is required."
 addedAt: "2026-10-22"
 reviewedAt: "2026-11-24"
+relations:
+  - company: asfigo
+    kind: organization-named-in-source
+    source: code
 sources:
   - id: "code"
     title: "Canonical public implementation"

@@ -8,6 +8,10 @@ scope:
 access: "ADI source license restricts use to connections to or operation on Analog Devices components; requires compatible hardware and IIO support."
 addedAt: "2026-11-25"
 reviewedAt: "2026-11-25"
+relations:
+  - company: analog-devices
+    kind: maintained-by
+    source: code
 sources:
   - id: website
     title: "Project documentation"

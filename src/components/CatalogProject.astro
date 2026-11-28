@@ -1,6 +1,7 @@
 ---
 import type { CatalogDomain } from '../lib/catalog-domains';
 import type { CatalogProjectView } from '../lib/catalog-view';
+import type { ProjectRelationView } from '../lib/catalog-relations';
 import { monthLabel } from '../lib/catalog-activity-band';
 import { formatDate } from '../lib/date-format';
 import { sitePath } from '../lib/paths';
@@ -21,13 +22,14 @@ interface Props {
   domainTitle: string;
   months: readonly string[];
   project: CatalogProjectView;
+  relations?: readonly ProjectRelationView[];
   sources: readonly CatalogSource[];
   access: string;
   addedAt: string;
   reviewedAt: string;
 }
 
-const { domain, domainTitle, months, project, sources, access, addedAt, reviewedAt } = Astro.props;
+const { domain, domainTitle, months, project, sources, access, addedAt, reviewedAt, relations = [] } = Astro.props;
 const windowLabel = `${monthLabel(months[0])}–${monthLabel(months[11])} (oldest to newest)`;
 const quickLinks = sources
   .filter((source): source is CatalogSource & { purpose: keyof typeof linkLabels } => Boolean(source.purpose))
@@ -104,6 +106,22 @@ const sourceById = new Map(sources.map((source) => [source.id, source]));
       <dt>Access</dt>
       <dd class="catalog-detail-access" data-catalog-access>{access}</dd>
     </div>
+
+    {relations.length > 0 && (
+      <div class="catalog-detail-meta-row" data-catalog-relations>
+        <dt>Named organization</dt>
+        <dd>
+          <ul class="catalog-detail-relations" aria-label={`${project.name} named organization`}>
+            {relations.map((relation) => (
+              <li data-relation-company={relation.company} data-relation-kind={relation.kind}>
+                <a href={sitePath(`companies/${relation.company}/`)}>{relation.companyName}</a>
+                <span class="quiet-meta"> · {relation.label} · <a href={`#source-${relation.source}`}>{relation.sourceTitle}</a></span>
+              </li>
+            ))}
+          </ul>
+        </dd>
+      </div>
+    )}
 
     <div class="catalog-detail-meta-row">
       <dt>Review dates</dt>

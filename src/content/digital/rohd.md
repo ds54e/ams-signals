@@ -14,6 +14,10 @@ developmentEvidence:
 access: Public Dart implementation; external simulators and synthesis tools are separate integrations.
 addedAt: '2026-10-18'
 reviewedAt: '2026-11-24'
+relations:
+  - company: intel
+    kind: organization-named-in-source
+    source: code
 sources:
 - id: code
   title: Canonical public implementation

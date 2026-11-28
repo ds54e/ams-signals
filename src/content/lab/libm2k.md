@@ -8,6 +8,10 @@ scope:
 access: "LGPL-2.1 family library; supported hardware is separate."
 addedAt: "2026-11-24"
 reviewedAt: "2026-11-28"
+relations:
+  - company: analog-devices
+    kind: maintained-by
+    source: code
 sources:
   - id: website
     title: "Project documentation"
