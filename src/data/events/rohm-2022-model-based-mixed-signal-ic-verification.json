@@ -16,5 +16,6 @@
       "checkedAt": "2026-08-30",
       "summary": "ROHM-authored 2022 technical article on its mixed-signal Model-Based Design flow, SystemVerilog DPI-C reuse, pre-sign-off IC validation, and internal enablement group."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

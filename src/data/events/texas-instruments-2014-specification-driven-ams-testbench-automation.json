@@ -24,5 +24,6 @@
       "checkedAt": "2026-08-30",
       "summary": "The paper details generated testbench, RTL, assertion, and results infrastructure and reports the timing outcome for its power-management case."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

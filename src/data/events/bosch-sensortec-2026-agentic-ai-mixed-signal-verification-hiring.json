@@ -18,5 +18,6 @@
       "checkedAt": "2026-08-30",
       "summary": "Official Bosch posting REF292240Q, published July 24, 2026 by Bosch Sensortec GmbH in Dresden, covering agentic-AI work across ASIC design, verification, test, mixed-signal verification, regressions, AMS testbenches, and test-case optimization."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

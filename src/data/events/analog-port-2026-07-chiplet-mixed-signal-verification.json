@@ -27,5 +27,6 @@
       "checkedAt": "2026-09-25",
       "summary": "Siemens' vendor-authored white paper separately documents the presented methodology's UVM extension, SPICE treatment of critical analog blocks, digital simulation of the broader system, and the 32 Gbps 16-transmit/16-receive full-duplex interface."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

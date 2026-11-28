@@ -18,5 +18,6 @@
       "checkedAt": "2026-08-31",
       "summary": "The TI-authored DVCon poster describes the EEnet charge-pump model and reports the four schematic load-step checks, 10.36-second model runtime, and 10x speedup."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

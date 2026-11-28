@@ -26,5 +26,6 @@
       "checkedAt": "2026-10-06",
       "summary": "Public benchmarks, GPL-3.0 license, logs and results; README pins Yosys a726634e9e9883709f94c5e479ce8558af3da704, Pono 3e1453cfa5d18616b05424c8af00d74aa41b4292 and smt-switch 5815833ed9b553ef594a8236b1b0ca323fc6c1f5."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

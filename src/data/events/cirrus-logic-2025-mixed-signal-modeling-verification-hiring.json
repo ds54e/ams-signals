@@ -18,5 +18,6 @@
       "checkedAt": "2026-08-31",
       "summary": "The official Lever API record exposes a December 23, 2025 creation timestamp and details the verification-strategy, reusable-testbench, RNM/UDT/VAMS, coverage, assertion, and power-aware scope."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

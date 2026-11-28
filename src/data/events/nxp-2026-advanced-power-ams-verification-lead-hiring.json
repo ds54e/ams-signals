@@ -24,5 +24,6 @@
       "checkedAt": "2026-10-05",
       "summary": "Related official PMIC leadership listing checked October 5, 2026; first publication is not established. It assigns reusable Verilog-AMS/SystemVerilog/UVM/RNM models and components, power sequencing, fault handling, coverage and sign-off. Grouped with the existing advanced-power mandate."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

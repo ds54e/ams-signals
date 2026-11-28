@@ -19,5 +19,6 @@
       "summary": "Previously verified official JobPosting metadata gives October 5, 2026 at 20:00 UTC and identifier 3932; the UTC date corrects the prior October 6 JST record. The official page returns HTTP 403 on October 25, so this is an availability check, not a fresh full-text review. Retained duties concern Claude-based mixed-signal test development and failure triage.",
       "status": "unavailable"
     }
-  ]
+  ],
+  "addedAt": "2026-10-14"
 }

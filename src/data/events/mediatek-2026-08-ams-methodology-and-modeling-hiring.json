@@ -28,5 +28,6 @@
       "checkedAt": "2026-08-30",
       "summary": "Official MediaTek role for supply- and process-aware SystemVerilog RNM models, model-to-schematic verification, coverage, assertions, and Python."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

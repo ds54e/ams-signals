@@ -27,5 +27,6 @@
       "checkedAt": "2026-08-31",
       "summary": "The paper describes Python/Jinja generation from DUT ports, including analog interfaces, agents, and register-abstraction infrastructure."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

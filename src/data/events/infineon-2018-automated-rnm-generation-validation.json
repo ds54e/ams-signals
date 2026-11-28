@@ -26,5 +26,6 @@
       "checkedAt": "2026-08-30",
       "summary": "The paper details the meta-model flow, reported MADC simulation timings, and analog-implementation deadlock found by the generated testbench."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

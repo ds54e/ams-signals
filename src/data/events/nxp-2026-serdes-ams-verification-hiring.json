@@ -18,5 +18,6 @@
       "checkedAt": "2026-08-31",
       "summary": "The official NXP Workday record describes the Bangalore SerDes verification role and its UVM/UVM-AMS, RNM/VAMS, PLL/CDR, robustness, coverage, and cross-abstraction correlation scope; it exposes only a mutable relative posting age, so the Event uses year precision."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

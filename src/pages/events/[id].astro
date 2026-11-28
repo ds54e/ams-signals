@@ -25,6 +25,7 @@ const { event, companyMap, personMap } = Astro.props;
 <BaseLayout
   title={`${event.data.headline} · AMS Signals`}
   description={`Factual public Event and supporting evidence for ${event.data.headline}.`}
+  breadcrumbs={[{ name: 'Home', href: sitePath('') }, { name: 'Events', href: sitePath('events/') }, { name: event.data.headline }]}
 >
   <article class="document-page record-page">
     <header class="document-header record-header">

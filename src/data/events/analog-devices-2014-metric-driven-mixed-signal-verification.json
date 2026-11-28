@@ -22,5 +22,6 @@
       "checkedAt": "2026-08-30",
       "summary": "2014 paper from an Analog Devices Beijing team describing UVM, assertions, real-number coverage, regression, and metric sign-off on a mixed-signal ASSP."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

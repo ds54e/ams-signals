@@ -2,15 +2,16 @@
 import '../styles/global.css';
 import { sitePath } from '../lib/paths';
 import { ANALYTICS_BEACON_SRC, ANALYTICS_SITE_TOKEN, analyticsEnabledFor } from '../lib/analytics.mjs';
+import { breadcrumbListJsonLd, serializeJsonLd } from '../lib/structured-data';
 
 interface Props {
   title?: string;
   description?: string;
   lang?: string;
   indexable?: boolean;
-  // Reserved for per-page metadata (Open Graph type, JSON-LD, feed alternates
-  // and breadcrumbs). Accepted so pages can adopt them ahead of the markup;
-  // none of them is emitted yet, so omitting them leaves the output unchanged.
+  // Per-page metadata: Open Graph type, JSON-LD objects, extra `<link rel="alternate">`
+  // entries (the two Atom feeds are always advertised) and breadcrumbs (site paths, rendered
+  // as an absolute BreadcrumbList; a crumb without `href` is the current page).
   ogType?: string;
   jsonLd?: unknown | readonly unknown[];
   alternates?: readonly { href: string; type: string; title: string }[];
@@ -22,6 +23,10 @@ const {
   description = 'Public signals in AMS and mixed-signal verification, analog and behavioral modeling, and AI-assisted analog circuit design, with Analog, Digital and Lab catalogs.',
   lang = 'en',
   indexable = true,
+  ogType = 'website',
+  jsonLd,
+  alternates = [],
+  breadcrumbs,
 } = Astro.props;
 const inEvents = Astro.url.pathname.startsWith(sitePath('events/'));
 const inAnalog = Astro.url.pathname.startsWith(sitePath('analog/'));
@@ -32,7 +37,19 @@ const inTimeline = Astro.url.pathname === sitePath('timeline/');
 const inSearch = Astro.url.pathname.startsWith(sitePath('search/'));
 // Self-referential canonical, derived from the configured deployment target
 // (Astro `site` + base) so no page hard-codes a production origin.
-const canonicalHref = new URL(Astro.url.pathname, Astro.site ?? new URL(Astro.url.origin)).href;
+const siteOrigin = Astro.site ?? new URL(Astro.url.origin);
+const canonicalHref = new URL(Astro.url.pathname, siteOrigin).href;
+const absoluteHref = (href: string) => new URL(href, siteOrigin).href;
+const ogImageHref = absoluteHref(sitePath('og-default.png'));
+const feedAlternates = [
+  { href: sitePath('feeds/events.xml'), type: 'application/atom+xml', title: 'AMS Signals — Events' },
+  { href: sitePath('feeds/catalog.xml'), type: 'application/atom+xml', title: 'AMS Signals — Catalog' },
+];
+const alternateLinks = [...feedAlternates, ...alternates.filter((link) => !feedAlternates.some((feed) => feed.href === link.href))];
+const jsonLdBlocks = [
+  ...(jsonLd === undefined ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd]),
+  ...(breadcrumbs?.length ? [breadcrumbListJsonLd(breadcrumbs, absoluteHref, canonicalHref)] : []),
+];
 // Cloudflare Web Analytics is production-only: the beacon ships solely for the
 // configured public production origin, so other targets and the CI
 // root-shape build stay uninstrumented.
@@ -47,6 +64,21 @@ const analyticsEnabled = analyticsEnabledFor(Astro.site);
     <meta name="robots" content={indexable ? 'index, follow' : 'noindex, follow'} />
     <link rel="canonical" href={canonicalHref} />
     <link rel="icon" type="image/svg+xml" href={sitePath('favicon.svg')} />
+    <meta property="og:site_name" content="AMS Signals" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalHref} />
+    <meta property="og:image" content={ogImageHref} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AMS Signals wordmark with a waveform motif" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageHref} />
+    {alternateLinks.map((link) => <link rel="alternate" type={link.type} title={link.title} href={link.href} />)}
+    {jsonLdBlocks.map((block) => <script is:inline type="application/ld+json" set:html={serializeJsonLd(block)} />)}
     <title>{title}</title>
   </head>
   <body>

@@ -18,5 +18,6 @@
       "checkedAt": "2026-08-31",
       "summary": "The Samsung Foundry paper describes the netlist-extraction, module-conversion, custom-testbench, and ESP symbolic-simulation method and its eMRAM, eFLASH, and OTP cases."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

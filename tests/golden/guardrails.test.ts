@@ -45,6 +45,7 @@ async function goldenFixture() {
       checkedAt: '2026-09-21',
       summary: 'Public presentation describing an RNM verification demonstration.',
     }],
+    addedAt: '2026-09-22',
   };
   const eventPath = join(events, `${event.id}.json`);
   await writeJson(eventPath, event);

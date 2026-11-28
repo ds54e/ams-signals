@@ -16,5 +16,6 @@
       "checkedAt": "2026-08-30",
       "summary": "Official NVIDIA role for behavioral modeling and verification of custom mixed-signal cells, including PLL and high-speed-interconnect applications."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

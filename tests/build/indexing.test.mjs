@@ -257,3 +257,85 @@ for (const siteBase of ['/', '/a+b/']) {
     assert(missing.errors.includes(`${siteBase}analog/b-tool/ is missing its generated indexable page`));
   });
 }
+
+// --- sitemap <lastmod> audit -------------------------------------------------------------------
+// Expected dates are derived from the source records alone: Event = latest source checkedAt,
+// catalog detail = reviewedAt, Company = lastReviewed and linked Events, Person = linked Events,
+// listings = latest child, Home and Timeline = none.
+
+const LASTMOD_ROUTES = [
+  '', 'timeline/', 'events/', 'events/event-one/', 'analog/', 'analog/a-tool/', 'digital/', 'lab/',
+  'companies/', 'people/', 'companies/company-one/', 'people/person-one/',
+];
+const LASTMODS = {
+  'events/': '2026-03-04',
+  'events/event-one/': '2026-03-04',
+  'analog/': '2026-04-10',
+  'analog/a-tool/': '2026-04-10',
+  'companies/': '2026-05-01',
+  'companies/company-one/': '2026-05-01',
+  'people/': '2026-03-04',
+  'people/person-one/': '2026-03-04',
+};
+
+async function datedFixture(t, siteBase, lastmods = LASTMODS) {
+  const f = await fixture(t, siteBase);
+  await f.write('src/data/events/record.json', JSON.stringify({
+    id: 'event-one',
+    companies: ['company-one'],
+    people: ['person-one'],
+    sources: [{ checkedAt: '2026-03-01' }, { checkedAt: '2026-03-04' }, { checkedAt: '2026-02-01' }],
+  }));
+  await f.write('src/data/companies/record.json', JSON.stringify({ id: 'company-one', lastReviewed: '2026-05-01' }));
+  await f.write('src/content/analog/a-tool.md', '---\nname: "a-tool"\naddedAt: "2026-01-01"\nreviewedAt: "2026-04-10"\n---\n');
+  await f.page('analog/a-tool/');
+  const write = (overrides = {}) => f.write('dist/sitemap.xml', `<urlset>${LASTMOD_ROUTES.map((route) => {
+    const lastmod = route in overrides ? overrides[route] : lastmods[route];
+    return `<url><loc>https://example.com${siteBase}${route}</loc>${lastmod === undefined ? '' : `<lastmod>${lastmod}</lastmod>`}</url>`;
+  }).join('')}</urlset>`);
+  await write();
+  return { ...f, writeSitemap: write };
+}
+
+for (const siteBase of ['/', '/a+b/']) {
+  test(`the sitemap audit accepts source-derived lastmod values at ${siteBase}`, async (t) => {
+    const f = await datedFixture(t, siteBase);
+    const result = await auditIndexing(f.options);
+    assert.deepEqual(result.errors, []);
+    assert.equal(result.stats.sitemapUrls, LASTMOD_ROUTES.length);
+  });
+}
+
+test('a lastmod that differs from the source-derived date is rejected', async (t) => {
+  const f = await datedFixture(t, '/');
+  await f.writeSitemap({ 'events/event-one/': '2026-03-01' });
+  assert.deepEqual((await auditIndexing(f.options)).errors, [
+    'sitemap.xml <lastmod> for /events/event-one/ is "2026-03-01", expected "2026-03-04"',
+  ]);
+
+  await f.writeSitemap({ 'analog/a-tool/': '2026-01-01' });
+  assert((await auditIndexing(f.options)).errors.includes('sitemap.xml <lastmod> for /analog/a-tool/ is "2026-01-01", expected "2026-04-10"'));
+});
+
+test('a missing, malformed or unexpected lastmod is rejected', async (t) => {
+  const f = await datedFixture(t, '/');
+  await f.writeSitemap({ 'people/person-one/': undefined });
+  assert((await auditIndexing(f.options)).errors.includes('sitemap.xml <lastmod> for /people/person-one/ is absent, expected "2026-03-04"'));
+
+  await f.writeSitemap({ 'people/person-one/': '2026-3-4' });
+  assert((await auditIndexing(f.options)).errors.includes('sitemap.xml <lastmod> for /people/person-one/ is "2026-3-4", expected "2026-03-04"'));
+
+  await f.writeSitemap({ '': '2026-05-01', 'timeline/': '2026-05-01' });
+  const errors = (await auditIndexing(f.options)).errors;
+  assert(errors.includes('sitemap.xml <lastmod> for / is "2026-05-01", expected absent'));
+  assert(errors.includes('sitemap.xml <lastmod> for /timeline/ is "2026-05-01", expected absent'));
+});
+
+test('listing lastmod must be the latest child and Company lastmod includes lastReviewed', async (t) => {
+  const f = await datedFixture(t, '/');
+  await f.writeSitemap({ 'events/': '2026-02-01', 'companies/company-one/': '2026-03-04', 'companies/': '2026-03-04' });
+  const errors = (await auditIndexing(f.options)).errors;
+  assert(errors.includes('sitemap.xml <lastmod> for /events/ is "2026-02-01", expected "2026-03-04"'));
+  assert(errors.includes('sitemap.xml <lastmod> for /companies/company-one/ is "2026-03-04", expected "2026-05-01"'));
+  assert(errors.includes('sitemap.xml <lastmod> for /companies/ is "2026-03-04", expected "2026-05-01"'));
+});

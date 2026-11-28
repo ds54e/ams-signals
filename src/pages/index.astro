@@ -17,6 +17,7 @@ import labData from '../data/lab-activity.json';
 import { sortProjects as sortLab } from '../lib/lab/catalog';
 import { validateActivity as validateLab } from '../lib/lab/schema';
 import { sitePath } from '../lib/paths';
+import { websiteJsonLd } from '../lib/structured-data';
 import '../styles/dashboard.css';
 
 const [events, analog, digital, lab] = await Promise.all([
@@ -39,8 +40,9 @@ const digitalUpdated = sortDigital(digital, digitalActivity.projects).slice(0, 3
 const labUpdated = sortLab(lab, labActivity.projects).slice(0, 3).map(({ id, data }) => ({
   id, name: data.name, description: data.description, date: digitalDate(labActivity.projects[id]),
 }));
+const homeDescription = 'Explore recent public AMS and mixed-signal verification, analog modeling and AI-assisted analog design Events, plus active Analog, Digital and Lab projects.';
 ---
-<BaseLayout description="Explore recent public AMS and mixed-signal verification, analog modeling and AI-assisted analog design Events, plus active Analog, Digital and Lab projects.">
+<BaseLayout description={homeDescription} jsonLd={websiteJsonLd({ name: 'AMS Signals', description: homeDescription, url: new URL(sitePath(''), Astro.site ?? Astro.url).href })}>
   <h1 class="visually-hidden">AMS Signals Home</h1>
   <div class="dashboard">
     <div class="dashboard-top">

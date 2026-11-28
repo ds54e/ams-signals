@@ -26,5 +26,6 @@
       "checkedAt": "2026-09-09",
       "summary": "The paper describes simulation checks for range and precision, a shadow real representation, ILA/VIO-based fixed-point interpretation, and the buck-converter example. Ordinary SystemVerilog real is used in host simulation; the FPGA uses a synthesizable representation."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

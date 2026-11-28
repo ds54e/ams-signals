@@ -18,5 +18,6 @@
       "checkedAt": "2026-08-31",
       "summary": "The Samsung Foundry paper describes the variation-aware SystemVerilog MRAM model, its write-time and write-voltage modes, and verification with the DNA IP for pre-silicon validation."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

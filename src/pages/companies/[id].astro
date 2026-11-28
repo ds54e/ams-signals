@@ -29,6 +29,7 @@ const { company, companyEvents, events, companies, people } = Astro.props;
   title={`${company.data.name} · AMS Signals`}
   description={`Publicly observable AMS and mixed-signal verification, analog modeling and AI-assisted analog design events linked to ${company.data.name}.`}
   indexable={companyEvents.length > 0}
+  breadcrumbs={[{ name: 'Home', href: sitePath('') }, { name: 'Companies', href: sitePath('companies/') }, { name: company.data.name }]}
 >
   <header class="entity-header">
     <p class="entity-back"><a href={sitePath('companies/')}>← All companies</a></p>

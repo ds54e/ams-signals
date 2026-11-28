@@ -21,5 +21,6 @@
       "checkedAt": "2026-08-30",
       "summary": "The 2015 DVCon Europe paper identifies Felix Assmann and Axel Strobel with Bosch Sensortec and Hans Zander with Cadence, and reports a reusable UVM/wreal testbench spanning analog, digital, and full-chip verification."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

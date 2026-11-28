@@ -44,6 +44,9 @@ export const eventSchema = z.object({
   fact: z.string().min(1).max(1000),
   sources: z.array(sourceSchema).min(1, 'sources must contain 1-5 entries.').max(5, 'sources must contain 1-5 entries.'),
   affiliationChange: affiliationChangeSchema.optional(),
+  // Date the Event entered the corpus (not when it happened or was last checked). It orders the
+  // Events Atom feed and is fixed in the record, so builds never depend on git history.
+  addedAt: z.string().refine(isCalendarDate, 'addedAt must be a valid YYYY-MM-DD calendar date.'),
 }).strict();
 
 export const companySchema = z.object({

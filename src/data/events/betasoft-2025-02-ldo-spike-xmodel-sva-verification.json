@@ -26,5 +26,6 @@
       "checkedAt": "2026-10-25",
       "summary": "The sole author is affiliated with Betasoft. The paper explicitly refers to the earlier LDO UVM work, then adds analytic-extrema instrumentation and SVA/PSL checks for injected bias-line spikes; XMODEL use does not establish Scientific Analog coauthorship."
     }
-  ]
+  ],
+  "addedAt": "2026-10-19"
 }

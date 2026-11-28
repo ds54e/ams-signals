@@ -28,5 +28,6 @@
       "checkedAt": "2026-08-31",
       "summary": "The paper describes schematic validation of analog behavioral models and their integration into a full-chip UVM verification environment."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

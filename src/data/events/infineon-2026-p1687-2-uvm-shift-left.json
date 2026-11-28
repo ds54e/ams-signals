@@ -16,5 +16,6 @@
       "checkedAt": "2026-11-07",
       "summary": "Infineon Automotive Power paper: Section III describes digital RTL enriched by analog behavioral models and external analog/supply stimuli applied by UVM-compatible agents; Section II B/Figures 5–6 illustrates noisy-supply waveform replay, and Section V/Figure 8 shows the charge-pump voltage response to supply interruptions followed by an SPI diagnostic readout in the pre-silicon testbench."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

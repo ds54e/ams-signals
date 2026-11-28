@@ -32,6 +32,8 @@ Distinguish presentation, patent publication, thesis defense, upload, announceme
 
 `checkedAt` is the actual source-check date, separate from the occurrence date and any substitute date. A search result, snippet or restricted page must be described at the level actually inspected; do not imply a complete review of unavailable full text.
 
+`addedAt` is the required `YYYY-MM-DD` date an Event entered the corpus, distinct from the occurrence date and from `checkedAt`. It is fixed in the record when the Event is added (the commit date of its first addition) and is never recomputed from git history at build time. It orders `/feeds/events.xml`, which carries the 50 most recently added Events (ties by `when.start` newest first, then `id`); re-checking sources or editing wording does not change it. Event pages, Companies and People are never described with schema.org `Event`, `Organization` or `Person` types.
+
 ## Existing Events and attribution
 
 Begin with the checked-in corpus and its public view. Strengthen an existing milestone when new evidence supports the same occurrence. Reposts, regional variants and repeated hiring do not each require an Event. Keep meaningful signals without proportional growth in maintenance or a second research inventory.

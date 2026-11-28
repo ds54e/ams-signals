@@ -4,6 +4,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CatalogProject from '../../components/CatalogProject.astro';
 import { scopeStageLabels } from '../../lib/analog/catalog';
 import { validateActivity } from '../../lib/analog/schema';
+import { sitePath } from '../../lib/paths';
+import { softwareSourceCodeJsonLd } from '../../lib/structured-data';
 import { catalogProjectView } from '../../lib/catalog-view';
 import activityData from '../../data/analog-activity.json';
 
@@ -22,11 +24,21 @@ export async function getStaticPaths() {
 
 const { entry, months, project } = Astro.props;
 const { Content } = await render(entry);
+const codeRepository = entry.data.sources.find((source) => source.purpose === 'code')?.url;
+const jsonLd = softwareSourceCodeJsonLd({
+  name: entry.data.name,
+  description: entry.data.description,
+  url: new URL(Astro.url.pathname, Astro.site ?? Astro.url).href,
+  codeRepository,
+  aliases: entry.data.aliases,
+});
 ---
 <BaseLayout
   title={`${entry.data.name} · Analog · AMS Signals`}
   description={entry.data.description}
   lang="en"
+  jsonLd={jsonLd}
+  breadcrumbs={[{ name: 'Home', href: sitePath('') }, { name: 'Analog', href: sitePath('analog/') }, { name: entry.data.name }]}
 >
   <CatalogProject
     domain="analog"

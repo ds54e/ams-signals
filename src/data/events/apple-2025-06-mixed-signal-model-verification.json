@@ -25,5 +25,6 @@
       "checkedAt": "2026-08-30",
       "summary": "Recovery copy of the Apple role describing circuit comparison, functional tests, assertions, formal equivalence, lint, timing checks, and automation."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

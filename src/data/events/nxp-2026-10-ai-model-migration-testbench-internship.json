@@ -30,5 +30,6 @@
       "checkedAt": "2026-10-25",
       "summary": "Official Workday startDate is October 6, 2026. Full Design Enablement duties cover Python AI agents, LLM/RAG and prototype evaluation for surrogate behavioral-model generation/verification/qualification. Analog electronics is required; no particular HDL or circuit block is specified."
     }
-  ]
+  ],
+  "addedAt": "2026-10-05"
 }

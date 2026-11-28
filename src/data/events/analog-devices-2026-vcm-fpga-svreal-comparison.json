@@ -18,5 +18,6 @@
       "checkedAt": "2026-09-25",
       "summary": "The September 6, 2026 Chips paper by Analog Devices CSS authors presents the VCM FPGA-emulation case, compares manual fixed-point RTL with an earlier MSDSL/SVREAL implementation, and reports FPGA resource and model-fidelity results."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

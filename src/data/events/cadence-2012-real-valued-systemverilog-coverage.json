@@ -22,5 +22,6 @@
       "checkedAt": "2026-08-30",
       "summary": "DVCon 2012 paper specifying real-valued SystemVerilog coverpoints, binning, precision, scoring, and cross-coverage behavior."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

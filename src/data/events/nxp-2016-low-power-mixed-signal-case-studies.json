@@ -16,5 +16,6 @@
       "checkedAt": "2026-08-30",
       "summary": "2016 NXP paper on low-power mixed-signal abstraction switching, assertions, formal and connectivity checks, with UVM explicitly left as future evaluation."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

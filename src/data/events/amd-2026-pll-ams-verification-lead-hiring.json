@@ -18,5 +18,6 @@
       "checkedAt": "2026-08-31",
       "summary": "Official AMD requisition 87581, posted June 30, 2026, describes the complex-PLL verification leadership scope across RTL, gate-level, AMS, UVM, coverage, and co-simulation."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

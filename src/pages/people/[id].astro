@@ -29,6 +29,7 @@ const { person, personEvents, events, companies, people } = Astro.props;
   title={`${person.data.name} · AMS Signals`}
   description={`Public technical and organizational Events linked to ${person.data.name}.`}
   indexable={personEvents.length > 0}
+  breadcrumbs={[{ name: 'Home', href: sitePath('') }, { name: 'People', href: sitePath('people/') }, { name: person.data.name }]}
 >
   <header class="entity-header">
     <p class="entity-back"><a href={sitePath('people/')}>← All people</a></p>

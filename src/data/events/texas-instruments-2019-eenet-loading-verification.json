@@ -18,5 +18,6 @@
       "checkedAt": "2026-08-30",
       "summary": "The Texas Instruments paper defines the EEnet loading model and describes randomized, reusable UVM-based DMS and AMS power-regulation verification."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

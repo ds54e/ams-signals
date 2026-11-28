@@ -26,5 +26,6 @@
       "checkedAt": "2026-09-09",
       "summary": "The conference paper details ADC/DAC RNM verification with constrained random stimulus, voltage-range coverage, assertions, and UVM, including reference and supply variation examples."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

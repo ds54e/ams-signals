@@ -19,13 +19,66 @@ const ENTITY_COLLECTIONS = [
   ['companies', 'companies'],
   ['people', 'people'],
 ];
-const CATALOG_DOMAINS = ['analog', 'digital', 'lab'];
+export const CATALOG_DOMAINS = ['analog', 'digital', 'lab'];
 
-async function readCatalogSlugs(directory) {
+// Catalog slugs come from file names; `reviewedAt` is read straight from each front matter block
+// (not through the Astro schema) so the audits stay independent of the build. Front matter is
+// either YAML or JSON-style (also valid YAML); only top-level keys match.
+export async function readCatalogEntries(directory) {
   const files = await filesUnder(directory, '.md').catch(() => []);
-  return files
-    .map((file) => path.relative(directory, file).split(path.sep).join('/').replace(/\.md$/, ''))
-    .sort(compareIds);
+  const entries = await Promise.all(files.map(async (file) => {
+    const frontMatter = (await readFile(file, 'utf8')).match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+    // Top-level keys only: unindented in YAML, two-space indented in JSON-style front matter.
+    const indent = frontMatter.trimStart().startsWith('{') ? ' {2}' : '';
+    const field = (key) => frontMatter.match(new RegExp(`^${indent}["']?${key}["']?\\s*:\\s*["']?(\\d{4}-\\d{2}-\\d{2})["']?\\s*,?\\s*$`, 'm'))?.[1];
+    return {
+      slug: path.relative(directory, file).split(path.sep).join('/').replace(/\.md$/, ''),
+      reviewedAt: field('reviewedAt'),
+      addedAt: field('addedAt'),
+    };
+  }));
+  return entries.sort((left, right) => compareIds(left.slug, right.slug));
+}
+
+const latest = (dates) => dates.filter(Boolean).reduce((max, date) => (max === undefined || date > max ? date : max), undefined);
+const checkedAtOf = (event) => latest((event.sources ?? []).map((source) => source.checkedAt));
+
+/**
+ * Expected sitemap `<lastmod>` per indexable route, derived from the source records alone:
+ * Event = latest source `checkedAt`; catalog detail = `reviewedAt`; Company = `lastReviewed` and
+ * linked Events' latest `checkedAt`; Person = linked Events' latest `checkedAt`; each listing =
+ * the latest of its indexable children. Home and Timeline (and any route without a date) are
+ * absent from the map and must not carry a `<lastmod>`.
+ */
+export function deriveLastmods({ siteBase, events, companies, people, catalogReviews = {} }) {
+  const at = (route) => `${siteBase}${route}`;
+  const lastmods = new Map();
+  const set = (route, date) => { if (date !== undefined) lastmods.set(at(route), date); };
+
+  for (const event of events) set(`events/${event.id}/`, checkedAtOf(event));
+  set('events/', latest(events.map(checkedAtOf)));
+
+  for (const domain of CATALOG_DOMAINS) {
+    const reviews = catalogReviews[domain] ?? {};
+    for (const [slug, reviewedAt] of Object.entries(reviews)) set(`${domain}/${slug}/`, reviewedAt);
+    set(`${domain}/`, latest(Object.values(reviews)));
+  }
+
+  for (const [kind, records, extra] of [
+    ['companies', companies, (record) => record.lastReviewed],
+    ['people', people, () => undefined],
+  ]) {
+    const dates = [];
+    for (const record of records) {
+      const linked = events.filter((event) => event[kind].includes(record.id));
+      if (linked.length === 0) continue; // empty entity pages are noindex and not in the sitemap
+      const date = latest([extra(record), ...linked.map(checkedAtOf)]);
+      set(`${kind}/${record.id}/`, date);
+      dates.push(date);
+    }
+    set(`${kind}/`, latest(dates));
+  }
+  return lastmods;
 }
 
 /**
@@ -107,13 +160,17 @@ export async function auditIndexing({ projectRoot, outputRoot, origin, siteBase,
 
   expect(!(await exists(path.join(outputRoot, 'export.json'))), 'retired export.json was generated');
 
-  const [events, companies, people, ...catalogLists] = await Promise.all([
+  const [events, companies, people, ...catalogEntryLists] = await Promise.all([
     readRecords(path.join(projectRoot, 'src/data/events')),
     readRecords(path.join(projectRoot, 'src/data/companies')),
     readRecords(path.join(projectRoot, 'src/data/people')),
-    ...CATALOG_DOMAINS.map((domain) => readCatalogSlugs(path.join(projectRoot, 'src/content', domain))),
+    ...CATALOG_DOMAINS.map((domain) => readCatalogEntries(path.join(projectRoot, 'src/content', domain))),
   ]);
-  const catalogs = Object.fromEntries(CATALOG_DOMAINS.map((domain, index) => [domain, catalogLists[index]]));
+  const catalogs = Object.fromEntries(CATALOG_DOMAINS.map((domain, index) => [domain, catalogEntryLists[index].map((entry) => entry.slug)]));
+  const catalogReviews = Object.fromEntries(CATALOG_DOMAINS.map((domain, index) => [
+    domain,
+    Object.fromEntries(catalogEntryLists[index].map((entry) => [entry.slug, entry.reviewedAt])),
+  ]));
   const routeTable = buildRouteTable({ siteBase, events, companies, people, catalogs, noindexRoutes });
   const expectedIndexable = new Set(routeTable.indexable);
   const emptyEntityPaths = new Set(
@@ -203,7 +260,25 @@ export async function auditIndexing({ projectRoot, outputRoot, origin, siteBase,
     const sitemap = await readFile(sitemapFile, 'utf8');
     expect(sitemap.includes('<urlset'), 'sitemap.xml is missing a <urlset> element');
 
+    const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => ({
+      loc: match[1].match(/<loc>([^<]*)<\/loc>/)?.[1],
+      lastmods: [...match[1].matchAll(/<lastmod>([^<]*)<\/lastmod>/g)].map((lastmod) => lastmod[1]),
+    }));
     sitemapLocations = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((match) => match[1]);
+
+    // Every `<lastmod>` must equal the date derived independently from the source records.
+    const expectedLastmods = deriveLastmods({ siteBase, events, companies, people, catalogReviews });
+    for (const entry of sitemapEntries) {
+      if (entry.loc === undefined || !entry.loc.startsWith(origin)) continue;
+      const route = entry.loc.slice(origin.length);
+      if (!expectedIndexable.has(route)) continue; // reported by the route-set checks below
+      const expected = expectedLastmods.get(route);
+      const actual = entry.lastmods.length === 1 ? entry.lastmods[0] : entry.lastmods.length === 0 ? undefined : entry.lastmods.join(',');
+      expect(
+        actual === expected,
+        `sitemap.xml <lastmod> for ${route} is ${actual === undefined ? 'absent' : JSON.stringify(actual)}, expected ${expected === undefined ? 'absent' : JSON.stringify(expected)}`,
+      );
+    }
     expect(
       sitemapLocations.join('\n') === expectedLocations.join('\n'),
       'sitemap.xml contents or ordering differ from the indexable route set',

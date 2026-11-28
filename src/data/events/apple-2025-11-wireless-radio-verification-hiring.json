@@ -16,5 +16,6 @@
       "checkedAt": "2026-09-02",
       "summary": "Official Apple posting dated November 17, 2025, describing verification of radio digital controllers and Digital+RF subsystems with UVM, constrained random testing, coverage, assertions, and mixed-signal co-simulation."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }

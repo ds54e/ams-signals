@@ -18,5 +18,6 @@
       "checkedAt": "2026-09-02",
       "summary": "The live Indeed-hosted copy of AMD's posting identifies the mixed-signal IP context, UVM/RNM/AMS architecture scope, and requested AI-assisted test-generation, triage, and coverage-gap strategy; no durable absolute posting date is exposed, so this Event uses year precision."
     }
-  ]
+  ],
+  "addedAt": "2026-10-01"
 }
