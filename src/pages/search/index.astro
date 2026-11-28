@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sitePath } from '../../lib/paths';
+import { SITE_SEARCH_GROUPS, SITE_SEARCH_INDEX_ROUTE } from '../../lib/site-search';
+import '../../styles/site-search.css';
+
+// Section index pages: no-JavaScript browsing links, and the destinations that can continue a
+// query (Events and the catalogs read the same `q` parameter; the directories have no search).
+const sections = SITE_SEARCH_GROUPS.map(({ id, label }) => ({ id, label, href: sitePath(`${id}/`) }));
+const continueWith = Object.fromEntries(
+  sections.filter(({ id }) => id !== 'companies' && id !== 'people').map(({ id, href }) => [id, href]),
+);
+---
+<BaseLayout
+  title="Search · AMS Signals"
+  description="Search Events, Companies, People and the Analog, Digital and Lab catalogs of AMS Signals."
+  indexable={false}
+>
+  <section
+    class="site-search"
+    aria-labelledby="site-search:heading"
+    data-site-search
+    data-state="idle"
+    data-search-index-src={sitePath(SITE_SEARCH_INDEX_ROUTE)}
+    data-search-continue={JSON.stringify(continueWith)}
+  >
+    <header class="entity-header">
+      <h1 id="site-search:heading">Search</h1>
+      <p class="entity-note">Searches Events, Companies, People and the Analog, Digital and Lab catalogs with the same rules as their own search fields. Results are grouped by section and listed in each section's own order; they are not ranked.</p>
+    </header>
+    <form class="filter-toolbar site-search-toolbar" role="search" aria-label="Site" data-site-search-form hidden>
+      <label class="site-search-field">
+        <span class="visually-hidden">Search AMS Signals</span>
+        <input class="filter-input" data-site-search-input type="search" name="q" placeholder="Verilog-A, SPICE, company or project" autocomplete="off" spellcheck="false" aria-controls="site-search:results" />
+      </label>
+      <p class="index-count site-search-status" data-site-search-status role="status" aria-live="polite" aria-atomic="true">Enter a term to search every section.</p>
+    </form>
+    <div class="site-search-results" id="site-search:results" data-site-search-results></div>
+    <noscript>
+      <div class="site-search-fallback">
+        <h2>Browse by section</h2>
+        <p class="entity-note">Search needs JavaScript. Every section is also a complete server-rendered list:</p>
+        <ul class="site-search-sections">
+          {sections.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+        </ul>
+      </div>
+    </noscript>
+  </section>
+</BaseLayout>
+
+<script>
+  import { enhanceSiteSearch } from '../../scripts/site-search';
+
+  document.querySelectorAll<HTMLElement>('[data-site-search]').forEach(enhanceSiteSearch);
+</script>

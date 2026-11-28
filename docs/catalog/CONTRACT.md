@@ -102,7 +102,7 @@ Repository cells retain counts; point cells identify paper/release/public-update
 
 ### Index and provenance
 
-Support `/analog/`, `/digital/`, `/lab/` indexes and per-project `/<domain>/<slug>/` detail pages, without compatibility routes, redirects or self-permalink aliases. Use domain-defined hidden H1/browser titles on indexes, visible project H1 titles on detail pages, correct base-path links, indexable self-canonical metadata and Home | Timeline | Events | Analog | Digital | Lab | GitHub navigation. Indexes have no visible section title, introduction, review-date/methodology block, overview cards, legend, tabs or rankings.
+Support `/analog/`, `/digital/`, `/lab/` indexes and per-project `/<domain>/<slug>/` detail pages, without compatibility routes, redirects or self-permalink aliases. Use domain-defined hidden H1/browser titles on indexes, visible project H1 titles on detail pages, correct base-path links, indexable self-canonical metadata and Home | Timeline | Events | Analog | Digital | Lab | Search | GitHub navigation. Indexes have no visible section title, introduction, review-date/methodology block, overview cards, legend, tabs or rankings.
 
 The English index has a metadata rail and project body, without column headings. The rail order is latest public date, twelve binary activity cells, then vertically stacked Scope labels; no month totals or repeated Scope/Activity labels. The body starts with an H2 project name (`id="<slug>--name"` preserved for Home links) linking to `/<domain>/<slug>/`, followed by authored Website / Paper / Code / Results links in that order on one left-aligned wrapping title line. No title classification badge or replacement icon.
 

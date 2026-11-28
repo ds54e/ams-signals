@@ -99,7 +99,7 @@ export function catalogIndexTests(fixture: Awaited<ReturnType<typeof catalogFixt
   test(`${label} starts with one sparse, activity-ordered project index`, { tag: core }, async ({ page }) => {
     expect((await open(page))!.ok()).toBe(true);
     const nav = page.getByRole('navigation', { name: 'Primary' });
-    await expect(nav.getByRole('link')).toHaveText(['Home', 'Timeline', 'Events', 'Analog', 'Digital', 'Lab', 'GitHub ↗']);
+    await expect(nav.getByRole('link')).toHaveText(['Home', 'Timeline', 'Events', 'Analog', 'Digital', 'Lab', 'Search', 'GitHub ↗']);
     await expect(page.locator('[data-catalog-search]')).toHaveAttribute('placeholder', placeholder);
     await expect(nav.locator('[aria-current="page"]')).toHaveText(label);
     for (const [text, route] of [['Analog', 'analog'], ['Digital', 'digital'], ['Lab', 'lab']]) {

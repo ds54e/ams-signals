@@ -88,7 +88,7 @@ test('shared index hierarchy and functional widths across breakpoints', async ({
     for (const surface of indexes) {
       const page = await resize(surface);
       const nav = page.getByRole('navigation', { name: 'Primary' });
-      await expect(nav.getByRole('link')).toHaveText(['Home', 'Timeline', 'Events', 'Analog', 'Digital', 'Lab', 'GitHub ↗']);
+      await expect(nav.getByRole('link')).toHaveText(['Home', 'Timeline', 'Events', 'Analog', 'Digital', 'Lab', 'Search', 'GitHub ↗']);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport.width);
       await expect(nav.locator('[aria-current="page"]')).toHaveText(surface[0].toUpperCase() + surface.slice(1));
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');

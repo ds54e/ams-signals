@@ -5,7 +5,7 @@ import path from 'node:path';
 import { exists, filesUnder, publicPathFor, readRecords } from './built-site.mjs';
 
 const INDEXABLE = 'index, follow';
-const NAV_LABELS = ['Home', 'Timeline', 'Events', 'Analog', 'Digital', 'Lab', 'GitHub ↗'];
+const NAV_LABELS = ['Home', 'Timeline', 'Events', 'Analog', 'Digital', 'Lab', 'Search', 'GitHub ↗'];
 
 function occurrences(html, pattern) {
   return [...html.matchAll(pattern)].length;
@@ -31,11 +31,12 @@ async function readCatalogSlugs(directory) {
 /**
  * Pages that are deliberately built with `noindex, follow` and kept out of the
  * sitemap, besides empty entity pages (which are derived from the corpus).
- * Declare a future utility route here (for example `{ route: 'search/' }`);
- * `required: false` tolerates the page being absent from the build. Anything
+ * `/search/` is the client-side cross-site search utility: its result states
+ * are not documents, so it is crawlable (follow) but never indexed.
+ * `required: false` tolerates a page being absent from the build. Anything
  * not declared here must be indexable, so a stray `noindex` cannot hide a page.
  */
-export const DECLARED_NOINDEX_ROUTES = [];
+export const DECLARED_NOINDEX_ROUTES = [{ route: 'search/' }];
 
 /**
  * Expected public routes derived from source. `indexable` is the ordered
@@ -184,7 +185,7 @@ export async function auditIndexing({ projectRoot, outputRoot, origin, siteBase,
       labels.join(' | ') === NAV_LABELS.join(' | '),
       `${pagePath} primary navigation is [${labels.join(', ')}], expected [${NAV_LABELS.join(', ')}]`,
     );
-    const expectedHrefs = [...['', 'timeline/', 'events/', 'analog/', 'digital/', 'lab/'].map((route) => siteBase + route), 'https://github.com/ds54e/ams-signals'];
+    const expectedHrefs = [...['', 'timeline/', 'events/', 'analog/', 'digital/', 'lab/', 'search/'].map((route) => siteBase + route), 'https://github.com/ds54e/ams-signals'];
     expect(
       links.map((link) => link.href).join(' | ') === expectedHrefs.join(' | '),
       `${pagePath} primary navigation has incorrect destinations`,

@@ -1,0 +1,21 @@
+/* Cross-site search page. Reuses the shared filter control and index-row hierarchy. */
+.site-search { max-width: var(--layout-listing); overflow-wrap: anywhere; }
+.site-search-toolbar { align-items: center; }
+/* A grid label keeps the native input from reserving an inline baseline gap. */
+.site-search-field { display: grid; flex: 0 1 420px; min-width: 0; }
+.site-search-status { white-space: normal; }
+.site-search-results { display: grid; gap: 30px; }
+.site-search-results:empty { display: none; }
+.site-search-group-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin: 0 0 10px; }
+.site-search-group-head h2 { margin: 0; font-size: 1.15rem; line-height: 1.3; letter-spacing: -0.01em; }
+.site-search-continue { color: var(--accent-ink); font-size: var(--type-meta); }
+.site-search-hit .index-title { font-size: var(--type-index-title); }
+.site-search-meta, .site-search-matched { margin: 4px 0 0; }
+.site-search-excerpt { margin-top: var(--index-copy-gap); }
+.site-search-fallback h2 { margin: 0 0 6px; font-size: 1.15rem; }
+.site-search-sections { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; padding: 0; list-style: none; }
+.site-search-sections a { display: inline-block; padding-block: 4px; color: var(--accent-ink); }
+
+@media (max-width: 760px) {
+  .site-search-field { flex-basis: 100%; }
+}
