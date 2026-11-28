@@ -161,14 +161,12 @@ async function expectSharedIndexLayout(context: BrowserContext, breakpoints: typ
   });
 }
 
-// Split by breakpoint group so each test stays well inside the default timeout on 2-core CI runners.
-test('shared index hierarchy and functional widths across desktop breakpoints', async ({ context }) => {
-  await expectSharedIndexLayout(context, viewports.slice(0, 3));
-});
-
-test('shared index hierarchy and functional widths across narrow breakpoints', async ({ context }) => {
-  await expectSharedIndexLayout(context, viewports.slice(3));
-});
+// One test per breakpoint keeps each well inside the default timeout on 2-core CI runners.
+for (const viewport of viewports) {
+  test(`shared index hierarchy and functional widths at ${viewport.width}px`, async ({ context }) => {
+    await expectSharedIndexLayout(context, [viewport]);
+  });
+}
 
 // Headless Chromium normally hides scrollbars, masking route-height shifts.
 const scrollbarTest = test.extend({ launchOptions: { ignoreDefaultArgs: ['--hide-scrollbars'] } });
