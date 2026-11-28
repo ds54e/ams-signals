@@ -219,6 +219,7 @@ for (const siteBase of ['/', '/a+b/']) {
       'analog/', 'analog/a-tool/', 'analog/b-tool/',
       'digital/', 'digital/d-sim/',
       'lab/', 'lab/l-bench/',
+      'companies/', 'people/',
       'companies/company-one/', 'people/person-one/',
     ];
     await f.write('dist/sitemap.xml', f.sitemap(routes));
