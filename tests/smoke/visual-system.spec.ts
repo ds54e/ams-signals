@@ -19,7 +19,7 @@ async function expectToolbarReadingOrder(page: Page) {
       const r = node.getBoundingClientRect();
       return { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
     };
-    const controls = [...el.querySelectorAll('[data-catalog-search], [data-catalog-scope], [data-search], [data-kind], [data-company-picker] > summary')];
+    const controls = [...el.querySelectorAll('[data-catalog-search], [data-catalog-scope], [data-catalog-dev], [data-search], [data-kind], [data-company-picker] > summary')];
     const count = el.querySelector('.index-count')!;
     const legend = el.querySelector('.kind-legend');
     const summary = el.querySelector('.event-filter-summary');
@@ -128,7 +128,11 @@ test('shared index hierarchy and functional widths across breakpoints', async ({
       const navLines = await nav.getByRole('link').evaluateAll((links) => links.map((link) => Math.round(link.getBoundingClientRect().top)));
       expect(new Set(navLines).size).toBe(1);
     }
-    for (const alignment of controlAlignment.slice(1)) expect(alignment).toEqual(controlAlignment[0]);
+    for (const alignment of controlAlignment.slice(1, catalogs.length)) expect(alignment).toEqual(controlAlignment[0]);
+    const eventsAlignment = controlAlignment.at(-1)!;
+    expect(eventsAlignment.input).toEqual(controlAlignment[0].input);
+    expect([eventsAlignment.rule[0], eventsAlignment.rule[2]]).toEqual([controlAlignment[0].rule[0], controlAlignment[0].rule[2]]);
+    if (viewport.width >= 1024) expect(eventsAlignment.rule[1]).toBe(controlAlignment[0].rule[1]);
     // All listing surfaces share outer edges as well as typography.
     expect(new Set(reports.map((r) => r.summary.color)).size).toBe(1);
     expect(new Set(reports.map((r) => r.title.color)).size).toBe(1);

@@ -59,7 +59,7 @@ Home uses light-gray rounded panels in a two-column activity/recent grid and a t
 
 Controls use whitespace rather than toolbar border rules, cards or shadows. Native controls are 40px high with 13px text. Toolbars leave 22px before the ruled list or visualization. The Timeline Company picker has a thin border and no shadow; it remains above overlapping content on desktop and in-flow on narrow screens. Events has Search and Signal type only.
 
-Catalog Search is about 328px and Scope select 160px; the 12px normal-weight result count follows with 12px gaps. Search takes a full row below 760px. Events and all three catalogs align control boxes and the top list rule at the same position. Grid labels eliminate inline baseline spacing; Events lets controls and count share the toolbar flow rather than reserving a separate nested row. All toolbars order controls, count/status, then any legend, wrapping naturally without pushing status to the far edge. `.index-count` is shared, muted and tabular.
+Catalog Search is about 328px and the Scope and Development selects are 160px each; the 12px normal-weight result count follows with 12px gaps. Search takes a full row below 760px while selects and count wrap naturally. Events and all three catalogs align search boxes at every breakpoint and the top list rule on single-row desktop toolbars; all three catalogs keep identical control and list-rule alignment across breakpoints. Grid labels eliminate inline baseline spacing; Events lets controls and count share the toolbar flow rather than reserving a separate nested row. All toolbars order controls, count/status, then any legend, wrapping naturally without pushing status to the far edge. `.index-count` is shared, muted and tabular.
 
 ## Category labels and palette
 
