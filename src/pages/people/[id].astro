@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EventExplorer from '../../components/EventExplorer.astro';
+import { sitePath } from '../../lib/paths';
 
 export async function getStaticPaths() {
   // Resolve the collections once for every Person page instead of once per page.
@@ -30,6 +31,7 @@ const { person, personEvents, events, companies, people } = Astro.props;
   indexable={personEvents.length > 0}
 >
   <header class="entity-header">
+    <p class="entity-back"><a href={sitePath('people/')}>← All people</a></p>
     <h1>{person.data.name}</h1>
     <p class="entity-meta">{personEvents.length} indexed {personEvents.length === 1 ? 'event' : 'events'}</p>
     <p class="entity-note">Public technical and organizational events indexed by this site.</p>

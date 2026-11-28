@@ -68,6 +68,8 @@ export function buildRouteTable({
       at(`${domain}/`),
       ...slugs(domain).map((slug) => at(`${domain}/${slug}/`)),
     ]),
+    at('companies/'),
+    at('people/'),
     ...ENTITY_COLLECTIONS.flatMap(([kind, segment]) => entityIds[kind]
       .filter((id) => active[kind].has(id)).map((id) => at(`${segment}/${id}/`))),
   ];

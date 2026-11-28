@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EntityDirectory from '../../components/EntityDirectory.astro';
+import { buildEntityDirectory } from '../../lib/entity-directory';
+import { sitePath } from '../../lib/paths';
+
+const [events, companies] = await Promise.all([getCollection('events'), getCollection('companies')]);
+const rows = buildEntityDirectory('companies', companies, events);
+---
+<BaseLayout
+  title="Companies · AMS Signals"
+  description="Companies in the AMS Signals public record, listed by name with their indexed Event counts."
+>
+  <header class="entity-header">
+    <h1>Companies</h1>
+    <p class="entity-meta">
+      {rows.length} companies, listed by name<span aria-hidden="true"> · </span><a href={sitePath('people/')}>People directory</a>
+    </p>
+    <p class="entity-note">Listing and counts reflect publicly observable source material only. They are not a ranking and do not measure total internal activity. A company with 0 events has no Event in the current public-source review.</p>
+  </header>
+  <EntityDirectory segment="companies" rows={rows} label="Companies by name" />
+</BaseLayout>

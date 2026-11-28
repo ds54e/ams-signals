@@ -1,0 +1,25 @@
+---
+import { eventCountLabel, type DirectoryRow } from '../lib/entity-directory';
+import { sitePath } from '../lib/paths';
+
+interface Props {
+  segment: 'companies' | 'people';
+  rows: DirectoryRow[];
+  label: string;
+}
+const { segment, rows, label } = Astro.props;
+---
+<ol class="index-list entity-directory" aria-label={label}>
+  {rows.map((row) => (
+    <li class="index-row entity-directory-row" data-entity-id={row.id} data-event-count={row.eventCount}>
+      <span class="index-title entity-directory-name">
+        <a href={sitePath(`${segment}/${row.id}/`)}>{row.name}</a>
+      </span>
+      <span class="index-meta entity-directory-meta">
+        <span class="index-count entity-directory-count">{eventCountLabel(row.eventCount)}</span>
+        {row.latestStart && <span class="index-date">Latest <time datetime={row.latestStart}>{row.latestLabel}</time></span>}
+        {row.lastReviewed && <span class="index-date">Last researched <time datetime={row.lastReviewed}>{row.lastReviewed}</time></span>}
+      </span>
+    </li>
+  ))}
+</ol>

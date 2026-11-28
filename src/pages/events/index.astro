@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EventExplorer from '../../components/EventExplorer.astro';
+import { sitePath } from '../../lib/paths';
 
 const [events, companies, people] = await Promise.all([
   getCollection('events'),
@@ -22,4 +23,9 @@ const [events, companies, people] = await Promise.all([
     context="global"
     surface="events"
   />
+  <nav class="entity-directory-links" aria-label="Entity directories">
+    <span>Browse all entities by name:</span>
+    <a href={sitePath('companies/')}>Companies ({companies.length})</a>
+    <a href={sitePath('people/')}>People ({people.length})</a>
+  </nav>
 </BaseLayout>

@@ -31,6 +31,7 @@ const { company, companyEvents, events, companies, people } = Astro.props;
   indexable={companyEvents.length > 0}
 >
   <header class="entity-header">
+    <p class="entity-back"><a href={sitePath('companies/')}>← All companies</a></p>
     <h1>{company.data.name}</h1>
     <p class="entity-meta">
       {company.data.lastReviewed && <>Last researched {company.data.lastReviewed}<span aria-hidden="true"> · </span></>}

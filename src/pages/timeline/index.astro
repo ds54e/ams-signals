@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EventExplorer from '../../components/EventExplorer.astro';
+import { sitePath } from '../../lib/paths';
 
 const [events, companies, people] = await Promise.all([
   getCollection('events'),
@@ -12,4 +13,9 @@ const [events, companies, people] = await Promise.all([
 <BaseLayout title="Timeline · AMS Signals" description="Explore public AMS and mixed-signal verification, analog and behavioral modeling, and AI-assisted analog design activity across companies and people.">
   <h1 class="visually-hidden">AMS Signals Timeline</h1>
   <EventExplorer events={events} goldenEvents={events} companies={companies} people={people} context="global" />
+  <nav class="entity-directory-links" aria-label="Entity directories">
+    <span>Browse all entities by name:</span>
+    <a href={sitePath('companies/')}>Companies ({companies.length})</a>
+    <a href={sitePath('people/')}>People ({people.length})</a>
+  </nav>
 </BaseLayout>

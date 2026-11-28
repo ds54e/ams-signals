@@ -39,6 +39,8 @@ export const GET: APIRoute = async ({ site }) => {
     ...slugs(digital).map((slug) => sitePath(`digital/${slug}/`)),
     sitePath('lab/'),
     ...slugs(lab).map((slug) => sitePath(`lab/${slug}/`)),
+    sitePath('companies/'),
+    sitePath('people/'),
     ...ids(companies.filter((entry) => activeCompanies.has(entry.data.id))).map((id) => sitePath(`companies/${id}/`)),
     ...ids(people.filter((entry) => activePeople.has(entry.data.id))).map((id) => sitePath(`people/${id}/`)),
   ];

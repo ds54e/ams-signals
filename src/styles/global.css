@@ -46,6 +46,31 @@
 .entity-empty-state h2 { margin: 0 0 9px; font-size: 1.3rem; letter-spacing: -0.02em; }
 .entity-empty-state p { margin: 8px 0; color: var(--muted); line-height: 1.6; }
 
+.entity-back { margin: 0 0 10px; font-size: var(--type-ui); }
+.entity-back a { display: inline-block; padding-block: 4px; color: var(--accent-ink); }
+.entity-directory { max-width: var(--layout-listing); }
+.entity-directory-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding-block: 12px;
+  overflow-wrap: anywhere;
+}
+.entity-directory-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.entity-directory-meta time { white-space: nowrap; }
+.entity-directory-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: var(--type-meta);
+}
+.entity-directory-links a { color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+
 [hidden] { display: none !important; }
 
 @media (max-width: 760px) {
