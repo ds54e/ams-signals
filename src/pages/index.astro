@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ActivityOverview from '../components/ActivityOverview.astro';
 import UpdatedProjects from '../components/UpdatedProjects.astro';
-import { dashboardActivity } from '../lib/dashboard';
+import { dashboardActivity, resolveDashboardBuildDate } from '../lib/dashboard';
 import { formatWhen, sortEventsNewestFirst } from '../lib/content';
 import { sortProjects as sortAnalog } from '../lib/analog/catalog';
 import { sortProjects as sortDigital } from '../lib/digital/catalog';
@@ -25,7 +25,9 @@ const [events, analog, digital, lab] = await Promise.all([
 const analogActivity = validateAnalog(analog, analogData);
 const digitalActivity = validateDigital(digital, digitalData);
 const labActivity = validateLab(lab, labData);
-const buildDate = new Date().toISOString().slice(0, 10);
+const buildDate = resolveDashboardBuildDate({
+  events, analog: analogActivity, digital: digitalActivity, lab: labActivity, env: process.env,
+});
 const months = dashboardActivity(events, analogActivity, digitalActivity, labActivity, buildDate);
 const recent = sortEventsNewestFirst(events).slice(0, 4);
 const analogUpdated = sortAnalog(analog, analogActivity.projects).slice(0, 3).map(({ id, data }) => ({
@@ -38,7 +40,7 @@ const labUpdated = sortLab(lab, labActivity.projects).slice(0, 3).map(({ id, dat
   id, name: data.name, description: data.description, date: digitalDate(labActivity.projects[id]),
 }));
 ---
-<BaseLayout description="Explore recent public RNM and mixed-signal verification Events and active Analog, Digital and Lab projects.">
+<BaseLayout description="Explore recent public AMS and mixed-signal verification, analog modeling and AI-assisted analog design Events, plus active Analog, Digital and Lab projects.">
   <h1 class="visually-hidden">AMS Signals Home</h1>
   <div class="dashboard">
     <div class="dashboard-top">

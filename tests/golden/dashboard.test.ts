@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { dashboardActivity } from '../../src/lib/dashboard.ts';
+import { dashboardActivity, resolveDashboardBuildDate } from '../../src/lib/dashboard.ts';
 import { dashboardSeriesPercentages, dashboardTrend } from '../../src/lib/dashboard-presentation.ts';
 
 const event = (start: string, precision = 'day', end?: string) => ({ data: { when: { start, precision, end } } });
@@ -100,4 +100,40 @@ test('repository counts become distinct active projects; snapshot months align b
   const later = dashboardActivity([], analog, digital, empty, '2027-01-01');
   assert.deepEqual(later.find((row) => row.month === '2026-09'), rows.at(-2));
   assert.deepEqual(later.at(-1), { month: '2027-01', events: 0, analog: 0, digital: 0, lab: 0 });
+});
+
+const dated = (start: string, ...checkedAt: string[]) => ({ data: { when: { start }, sources: checkedAt.map((value) => ({ checkedAt: value })) } });
+const reviewed = (reviewedAt: string) => ({ reviewedAt });
+
+test('build date is the latest reviewed or checked day across catalogs and Events, independent of the clock', () => {
+  const input = {
+    events: [dated('2026-09', '2026-10-05'), dated('2026', '2026-11-02'), dated('2026-11-20')],
+    analog: reviewed('2026-11-28'), digital: reviewed('2026-11-10'), lab: reviewed('2026-11-27'),
+  };
+  assert.equal(resolveDashboardBuildDate(input), '2026-11-28');
+  assert.equal(resolveDashboardBuildDate({ ...input, env: {} }), '2026-11-28');
+  assert.equal(resolveDashboardBuildDate({ ...input, events: [dated('2026-12-01', '2026-12-03')] }), '2026-12-03');
+  assert.equal(resolveDashboardBuildDate({ ...input, events: [dated('2026-12-01', 'not-a-date', '2026-13-40')] }), '2026-12-01');
+  assert.equal(resolveDashboardBuildDate({ ...input }), resolveDashboardBuildDate({ ...input, events: [...input.events].reverse() }));
+});
+
+test('AMS_BUILD_DATE overrides the derived date and is validated', () => {
+  const input = { events: [dated('2026-11-20')], analog: reviewed('2026-11-28'), digital: reviewed('2026-11-10'), lab: reviewed('2026-11-27') };
+  assert.equal(resolveDashboardBuildDate({ ...input, env: { AMS_BUILD_DATE: '2027-01-31' } }), '2027-01-31');
+  assert.equal(resolveDashboardBuildDate({ ...input, env: { AMS_BUILD_DATE: '' } }), '2026-11-28');
+  for (const bad of ['2027-1-31', '2027-02-30', '20270131', 'today']) {
+    assert.throws(() => resolveDashboardBuildDate({ ...input, env: { AMS_BUILD_DATE: bad } }), /AMS_BUILD_DATE/);
+  }
+  assert.throws(() => resolveDashboardBuildDate({ events: [], analog: {}, digital: {}, lab: {} }), /no reviewed or checked dates/);
+});
+
+test('derived build date does not move across a month boundary of the wall clock', (t) => {
+  const input = { events: [dated('2026-11-20')], analog: reviewed('2026-11-28'), digital: reviewed('2026-11-10'), lab: reviewed('2026-11-27') };
+  const baseline = resolveDashboardBuildDate(input);
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-12-01T00:00:00Z') });
+  const december = resolveDashboardBuildDate(input);
+  t.mock.timers.setTime(new Date('2027-03-15T12:00:00Z').getTime());
+  const later = resolveDashboardBuildDate(input);
+  assert.deepEqual([december, later], [baseline, baseline]);
+  assert.equal(dashboardActivity([], empty, empty, empty, later).at(-1)!.month, '2026-11');
 });

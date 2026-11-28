@@ -33,7 +33,8 @@ test('Timeline is the temporal view with filters and one Evidence Inspector', { 
   await expect(page.locator('meta[name="robots"]')).toHaveCount(1);
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${publicOrigin}${basePath}timeline/`);
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /RNM|mixed-signal/i);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /AMS and mixed-signal verification.*AI-assisted analog/i);
+  await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', /RNM/);
   await expect(page.locator('h1.visually-hidden')).toHaveText('AMS Signals Timeline');
   await expect(page.locator('main > .intro')).toHaveCount(0);
   await expect(page.getByText('FACTUAL PUBLIC TIMELINE', { exact: true })).toHaveCount(0);
@@ -679,8 +680,14 @@ async function expectHomeData(page) {
       await expect(icon.locator('path').nth(2)).toHaveAttribute('d', 'M10 20v-3');
     }
   }
+  const symbolPaths = await Promise.all([analog, digital, lab].map((fixture) => page
+    .locator(`[data-updated-projects="${fixture.domain}"] .project-symbol svg`).first().innerHTML()));
+  expect(new Set(symbolPaths).size).toBe(3);
   for (const fixture of [analog, digital, lab]) {
     const list = page.locator(`[data-updated-projects="${fixture.domain}"]`);
+    for (const symbol of await list.locator('.project-symbol svg').all()) {
+      expect(await symbol.innerHTML()).toBe(symbolPaths[[analog, digital, lab].indexOf(fixture)]);
+    }
     expect(await list.locator('li').evaluateAll((nodes) => nodes.map((el) => el.dataset.updatedProject)))
       .toEqual(fixture.ordered.slice(0, 3).map((project) => project.id));
     for (const project of fixture.ordered.slice(0, 3)) {

@@ -9,7 +9,7 @@ const [events, companies, people] = await Promise.all([
   getCollection('people'),
 ]);
 ---
-<BaseLayout title="Timeline · AMS Signals" description="Explore public RNM and mixed-signal verification activity across companies and people.">
+<BaseLayout title="Timeline · AMS Signals" description="Explore public AMS and mixed-signal verification, analog and behavioral modeling, and AI-assisted analog design activity across companies and people.">
   <h1 class="visually-hidden">AMS Signals Timeline</h1>
   <EventExplorer events={events} goldenEvents={events} companies={companies} people={people} context="global" />
 </BaseLayout>

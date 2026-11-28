@@ -19,7 +19,7 @@ const companyEvents = events.filter((event) => event.data.companies.includes(com
 ---
 <BaseLayout
   title={`${company.data.name} · AMS Signals`}
-  description={`Publicly observable RNM and mixed-signal verification events linked to ${company.data.name}.`}
+  description={`Publicly observable AMS and mixed-signal verification, analog modeling and AI-assisted analog design events linked to ${company.data.name}.`}
   indexable={companyEvents.length > 0}
 >
   <header class="entity-header">
@@ -35,7 +35,7 @@ const companyEvents = events.filter((event) => event.data.companies.includes(com
   ) : (
     <section class="entity-empty-state" aria-labelledby="sparse-heading">
       <h2 id="sparse-heading">No events are currently indexed</h2>
-      <p>This means the current public-source review did not produce an event for the Timeline. It does not imply that {company.data.name} has no internal RNM or AMS activity.</p>
+      <p>This means the current public-source review did not produce an event for the Timeline. It does not imply that {company.data.name} has no internal AMS, mixed-signal, analog modeling or AI-assisted analog design activity.</p>
       <a href={sitePath('timeline/')}>Return to Timeline →</a>
     </section>
   )}
