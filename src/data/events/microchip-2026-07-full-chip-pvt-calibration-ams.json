@@ -18,6 +18,8 @@
     {
       "title": "An Optimized Full-Chip Analog Mixed-Signal (AMS) Verification Approach for PVT Calibration in FPGA Systems",
       "url": "https://63dac.conference-program.com/presentation/?id=ENGPOST276&sess=sess295",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-19",
       "summary": "The official DAC 2026 record identifies the Microchip and Siemens authors, July 28 presentation, SAR/digital-plus-analog PVT-calibration architecture, full-chip verification scope, and reported approximately-3x simulation-time and 2-3x memory improvements. Neel Natekar is listed among the Siemens authors."
     }

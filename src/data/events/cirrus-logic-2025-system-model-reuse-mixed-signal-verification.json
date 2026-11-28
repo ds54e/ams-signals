@@ -19,18 +19,23 @@
     {
       "title": "DVCon U.S. 2025 official program: session 12",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/DVCon-U.S.-2025-Proceedings.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-19",
       "summary": "Program page 32 dates paper 1057 to February 26, 2025 and identifies the Cirrus Logic/MathWorks authors, including presenter Bahaa Osman and Suhas Belgal. The paper and technical article remain separate supporting sources."
     },
     {
       "title": "Reuse of System-Level Circuit Models in Mixed-Signal Verification — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/1057.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The paper details generated DPI-C reuse, the reported runtime comparison, and the distinct project timelines."
     },
     {
       "title": "Reuse of System-Level Circuit Models in Mixed-Signal Verification",
       "url": "https://www.mathworks.com/company/technical-articles/reuse-of-system-level-circuit-models-in-mixed-signal-verification.html",
+      "kind": "company-page",
       "checkedAt": "2026-08-30",
       "summary": "MathWorks' technical article presents the Cirrus Logic collaboration and summarizes the model-generation and reuse workflow."
     }

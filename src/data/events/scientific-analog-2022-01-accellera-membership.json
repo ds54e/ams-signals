@@ -15,12 +15,14 @@
     {
       "title": "Scientific Analog Joins Accellera",
       "url": "https://www.scianalog.com/news/accellera/",
+      "kind": "press-release",
       "checkedAt": "2026-10-25",
       "summary": "The January 18 announcement explicitly gives January 15, 2022 as the membership effective date."
     },
     {
       "title": "Accellera Community Newsletter: August 2022",
       "url": "https://www.accellera.org/news/newsletters/2022-august",
+      "kind": "news",
       "checkedAt": "2026-10-25",
       "summary": "Accellera welcomes Scientific Analog among its newest members; it does not identify specific technical contributions."
     }

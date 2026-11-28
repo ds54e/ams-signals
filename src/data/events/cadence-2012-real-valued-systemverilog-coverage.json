@@ -13,12 +13,15 @@
     {
       "title": "DVCon 2012: Bringing Continuous Domain into SystemVerilog Covergroups",
       "url": "https://community.cadence.com/cadence_blogs_8/b/cic/posts/dvcon-2012-bringing-continuous-domain-into-systemverilog-covergroups",
+      "kind": "company-page",
       "checkedAt": "2026-08-30",
       "summary": "Cadence-authored account of Bhattacharya's DVCon presentation and the research-and-development effort behind the real-valued covergroup prototype."
     },
     {
       "title": "Bringing Continuous Domain into SystemVerilog Covergroups",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/bringing-continuous-domain-into-systemverilog-covergroups.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "DVCon 2012 paper specifying real-valued SystemVerilog coverpoints, binning, precision, scoring, and cross-coverage behavior."
     }

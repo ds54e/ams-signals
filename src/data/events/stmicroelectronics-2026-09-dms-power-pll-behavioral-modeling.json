@@ -15,18 +15,22 @@
     {
       "title": "DVCon India 2026 Day 2 agenda",
       "url": "https://dvcon-india.org/wp-content/uploads/2026/08/Day2v13_DVCon_India_2026_Agenda-copy.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-21",
       "summary": "The official September 2 AMS & Low Power Design agenda lists the DMS power-estimation paper by Isha Sharma and Amit Singh and the feedforward PLL behavioral-modeling paper by Preeti Shukla and Amit Singh."
     },
     {
       "title": "Isha Sharma public profile",
       "url": "https://in.linkedin.com/in/isha-sharma-77a771ab",
+      "kind": "other",
       "checkedAt": "2026-09-21",
       "summary": "The public profile identifies Isha Sharma with STMicroelectronics."
     },
     {
       "title": "Preeti Shukla public profile",
       "url": "https://in.linkedin.com/in/preetishukla-nita",
+      "kind": "other",
       "checkedAt": "2026-09-21",
       "summary": "The public profile identifies Preeti Shukla with STMicroelectronics."
     }

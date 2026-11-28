@@ -18,12 +18,16 @@
     {
       "title": "UVM Testbench Automation for AMS Designs",
       "url": "https://dvcon-proceedings.org/document/uvm-testbench-automation-for-ams-designs/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The official proceedings record identifies J. B. David with InnoPhase, Henry Chang with Designer's Guide Consulting, and the March 6, 2024 presentation."
     },
     {
       "title": "UVM Testbench Automation for AMS Designs — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/1137.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The paper describes Python/Jinja generation from DUT ports, including analog interfaces, agents, and register-abstraction infrastructure."
     }

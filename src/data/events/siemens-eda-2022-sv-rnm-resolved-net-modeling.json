@@ -13,12 +13,16 @@
     {
       "title": "DVCon archive record for Mariam Maurice's SV-RNM paper",
       "url": "https://dvcon-proceedings.org/document/modeling-analog-devices-using-sv-rnm-2/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-07",
       "summary": "Official proceedings index identifies the author, U.S. conference, 2022 year, and paper publication type."
     },
     {
       "title": "Modeling Analog Devices using SV-RNM",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/Modeling-Analog-Devices-using-SV-RNM-1.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-07",
       "summary": "Paper identifies the Siemens affiliation and documents the capacitance-aware resolution function, boundary/interconnect inspection, device examples, and future verification work."
     }

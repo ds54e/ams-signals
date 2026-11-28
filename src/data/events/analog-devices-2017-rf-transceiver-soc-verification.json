@@ -13,6 +13,8 @@
     {
       "title": "Advances in RF Transceiver SoC Verification",
       "url": "https://dvcon-proceedings.org/document/advances-in-rf-transceiver-soc-verification-a-walk-through-over-a-2-4-ghz-multi-modal-integrated-transceiver-verification-cycle/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "2017 Analog Devices paper covering UVM, RF agents, RNM, full-system verification, and the Veri-DSP testbench-generation flow."
     }

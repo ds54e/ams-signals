@@ -17,18 +17,22 @@
     {
       "title": "SystemC-AMS standardization status: April 2026",
       "url": "https://workspace.accellera.org/document/dl/14278",
+      "kind": "standard",
       "checkedAt": "2026-10-06",
       "summary": "The status slides identify Barnasconi (NXP), next-revision preparation and ongoing work to make the regression suite available through a public repository."
     },
     {
       "title": "SystemC Evolution Fika: April 23, 2026",
       "url": "https://systemc.org/events/scef202604/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-06",
       "summary": "The official program dates the standards-status presentation and identifies Barnasconi and his Accellera chair role."
     },
     {
       "title": "SystemC-AMS standardization update: November 2023",
       "url": "https://workspace.accellera.org/document/dl/12193",
+      "kind": "standard",
       "checkedAt": "2026-10-06",
       "summary": "The earlier presentation already lists a released regression suite with more than 700 tests and a public tar download; the 2026 work is not its first public availability."
     }

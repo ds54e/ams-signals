@@ -15,18 +15,21 @@
     {
       "title": "Senior Principal Verification Engineer — Chandler",
       "url": "https://jobs.renesas.com/job/senior-principal-verification-engineer-in-chandler-arizona-united-states-jid-6707",
+      "kind": "job-posting",
       "checkedAt": "2026-10-15",
       "summary": "Official Renesas requisition 20032032_2026-08-19 for Automotive PMIC verification leadership, RNM/AMS environment architecture, GLS correlation, PVT, ATE/Silicon Validation handoffs, mentoring, and methodology improvement. Rechecked October 15: the methodology responsibility explicitly includes evaluating emerging verification technologies and AI-based solutions; this is exploratory evaluation rather than a disclosed deployment."
     },
     {
       "title": "Senior Principal Design Verification Engineer — Plano",
       "url": "https://jobs.renesas.com/job/senior-principal-design-verification-engineer-in-plano-texas-united-states-jid-6789",
+      "kind": "job-posting",
       "checkedAt": "2026-09-28",
       "summary": "Official Renesas requisition 20032030_2026-08-19 repeats the Automotive PMIC RNM/AMS and cross-domain verification mandate and states that the role drives verification strategy across multiple product platforms."
     },
     {
       "title": "Renesas Careers: Staff Verification Engineer",
       "url": "https://api.smartrecruiters.com/v1/companies/RenesasElectronics/postings/744000150387479",
+      "kind": "job-posting",
       "checkedAt": "2026-10-06",
       "summary": "The official public posting describes automotive PMIC RNM/AMS model integration and Verilog/SystemVerilog proficiency. It currently links to posting 744000152788539; requisition/reposting metadata is not substituted for the existing Event’s date."
     }

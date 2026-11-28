@@ -15,6 +15,8 @@
     {
       "title": "AMD Careers requisition 87581",
       "url": "https://careers.amd.com/careers-home/jobs/87581",
+      "kind": "job-posting",
+      "dateBasis": "posted",
       "checkedAt": "2026-08-31",
       "summary": "Official AMD requisition 87581, posted June 30, 2026, describes the complex-PLL verification leadership scope across RTL, gate-level, AMS, UVM, coverage, and co-simulation."
     }

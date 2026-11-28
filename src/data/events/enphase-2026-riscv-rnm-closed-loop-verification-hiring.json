@@ -15,12 +15,14 @@
     {
       "title": "Enphase Energy Careers: Sr. Staff Engineer – Processor Verification and Compiler Validation",
       "url": "https://jobs.jobvite.com/enphase-energy/job/og0NAfwn",
+      "kind": "job-posting",
       "checkedAt": "2026-09-25",
       "summary": "The live official Fremont role describes the custom RISC-V VLIW processor and the system-level mixed-signal environment spanning SV-RNM, NL5, C/C++ power-stage and plant models, Python automation, and closed-loop verification."
     },
     {
       "title": "Enphase Energy engineering careers",
       "url": "https://jobs.jobvite.com/enphase-energy/search?c=Engineering&p=0",
+      "kind": "job-posting",
       "checkedAt": "2026-09-25",
       "summary": "The live official engineering-job listing shows both Staff and Sr. Staff Processor Verification and Compiler Validation roles in Fremont during September 2026."
     }

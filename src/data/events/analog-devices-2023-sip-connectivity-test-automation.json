@@ -15,12 +15,16 @@
     {
       "title": "Automated Connectivity Test Creation for System-in-Package Analog Mixed-Signal Verification",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/1043-Automated-Connectivity-Test-Creation-for-System-in-Package-Analog-Mixed-Signal-Verification.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The Analog Devices-authored paper describes the spreadsheet-to-SystemVerilog flow and reports its application to the SiP Pin Driver ATE project, more than 2,000 interface pins, almost 600 checks, and the reduced generation time."
     },
     {
       "title": "DVCon U.S. 2023 proceedings",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/DVCon-US-2023_Proceedings.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The official proceedings identify Samantha Pandez and Christopher Geen of Analog Devices and place the poster presentation on February 28, 2023."
     }

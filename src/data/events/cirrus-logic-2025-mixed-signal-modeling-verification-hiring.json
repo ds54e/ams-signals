@@ -15,6 +15,7 @@
     {
       "title": "Cirrus Logic Careers API: Mixed Signal Modelling and Verification Engineer",
       "url": "https://api.eu.lever.co/v0/postings/cirrus/28ee0c19-03d5-454f-90e5-7aad2d91a638",
+      "kind": "job-posting",
       "checkedAt": "2026-08-31",
       "summary": "The official Lever API record exposes a December 23, 2025 creation timestamp and details the verification-strategy, reusable-testbench, RNM/UDT/VAMS, coverage, assertion, and power-aware scope."
     }

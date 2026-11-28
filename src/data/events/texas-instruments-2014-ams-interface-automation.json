@@ -16,6 +16,8 @@
     {
       "title": "Efficient Methods for Analog Mixed-Signal Verification: Interface Handling Methods, Trade-offs and Guidelines",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/efficient-methods-for-analog-mixed-signal-verification-interface-handling-methods-trade-offs-and-guidelines.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The paper compares AMS interface approaches and reports application of automated, supply-sensitive interface handling on commercial mixed-signal SoCs."
     }

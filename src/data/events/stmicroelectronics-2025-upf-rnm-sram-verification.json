@@ -15,12 +15,16 @@
     {
       "title": "Voltage-Aware Functional Verification of SRAM Subsystems Using UPF and Real-Number Models",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/DVConEU_2025_paper_131.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The full paper describes the SystemVerilog-real and UPF modeling, retention-memory and bias-generator cases, reported runtime comparison, and stated limitations."
     },
     {
       "title": "DVCon Europe 2025 proceedings program",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/DVCon-Europe-2025_Proceedings.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The official proceedings program dates the ST presentation to October 15, 2025."
     }

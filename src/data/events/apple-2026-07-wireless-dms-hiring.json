@@ -15,18 +15,23 @@
     {
       "title": "Digital Mixed-Signal Modeling Engineer — San Francisco Bay Area",
       "url": "https://jobs.apple.com/en-us/details/200672770-3401/digital-mixed-signal-modeling-engineer",
+      "kind": "job-posting",
+      "dateBasis": "posted",
       "checkedAt": "2026-08-30",
       "summary": "Official Apple role dated July 16, 2026, for wireless-silicon SystemVerilog modeling and verification in the San Francisco Bay Area."
     },
     {
       "title": "Digital Mixed-Signal Modeling Engineer — Beaverton",
       "url": "https://jobs.apple.com/en-us/details/200672770-0505/digital-mixed-signal-modeling-engineer",
+      "kind": "job-posting",
+      "dateBasis": "posted",
       "checkedAt": "2026-08-30",
       "summary": "Official Apple location variant dated July 16, 2026, for the same wireless-silicon modeling and verification work in Beaverton."
     },
     {
       "title": "Apple Careers: Wireless Digital Mixed-Signal Modeling Engineer (200689643)",
       "url": "https://jobs.apple.com/en-us/details/200689643-0505/digital-mixed-signal-modeling-engineer",
+      "kind": "job-posting",
       "checkedAt": "2026-10-25",
       "summary": "Official posting displays October 16, 2026. Assigned work includes SystemVerilog analog/RF models and emulation readiness; synthesis-ready requirements, SystemC and high-level synthesis appear in qualifications. The Beaverton/Sunnyvale variants are not separate Events."
     }

@@ -17,12 +17,16 @@
     {
       "title": "Synopsys AMS SIG India 2026 proceedings",
       "url": "https://www.synopsys.com/events/ams-sig/proceedings-2026.html",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-19",
       "summary": "The official proceedings list Jeevan Ramaswamy of Broadcom and the high-capacity macro-verification presentation using a unified AMS-SDF approach with VCS PrimeSim AMS. The currently retrievable public pages do not establish a day; year precision is retained."
     },
     {
       "title": "Synopsys AMS SIG India 2026 agenda",
       "url": "https://www.synopsys.com/events/ams-sig.html",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-21",
       "summary": "The official event agenda lists the Broadcom talk as a user presentation in the 2026 AMS SIG India program."
     }

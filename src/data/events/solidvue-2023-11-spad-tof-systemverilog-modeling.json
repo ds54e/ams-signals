@@ -16,12 +16,16 @@
     {
       "title": "System-Level Simulation of a SPAD-Based Time-of-Flight Sensor in SystemVerilog — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/91857.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-25",
       "summary": "The eight-page paper explicitly affiliates Jaemin Park with Scientific Analog, rather than inferring company authorship from tool use. Sections IV–V specify clock/jitter conditions and 4,095 TOF measurements, not histogram bins."
     },
     {
       "title": "DVCon Europe 2023 official program: P2.2",
       "url": "https://archive.dvcon-europe.org/2023-program-grid/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-25",
       "summary": "Official November 2023 conference program includes the paper in P2.2. The Event retains month precision rather than asserting an unverified first-publication day."
     }

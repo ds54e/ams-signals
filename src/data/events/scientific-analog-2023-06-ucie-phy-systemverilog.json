@@ -17,12 +17,16 @@
     {
       "title": "UCIe PHY Modeling and Simulation with XMODEL — webinar and resource record",
       "url": "https://www.scianalog.com/webinars/w20230629/",
+      "kind": "company-page",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-25",
       "summary": "The June 29, 2023 webinar record identifies Kim and both PHY layers, enumerates modeled blocks and training functions, and lists the recording and model-package resources."
     },
     {
       "title": "Scientific Analog webinar announcement, June 2, 2023",
       "url": "https://www.scianalog.com/news/webinar-05/",
+      "kind": "press-release",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-25",
       "summary": "The announcement schedules the webinar for June 29 and identifies Kim as Scientific Analog CEO/founder; June 2 is the news date, not the event date."
     }

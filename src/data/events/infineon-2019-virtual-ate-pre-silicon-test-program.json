@@ -13,12 +13,15 @@
     {
       "title": "Test Your Test Programs Pre-Silicon: A Virtual Test Methodology for Industrial Design Flows",
       "url": "https://www.cda.cit.tum.de/files/eda/2019_isvlsi_virtual_test_for_industrial_design_flows.pdf",
+      "kind": "proceedings",
       "checkedAt": "2026-09-02",
       "summary": "Full paper describing a SystemC/SystemC-AMS virtual ATE methodology and an Infineon ASIC case using the same test program on virtual and Teradyne UltraFLEX targets."
     },
     {
       "title": "Test Your Test Programs Pre-Silicon: A Virtual Test Methodology for Industrial Design Flows",
       "url": "https://portal.fis.tum.de/en/publications/test-your-test-programs-pre-silicon-a-virtual-test-methodology-fo-2/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-02",
       "summary": "TUM publication record for the ISVLSI 2019 paper and conference dates."
     }

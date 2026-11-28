@@ -16,12 +16,16 @@
     {
       "title": "Equivalence Validation of Analog Behavioral Models",
       "url": "https://dvcon-proceedings.org/document/equivalence-validation-of-analog-behavioral-models/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "DVCon's record identifies the STMicroelectronics and Mentor Graphics authors and the analog-model equivalence-validation topic."
     },
     {
       "title": "Equivalence Validation of Analog Behavioral Models — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/equivalence-validation-of-analog-behavioral-models.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The paper details the reusable validation component, pass/fail and waiver workflow, ST application context, and reported model differences."
     }

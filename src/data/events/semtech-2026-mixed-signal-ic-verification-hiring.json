@@ -15,12 +15,14 @@
     {
       "title": "Semtech Careers: Sr. Verification Engineer – Mixed-Signal ICs (REQ2930)",
       "url": "https://semtech.wd1.myworkdayjobs.com/en-US/SemtechCareers/job/Sr-Verification-Engineer---Mixed-Signal-ICs_REQ2930",
+      "kind": "job-posting",
       "checkedAt": "2026-08-31",
       "summary": "The official Workday record describes a San Diego sensing-IC role spanning block/chip AMS, UVM, coverage, CI/regressions, and desired SV-RNM or behavioral modeling; it shows only a mutable relative posting age."
     },
     {
       "title": "Semtech Careers: Sr. Staff Verification Engineer (REQ2988)",
       "url": "https://semtech.wd1.myworkdayjobs.com/en-US/SemtechCareers/job/Sr-Staff-Verification-Engineer_REQ2988",
+      "kind": "job-posting",
       "checkedAt": "2026-08-31",
       "summary": "The official Workday record describes the corresponding Hyderabad mandate for mixed-signal IP-through-chip verification, UVM, AMS simulation, coverage, automation, and desired analog behavioral modeling."
     }

@@ -15,18 +15,24 @@
     {
       "title": "DV/UVM Based AMS Co-Simulation and Verification Methodology for Mixed-Signal Designs — session",
       "url": "https://dvcon.org/technical-session/1160-dv-uvm-based-ams-co-simulation-and-verification-methodology-for-mixed-signal-designs",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The official DVCon session record dates the presentation to March 6, 2024 and identifies Sandeep Sharma of Meta."
     },
     {
       "title": "DV/UVM Based AMS Co-Simulation and Verification Methodology for Mixed-Signal Designs",
       "url": "https://dvcon-proceedings.org/document/dv-uvm-based-ams-co-simulation-and-verification-methodology-for-mixed-signal-designs/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "DVCon's proceedings record identifies the Meta Reality Labs co-simulation paper."
     },
     {
       "title": "DV/UVM Based AMS Co-Simulation and Verification Methodology — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/1160.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The paper describes dynamic RNM/SPICE switching, reusable DMS verification assets, and the reported ADC regression cadence."
     }

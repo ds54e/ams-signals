@@ -15,6 +15,8 @@
     {
       "title": "Mixed Signal Design IP Embraces Metric-Driven Verification Using RNM",
       "url": "https://community.cadence.com/cadence_blogs_8/b/cic/posts/mixed-signal-designs-ips-embraces-metric-driven-verification-using-rnm",
+      "kind": "company-page",
+      "dateBasis": "presented",
       "checkedAt": "2026-11-07",
       "summary": "Cadence’s August 27, 2012 article names the STMicroelectronics authors and gives June 5 at 4 p.m. for their DAC presentation. Its general RNM discussion does not establish ST implementation details. Linked historical slides and audio now redirect to the Cadence homepage and were not reviewed."
     }

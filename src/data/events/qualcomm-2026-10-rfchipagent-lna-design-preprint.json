@@ -17,12 +17,15 @@
     {
       "title": "RFChipAgent: arXiv submission record",
       "url": "https://arxiv.org/abs/2610.10858",
+      "kind": "paper",
+      "dateBasis": "published",
       "checkedAt": "2026-10-19",
       "summary": "The record dates v1 to October 7, 2026 and lists the authors, LNA scope and preprint status."
     },
     {
       "title": "RFChipAgent v1: author affiliations and design flow",
       "url": "https://arxiv.org/html/2610.10858v1",
+      "kind": "paper",
       "checkedAt": "2026-10-19",
       "summary": "The HTML manuscript identifies Qualcomm Technologies affiliations and Khodkumbhe's UC Berkeley affiliation; topology and schematic generation qualify beyond fixed-topology sizing."
     }

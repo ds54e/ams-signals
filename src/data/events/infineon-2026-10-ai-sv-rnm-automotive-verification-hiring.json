@@ -15,12 +15,15 @@
     {
       "title": "Infineon Careers: Senior Staff Engineer Analog Mixed-Signal Verification",
       "url": "https://jobs.infineon.com/careers/job/563808971219634",
+      "kind": "job-posting",
+      "dateBasis": "posted",
       "checkedAt": "2026-10-25",
       "summary": "Official JobPosting datePosted is October 5, 2026. Assigned work explicitly includes AI-based SV-RNM, accuracy/runtime tradeoffs and automotive subsystem/full-chip verification; this is separate from the earlier graduate and internship advertisements."
     },
     {
       "title": "Infineon employer LinkedIn: Senior Staff AMS verification",
       "url": "https://in.linkedin.com/jobs/view/senior-staff-engineer-analog-mixed-signal-verification-at-infineon-technologies-4426837442",
+      "kind": "job-posting",
       "checkedAt": "2026-10-25",
       "summary": "Employer-attributed description independently repeats the AI-based SV-RNM assignment. Current LinkedIn metadata dates this copy October 7; that later platform date is not substituted for the official October 5 date."
     }

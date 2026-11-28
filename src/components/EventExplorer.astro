@@ -11,6 +11,7 @@ import {
 import type { ExplorerContext, ExplorerSurface } from '../lib/explorer-events';
 import { explorerDataset } from '../lib/explorer-dataset';
 import { sitePath } from '../lib/paths';
+import { sourceKindFilters } from '../lib/source-kinds.mjs';
 import { TIMELINE_HIT_SIZE } from '../lib/timeline';
 import ActivityMatrix from './explorer/ActivityMatrix.astro';
 import ContextTimeline from './explorer/ContextTimeline.astro';
@@ -50,6 +51,9 @@ const showGlobalControls = context === 'global';
 const showTimeline = surface === 'timeline';
 const showActivityMatrix = showTimeline && context === 'global';
 const showSignalTypeControl = !showActivityMatrix;
+// Source type narrows the textual Events record only; the global Timeline keeps Search and
+// Companies, and Company/Person Timelines keep Signal type (docs/TIMELINE.md).
+const showSourceTypeControl = surface === 'events';
 const kindLegend = [
   { kind: 'technical', label: 'Technical' },
   { kind: 'organizational', label: 'Organizational' },
@@ -80,6 +84,16 @@ const kindLegend = [
             <option value="all">All types</option>
             <option value="technical">Technical</option>
             <option value="organizational">Organizational</option>
+          </select>
+        </label>
+      )}
+
+      {showSourceTypeControl && (
+        <label class="select-control">
+          <span class="visually-hidden">Source type</span>
+          <select class="filter-input" data-source-kind>
+            <option value="all">All sources</option>
+            {sourceKindFilters.map(({ value, label }) => <option value={value}>{label}</option>)}
           </select>
         </label>
       )}

@@ -13,12 +13,15 @@
     {
       "title": "Staff AMS Verification Engineer",
       "url": "https://careers.skyworksinc.com/job/Sr_-Electrical-Engineer/77439-en_US/",
+      "kind": "job-posting",
+      "dateBasis": "posted",
       "checkedAt": "2026-08-30",
       "summary": "Official Skyworks role posted June 8, 2026, covering Verilog-A, SV-RNM, equivalence, AMS/DMS, and RFIC block-to-full-chip verification."
     },
     {
       "title": "Audio AMS Verification Engineer",
       "url": "https://careers.skyworksinc.com/job/Sr_-Electrical-Engineer/77675-en_US/",
+      "kind": "job-posting",
       "checkedAt": "2026-08-30",
       "summary": "Official Skyworks role posted June 24, 2026, adding PLL, converter, LDO, power-aware, chip-level performance, and automation scope."
     }

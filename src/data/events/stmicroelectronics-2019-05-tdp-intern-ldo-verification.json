@@ -15,12 +15,16 @@
     {
       "title": "Verification of Analog & Mixed Signal IPs Using SV-UVM Methodology — paper",
       "url": "https://www.ijitee.org/wp-content/uploads/papers/v8i7/G5928058719.pdf",
+      "kind": "paper",
+      "dateBasis": "published",
       "checkedAt": "2026-11-07",
       "summary": "The May 2019 paper describes LDO checking and coverage. The page 1543 biography explicitly places Padhee in STMicroelectronics’ Greater Noida TDP internship; Anil Arora’s affiliation is Thapar, not STMicroelectronics."
     },
     {
       "title": "IJITEE: publication record for G5928058719",
       "url": "https://www.ijitee.org/portfolio-item/G5928058719/",
+      "kind": "paper",
+      "dateBasis": "published",
       "checkedAt": "2026-11-07",
       "summary": "The publisher explicitly gives manuscript publication as May 30, 2019. This is the paper date, distinct from a thesis submission/upload date or the internship’s employment period."
     }

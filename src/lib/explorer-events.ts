@@ -17,6 +17,8 @@ export interface ExplorerEntityRef {
 export interface ExplorerSource {
   title: string;
   url: string;
+  /** Golden source kind (src/lib/source-kinds.mjs); drives the Events Source type filter. */
+  kind: EventEntry['data']['sources'][number]['kind'];
   checkedAt: string;
   status: 'available' | 'unavailable';
   summary: string;
@@ -108,6 +110,7 @@ export function serializeExplorerEvents(
     sources: event.data.sources.map((source) => ({
       title: source.title,
       url: source.url,
+      kind: source.kind,
       checkedAt: source.checkedAt,
       status: source.status ?? 'available',
       summary: source.summary,

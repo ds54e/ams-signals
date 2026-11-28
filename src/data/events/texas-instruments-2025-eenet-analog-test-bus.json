@@ -18,6 +18,8 @@
     {
       "title": "Revolutionising SOC Verification through System Verilog EEnet-Enhanced Behavioural Model for Precision in Analog IP Characterisation",
       "url": "https://62dac.conference-program.com/presentation/?id=ENGPOST319&sess=sess263",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The official DAC 2025 record identifies TI and Cadence authors and describes EEnet-based voltage, current, loading, and coupling checks with reduced AMS-simulation dependence for the presented tasks."
     }

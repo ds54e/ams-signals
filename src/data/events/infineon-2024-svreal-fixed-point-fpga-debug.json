@@ -17,12 +17,16 @@
     {
       "title": "Addressing Fixed-Point Format Issues in FPGA Prototyping with an Open-Source Framework",
       "url": "https://dvcon-proceedings.org/document/addressing-fixed-point-format-issues-in-fpga-prototyping-with-an-open-source-framework/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-09",
       "summary": "The official DVCon archive identifies the authors and the 2024 Europe conference year."
     },
     {
       "title": "svreal fixed-point checks and FPGA debug — DVCon Europe paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/167-Addressing-Fixed-Point-Format-Issues-in-FPGA-Prototyping-with-an-Open-Source-Framework.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-09",
       "summary": "The paper describes simulation checks for range and precision, a shadow real representation, ILA/VIO-based fixed-point interpretation, and the buck-converter example. Ordinary SystemVerilog real is used in host simulation; the FPGA uses a synthesizable representation."
     }

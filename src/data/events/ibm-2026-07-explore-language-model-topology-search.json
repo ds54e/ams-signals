@@ -17,12 +17,15 @@
     {
       "title": "EXPLORE: arXiv publication record",
       "url": "https://arxiv.org/abs/2607.13416",
+      "kind": "paper",
+      "dateBasis": "published",
       "checkedAt": "2026-10-19",
       "summary": "The record dates the first public arXiv version to July 15, 2026."
     },
     {
       "title": "EXPLORE v1: author affiliations and methodology",
       "url": "https://arxiv.org/html/2607.13416v1",
+      "kind": "paper",
       "checkedAt": "2026-10-19",
       "summary": "The manuscript identifies the university and IBM affiliations, including Xin Zhang at IBM, and describes language-model/MCTS topology generation with simulator feedback."
     }

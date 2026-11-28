@@ -7,6 +7,7 @@
 
 import { expect, test } from '@playwright/test';
 import { loadGoldenCorpus } from '../golden/corpus.ts';
+import { sourceKindLabel } from '../../src/lib/source-kinds.mjs';
 import {
   basePath,
   expectExplorerReady,
@@ -33,6 +34,13 @@ test('selecting a Timeline mark updates the Evidence Inspector', { tag: '@core-g
   await expect(page.locator('[data-detail-title]')).toContainText('PLL abstractions');
   await expect(page.locator('[data-detail-fact]')).toContainText('model-versus-schematic');
   await expect(page.locator('[data-detail-event]')).toHaveAttribute('href', `${basePath}events/${eventId}/`);
+
+  // Inspector and Event page label each source with its structured kind.
+  const corpus = await viewerCorpus(page);
+  const labels = corpus.events.find((event) => event.id === eventId).sources.map((source) => sourceKindLabel(source.kind));
+  await expect(page.locator('[data-detail-sources] .detail-source .source-kind')).toHaveText(labels);
+  await page.locator('[data-detail-event]').click();
+  await expect(page.locator('.source-card .source-kind')).toHaveText(labels);
 });
 
 test('global Timeline Event sets remain subsets of the complete Events record', async ({ page }) => {
@@ -63,25 +71,31 @@ test('global Timeline Event sets remain subsets of the complete Events record', 
 });
 
 test('Timeline and Events navigation preserves shared state without carrying hidden filters', { tag: '@core-golden' }, async ({ page }) => {
-  await page.goto('./events/?q=PLL&kind=organizational&companies=apple&view=people');
+  await page.goto('./events/?q=PLL&kind=organizational&source=job-posting&companies=apple&view=people');
   await expectExplorerReady(page, 'events');
   expect(queryState(page.url())).toEqual({
     kind: 'organizational',
     q: 'PLL',
+    source: 'job-posting',
   });
   await expect(page.locator('[data-kind]')).toHaveValue('organizational');
+  await expect(page.locator('[data-source-kind]')).toHaveValue('job-posting');
+  // Events keeps its own Source type state; the Timeline link drops it with Signal type.
+  expect(queryState(new URL(await page.getByRole('link', { name: 'Events', exact: true }).getAttribute('href'), page.url()).href))
+    .toEqual({ kind: 'organizational', q: 'PLL', source: 'job-posting' });
 
   await page.getByRole('link', { name: 'Timeline', exact: true }).click();
   await expectExplorerReady(page);
   expect(new URL(page.url()).pathname).toBe(`${basePath}timeline/`);
   expect(queryState(page.url())).toEqual({ q: 'PLL' });
-  await expect(page.locator('[data-kind], [data-view]')).toHaveCount(0);
+  await expect(page.locator('[data-kind], [data-view], [data-source-kind]')).toHaveCount(0);
 
   await page.getByRole('link', { name: 'Events', exact: true }).click();
   await expectExplorerReady(page, 'events');
   expect(new URL(page.url()).pathname).toBe(`${basePath}events/`);
   expect(queryState(page.url())).toEqual({ q: 'PLL' });
   await expect(page.locator('[data-kind]')).toHaveValue('all');
+  await expect(page.locator('[data-source-kind]')).toHaveValue('all');
 });
 
 test('legacy Entity-view URLs canonicalize to the combined global surfaces', async ({ page }) => {

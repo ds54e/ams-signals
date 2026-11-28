@@ -15,12 +15,15 @@
     {
       "title": "Siemens User2User Europe 2026: HMT session description",
       "url": "https://event-new.sw.siemens.com/_widgets/10372/agenda/235901/large/session_popup/63836633/3/eng/false/94351",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-09",
       "summary": "Official session detail, linked from the Functional Design & Verification catalog, identifies HMT, Vincent Camus and May 12, 2026. Its public description specifies Polarion, SystemVerilog, SVA, mixed-signal validation and traceability."
     },
     {
       "title": "Verification Academy: Automated requirement-driven, SystemVerilog-based verification workflow for mixed-signal ASICs",
       "url": "https://verificationacademy.com/topics/functional-safety/automated-requirement-driven-systemverilog-based-verification-workflow-for-mixed-signal-asics/",
+      "kind": "proceedings",
       "checkedAt": "2026-10-09",
       "summary": "Public abstract corroborates the workflow and affiliation. The member-only recording was not reviewed; the Event date comes from the official conference session, not the page update."
     }

@@ -17,12 +17,15 @@
     {
       "title": "Formal Verification of Mixed-Signal Systems Using Real Number Modeling with SMT-based Model Checking",
       "url": "https://repositum.tuwien.at/handle/20.500.12708/230518?mode=full",
+      "kind": "proceedings",
+      "dateBasis": "published",
       "checkedAt": "2026-10-06",
       "summary": "The record gives September 2 repository availability. The full paper distinguishes 17 GPL-3.0 public and 14 proprietary Cadence benchmarks, mathematical-real versus IEEE floating-point semantics, and research-tool forks rather than a Jasper feature."
     },
     {
       "title": "Public RNM formal-verification implementation v2.0.5",
       "url": "https://github.com/augustomafra/sv_rnm_formal_verification/tree/v2.0.5",
+      "kind": "repository",
       "checkedAt": "2026-10-06",
       "summary": "Public benchmarks, GPL-3.0 license, logs and results; README pins Yosys a726634e9e9883709f94c5e479ce8558af3da704, Pono 3e1453cfa5d18616b05424c8af00d74aa41b4292 and smt-switch 5815833ed9b553ef594a8236b1b0ca323fc6c1f5."
     }

@@ -1,5 +1,5 @@
-// Browser contracts for finding things: search lenses, Signal-type filtering, the Company
-// picker, canonical predecessor resolution, and singleton suppression and discoverability.
+// Browser contracts for finding things: search lenses, Signal-type and Source-type filtering,
+// the Company picker, canonical predecessor resolution, and singleton suppression and discoverability.
 //
 // Surface rendering lives in release-surfaces.spec.mjs, Activity Matrix geometry in
 // release-matrix.spec.mjs, and cross-surface navigation and inspector state in
@@ -7,6 +7,7 @@
 
 import { expect, test } from '@playwright/test';
 import { loadGoldenCorpus } from '../golden/corpus.ts';
+import { sourceKindFilters } from '../../src/lib/source-kinds.mjs';
 import {
   countStatus,
   expectExplorerReady,
@@ -432,4 +433,67 @@ test('Events Search keeps compound terms whole and finds SPICE-family spellings'
   for (const id of articleDecoys.slice(0, 3)) {
     await expect(page.locator(`[data-event-result][data-event-id="${id}"]`)).toBeHidden();
   }
+});
+
+test('Events Source type filters by structured source kind and keeps ?source= state', { tag: '@core-golden' }, async ({ page }) => {
+  await page.goto('./events/');
+  await expectExplorerReady(page, 'events');
+  const corpus = await viewerCorpus(page);
+  const idsWith = (kinds, events = corpus.events) => events
+    .filter((event) => event.sources.some((source) => kinds.includes(source.kind)))
+    .map(({ id }) => id).sort();
+  const sourceType = page.getByRole('combobox', { name: 'Source type', exact: true });
+  await expect(sourceType).toBeVisible();
+  await expect(page.locator('[data-source-kind] option')).toHaveText(['All sources', ...sourceKindFilters.map(({ label }) => label)]);
+  await expect(sourceType).toHaveValue('all');
+
+  // Every group narrows to exactly the Events with at least one source of its kinds.
+  for (const { value, kinds } of sourceKindFilters) {
+    const expected = idsWith(kinds);
+    await sourceType.selectOption(value);
+    await expect(page.locator('[data-status]')).toHaveText(countStatus(expected.length, corpus.total));
+    expect(new URL(page.url()).searchParams.get('source')).toBe(value);
+    if (expected.length > 0) expect(await visibleListedEventIds(page), value).toEqual(expected);
+  }
+  expect(idsWith(['job-posting']).length, 'the corpus supplies job-posting evidence').toBeGreaterThan(0);
+
+  // URL state restores the control and combines with Signal type and Search.
+  const technical = corpus.events.filter((event) => event.kind === 'technical');
+  const technicalPapers = idsWith(['paper', 'proceedings'], technical);
+  await page.goto('./events/?source=paper&kind=technical');
+  await expectExplorerReady(page, 'events');
+  await expect(sourceType).toHaveValue('paper');
+  await expect(page.locator('[data-kind]')).toHaveValue('technical');
+  await expect.poll(() => visibleListedEventIds(page)).toEqual(technicalPapers);
+  await page.locator('[data-search]').fill('UVM');
+  await expect(page.locator('[data-event-result]:visible').first()).toBeVisible();
+  expect(new URL(page.url()).searchParams.get('source')).toBe('paper');
+  for (const id of await visibleListedEventIds(page)) expect(technicalPapers).toContain(id);
+
+  // Unsupported values never narrow the record and are removed from the URL.
+  await page.goto('./events/?source=blog');
+  await expectExplorerReady(page, 'events');
+  await expect(sourceType).toHaveValue('all');
+  expect(new URL(page.url()).searchParams.has('source')).toBe(false);
+  await expect(page.locator('[data-status]')).toHaveText(countStatus(corpus.total, corpus.total));
+
+  await page.goto('./events/?source=job-posting');
+  await expectExplorerReady(page, 'events');
+  await sourceType.selectOption('all');
+  expect(new URL(page.url()).search).toBe('');
+  await expect(page.locator('[data-event-result]:visible')).toHaveCount(corpus.total);
+});
+
+test('Timeline never exposes Source type and ignores ?source=', { tag: '@core-golden' }, async ({ page }) => {
+  await page.goto('./timeline/');
+  await expectExplorerReady(page);
+  const unfiltered = await visibleTimelineEventIds(page);
+  await expect(page.locator('[data-source-kind]')).toHaveCount(0);
+
+  await page.goto('./timeline/?source=job-posting');
+  await expectExplorerReady(page);
+  await expect(page.locator('[data-source-kind]')).toHaveCount(0);
+  await expect(page.getByRole('combobox', { name: 'Source type', exact: true })).toHaveCount(0);
+  expect(new URL(page.url()).searchParams.has('source')).toBe(false);
+  expect(await visibleTimelineEventIds(page)).toEqual(unfiltered);
 });

@@ -15,6 +15,8 @@
     {
       "title": "Robust Physical Layer IP Verification for DDR4-3DS Memory by Channel Modelling",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/robust-physical-layer-ip-verification-for-ddr4-3ds-memory-by-channel-modelling.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The Samsung-authored DVCon paper describes the in-house DDR channel model, its configurable electrical and timing stress features, integration with functional checks and coverage, and reported RTL and specification updates."
     }

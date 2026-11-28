@@ -13,6 +13,8 @@
     {
       "title": "Siemens recap of mixed-signal customer presentations",
       "url": "https://blogs.sw.siemens.com/cicv/2025/11/07/mixed-signal-verification-symphony-customer-success-stories-across-the-siemens-eda-and-solido-custom-ic-forums/",
+      "kind": "company-page",
+      "dateBasis": "published",
       "checkedAt": "2026-09-07",
       "summary": "November 7 vendor report distinguishes Microchip's sensor coverage study from its separate SRAM visibility and checkpoint study."
     }

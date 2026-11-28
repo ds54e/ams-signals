@@ -13,12 +13,15 @@
     {
       "title": "UVM-MS: A Concrete Example using a DAC",
       "url": "https://www.tessolve.com/verification-futures/vf2025-uk/uvm-ms-a-concrete-example-using-a-dac/",
+      "kind": "proceedings",
       "checkedAt": "2026-09-02",
       "summary": "Tessolve's session page identifies Steve Holloway and describes creation of a DAC verification component using UVM-MS, including verification-component architecture and code snippets."
     },
     {
       "title": "Verification Futures Conference 2025 UK",
       "url": "https://www.tessolve.com/verification-futures/vf2025-uk/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-02",
       "summary": "Tessolve's official conference programme dates the UK event to July 1, 2025."
     }

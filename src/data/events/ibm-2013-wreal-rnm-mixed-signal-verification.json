@@ -16,12 +16,16 @@
     {
       "title": "Real Number Modeling",
       "url": "https://dvcon-proceedings.org/document/real-number-modeling/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "DVCon's record identifies IBM and Cadence authors for the real-number-modeling methodology paper."
     },
     {
       "title": "Real Number Modeling — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/real-number-modeling.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The paper describes IBM's wreal model development, correlation, reported speed comparison, and overnight regression use."
     }

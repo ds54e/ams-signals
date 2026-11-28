@@ -13,12 +13,16 @@
     {
       "title": "Accellera Board Approves UVM-MS 1.0 Standard for Release",
       "url": "https://www.accellera.org/news/press-releases/408-accellera-board-approves-universal-verification-methodology-for-mixed-signal-uvm-ms-1-0-standard-for-release",
+      "kind": "press-release",
+      "dateBasis": "published",
       "checkedAt": "2026-09-02",
       "summary": "Accellera's February 4, 2025 release announcement for UVM-MS 1.0 and its mixed-signal bridge and proxy framework."
     },
     {
       "title": "Universal Verification Methodology for Mixed-Signal 1.0",
       "url": "https://www.accellera.org/images/downloads/standards/uvm-ms/UVM-MS_1.0.pdf",
+      "kind": "standard",
+      "dateBasis": "published",
       "checkedAt": "2026-09-02",
       "summary": "The released standard defines the framework and lists active participants from the seven tracked companies linked to this event, including Intel contributors omitted from the previous record."
     }

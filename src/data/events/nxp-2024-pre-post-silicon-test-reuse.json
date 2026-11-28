@@ -13,6 +13,8 @@
     {
       "title": "Analog Mixed Signal Verification and Validation Methodology: Bridging Pre- and Post-Silicon",
       "url": "https://dvcon-proceedings.org/document/analog-mixed-signal-verification-and-validationvv-methodology-bridging-the-gap-between-pre-silicon-verification-and-post-silicon-validation/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "2024 NXP paper on reusable AMS tests, Python/Jupyter orchestration, product variants, and pre- to post-silicon correlation."
     }

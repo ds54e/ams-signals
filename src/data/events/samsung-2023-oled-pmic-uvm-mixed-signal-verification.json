@@ -17,12 +17,16 @@
     {
       "title": "UVM-Based Mixed-Signal Verification of a Display PMIC Designed for OLED Display Applications",
       "url": "https://dvcon-proceedings.org/document/uvm-based-mixed-signal-verification-of-a-display-pmic-designed-for-oled-display-applications/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "DVCon's record identifies the Samsung OLED display PMIC UVM mixed-signal verification paper."
     },
     {
       "title": "UVM-Based Mixed-Signal Verification of an OLED Display PMIC — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/1091-UVM-Based-Mixed-Signal-Verification-of-a-Display-PMIC-Designed-for-OLED-Display-Applications.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The paper details the model and test counts, validation, checks, assertions, turnaround, reported port-direction issues, and pin-connectivity checks."
     }

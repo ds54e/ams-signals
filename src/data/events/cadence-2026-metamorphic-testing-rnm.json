@@ -15,12 +15,16 @@
     {
       "title": "Application of Metamorphic Testing to Mixed-Signal Systems with Behavioral Models",
       "url": "https://dvcon-proceedings.org/document/application-of-metamorphic-testing-to-mixed-signal-systems-with-behavioral-models/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The official proceedings record identifies Daniel Cross of Cadence and dates the presentation to March 3, 2026."
     },
     {
       "title": "Application of Metamorphic Testing to Mixed-Signal Systems with Behavioral Models — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/submission_23.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The paper describes the SystemVerilog RNM receiver case, the four metamorphic relations, randomized stimuli, and reported outcomes."
     }

@@ -18,12 +18,15 @@
     {
       "title": "Srinivasan Venkataramanan: UVM-MS customer use and shared WG digest",
       "url": "https://www.linkedin.com/posts/svenka3_genai-uvm-dvcon-activity-7473135252048257024-eUqk",
+      "kind": "other",
+      "dateBasis": "posted",
       "checkedAt": "2026-10-25",
       "summary": "Public SocialMediaPosting metadata gives June 17, 2026 at 22:11 UTC. The author's own text reports AsFigo customer deployment and paper review; sharedContent attributes the feedback/proxy-layer digest to Evgeny Vlasov. Exact customer and committee-meeting dates are not established."
     },
     {
       "title": "Accellera: UVM-MS Working Group",
       "url": "https://www.accellera.org/activities/working-groups/uvm-ms",
+      "kind": "standard",
       "checkedAt": "2026-10-25",
       "summary": "Current official working-group page identifies Evgeny Vlasov as chair and describes driving/monitoring mixed-signal nets and extending verification components. It provides standards context, not proof of customer adoption or a v2.0 release."
     }

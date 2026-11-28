@@ -19,7 +19,7 @@ async function expectToolbarReadingOrder(page: Page) {
       const r = node.getBoundingClientRect();
       return { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
     };
-    const controls = [...el.querySelectorAll('[data-catalog-search], [data-catalog-scope], [data-catalog-dev], [data-search], [data-kind], [data-company-picker] > summary')];
+    const controls = [...el.querySelectorAll('[data-catalog-search], [data-catalog-scope], [data-catalog-dev], [data-search], [data-kind], [data-source-kind], [data-company-picker] > summary')];
     const count = el.querySelector('.index-count')!;
     const legend = el.querySelector('.kind-legend');
     const summary = el.querySelector('.event-filter-summary');
@@ -388,7 +388,7 @@ test('Events toolbar is flat and retains search and Signal type controls', async
     const s = getComputedStyle(el); return { background: s.backgroundColor, shadow: s.boxShadow, radius: s.borderRadius, top: s.borderTopWidth, side: s.borderLeftWidth };
   });
   expect(style).toEqual({ background: 'rgba(0, 0, 0, 0)', shadow: 'none', radius: '0px', top: '0px', side: '0px' });
-  for (const selector of ['[data-search]', '[data-kind]']) {
+  for (const selector of ['[data-search]', '[data-kind]', '[data-source-kind]']) {
     const control = utility.locator(selector);
     expect((await control.boundingBox())!.height).toBeGreaterThanOrEqual(40);
     expect(await control.evaluate((el) => getComputedStyle(el).fontSize)).toBe('13px');

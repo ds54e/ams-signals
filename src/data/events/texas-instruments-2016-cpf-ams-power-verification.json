@@ -16,12 +16,16 @@
     {
       "title": "A Holistic Approach to Low-Power Mixed-Signal Design Verification Using Power Intent",
       "url": "https://dvcon-proceedings.org/document/a-holistic-approach-to-low-power-mixed-signal-design-verification-using-power-intent/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "DVCon's record identifies the Texas Instruments and Cadence industrial case study using power intent for mixed-signal verification."
     },
     {
       "title": "A Holistic Approach to Low-Power Mixed-Signal Design Verification Using Power Intent — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/a-holistic-approach-to-low-power-mixed-signal-design-verification-using-power-intent.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The paper documents CPF-generated interface handling, its comparison with an inherited-interface flow, and the reported setup-time reduction."
     }

@@ -15,6 +15,8 @@
     {
       "title": "Accurate Charge-pump Regulator Modeling using SV EEnet",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/NO_002-accurate-charge-pump-regulator-modeling-using-sv-eenet.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The TI-authored DVCon poster describes the EEnet charge-pump model and reports the four schematic load-step checks, 10.36-second model runtime, and 10x speedup."
     }

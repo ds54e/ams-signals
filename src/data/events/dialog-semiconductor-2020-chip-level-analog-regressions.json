@@ -15,12 +15,16 @@
     {
       "title": "CadenceLIVE Europe 2020 Proceedings",
       "url": "https://www.cadence.com/en_US/home/cadence-live/2020/europe/repository.html",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "Cadence's conference repository lists Yi Wang of Dialog Semiconductor and summarizes the chip-level analog-regression work and silicon-measurement follow-up."
     },
     {
       "title": "Chip-Level Analog Regressions in Production",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/chiplevel-analog-regressions-in-production-paper.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The Dialog paper documents the programmable testbench, assertions, scenario count, regression volume, and reported runtime."
     }

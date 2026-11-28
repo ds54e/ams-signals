@@ -1,5 +1,6 @@
 import { z } from 'astro/zod';
 import { isCalendarDate, isValidWhen } from './golden-dates.mjs';
+import { dateBases, sourceKinds } from './source-kinds.mjs';
 
 // Single owner of the Golden record contract. The Astro content collections
 // (src/content.config.ts) and the deterministic CLI (tools/validate.mjs) both import this
@@ -19,9 +20,15 @@ export const whenSchema = z.object({
   precision: z.enum(datePrecisions, { message: 'invalid date precision.' }),
 }).strict().refine(isValidWhen, 'when must use valid calendar dates matching precision, with end not before start.');
 
+export { dateBases, sourceKinds };
+
 export const sourceSchema = z.object({
   title: z.string().min(1),
   url: httpUrl('source URL must use http or https.'),
+  // What the source is (job posting, paper, patent…) and, when the source makes it clear, which
+  // kind of date it establishes for the Event. docs/GOLDEN.md defines the vocabulary.
+  kind: z.enum(sourceKinds, { message: 'source kind must be one of the Golden source kinds.' }),
+  dateBasis: z.enum(dateBases, { message: 'source dateBasis must be one of the Golden date bases.' }).optional(),
   checkedAt: z.string().refine(isCalendarDate, 'source checkedAt must be a valid YYYY-MM-DD calendar date.'),
   status: z.enum(['available', 'unavailable']).optional(),
   summary: z.string().min(1),

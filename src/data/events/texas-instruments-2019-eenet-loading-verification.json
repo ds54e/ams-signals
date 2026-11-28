@@ -15,6 +15,8 @@
     {
       "title": "Enabling Digital Mixed-Signal Verification of Loading Effects in Power Regulation Using a SystemVerilog User-Defined Nettype",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/enabling-digital-mixed-signal-verification-of-loading-effects-in-power-regulation-using-systemveriloguser-defined-nettyp.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The Texas Instruments paper defines the EEnet loading model and describes randomized, reusable UVM-based DMS and AMS power-regulation verification."
     }

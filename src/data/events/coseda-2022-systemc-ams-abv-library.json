@@ -17,12 +17,16 @@
     {
       "title": "A Cross-Domain Heterogeneous ABV Library for Mixed-Signal Virtual Prototypes in SystemC AMS",
       "url": "https://dvcon-proceedings.org/document/a-cross-domain-heterogeneous-abv-library-for-mixed-signal-virtual-prototypes-in-systemc-ams/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The official proceedings record identifies Thilo Vörtler with COSEDA Technologies and describes the cross-domain SystemC AMS assertion library."
     },
     {
       "title": "A Cross-domain Heterogeneous ABV-Library for Mixed-signal Virtual Prototypes in SystemC/AMS — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/75414.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The paper gives the COSEDA and research affiliations, cross-domain library design and case study, and identifies the library as a work-in-progress prototype with a subset of SVA operators."
     }

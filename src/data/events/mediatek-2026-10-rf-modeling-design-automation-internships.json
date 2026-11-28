@@ -15,18 +15,23 @@
     {
       "title": "MediaTek Careers: 2027 mixed-signal verification internship (MSL120230327006)",
       "url": "https://careers.mediatek.com/en/jobs/MSL120230327006",
+      "kind": "job-posting",
+      "dateBasis": "observed",
       "checkedAt": "2026-10-05",
       "summary": "Official indexed 2027 listing checked October 5, 2026; first publication is not established and this requisition URL has been reused. It explicitly assigns RF calibration/leaf-cell Verilog/wreal models and co-simulation testbench work."
     },
     {
       "title": "MediaTek Careers: 2027 design-automation internship (MSL120260904001)",
       "url": "https://yourcareers.mediatek.com/en/jobs/MSL120260904001?categorys=9009&locations=0000009291",
+      "kind": "job-posting",
+      "dateBasis": "observed",
       "checkedAt": "2026-10-05",
       "summary": "Official indexed listing checked October 5, 2026; first publication is not established. It describes analog/RF/mixed-signal design automation, Python/EDA/data tools and exploratory AI applications."
     },
     {
       "title": "MediaTek LinkedIn job listing: [2026 Internship] Mixed Signal Verification Intern",
       "url": "https://sg.linkedin.com/jobs/view/2026-internship-mixed-signal-verification-intern-at-mediatek-4301977687",
+      "kind": "job-posting",
       "checkedAt": "2026-10-06",
       "summary": "Preserved closed 2026 internship listing repeats RF macro/co-simulation, calibration and leaf-cell Verilog/wreal model, and RF-digital testbench duties. Its exact first posting date is unconfirmed; no earlier day is inferred from the work-term label or relative age."
     }

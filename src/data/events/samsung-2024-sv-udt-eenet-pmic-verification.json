@@ -17,6 +17,8 @@
     {
       "title": "Accelerating PMIC Verification Using Digital Mixed Signal Methodology",
       "url": "https://61dac.conference-program.com/presentation/?id=ETPOST217&sess=sess232",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The official DAC 2024 schedule identifies Samsung authors including Vijay Kumar, dates the presentation to June 24, and describes its SystemVerilog UDT/EEnet PMIC focus."
     }

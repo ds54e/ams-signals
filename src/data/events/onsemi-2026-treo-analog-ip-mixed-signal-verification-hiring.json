@@ -15,12 +15,14 @@
     {
       "title": "onsemi Careers: Mixed-Signal Verification Engineer – Analog IP (2505537)",
       "url": "https://hctz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2505537",
+      "kind": "job-posting",
       "checkedAt": "2026-08-31",
       "summary": "The official onsemi Oracle recruiting record exposes a May 19, 2026 posting timestamp and describes Treo digital-on-top AMS verification, reusable UVM environments, RNM/VAMS models, assertions, coverage, and model validation."
     },
     {
       "title": "onsemi: Spring 2027 IC design internship — ASU recruitment listing",
       "url": "https://career.eoss.asu.edu/jobs/onsemi-spring-2027-ic-design-engineer-intern/",
+      "kind": "job-posting",
       "checkedAt": "2026-10-05",
       "summary": "Employer-supplied university listing dated September 29, 2026 describes Treo and possible student assignments in digital-on-top analog-IP verification, SystemVerilog assertions/coverage, Verilog-A/AMS models and AI-assisted design exploration. These are possible assignments, not duties promised to every intern."
     }

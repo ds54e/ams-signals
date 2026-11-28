@@ -15,12 +15,16 @@
     {
       "title": "Novel Mixed-Signal Verification Methodology Using Complex UDNs",
       "url": "https://dvcon-proceedings.org/document/novel-mixed-signal-verification-methodology-using-complex-udns/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "DVCon's record identifies the Roche Sequencing Solutions paper on complex SystemVerilog user-defined nettypes."
     },
     {
       "title": "Novel Mixed-Signal Verification Methodology Using Complex UDNs — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/novel-mixed-signal-verification-methodology-using-complex-udns.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The paper details the structured UDN, runtime resolution, GUI support, SAR ADC timing comparison, and reported polarity defect."
     }

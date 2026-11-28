@@ -15,12 +15,16 @@
     {
       "title": "SNUG Taiwan 2026 proceedings",
       "url": "https://www.synopsys.com/community/snug/snug-taiwan/location-proceedings-2026.html",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-21",
       "summary": "Synopsys lists the Credo presentation by Yenlin Lee and Sung En Wang under Analog Mixed Signal Design and identifies it as a Best Presentation Award winner."
     },
     {
       "title": "SNUG Taiwan 2026 Call for Content portal",
       "url": "https://my.reviewr.com/s2/site/snug_taiwan2026",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-21",
       "summary": "The official SNUG Taiwan portal states that the conference was held at the Sheraton Hsinchu Hotel on August 10, 2026."
     }

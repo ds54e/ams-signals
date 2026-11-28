@@ -13,6 +13,8 @@
     {
       "title": "Scalable, Re-usable UVM DMS AMS Based Verification Methodology for Mixed-Signal SoCs",
       "url": "https://dvcon-proceedings.org/document/scalable-re-usable-uvm-dms-ams-based-verification-methodology-for-mixed-signal-socs/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "2019 DVCon paper by Broadcom authors describing reusable full-chip UVM environments across DMS, AMS, and transistor-level representations."
     }

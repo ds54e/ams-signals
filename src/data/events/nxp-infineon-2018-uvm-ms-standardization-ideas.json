@@ -13,12 +13,15 @@
     {
       "title": "UVM mixed signal extensions — Sharing Best Practice and Standardization Ideas",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/UVM-mixed-signal-extensionsSharing-Best-Practice-and-Standardization-Ideas.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-02",
       "summary": "DVCon Europe 2018 tutorial by NXP and Infineon presenting UVM mixed-signal practices, missing API and standardization needs, A-UVM features and an IGBT gate-driver case, and discussion of a possible Accellera UVM-AMS working group."
     },
     {
       "title": "Accellera Community Newsletter: September 2019",
       "url": "https://www.accellera.org/news/newsletters/2019-september",
+      "kind": "news",
       "checkedAt": "2026-09-02",
       "summary": "Accellera states that multiple discussions at DVCon Europe the previous year resulted in creation of the UVM-AMS Proposed Working Group."
     }

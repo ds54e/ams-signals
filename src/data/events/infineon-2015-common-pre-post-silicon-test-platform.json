@@ -13,18 +13,22 @@
     {
       "title": "2015 IEEE International Instrumentation and Measurement Technology Conference Final Program",
       "url": "https://imtc2015.ieee-ims.org/sites/2015.imtc.ieee-ims.org/files/I2MTC-2015_final-program_v7.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-02",
       "summary": "Official I2MTC 2015 program listing the Infineon/FH Technikum Wien pre- and post-silicon verification paper on May 13, 2015."
     },
     {
       "title": "A common platform for bridging pre- and post-silicon verification in mixed-signal designs",
       "url": "https://www.researchgate.net/publication/283668530_A_common_platform_for_bridging_pre-_and_post-silicon_verification_in_mixed-signal_designs",
+      "kind": "proceedings",
       "checkedAt": "2026-09-02",
       "summary": "Author-uploaded paper describing the common Perl-based test description and its mapping to Infineon's AGENtiX pre-silicon and JAZZ post-silicon environments."
     },
     {
       "title": "Unification of Pre- and Post-Silicon Verification Flows",
       "url": "https://embsys.technikum-wien.at/staff/widhalm/docs/2016_mess-unification_of_pre_and_post_silicon_verification_flows.pdf",
+      "kind": "proceedings",
       "checkedAt": "2026-09-02",
       "summary": "Follow-up poster summarizing the single-test-description approach, hardware abstraction, SystemC pre-silicon execution and lab-equipment post-silicon execution."
     }

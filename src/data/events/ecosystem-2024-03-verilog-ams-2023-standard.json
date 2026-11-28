@@ -13,12 +13,16 @@
     {
       "title": "Accellera Approves Verilog-AMS 2023 Standard for Release",
       "url": "https://www.accellera.org/news/press-releases/393-accellera-approves-verilog-ams-2023-standard-for-release",
+      "kind": "press-release",
+      "dateBasis": "published",
       "checkedAt": "2026-08-30",
       "summary": "Official March 4, 2024, release announcement identifying Peter Grove as working-group chair and summarizing the standard's updates."
     },
     {
       "title": "Verilog-AMS Language Reference Manual, Version 2.5",
       "url": "https://www.accellera.org/images/downloads/standards/v-ams/VAMS-LRM-2023.pdf",
+      "kind": "standard",
+      "dateBasis": "published",
       "checkedAt": "2026-08-30",
       "summary": "Released Verilog-AMS 2023 standard, including the participant list used to associate the tracked companies with this shared event."
     }

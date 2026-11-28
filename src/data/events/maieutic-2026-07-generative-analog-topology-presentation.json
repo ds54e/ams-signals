@@ -17,12 +17,15 @@
     {
       "title": "Maieutic company announcement: Rakesh Kumar at DAC 2026",
       "url": "https://www.linkedin.com/company/maieutic-semiconductors",
+      "kind": "other",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-19",
       "summary": "The company post explicitly gives July 27, 2026, room 104C, noon, the presenter and the GenAI circuit-design topic."
     },
     {
       "title": "UTEC: Maieutic founders and analog-design scope",
       "url": "https://www.ut-ec.co.jp/english/our_companies/maieutic-semiconductors-pvt-ltd/",
+      "kind": "company-page",
       "checkedAt": "2026-10-19",
       "summary": "The investor identifies Rakesh Kumar as cofounder/CPO and explains the team's analog IC design experience and AI-assisted design mission; prior Renesas employment is not treated as a technology-transfer claim."
     }

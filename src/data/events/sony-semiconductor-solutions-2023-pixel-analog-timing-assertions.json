@@ -15,6 +15,7 @@
     {
       "title": "先輩社員インタビュー — 垣根を超えて、感動をつくる。専門性不問コース",
       "url": "https://www.sony-semicon.com/ja/jobs/ctf/interview.html",
+      "kind": "company-page",
       "checkedAt": "2026-08-31",
       "summary": "The official SSS recruiting interview, published on the site's 2023 edition, describes the H timing-assertion mechanism and its exhaustive verification of signals controlling pixels and analog circuits."
     }

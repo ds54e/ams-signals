@@ -15,12 +15,15 @@
     {
       "title": "Allegro MicroSystems: Mixed Signal Design Verification Engineer — ASU recruitment listing",
       "url": "https://career.eoss.asu.edu/jobs/allegro-microsystems-llc-mixed-signal-design-verification-engineer/",
+      "kind": "job-posting",
+      "dateBasis": "posted",
       "checkedAt": "2026-10-05",
       "summary": "Employer-supplied description on the university career board; recruitment began September 21, 2026. This is the board listing date, not a claim about the earliest employer publication. It details AMS/RNM models and startup, brownout and reset checks."
     },
     {
       "title": "Allegro Careers: Principal mixed-signal verification team lead (R6656)",
       "url": "https://allegromicro.wd5.myworkdayjobs.com/en-US/AllegroCareers/job/Principal-Mixed-Signal-Design-Verification--Team-Lead_R6656",
+      "kind": "job-posting",
       "checkedAt": "2026-10-05",
       "summary": "Official Richardson Power IC leadership listing checked October 5, 2026; its first publication date is not established. It covers reusable UVM, behavioral models, requirements traceability, safety assertions and exploration of AI automation."
     }

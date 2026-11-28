@@ -15,12 +15,16 @@
     {
       "title": "Implementing Functional Coverage for Analog IPs in Mixed-Signal Verification Environments",
       "url": "https://dvcon-proceedings.org/document/implementing-functional-coverage-for-analog-ips-in-mixed-signal-verification-environments-2/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "DVCon's record identifies the ams OSRAM functional-coverage paper."
     },
     {
       "title": "Implementing Functional Coverage for Analog IPs in Mixed-Signal Verification Environments — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/DVConEU_2025_paper_102.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The paper documents the shared UVM coverage approach across DMS and AMS modes and the analog effects observed only in schematic runs."
     }

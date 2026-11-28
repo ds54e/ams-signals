@@ -17,12 +17,15 @@
     {
       "title": "DAC 2026: ANA-MODELGEN",
       "url": "https://63dac.conference-program.com/presentation/?id=ENGPRES367&sess=sess272",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-19",
       "summary": "Official program identifies the TI authors including Aadhar Sharma, July 28 presentation, behavioral-model/testbench generation and SPICE equivalence scope. No AI mechanism is specified in the abstract."
     },
     {
       "title": "Aadhar Sharma: DAC 2026 reflections on ANA-MODELGEN and UVM-MS",
       "url": "https://www.linkedin.com/posts/aadharsharma218_dac2026-designautomation-semiconductors-activity-7497927138050895872-jnpv",
+      "kind": "other",
       "checkedAt": "2026-10-25",
       "summary": "The presenter's own public post, dated August 25, 2026 at 08:05 UTC, names both presentations and attributes them to his TI teams. It supports personal participation and stated follow-up plans; its publication date is distinct from the July presentations."
     }

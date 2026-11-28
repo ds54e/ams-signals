@@ -13,12 +13,16 @@
     {
       "title": "SNUG Japan 2025 Session Timetable",
       "url": "https://www.event-entry.net/snugjapan2025/timetable.php",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "Official session abstract on KIOXIA's product-development use of SPICE with AMS co-simulation, PrimeSim HT, and VC Execution Manager for flash-memory verification."
     },
     {
       "title": "SNUG Japan 2025",
       "url": "https://www.zuken.co.jp/news/snug2025/",
+      "kind": "company-page",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "Zuken's event notice identifies September 19, 2025 as the SNUG Japan 2025 conference date."
     }

@@ -13,12 +13,15 @@
     {
       "title": "Mixed-Signal Verification Methodology to Verify Type-C USB",
       "url": "https://dvcon-proceedings.org/document/mixed-signal-verification-methodology-to-verify-type-c-usb/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "Cadence-authored 2017 paper on extending a digital UVM environment to mixed-signal Type-C USB and SerDes verification."
     },
     {
       "title": "Efficient Verification of Mixed-Signal SerDes IP Using UVM",
       "url": "https://www.cadence.com/en_US/home/resources/white-papers/efficient-verification-of-mixed-signal-series-ip-using-uvm-wp.html",
+      "kind": "company-page",
       "checkedAt": "2026-08-30",
       "summary": "Cadence's companion methodology page for UVM-based mixed-signal SerDes IP verification."
     }

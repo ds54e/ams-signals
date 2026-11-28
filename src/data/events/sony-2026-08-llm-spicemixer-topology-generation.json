@@ -19,12 +19,15 @@
     {
       "title": "Spicing up Genetic Netlist Generation with LLMs: publication record",
       "url": "https://arxiv.org/abs/2608.23317",
+      "kind": "paper",
+      "dateBasis": "published",
       "checkedAt": "2026-10-19",
       "summary": "The arXiv record dates the initial version to August 24, 2026."
     },
     {
       "title": "LLM-SPICEMixer v1: affiliations and synthesis flow",
       "url": "https://arxiv.org/html/2608.23317v1",
+      "kind": "paper",
       "checkedAt": "2026-10-19",
       "summary": "The manuscript explicitly identifies Sony AI and Sony Semiconductor Solutions, the IGEL netlist-proposal operator and transistor-level circuit synthesis evaluated by SPICE."
     }

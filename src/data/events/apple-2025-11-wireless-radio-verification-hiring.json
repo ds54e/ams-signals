@@ -13,6 +13,8 @@
     {
       "title": "Wireless Radio Verification Engineer",
       "url": "https://jobs.apple.com/en-us/details/200632358-3956/wireless-radio-verification-engineer",
+      "kind": "job-posting",
+      "dateBasis": "posted",
       "checkedAt": "2026-09-02",
       "summary": "Official Apple posting dated November 17, 2025, describing verification of radio digital controllers and Digital+RF subsystems with UVM, constrained random testing, coverage, assertions, and mixed-signal co-simulation."
     }

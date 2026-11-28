@@ -15,6 +15,7 @@
     {
       "title": "Mythic Careers API: Senior Digital & Mixed-Signal Verification Engineer",
       "url": "https://api.lever.co/v0/postings/mythic-ai.com/f9faeb06-60f1-4b04-9775-cd6854eca636",
+      "kind": "job-posting",
       "checkedAt": "2026-08-31",
       "summary": "The official Lever API record exposes an October 30, 2025 creation timestamp and describes RNM creation, analog-compute-core verification, UVM, top-level algorithms, and mixed-signal controller verification."
     }

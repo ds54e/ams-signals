@@ -15,6 +15,8 @@
     {
       "title": "Mixed-Signal Functional Verification Methodology for Embedded Non-Volatile Memory Using ESP Simulation",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/Mixed-signal-Functional-Verification-Methodology-for-embedded-Non-volatile-Memory-using-ESP-simulation-1.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The Samsung Foundry paper describes the netlist-extraction, module-conversion, custom-testbench, and ESP symbolic-simulation method and its eMRAM, eFLASH, and OTP cases."
     }

@@ -21,6 +21,16 @@
 .source-card h3 { margin: 0 0 8px; font-size: 1rem; }
 .source-card p { margin: 8px 0; color: var(--muted); line-height: 1.62; }
 .source-card .source-availability { width: fit-content; color: var(--accent-ink); }
+/* Quiet source-kind label on Event pages and in the Evidence Inspector. */
+.source-card .source-kind,
+.detail-source .source-kind {
+  display: block;
+  margin: 0 0 4px;
+  color: var(--muted);
+  font: 400 var(--type-micro)/var(--leading-meta) var(--font-mono);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
 .source-card .source-availability.unavailable { color: var(--danger-muted); }
 .unavailable-source-title { color: var(--text); }
 .entity-header {

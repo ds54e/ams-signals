@@ -17,6 +17,7 @@
     {
       "title": "IBM Research: HRL-Topo",
       "url": "https://research.ibm.com/publications/hrl-topo-hierarchical-reinforcement-learning-with-large-language-models-for-analog-circuit-topology-synthesis",
+      "kind": "proceedings",
       "checkedAt": "2026-10-19",
       "summary": "IBM lists July 26, 2026, DAC 2026, the author group including Xin Zhang, and the hierarchical reinforcement-learning/LLM topology-synthesis scope."
     }

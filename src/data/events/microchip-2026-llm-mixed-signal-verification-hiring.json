@@ -15,12 +15,15 @@
     {
       "title": "Microchip Careers: Senior Engineer I – Verification (R1497-26)",
       "url": "https://microchiphr.wd5.myworkdayjobs.com/en-US/External/job/Senior-Engineer-I---Verification_R1497-26-9",
+      "kind": "job-posting",
       "checkedAt": "2026-09-02",
       "summary": "The official Microchip requisition describes the full-chip AMS scope, RNM preference, and LLM-assisted stimulus, debug, waveform-triage, failure-clustering, experimentation, and EDA-integration mandate; it exposes only relative posting age, so this Event uses year precision."
     },
     {
       "title": "Microchip Careers: Senior Engineer II – AMS Verification (R4346-26)",
       "url": "https://wd5.myworkdaysite.com/recruiting/microchiphr/External/job/India---Chennai/Senior-Engineer-II---AMS-Verification_R4346-26-7",
+      "kind": "job-posting",
+      "dateBasis": "posted",
       "checkedAt": "2026-11-07",
       "summary": "Official public Workday startDate is November 4, 2026. Full duties name WIPD in Chennai, HDL behavioral models, SPICE/applicable silicon correlation and AI-assisted verification/modeling/debug workflows. A shared direct team with R1497-26 is not established."
     }

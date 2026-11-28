@@ -15,12 +15,16 @@
     {
       "title": "A Configurable Re-Usable UVM Environment Coupled with an Advanced SPICE Simulator for AMS Verification of a Display PMIC",
       "url": "https://dvcon-proceedings.org/document/a-configurable-re-usable-uvm-environment-coupled-with-advanced-spice-simulator-for-analog-and-mixed-signal-verification-of-a-display-pmic/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "DVCon's record identifies the Samsung display-PMIC UVM and SPICE verification paper."
     },
     {
       "title": "A Configurable Re-Usable UVM Environment Coupled with an Advanced SPICE Simulator — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/1013.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The paper describes UVM-environment reuse for AMS/SPICE tests, reported pre-tapeout schematic findings, and silicon correlation."
     }

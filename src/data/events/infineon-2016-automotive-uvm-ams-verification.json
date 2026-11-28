@@ -15,12 +15,16 @@
     {
       "title": "AMS Verification in a UVM Environment",
       "url": "https://dvcon-proceedings.org/document/ams-verification-in-a-uvm-environment/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "DVCon's record identifies Silvia Strähle of Infineon and the UVM-based AMS verification paper."
     },
     {
       "title": "AMS Verification in a UVM Environment — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/ams-verification-in-a-uvm-environment-paper.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The paper details the automotive requirements context, behavioral-model and netlist substitution, and analog-condition checks."
     }

@@ -36,7 +36,7 @@ const validEvent = {
   people: [],
   headline: 'Acme presents a demonstration',
   fact: 'An Acme presentation describes a demonstration.',
-  sources: [{ title: 'Acme', url: 'https://example.org/acme', checkedAt: '2026-09-21', summary: 'Public presentation.' }],
+  sources: [{ title: 'Acme', url: 'https://example.org/acme', kind: 'proceedings', checkedAt: '2026-09-21', summary: 'Public presentation.' }],
   addedAt: '2026-09-22',
 };
 

@@ -19,18 +19,23 @@
     {
       "title": "Metric Driven Verification of Mixed Signal Designs",
       "url": "https://dvcon-proceedings.org/document/metric-driven-verification-of-mixed-signal-designs/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "DVCon's record identifies LSI and Cadence authors for the HDD-preamplifier real-number-modeling case study."
     },
     {
       "title": "Metric Driven Verification of Mixed Signal Designs — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/metric-driven-verification-of-mixed-signal-designs.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The paper reports the RNM architecture, simulation-speed comparison, accuracy result, and chip-level verification option."
     },
     {
       "title": "Real Number Model Development and Application in Mixed-Signal SoC Verification",
       "url": "https://community.cadence.com/cadence_blogs_8/b/cic/posts/cdnlive-real-number-model-development-and-application-in-mixed-signal-soc-verification",
+      "kind": "company-page",
       "checkedAt": "2026-08-30",
       "summary": "Cadence's 2012 account reports LSI's application results, including its stated speed, accuracy, coverage, and first-silicon outcomes."
     }

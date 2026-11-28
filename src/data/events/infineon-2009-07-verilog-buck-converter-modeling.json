@@ -15,12 +15,16 @@
     {
       "title": "Discrete time large-signal model of dc-dc converters for system level simulation of digitally controlled SMPS",
       "url": "https://www.researchgate.net/publication/224576504_Discrete_time_large-signal_model_of_dc-dc_converters_for_system_level_simulation_of_digitally_controlled_SMPS",
+      "kind": "proceedings",
+      "dateBasis": "published",
       "checkedAt": "2026-11-07",
       "summary": "The author-uploaded original paper identifies the historical University of Trieste and Infineon Technologies, Padova affiliations and describes the Verilog HDL buck-converter model and comparisons with a prototype. ResearchGate labels the publication August 2009 and the author upload January 9, 2017; the Event uses the July 2009 proceedings month recorded by the university bibliography."
     },
     {
       "title": "University of Trieste, Image Processing Laboratory: 2009 publications",
       "url": "https://ipl.dia.units.it/the-laboratory/publications/42-2009",
+      "kind": "proceedings",
+      "dateBasis": "published",
       "checkedAt": "2026-11-07",
       "summary": "The University of Trieste bibliography lists the paper title and authors in PRIME-09, Cork, pages 60–63, July 2009, establishing the proceedings month used for this Event."
     }

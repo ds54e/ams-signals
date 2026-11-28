@@ -15,12 +15,16 @@
     {
       "title": "Automated Correct-by-Construct Methodology for RTL Design and AMS Test Bench Generation",
       "url": "https://dvcon-proceedings.org/document/automated-correct-by-construct-methodology-for-rtl-design-and-analog-mixed-signal-test-bench-generation-enables-early-design-closure-of-mixed-signal-soc/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "DVCon's record describes the Texas Instruments specification-driven RTL and AMS testbench-generation methodology."
     },
     {
       "title": "Automated Correct-by-Construct Methodology — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/automated-correct-by-construct-methodology-for-rtl-design-and-analog-mixed-signal-test-bench-generation-enab.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The paper details generated testbench, RTL, assertion, and results infrastructure and reports the timing outcome for its power-management case."
     }

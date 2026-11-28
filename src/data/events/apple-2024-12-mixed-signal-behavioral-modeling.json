@@ -13,6 +13,8 @@
     {
       "title": "Mixed-Signal Behavioral Modeling Engineer",
       "url": "https://jobs.apple.com/en-sa/details/200581671/mixed-signal-behavioral-modeling-engineer",
+      "kind": "job-posting",
+      "dateBasis": "posted",
       "checkedAt": "2026-08-30",
       "summary": "Official Apple role dated December 3, 2024, covering non-ideal SystemVerilog models, circuit and formal-equivalence checks, modeling methodology, coverage, and automation."
     }

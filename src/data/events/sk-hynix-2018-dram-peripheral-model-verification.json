@@ -16,12 +16,15 @@
     {
       "title": "SNU MICS Group publication list: Analog/Mixed-Signal Verification of DRAM Peripherals with Automatically-Generated System Verilog Models",
       "url": "https://mics.snu.ac.kr/people.html",
+      "kind": "proceedings",
       "checkedAt": "2026-10-25",
       "summary": "Jiho Lee’s publication list records the Yinjae Lee, Jiho Lee et al. DAC IP/DT Track work in 2018."
     },
     {
       "title": "SK Hynix to Present DRAM Verification Flow Based on XMODEL at DAC 2018 Designer Track",
       "url": "https://www.scianalog.com/news/skhynix-dac2018/",
+      "kind": "press-release",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-25",
       "summary": "The April 19 advance announcement explicitly identifies joint SK hynix/SNU/Scientific Analog work, MODELZEN and XMODEL, and a planned June 27 poster; no quantitative result is given."
     }

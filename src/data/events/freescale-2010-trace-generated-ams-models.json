@@ -17,6 +17,8 @@
     {
       "title": "Analog/Mixed-Signal Circuit Verification Using Models Generated from Simulation Traces",
       "url": "https://doi.org/10.1142/S0129054110007209",
+      "kind": "paper",
+      "dateBasis": "published",
       "checkedAt": "2026-08-30",
       "summary": "The 2010 journal record identifies Scott Little with Freescale Semiconductor and describes automatic generation of abstraction models from transistor-level traces for formal verification and system simulation."
     }

@@ -17,6 +17,8 @@
     {
       "title": "Siemens overview of AMS debugging with Mixed-Signal Visualizer",
       "url": "https://blogs.sw.siemens.com/cicv/2026/08/12/from-complexity-to-clarity-simplifying-ams-verification-with-mixed-signal-visualizer/",
+      "kind": "company-page",
+      "dateBasis": "published",
       "checkedAt": "2026-10-19",
       "summary": "Siemens authors describe mixed-hierarchy navigation, automatic schematics, and analog/digital boundary inspection in an August 12, 2026 article. The byline names Neel Natekar and Luong Nguyen."
     }

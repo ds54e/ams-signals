@@ -15,6 +15,7 @@
     {
       "title": "Apple Analog and Digital Design search results (historical)",
       "url": "https://jobs.apple.com/en-us/search?location=United-States-USA&team=Analog-and-Digital-Design-HRDWR-ADD",
+      "kind": "job-posting",
       "checkedAt": "2026-08-30",
       "status": "unavailable",
       "summary": "Apple's historical search results dated Cupertino and Austin variants of the role to June 18, 2025; those results are no longer present at the last check."
@@ -22,6 +23,7 @@
     {
       "title": "Mixed-Signal Model Verification Engineer — Jobaaj mirror",
       "url": "https://www.jobaaj.com/job/apple-mixed-signal-model-verification-engineer-austin-texas-united-states-3-to-5-years-1091696",
+      "kind": "job-posting",
       "checkedAt": "2026-08-30",
       "summary": "Recovery copy of the Apple role describing circuit comparison, functional tests, assertions, formal equivalence, lint, timing checks, and automation."
     }

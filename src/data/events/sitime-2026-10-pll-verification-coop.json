@@ -15,6 +15,8 @@
     {
       "title": "SiTime: ASIC digital-verification Co-op — employer LinkedIn posting",
       "url": "https://ca.linkedin.com/jobs/view/co-op-asic-digital-verification-engineer-at-sitime-4473987683",
+      "kind": "job-posting",
+      "dateBasis": "observed",
       "checkedAt": "2026-10-05",
       "summary": "Employer posting checked October 5, 2026; first publication is not established. It explicitly identifies mixed-signal PLL ICs and a sixteen-week Co-op starting January 2027, with testbench/test-case work and welcomed SystemVerilog/UVM skills."
     }

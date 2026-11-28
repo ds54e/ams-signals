@@ -15,12 +15,16 @@
     {
       "title": "Mixed-Signal Systems-on-Chip Design Verification with Automatic Real-Number Abstraction",
       "url": "https://dvcon-proceedings.org/document/mixed-signal-systems-on-chip-design-verification-with-automatic-real-number-abstraction/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "DVCon's record identifies the Analog Devices paper on automatically generated real-number abstractions for SoC verification."
     },
     {
       "title": "Mixed-Signal Systems-on-Chip Design Verification with Automatic Real-Number Abstraction — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/mixed-signal-systems-on-chip-design-verification-with-automatic-real-number-abstraction.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The paper reports the abstraction flow, use across ADI tapeouts, defect detection, and its stated simulation-speed and accuracy results."
     }

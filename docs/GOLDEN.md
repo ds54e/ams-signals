@@ -18,6 +18,24 @@ A corporate announcement needs a concrete qualifying circuit-design or AMS workf
 
 Prefer primary sources and retain their position: a program lists a presentation, a patent publication describes its claims, a paper or vendor/customer report describes its reported results, and a job advertisement states requirements. Proposals, previews and roadmaps are not issued standards or released features. A job's desired experience is not necessarily its assigned work, and recruitment is not proof of internal adoption. Hold candidates without enough evidence of the qualifying modeling, verification or analog-design use; do not publish speculative candidates or add a pending state to Golden.
 
+Each source records its modality as structured metadata. `kind` (required) states what the source is as a document:
+
+| `kind` | Use for |
+| --- | --- |
+| `job-posting` | An employer requisition, careers or job-board listing (including mirrors), or a public post that announces a specific opening |
+| `paper` | A journal article, preprint, company technical journal article or its publisher/bibliography record |
+| `proceedings` | A conference or user-group paper, poster, slides, session/program/agenda page, proceedings record or official event page |
+| `patent` | A patent application or grant record |
+| `press-release` | A company or standards-body announcement or newsroom post |
+| `company-page` | Other company-published material: product, customer-story, blog, white-paper, webinar or technical-article pages |
+| `standard` | A standards-body specification, working-group page or standardization status document |
+| `thesis` | A thesis or dissertation record |
+| `repository` | A public code repository or release |
+| `news` | Independent or sponsored news coverage and organization newsletters |
+| `other` | Professional profiles, personal posts, course pages, videos and anything else |
+
+Classify the document from its URL, title and summary, not from the Event's topic: a recruiting-site interview is a `company-page`, and an employer's own LinkedIn opening is a `job-posting`. Optional `dateBasis` records what the Event date means with respect to that source: `posted` (job posting or post date), `observed` (an actual observation because the original date is not established), `published`, `presented` (presentation, session or defense), `filed`, `granted` (both patent-only) or `updated`. Add it only when the source makes the basis clear, such as a dated posting, a conference presentation or a patent publication, and that date agrees with the Event; omit it otherwise. Neither field replaces stating the modality and date meaning in the fact or summary. `npm run lint:facts` requires hiring modality wording (posted, listed, role, job posting, position, careers, internship and similar) in every Event that cites a `job-posting` source; its URL/text hiring heuristics apply only to sources without `kind`.
+
 For hiring, separate assigned work from desired qualifications. Require a concrete modeling, verification or AI analog-design responsibility; an AMS language or tool listed only as prior experience is insufficient by itself. Describe an advertisement as a posted role, an internship mandate as planned work and a completed internship as a reported accomplishment. Do not convert recruitment into proof of deployment, team-wide capability or completed results.
 
 Read a personal technical report in its own terms. Identify the employer and period supported by that report; do not infer that a named team, manager or current employer participated. A recruiter or reposter is not automatically a technical participant. Prefer the original posting or author report over a copied description when available.
@@ -48,6 +66,6 @@ Companies are current canonical corporate browsing groups. Associate acquired pr
 
 Golden JSON records live directly in their Events, Companies or People directory; `npm run validate` rejects nested records so the deterministic gate covers the same corpus as the build. Event start/end dates use the stated precision (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`), valid calendar values and an end not before start. Source check dates and Company review dates use valid `YYYY-MM-DD` values. Dates use four-digit years (0000–9999), without a current-year cutoff; validation never fills in a more precise factual date.
 
-Source records contain URL, check date, short factual summary and optional availability/archive metadata. The repository is not a source-document archive. A verified Event may remain when its original URL disappears, with availability explicit; add a responsibly verified replacement or archive when available. Schemas own record shape.
+Source records contain URL, `kind`, optional `dateBasis`, check date, short factual summary and optional availability/archive metadata. The repository is not a source-document archive. A verified Event may remain when its original URL disappears, with availability explicit; add a responsibly verified replacement or archive when available. Schemas own record shape.
 
 Keep published facts in Golden records rather than a parallel candidate ledger. Do not add pending or speculative records to Golden. Run the content gates in [Testing](TESTING.md) and follow [Releasing](../RELEASING.md) for integration and publication; research or local editing does not authorize a new publication destination.

@@ -17,12 +17,16 @@
     {
       "title": "Harnessing SV-RNM Based Modelling and Simulation Methodology for Verifying a Complex SSD PMIC",
       "url": "https://dvcon-proceedings.org/document/harnessing-sv-rnm-based-modelling-and-simulation-methodology-for-verifying-a-complex-pmic-designed-for-ssd-applications-2/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "DVCon's record identifies the Samsung SSD PMIC real-number-modeling case study."
     },
     {
       "title": "Harnessing SV-RNM Based Modelling and Simulation Methodology for Verifying a Complex SSD PMIC — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/Harnessing-SV-RNM-Based-Modelling-and-Simulation-Methodology-for-Verifying-a-Complex-PMIC-designed-for-SSD-Applications.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The paper documents the RNM models, randomized I2C and Python checks, test count, effort, and reported speed range."
     }

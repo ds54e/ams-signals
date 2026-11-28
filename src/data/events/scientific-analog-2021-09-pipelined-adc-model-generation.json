@@ -17,12 +17,16 @@
     {
       "title": "Automatic Generation of SystemVerilog Models from Analog/Mixed-Signal Circuits: a Pipelined ADC Example — webinar record",
       "url": "https://www.scianalog.com/webinars/w20210915/",
+      "kind": "company-page",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-25",
       "summary": "The September 15 record describes both approaches, their abstraction/manual-input tradeoffs and recording resources."
     },
     {
       "title": "Scientific Analog announcement of the IEEE SSCS webinar",
       "url": "https://www.scianalog.com/news/webinar-02/",
+      "kind": "press-release",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-25",
       "summary": "The September 3 announcement names IEEE Silicon Valley SSCS sponsorship and the September 15 event time, distinguishing news from presentation."
     }

@@ -26,7 +26,7 @@ const event = (
     people,
     headline: id,
     fact: id,
-    sources: [{ title: id, url: 'https://example.com/', checkedAt: '2026-01-01', summary: id }],
+    sources: [{ title: id, url: 'https://example.com/', kind: 'other', checkedAt: '2026-01-01', summary: id }],
   },
 } as unknown as Event);
 

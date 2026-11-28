@@ -15,12 +15,16 @@
     {
       "title": "Strategy and Environment for SOC Mixed-Signal Validation: A Case Study",
       "url": "https://dvcon-proceedings.org/document/strategy-and-environment-for-soc-mixed-signal-validation-a-case-study/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-02",
       "summary": "The DVCon archive dates the Intel-authored paper to 2010 and identifies it as a full-chip mixed-signal validation case study."
     },
     {
       "title": "Strategy and Environment for SOC Mixed-Signal Validation: A Case Study — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/strategy-and-environment-for-soc-mixed-signal-validation-a-case-study.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-02",
       "summary": "The paper describes the real-valued SystemVerilog port strategy, behavioral-model substitution and equivalence checking, and reported application to three successive Intel SoC projects."
     }

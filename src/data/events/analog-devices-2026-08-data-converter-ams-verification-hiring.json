@@ -15,12 +15,15 @@
     {
       "title": "Analog Devices Careers: Mixed Signal Design Verification Engineer (R263851)",
       "url": "https://analogdevices.wd1.myworkdayjobs.com/External/job/US-MA-Wilmington/Mixed-Signal-Design-Verification-Engineer_R263851",
+      "kind": "job-posting",
+      "dateBasis": "posted",
       "checkedAt": "2026-10-06",
       "summary": "Official employer page and public job data confirm the data-converter SoC modeling mandate. JobPosting datePosted and job-data startDate both identify August 4, 2026."
     },
     {
       "title": "ADI Careers: Senior Analog/Mixed-Signal Design Verification Engineer (R266818)",
       "url": "https://analogdevices.wd1.myworkdayjobs.com/en-US/External/job/Senior-Engineer--Digital-Verification_R266818",
+      "kind": "job-posting",
       "checkedAt": "2026-10-25",
       "summary": "Official public Workday jobPostingInfo gives startDate October 13, 2026 and R266818. The full description explicitly assigns behavioral-model validation, fidelity/performance tradeoffs, traceable coverage and reusable AMS verification architecture."
     }

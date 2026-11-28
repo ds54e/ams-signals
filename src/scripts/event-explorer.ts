@@ -26,6 +26,7 @@ import {
   searchTerms,
   type SearchIndex,
 } from '../lib/search';
+import { sourceKindLabel, sourcesMatchKindFilter } from '../lib/source-kinds.mjs';
 
 interface IndexedField extends ExplorerSearchField {
   index: SearchIndex;
@@ -105,6 +106,7 @@ async function startExplorer(root: HTMLElement, events: ExplorerEvent[]): Promis
   const isActivityMatrix = root.hasAttribute('data-activity-matrix');
   const search = root.querySelector<HTMLInputElement>('[data-search]')!;
   const kind = root.querySelector<HTMLSelectElement>('[data-kind]');
+  const sourceKind = root.querySelector<HTMLSelectElement>('[data-source-kind]');
   const status = root.querySelector<HTMLElement>('[data-status]')!;
   const companyChecks = all<HTMLInputElement>(root, '[data-company-options] input[type="checkbox"]');
   const companyOptions = all<HTMLElement>(root, '[data-company-option]');
@@ -196,6 +198,12 @@ async function startExplorer(root: HTMLElement, events: ExplorerEvent[]): Promis
     sources.forEach((source) => {
       const card = document.createElement('article');
       card.className = 'detail-source';
+
+      const kindLabel = document.createElement('span');
+      kindLabel.className = 'source-kind';
+      kindLabel.dataset.sourceKindLabel = source.kind;
+      kindLabel.textContent = sourceKindLabel(source.kind);
+      card.append(kindLabel);
 
       const heading = document.createElement('h4');
       if (source.status === 'available') {
@@ -335,20 +343,25 @@ async function startExplorer(root: HTMLElement, events: ExplorerEvent[]): Promis
       const url = new URL(href, window.location.href);
       const targetParams = new URLSearchParams(params);
       targetParams.delete('view');
-      if (link.getAttribute('data-filter-surface') === 'timeline') targetParams.delete('kind');
-      else targetParams.delete('companies');
+      // Timeline supports neither Signal type nor Source type; Events has no Company picker.
+      if (link.getAttribute('data-filter-surface') === 'timeline') {
+        targetParams.delete('kind');
+        targetParams.delete('source');
+      } else targetParams.delete('companies');
       url.search = targetParams.toString();
       link.setAttribute('href', `${url.pathname}${url.search}${url.hash}`);
     });
   };
 
-  const updateUrl = (selected: Set<string>, kindValue: string) => {
+  const updateUrl = (selected: Set<string>, kindValue: string, sourceValue: string) => {
     const params = new URLSearchParams(window.location.search);
     const query = search.value.trim();
     if (query) params.set('q', query);
     else params.delete('q');
     if (kind && kindValue !== 'all') params.set('kind', kindValue);
     else params.delete('kind');
+    if (sourceKind && sourceValue !== 'all') params.set('source', sourceValue);
+    else params.delete('source');
     params.delete('view');
 
     if (supportsCompanyFilter) {
@@ -389,16 +402,18 @@ async function startExplorer(root: HTMLElement, events: ExplorerEvent[]): Promis
   const apply = () => {
     const terms = searchTerms(search.value);
     const kindValue = kind?.value || 'all';
+    const sourceValue = sourceKind?.value || 'all';
     const selected = selectedCompanyIds();
     const allCompaniesSelected = selected.size === companyChecks.length;
     const visibleEvents = events.filter((event) => {
       const matchesText = searchIndexMatches(indexed.get(event.id)!.index, terms);
       const matchesKind = kindValue === 'all' || event.kind === kindValue;
+      const matchesSource = sourceValue === 'all' || sourcesMatchKindFilter(event.sources, sourceValue);
       const matchesCompany = !supportsCompanyFilter
         || (event.companies.length === 0
           ? allCompaniesSelected
           : event.companies.some((company) => selected.has(company.id)));
-      return matchesText && matchesKind && matchesCompany;
+      return matchesText && matchesKind && matchesSource && matchesCompany;
     });
     visibleIds = new Set(visibleEvents.map((event) => event.id));
 
@@ -446,7 +461,7 @@ async function startExplorer(root: HTMLElement, events: ExplorerEvent[]): Promis
     status.textContent = `${statusIds.size} of ${events.length} ${events.length === 1 ? 'event' : 'events'}`;
     if (resultEmpty) resultEmpty.hidden = visibleIds.size !== 0;
     updateCompanySummary(selected);
-    updateUrl(selected, kindValue);
+    updateUrl(selected, kindValue, sourceValue);
 
     if (isTimeline) {
       if (isActivityMatrix) {
@@ -510,6 +525,10 @@ async function startExplorer(root: HTMLElement, events: ExplorerEvent[]): Promis
   const requestedKind = params.get('kind');
   const canonicalKind = (requestedKind && LEGACY_KIND_ALIASES.get(requestedKind)) || requestedKind;
   if (kind && [...kind.options].some((option) => option.value === canonicalKind)) kind.value = canonicalKind!;
+  const requestedSource = params.get('source');
+  if (sourceKind && [...sourceKind.options].some((option) => option.value === requestedSource)) {
+    sourceKind.value = requestedSource!;
+  }
 
   const rawCompanies = params.get('companies');
   if (supportsCompanyFilter && rawCompanies !== null) {
@@ -525,6 +544,7 @@ async function startExplorer(root: HTMLElement, events: ExplorerEvent[]): Promis
   });
   search.addEventListener('input', apply);
   kind?.addEventListener('change', apply);
+  sourceKind?.addEventListener('change', apply);
   companySearch?.addEventListener('input', filterCompanyOptions);
   companyChecks.forEach((check) => check.addEventListener('change', apply));
   root.querySelector('[data-select-all-companies]')?.addEventListener('click', () => {

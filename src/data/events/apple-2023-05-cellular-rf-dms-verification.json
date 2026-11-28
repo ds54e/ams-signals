@@ -15,6 +15,7 @@
     {
       "title": "Digital-Mixed-Signal Verification Engineer (original Apple role)",
       "url": "https://jobs.apple.com/en-us/details/200480187/digital-mixed-signal-verification-engineer-m-f-d",
+      "kind": "job-posting",
       "checkedAt": "2026-08-30",
       "status": "unavailable",
       "summary": "Original Apple URL for role 200480187; the posting is no longer available on Apple at the last check."
@@ -22,12 +23,15 @@
     {
       "title": "Digital-Mixed-Signal Verification Engineer — LinkedIn mirror",
       "url": "https://at.linkedin.com/jobs/view/digital-mixed-signal-verification-engineer-m-f-d-at-apple-3605182756",
+      "kind": "job-posting",
       "checkedAt": "2026-08-30",
       "summary": "Mirror of Apple's role 200480187 describing SystemVerilog analog models, schematic matching, assertions, and sub-system and system verification."
     },
     {
       "title": "Digital-Mixed-Signal Verification Engineer — RapidJob mirror",
       "url": "https://www.rapidjob.de/job/7jjk4bu/",
+      "kind": "job-posting",
+      "dateBasis": "posted",
       "checkedAt": "2026-08-30",
       "summary": "Mirror of the Apple role with a May 17, 2023 posting date and cellular RF transceiver context."
     }

@@ -15,12 +15,15 @@
     {
       "title": "Synopsys outlines its engineering vision and Ansys 2026 R1 release",
       "url": "https://news.synopsys.com/2026-03-11-Synopsys-Outlines-Vision-for-Engineering-the-Future",
+      "kind": "press-release",
+      "dateBasis": "published",
       "checkedAt": "2026-10-06",
       "summary": "The March 11 announcement describes OptoCompiler/Lumerical integration and automated photonic Verilog-A model generation."
     },
     {
       "title": "2026 R1 release notes",
       "url": "https://optics.ansys.com/hc/en-us/articles/49743302311059-2026-R1-Release-Notes",
+      "kind": "company-page",
       "checkedAt": "2026-10-06",
       "summary": "CML Compiler generates photonic Verilog-A models for PrimeSim HSPICE/SPICE and OptoCompiler electro-optical simulation. Version labels do not independently establish publication dates."
     }

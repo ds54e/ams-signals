@@ -16,12 +16,16 @@
     {
       "title": "Power-Aware Verification in Mixed-Signal Simulation",
       "url": "https://dvcon-proceedings.org/document/power-aware-verification-in-mixed-signal-simulation-presentation/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "DVCon's record identifies the Infineon and Mentor Graphics power-aware mixed-signal verification presentation."
     },
     {
       "title": "Power-Aware Verification in Mixed-Signal Simulation — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/power-aware-verification-in-mixed-signal-simulation.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The paper documents the UPF, RTL, and SPICE flow, its sensor-SoC context, and the classes of power-intent defects it reported."
     }

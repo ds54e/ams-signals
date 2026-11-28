@@ -15,12 +15,16 @@
     {
       "title": "Digital Mixed-Signal Low-Power Verification with Unified Power Format (UPF)",
       "url": "https://dvcon-proceedings.org/document/digital-mixed-signal-low-power-verification-with-unified-power-format-upf/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "DVCon's record identifies the Analog Devices paper on combining digital mixed-signal verification with UPF."
     },
     {
       "title": "Digital Mixed-Signal Low-Power Verification with Unified Power Format — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/digital-mixed-signal-low-power-verification-with-unified-power-format-upf.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The paper details the SV-RNM, RTL, and UPF environment, low-power checks, and reported power-domain defect."
     }

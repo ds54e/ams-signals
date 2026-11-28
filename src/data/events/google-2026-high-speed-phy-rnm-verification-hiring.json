@@ -15,6 +15,7 @@
     {
       "title": "Senior Verification Engineer, Digital Signal Processing, Google Cloud",
       "url": "https://www.google.com/about/careers/applications/jobs/results/102258000768443078-senior-verification-engineer-digital-signal-processing-google-cloud",
+      "kind": "job-posting",
       "checkedAt": "2026-09-14",
       "summary": "Google's careers page lists 112G/224G PHY verification, RNM or SystemVerilog-AMS AFE-to-DSP flows, LMS/Zero-Forcing stability, convergence and tracking across PVT, data-center link scenarios, and physical channel loss/crosstalk/reflection in the DV environment."
     }

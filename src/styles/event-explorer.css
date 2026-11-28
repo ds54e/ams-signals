@@ -20,6 +20,7 @@
 }
 .event-explorer[data-surface="events"] .event-filters { display: contents; }
 .event-explorer[data-surface="events"] .select-control { flex: 0 0 160px; width: 160px; }
+.event-explorer[data-surface="events"] .select-control:has([data-source-kind]) { flex-basis: 184px; width: 184px; }
 .event-explorer[data-surface="events"] .search-control {
   flex-basis: 328px;
   width: 328px;

@@ -15,12 +15,16 @@
     {
       "title": "A New Approach to Integrating AI into Analog/Mixed-Signal Verification Workflow",
       "url": "https://dvcon-proceedings.org/document/a-new-approach-to-integrated-ai-into-analog-mixed-signal-verification-workflow/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "DVCon's record identifies the University College Cork and Analog Devices experimental AI-assisted AMS verification paper."
     },
     {
       "title": "A New Approach to Integrating AI into Analog/Mixed-Signal Verification Workflow — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/164-A-new-approach-to-integrated-AI-into-analogmixed-signal-verification-workflow.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The paper describes the learned SystemVerilog model, RC timing comparison, and experimental evaluation wording."
     }

@@ -15,6 +15,8 @@
     {
       "title": "Initial real-time representation of Lunlun",
       "url": "https://www.youtube.com/watch?v=jDpZnGygy7w",
+      "kind": "other",
+      "dateBasis": "published",
       "checkedAt": "2026-09-02",
       "summary": "June 2024 public demonstration of the initial real-time model representation and its interactive behavior."
     }

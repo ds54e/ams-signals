@@ -13,6 +13,8 @@
     {
       "title": "How Symphony Pro Is Defining the Future of Mixed-Signal Verification for High-Speed Die-to-Die Interfaces: A Case Study by AnalogPort",
       "url": "https://blogs.sw.siemens.com/cicv/2026/02/20/how-symphony-pro-is-defining-the-future-of-mixed-signal-verification-for-high-speed-die-to-die-interfaces-a-case-study-by-analogport/",
+      "kind": "company-page",
+      "dateBasis": "published",
       "checkedAt": "2026-08-30",
       "summary": "Siemens EDA's February 2026 customer story on AnalogPort's UVM-based verification of a high-speed die-to-die interface."
     }

@@ -15,6 +15,8 @@
     {
       "title": "IMMS: Student project extending a Python mixed-signal model generator (IMMS_STUD_ME_0726)",
       "url": "https://jobs.imms.de/jobposting/87ea97ce0a4b30cf0e7f5ee639bed88a762387580",
+      "kind": "job-posting",
+      "dateBasis": "observed",
       "checkedAt": "2026-10-05",
       "summary": "Official student posting checked October 5, 2026; first publication is not established. It describes an existing Python framework and proposed classification, circuit recognition, model generation and validation extensions, with a December 31 deadline."
     }

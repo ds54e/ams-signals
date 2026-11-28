@@ -13,6 +13,8 @@
     {
       "title": "SNUG Japan 2024 Session Timetable",
       "url": "https://www.event-entry.net/snugjapan2024/timetable.php",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "status": "unavailable",
       "summary": "Official session abstract describing Sony's PrimeSim Custom Fault verification of automotive mixed-signal image-sensor analog circuits, fault-detection-rate derivation, and design feedback.",
@@ -21,6 +23,8 @@
     {
       "title": "SNUG Japan 2024",
       "url": "https://www.zuken.co.jp/news/snug2024/",
+      "kind": "company-page",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "Zuken's event notice identifies September 20, 2024 as the SNUG Japan 2024 conference date."
     }

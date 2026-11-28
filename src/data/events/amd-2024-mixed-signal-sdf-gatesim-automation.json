@@ -15,6 +15,8 @@
     {
       "title": "Methodology for SDF back annotated Gatesims for a Mixed signal IP",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/P4-DVCon_India_2024_Final_Paper_2432.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The AMD-authored DVCon India paper describes specify-block generation from SDF, analog/digital boundary timing, the two approximately 40-signal cases, reduced manual effort, and the reported constraint issue."
     }

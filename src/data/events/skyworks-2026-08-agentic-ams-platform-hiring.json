@@ -15,18 +15,22 @@
     {
       "title": "Skyworks Careers: AI Automation & Software Developer Co-op (Winter/Spring 2027), requisition 78222",
       "url": "https://careers.skyworksinc.com/job/IC-Analog-Mixed-Signal-Verification-Co-op-%28WinterSpring-2027%29/78222-en_US/",
+      "kind": "job-posting",
+      "dateBasis": "posted",
       "checkedAt": "2026-10-25",
       "summary": "Official posting start date is August 20, 2026; the work term is January–June 2027. The current title and duties concern AI/software workflow development, with HDL and behavioral modeling as desired background; the URL retains an older title."
     },
     {
       "title": "Sr. Design Automation Engineer",
       "url": "https://careers.skyworksinc.com/job/Sr_-Design-Automation-Engineer/77976-en_US/",
+      "kind": "job-posting",
       "checkedAt": "2026-10-25",
       "summary": "Official August 24 role 77976 describes a central team, encoding analog/RF circuit practice into agent-connected flows, distributed engineering data, and desired experience creating/verifying Verilog-A and SV-RNM models. Rechecked October 25; requirements are not measured platform results."
     },
     {
       "title": "Skyworks Careers: Agentic Mixed Signal Verification Platform Winter/Spring Co-Op, requisition 78496",
       "url": "https://careers.skyworksinc.com/job/Agentic-Mixed-Signal-Verification-Platform-WinterSpring-Co-Op-%28Jan-June-%2727%29/78496-en_US/",
+      "kind": "job-posting",
       "checkedAt": "2026-10-25",
       "summary": "Official September 24 role 78496 remains available. It assigns agent evaluation against real verification artifacts and quality reporting; January-June 2027 is the proposed work term. It does not establish a shared platform/team with the other postings."
     }

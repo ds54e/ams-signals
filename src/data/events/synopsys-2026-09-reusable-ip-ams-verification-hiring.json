@@ -15,12 +15,15 @@
     {
       "title": "Synopsys: Sr Staff Mixed-Signal Verification Engineer (18564)",
       "url": "https://careers.synopsys.com/job/hyderabad/sr-staff-mixed-signal-verification-engineer/44408/100174818352",
+      "kind": "job-posting",
+      "dateBasis": "posted",
       "checkedAt": "2026-09-09",
       "summary": "The official posting is dated September 3, 2026, and describes AMS verification of Synopsys IP, cross-family model/monitor reuse, and automation. It does not explicitly name RNM."
     },
     {
       "title": "Synopsys: Related AMS verification posting (18971)",
       "url": "https://careers.synopsys.com/en/job/hyderabad/sr-staff-mixed-signal-verification-engineer/44408/101302185280",
+      "kind": "job-posting",
       "checkedAt": "2026-10-05",
       "summary": "Official posting dated September 28, 2026, repeats the September 3 IP-verification mandate, including reusable behavioral models and monitors. Grouped here rather than represented as another adoption milestone."
     }

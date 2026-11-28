@@ -15,12 +15,16 @@
     {
       "title": "Plan- & Metric-Driven Mixed-Signal Verification for Medical Devices",
       "url": "https://dvcon-proceedings.org/document/plan-metric-driven-mixed-signal-verification-for-medical-devices/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "DVCon's record describes Medtronic's plan- and metric-driven mixed-signal verification case study for a medical-device IC."
     },
     {
       "title": "Plan- & Metric-Driven Mixed-Signal Verification for Medical Devices — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/plan-metric-driven-mixed-signal-verification-for-medical-devices.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The paper details the integrated test environment, constrained-random stimulus, checkers, model reuse, coverage, and reported simulation volume."
     }

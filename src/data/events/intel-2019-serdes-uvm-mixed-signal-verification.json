@@ -15,12 +15,16 @@
     {
       "title": "Translating and Adapting to the 'real' world: SerDes Mixed Signal Verification using UVM",
       "url": "https://dvcon-proceedings.org/document/translating-and-adapting-to-the-real-world-serdes-mixed-signal-verification-using-uvm/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-02",
       "summary": "The DVCon archive dates the Intel of Canada paper to 2019 and identifies Akhila Madhu Kumar and Karl Herterich as its authors."
     },
     {
       "title": "Translating and Adapting to the 'real' world: SerDes Mixed Signal Verification using UVM — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/translating-and-adapting-to-the-real-world-serdes-mixed-signal-verification-using-uvm.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-02",
       "summary": "The paper details the behavioral-model modes, real-to-logic translators, UVM adapter sequences, NRZ/PAM4 configuration, and reported verification results."
     }

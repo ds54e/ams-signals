@@ -13,6 +13,8 @@
     {
       "title": "Bi-Directional UVM Agents and Complex Stimulus Generation for UDN and UPF Pins",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/bi-directional-uvm-agents-and-complex-stimulus-generation-for-udn-and-upf-pins.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "2021 Microchip paper describing reusable UVM agents, analog waveform generation, monitoring, configuration, and simulator portability for UDN and UPF pins."
     }

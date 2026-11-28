@@ -19,12 +19,16 @@
     {
       "title": "A Reusable AMSV Utility for UVM-Based Mixed-Signal Verification",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/1060.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The full paper identifies Simul Barua with Ulkasemi and Henry Chang with Designer's Guide Consulting, and describes the UVM/OOP utility, parameter and fault controls, use cases, and bounded runtime result."
     },
     {
       "title": "DVCon U.S. 2025 proceedings program",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/DVCon-U.S.-2025-Proceedings.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The official proceedings program dates the presentation to February 26, 2025."
     }

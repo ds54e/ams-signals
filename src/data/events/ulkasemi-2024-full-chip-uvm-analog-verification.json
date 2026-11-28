@@ -19,12 +19,16 @@
     {
       "title": "Advanced UVM-Based Chip Verification Methodologies with Full Analog Functionality",
       "url": "https://dvcon-proceedings.org/document/advanced-uvm-based-chip-verification-methodologies-with-full-analog-functionality/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The official proceedings record identifies Simul Barua with Ulkasemi, Henry Chang with Designer's Guide Consulting, and the March 6, 2024 presentation."
     },
     {
       "title": "Advanced UVM-Based Chip Verification Methodologies with Full Analog Functionality — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/1112.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The paper describes schematic validation of analog behavioral models and their integration into a full-chip UVM verification environment."
     }

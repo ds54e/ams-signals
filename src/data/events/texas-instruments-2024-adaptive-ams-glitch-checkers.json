@@ -17,6 +17,8 @@
     {
       "title": "Accelerating Silicon Bug Detection and Optimizing Execution Flow through Intelligent Adaptive Glitch Detectors in AMS Verification",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/4A1-DVCon_India_2024_Final_Paper_0639.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The full paper identifies Aadhar Sharma with Texas Instruments and describes the Verilog-AMS checker library, automated insertion, kickback and frequency cases, and SPICE/behavioral-model scope."
     }

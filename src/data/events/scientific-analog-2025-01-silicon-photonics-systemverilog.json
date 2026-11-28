@@ -17,18 +17,23 @@
     {
       "title": "ASP-DAC 2025 official technical program and abstract: 1F-3",
       "url": "https://www.aspdac.com/aspdac2025/archive/program/program_abst.html",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-25",
       "summary": "Session 1F-3 on January 21, 10:55–11:20, supplies the exact title, dual affiliation, model method, link conditions and simulation speeds."
     },
     {
       "title": "Invited paper: Modeling and Simulation of Silicon Photonics Systems in SystemVerilog/XMODEL — SNU publication record",
       "url": "https://snu.elsevierpure.com/en/publications/invited-paper-modeling-and-simulation-of-silicon-photonics-system/",
+      "kind": "proceedings",
       "checkedAt": "2026-10-25",
       "summary": "University metadata identifies pages 141–146 and DOI 10.1145/3658617.3703934; its March 4 publication date is distinguished from the January conference presentation."
     },
     {
       "title": "Introduction to Silicon Photonics Systems and Their Modeling with XMODEL — earlier tutorial record",
       "url": "https://www.scianalog.com/webinars/w20201109/",
+      "kind": "company-page",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-25",
       "summary": "The November 9, 2020 tutorial already introduces combined photonic/electronic WDM modeling with the same modulator families. It supplies earlier methodological context, not evidence that the later quantitative results existed in 2020; it is not indexed as a second research milestone."
     }

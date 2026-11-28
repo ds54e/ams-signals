@@ -13,6 +13,8 @@
     {
       "title": "Take AIM: Introducing the Analog Information Model",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/1002-Take-AIM-Introducing-the-Analog-Information-Model.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "2023 Microchip paper defining an Analog Information Model abstraction over UDN, UPF, and wreal transport mechanisms."
     }

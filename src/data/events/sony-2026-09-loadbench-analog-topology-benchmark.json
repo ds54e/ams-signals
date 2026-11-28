@@ -19,12 +19,16 @@
     {
       "title": "MLCAD 2026 official program: September 9, session 8",
       "url": "https://mlcad.org/symposium/2026/program/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-19",
       "summary": "The program lists LOADBench on September 9 with its authors and Sony AI/Sony Semiconductor Solutions Europe and university affiliations."
     },
     {
       "title": "LOADBench manuscript and artifact description",
       "url": "https://arxiv.org/html/2610.21591",
+      "kind": "paper",
+      "dateBasis": "published",
       "checkedAt": "2026-10-19",
       "summary": "The October 15, 2026 manuscript describes topology data, ngspice testbenches and six benchmark tasks; generation and topology selection qualify beyond sizing-only optimization."
     }

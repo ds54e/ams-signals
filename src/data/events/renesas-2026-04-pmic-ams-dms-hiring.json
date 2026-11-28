@@ -13,18 +13,22 @@
     {
       "title": "Senior Staff Mixed Signal Verification Engineer",
       "url": "https://jobs.renesas.com/job/senior-staff-mixed-signal-verification-engineer-in-chandler-arizona-united-states-jid-5987",
+      "kind": "job-posting",
+      "dateBasis": "posted",
       "checkedAt": "2026-08-30",
       "summary": "Official Renesas requisition dated April 16, 2026, for PMIC AMS/DMS verification, RNM/VAMS modeling, coverage, sign-off, and schematic and bench correlation."
     },
     {
       "title": "Staff AMS Verification Engineer",
       "url": "https://jobs.renesas.com/job/staff-ams-verification-engineer-in-bengaluru-ka-india-jid-4702",
+      "kind": "job-posting",
       "checkedAt": "2026-08-30",
       "summary": "Official Renesas requisition dated April 28, 2026, for reusable UVM/RNM PMIC verification from blocks through full-chip and silicon correlation."
     },
     {
       "title": "Renesas Careers: Verification Staff Engineer - Analog Mixed-Signal, Kodaira (20031926)",
       "url": "https://jobs.renesas.com/job/verification-staff-engineer-analog-mixed-signal-in-kodaira-japan-jid-6925",
+      "kind": "job-posting",
       "checkedAt": "2026-10-06",
       "summary": "Official listing assigns UVM environments, checkers and coverage and requests RNM/Verilog-AMS block-modeling experience. Requisition 20031926_2026-08-27 and JobPosting datePosted 2026-09-17 are distinct date markers; this source extends the existing hiring milestone."
     }

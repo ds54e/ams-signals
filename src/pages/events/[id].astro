@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { eventKindLabel, formatWhen } from '../../lib/content';
 import { sitePath } from '../../lib/paths';
+import { sourceKindLabel } from '../../lib/source-kinds.mjs';
 
 export async function getStaticPaths() {
   // Resolve the collections and name lookups once for every Event page.
@@ -43,6 +44,7 @@ const { event, companyMap, personMap } = Astro.props;
       <div class="source-list">
         {event.data.sources.map((source) => (
           <article class="source-card">
+            <span class="source-kind" data-source-kind-label={source.kind}>{sourceKindLabel(source.kind)}</span>
             <h3>
               {source.status === 'unavailable'
                 ? <span class="unavailable-source-title">{source.title}</span>

@@ -17,12 +17,16 @@
     {
       "title": "DVCon Japan 2025 program",
       "url": "https://sd050c3c4da464d85.jimcontent.com/download/version/1755625126/module/14890744927/name/2025-ProgramGrid.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The official program identifies the COSEDA SystemC AMS assertion-library presentation and dates it to August 20, 2025."
     },
     {
       "title": "DVCon Japan 2025 proceedings",
       "url": "https://www.dvcon-jpn.org/app/download/14898192527/DVCon-JP-2025-Proceedings.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The official proceedings identify Thilo Vörtler with COSEDA Technologies and describe the pure-C++ library, template and operator-overloading implementation, SVA-like expression, and timed-data-flow support."
     }

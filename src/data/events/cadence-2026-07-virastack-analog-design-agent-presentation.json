@@ -17,12 +17,16 @@
     {
       "title": "CadenceLIVE Japan 2026",
       "url": "https://www.cadence.com/en_US/home/company/events/industry-events/cadencelive-silicon-valley-20261.html",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-19",
       "summary": "Cadence dates its Tokyo event to July 17, 2026."
     },
     {
       "title": "Session B-3: ViraStack for custom design",
       "url": "https://cadencelivejapan2026.smktg.jp/public/session/view/19",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-19",
       "summary": "The official session page names the speaker, Cadence Japan affiliation and circuit/layout/verification agent scope. The Person retains the name as published."
     }

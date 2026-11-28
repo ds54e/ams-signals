@@ -18,12 +18,16 @@
     {
       "title": "US20230409789A1 — Machine learning techniques for circuit design verification",
       "url": "https://patents.google.com/patent/US20230409789A1/en",
+      "kind": "patent",
+      "dateBasis": "published",
       "checkedAt": "2026-09-02",
       "summary": "The patent record identifies the December 21, 2023 publication, Texas Instruments assignee, inventors, and the disclosed ML prediction and circuit-validation method."
     },
     {
       "title": "US20230409790A1 — Machine learning techniques for circuit design debugging",
       "url": "https://patents.google.com/patent/US20230409790A1/en",
+      "kind": "patent",
+      "dateBasis": "published",
       "checkedAt": "2026-09-02",
       "summary": "The related patent record identifies the same publication date and TI assignee and describes inverse ML models for predicting internal signals and states for circuit debug."
     }

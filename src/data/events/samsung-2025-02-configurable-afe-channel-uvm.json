@@ -15,12 +15,16 @@
     {
       "title": "An Effective Digital Logic Verification Methodology of High Speed Interface IP Using a Configurable AFE Behavioral and Channel Model — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/1035-2.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-25",
       "summary": "The eight-page paper identifies Samsung-only authors, the 16.0-GT/s application, deliberately extended stimulus ranges and the Table 2 comparison; XMODEL is used in the conventional baseline."
     },
     {
       "title": "DVCon U.S. 2025 program: poster 1035",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/DVCon-U.S.-2025-Proceedings.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-25",
       "summary": "The February 25 poster session lists paper 1035 and Samsung authors; this is the presentation date, rather than the PDF upload date."
     }

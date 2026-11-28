@@ -15,6 +15,8 @@
     {
       "title": "Synthesizable Fixed-Point Model of a Voice Coil Motor Driver for FPGA Emulation",
       "url": "https://www.mdpi.com/2674-0729/5/3/26",
+      "kind": "paper",
+      "dateBasis": "published",
       "checkedAt": "2026-09-25",
       "summary": "The September 6, 2026 Chips paper by Analog Devices CSS authors presents the VCM FPGA-emulation case, compares manual fixed-point RTL with an earlier MSDSL/SVREAL implementation, and reports FPGA resource and model-fidelity results."
     }

@@ -13,6 +13,8 @@
     {
       "title": "A-PLL functional verification paper: author-uploaded full text",
       "url": "https://www.researchgate.net/publication/395444153_Enhanced_functional_verification_models_that_ensure_the_full_functionality_of_an_A-PLL_device",
+      "kind": "paper",
+      "dateBasis": "published",
       "checkedAt": "2026-09-07",
       "summary": "Full text uploaded by Mariam Maurice identifies Siemens and Ain Shams affiliations, DOI 10.1016/j.vlsi.2025.102520, the first-online date, and the PLL-RNM verification methods and experiments."
     }

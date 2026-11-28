@@ -17,6 +17,8 @@
     {
       "title": "Seoul National University and IDEC distributes Analog Cell Library (ACL) in 65nm CMOS",
       "url": "https://www.scianalog.com/news/celllibrary/",
+      "kind": "press-release",
+      "dateBasis": "published",
       "checkedAt": "2026-10-25",
       "summary": "The October 4, 2016 report explicitly dates the SNU release announcement to August 8, identifies IDEC distribution, XMODEL/IC Compiler roles, PLL examples and technology-access/NDA restrictions."
     }

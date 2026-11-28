@@ -15,12 +15,16 @@
     {
       "title": "DVCon Japan 2026: SystemVerilog Mixed-Signal Interface Types BoF",
       "url": "https://www.dvcon-jpn.org/program/contents/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-06",
       "summary": "The official program identifies Abhijit Madhu Kumar with Cadence and describes mixed-net interoperability proposals toward IEEE 1800-2028 and future SV-AMS/UVM-MS work."
     },
     {
       "title": "DVCon Japan 2026 official home page",
       "url": "https://www.dvcon-jpn.org/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-18",
       "summary": "The official DVCon Japan site states that DVCon Japan 2026 was held on September 10, 2026 at Pacifico Yokohama North."
     }

@@ -13,6 +13,8 @@
     {
       "title": "Mixed-Signal Design Verification: Leveraging the Best of AMS and DMS",
       "url": "https://dvcon-proceedings.org/document/mixed-signal-design-verification-leveraging-the-best-of-ams-and-dms/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "2022 Analog Devices paper comparing complementary UVM-based AMS and DMS roles, coverage, and bug findings."
     }

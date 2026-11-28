@@ -17,12 +17,16 @@
     {
       "title": "Infineon: Bridging Power and RF",
       "url": "https://coseda-tech.com/customers-partners",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-19",
       "summary": "The public customer archive links COSEDA_UGM_2025__G.Conde_Infineon.pdf. The linked slides were reviewed: The cover names Conde and December 3; pages 12-15 show the isolated gate-driver architecture, mixed RF abstractions and SPICE integration."
     },
     {
       "title": "COSEDA User Group Meeting 2025: program",
       "url": "https://coseda-tech.com/news-reader/coseda-user-group-meeting-2025",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-19",
       "summary": "The event page links the official December 3-4, 2025 agenda, which places this presentation on December 3."
     }

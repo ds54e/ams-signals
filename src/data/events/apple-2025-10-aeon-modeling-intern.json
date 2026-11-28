@@ -15,6 +15,8 @@
     {
       "title": "Aeon Modeling Intern (m/f/d)",
       "url": "https://jobs.apple.com/en-gb/details/200623839-1731/aeon-modeling-intern-m-f-d?team=STDNT",
+      "kind": "job-posting",
+      "dateBasis": "posted",
       "checkedAt": "2026-08-30",
       "status": "unavailable",
       "summary": "Original Apple role dated October 1, 2025, describing AMS interface models, circuit and measurement comparison, methodology, automation, accuracy-performance tradeoffs, and LLM-assisted development; the page is no longer available at the last check."
@@ -22,6 +24,7 @@
     {
       "title": "Apple Careers: Aeon Modeling Software Intern (200690119)",
       "url": "https://jobs.apple.com/en-us/details/200690119-1731/aeon-modeling-software-intern",
+      "kind": "job-posting",
       "checkedAt": "2026-10-25",
       "summary": "Official page hydration data gives October 19, 2026. Full assigned work explicitly covers ML surrogates, LLM/agent model/test generation, SPICE/measurement accuracy checks and accuracy bounds. This related role strengthens the earlier Aeon Event; it is not a newly verified release or deployment."
     }

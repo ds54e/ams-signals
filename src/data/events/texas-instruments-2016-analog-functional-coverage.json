@@ -13,6 +13,8 @@
     {
       "title": "Functional Coverage Collection for Analog Circuits: Enabling Seamless Collaboration Between Design and Verification",
       "url": "https://dvcon-proceedings.org/document/functional-coverage-collection-for-analog-circuits-enabling-seamless-collaboration-between-design-and-verification/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "TI-authored 2016 paper proposing schematic-level annotations that feed top-level analog functional coverage."
     }

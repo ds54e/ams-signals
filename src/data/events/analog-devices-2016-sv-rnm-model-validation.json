@@ -13,6 +13,8 @@
     {
       "title": "UVM Based Approach To Model Validation For SV-RNM Behavioral Models",
       "url": "https://dvcon-proceedings.org/document/uvm-based-approach-to-model-validation-for-sv-rnm-behavioral-models/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "2016 Analog Devices paper on shared-stimulus UVM regression against SV-RNM models and analog netlists."
     }

@@ -17,12 +17,16 @@
     {
       "title": "Comprehensive AMS Verification Using Octave, Real Number Modelling and UVM",
       "url": "https://dvcon-proceedings.org/document/comprehensive-ams-verification-using-octave-real-number-modelling-and-uvm/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-02",
       "summary": "DVCon's record identifies John McGrath, Patrick Lynch, and Ali Boumaalif as the Xilinx authors of the paper on generated real-number models, Octave analysis, and UVM verification."
     },
     {
       "title": "Comprehensive AMS Verification Using Octave, Real Number Modelling and UVM — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/comprehensive-ams-verification-using-octave-real-number-modelling-and-uvm.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-02",
       "summary": "The paper identifies Patrick Lynch as a Xilinx author and documents the model-generation proportions, Octave integration, UVM environment, functional coverage, and FFT timing comparison."
     }

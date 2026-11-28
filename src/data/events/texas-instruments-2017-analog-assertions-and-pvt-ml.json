@@ -13,12 +13,16 @@
     {
       "title": "Assertion-Based Verification for Analog and Mixed-Signal Designs",
       "url": "https://dvcon-proceedings.org/document/assertion-based-verification-for-analog-and-mixed-signal-designs/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "TI-authored 2017 paper on binding assertions to schematic electrical ports for analog and mixed-signal verification."
     },
     {
       "title": "Machine Learning-Based PVT Space Coverage and Worst-Case Exploration in Analog and Mixed-Signal Design Verification",
       "url": "https://dvcon-proceedings.org/document/machine-learning-based-pvt-space-coverage-and-worst-case-exploration-in-analog-and-mixed-signal-design-verification-presentation/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "TI-authored 2017 work applying support vector machines and active learning to PVT coverage and worst-case exploration."
     }

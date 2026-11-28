@@ -17,6 +17,7 @@
     {
       "title": "FMCAD 2011 Proceedings: Realtime Regular Expressions for Analog and Mixed-Signal Assertions",
       "url": "https://www.cs.utexas.edu/~hunt/fmcad/FMCAD11/papers/fmcad-2011-proceedings.pdf",
+      "kind": "proceedings",
       "checkedAt": "2026-08-30",
       "summary": "The proceedings list Scott Little with Freescale Semiconductor and present realtime regular expressions for specifying continuous-time analog and mixed-signal properties."
     }

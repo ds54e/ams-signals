@@ -15,12 +15,15 @@
     {
       "title": "Toshiba Develops Mixed-Signal Simulation Technology for Automotive Semiconductors",
       "url": "https://toshiba.semicon-storage.com/jp/company/news/news-topics/2021/09/automotive-20210921-1.html",
+      "kind": "press-release",
+      "dateBasis": "published",
       "checkedAt": "2026-08-30",
       "summary": "Toshiba's September 2021 announcement describes its Accu-ROM mixed-signal simulation technology and automotive application."
     },
     {
       "title": "Fast Mixed-Signal Simulation Technology Using Reduced-Order Modeling",
       "url": "https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v3/master/en/company/technical-review/pdf/76-05_F02_E_r.pdf",
+      "kind": "paper",
       "checkedAt": "2026-08-30",
       "summary": "Toshiba's technical review documents the VHDL-AMS reduced-order model, electric-power-steering case, timing comparison, and correlated behaviors."
     }

@@ -17,12 +17,16 @@
     {
       "title": "A UVM Reactive Testbench for Jitter Tolerance Measurement of High-Speed Wireline Receivers — slides",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/1113-A-UVM-Reactive-Testbench-for-Jitter-Tolerance-Measurement-of-High-Speed-Wireline-Receivers-1.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-25",
       "summary": "Slides 1, 8 and 11–14 identify dual affiliation, statistical BER, reactive search and the stated trial/frequency/runtime example."
     },
     {
       "title": "DVCon U.S. 2023 official program: poster 2",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/DVCon-US-2023_Proceedings.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-25",
       "summary": "The February 28 poster session lists the receiver jitter-tolerance presentation and SNU author. Later tutorials and uploaded recordings are not separate research Events."
     }

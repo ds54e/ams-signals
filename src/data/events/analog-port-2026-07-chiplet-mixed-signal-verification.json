@@ -18,12 +18,15 @@
     {
       "title": "Bridging Analog Fidelity and Digital Performance in Chiplet Interface Mixed-Signal IP Verification",
       "url": "https://63dac.conference-program.com/presentation/?id=ENGPOST278&sess=sess296",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-19",
       "summary": "The official DAC 2026 record identifies the Analog Port and Siemens authors, July 29 presentation, UVM-based top-down methodology, selective SPICE/digital partitioning, 32 Gbps 16-TX/16-RX interface, and reported up-to-26x memory and greater-than-3x performance results. Neel Natekar is listed among the Siemens authors."
     },
     {
       "title": "How Siemens Symphony Pro enabled AnalogPort to verify complex chip interfaces",
       "url": "https://resources.sw.siemens.com/en-US/white-paper-how-siemens-symphony-pro-enabled-analogport-to-verify-complex-chip-designs/",
+      "kind": "company-page",
       "checkedAt": "2026-09-25",
       "summary": "Siemens' vendor-authored white paper separately documents the presented methodology's UVM extension, SPICE treatment of critical analog blocks, digital simulation of the broader system, and the 32 Gbps 16-transmit/16-receive full-duplex interface."
     }

@@ -17,12 +17,16 @@
     {
       "title": "A UVM SystemVerilog Testbench for Directed and Random Testing of an AMS Low-Dropout Voltage Regulator — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/1141-1.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-25",
       "summary": "Pages 1–2 establish the Betasoft author, LDO model extraction and eight tests; Section VII identifies seed 3947 and the particular failing transient run."
     },
     {
       "title": "DVCon U.S. 2024 official program: poster 1141",
       "url": "https://confcats-siteplex.s3.us-east-1.amazonaws.com/dvconus/dvconus24_program_v2_7854c7d723.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-25",
       "summary": "The March 5 poster session lists paper 1141 and Charles Dancak of Betasoft; the paper title spells out Low-Dropout, while slides abbreviate LDO."
     }

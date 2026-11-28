@@ -13,12 +13,15 @@
     {
       "title": "Renesas’s Submission to the UVM-(A)MS working group",
       "url": "https://www.tessolve.com/?p=24204",
+      "kind": "proceedings",
       "checkedAt": "2026-09-02",
       "summary": "Tessolve's presentation page identifies Peter Grove and Steven Holloway of Renesas and describes the MS Bridge proposal, mixed-signal-block application, known limitation, example-code sharing, and pre-standard status."
     },
     {
       "title": "Verification Futures Conference",
       "url": "https://www.tessolve.com/verification-futures/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-02",
       "summary": "Tessolve's conference index dates Verification Futures 2023 Europe (UK) to June 22, 2023."
     }

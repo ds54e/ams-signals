@@ -42,6 +42,8 @@ async function goldenFixture() {
     sources: [{
       title: 'Acme presentation',
       url: 'https://example.org/acme-rnm',
+      kind: 'proceedings',
+      dateBasis: 'presented',
       checkedAt: '2026-09-21',
       summary: 'Public presentation describing an RNM verification demonstration.',
     }],
@@ -125,6 +127,21 @@ test('Golden fact lint rejects hiring facts that erase job-posting source modali
     const baseline = run(factLintScript, root);
     assert.equal(baseline.status, 0, baseline.stderr);
 
+    // The structured kind decides, even when URL and text carry no hiring vocabulary.
+    const structured = {
+      ...event,
+      kind: 'organizational',
+      headline: 'Acme AMS verification mandate',
+      fact: 'Acme uses SystemVerilog RNM across mixed-signal verification.',
+      sources: [{ ...event.sources[0], kind: 'job-posting', dateBasis: 'posted', url: 'https://example.org/acme/opening-17' }],
+    };
+    await writeJson(eventPath, structured);
+    assert.equal(run(validateScript, root).status, 0);
+    const structuredRejected = run(factLintScript, root);
+    assert.notEqual(structuredRejected.status, 0);
+    assert.match(structuredRejected.stderr, /hiring facts should preserve source modality/i);
+
+    // Records without kind keep the legacy URL/text fallback.
     const hiring = {
       ...event,
       kind: 'organizational',
@@ -193,6 +210,9 @@ test('Golden CLI shares the content schema: kind, unknown fields, URL protocols 
       [{ affiliationChange: { person: 'nobody', from: null, to: 'missing-company' } }, /unknown affiliationChange person nobody/],
       [{ affiliationChange: { person: 'nobody', from: null, to: 'missing-company' } }, /unknown affiliationChange company missing-company/],
       [{ people: ['nobody'] }, /unknown person id nobody/],
+      [{ sources: [{ ...event.sources[0], kind: 'blog' }] }, /source kind must be one of the Golden source kinds/],
+      [{ sources: [{ ...event.sources[0], kind: undefined }] }, /source kind must be one of the Golden source kinds|kind/],
+      [{ sources: [{ ...event.sources[0], dateBasis: 'crawled' }] }, /source dateBasis must be one of the Golden date bases/],
     ];
     for (const [change, message] of cases) {
       await writeJson(eventPath, { ...event, ...change });

@@ -13,6 +13,8 @@
     {
       "title": "DVCon Japan 2022 Conference Proceedings",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/DVCon-JP-2022-Proceedings.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "Official proceedings for the June 23, 2022 conference, including Sony's CIS SystemVerilog RNM flow and its reported 3000x speedup over SPICE and logic-simulator co-simulation."
     }

@@ -17,12 +17,16 @@
     {
       "title": "DVCon U.S. session 1049: Functional Verification of Analog Devices modeled using SV-RNM",
       "url": "https://dvcon.org/technical-session/1049-functional-verification-of-analog-devices-modeled-using-svrnm",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-09",
       "summary": "The official session record identifies Mariam Maurice, Siemens EDA, and the March 6, 2024 presentation."
     },
     {
       "title": "Functional Verification of Analog Devices modeled using SV-RNM — paper",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/1049.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-09",
       "summary": "The conference paper details ADC/DAC RNM verification with constrained random stimulus, voltage-range coverage, assertions, and UVM, including reference and supply variation examples."
     }

@@ -18,6 +18,8 @@
     {
       "title": "Mixed-Signal Verification: Symphony Customer Success Stories across the Siemens EDA and Solido Custom IC Forums",
       "url": "https://blogs.sw.siemens.com/cicv/2025/11/07/mixed-signal-verification-symphony-customer-success-stories-across-the-siemens-eda-and-solido-custom-ic-forums/",
+      "kind": "company-page",
+      "dateBasis": "published",
       "checkedAt": "2026-10-19",
       "summary": "Siemens EDA's vendor-published customer-story recap of TOPPAN's full-chip CMOS image-sensor verification workflow and reported verification-time reduction. The article caption identifies Takaomi Nakabe as the TOPPAN presenter. November 7 is the recap publication date, not a verified customer presentation date."
     }

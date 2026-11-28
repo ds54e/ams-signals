@@ -13,6 +13,8 @@
     {
       "title": "DAC 2026 abstract on EKEPOWER variation-aware analog/mixed-signal optimization",
       "url": "https://63dac.conference-program.com/presentation/?id=ENGPOST268&sess=sess296",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-09-07",
       "summary": "Official abstract identifies both authors and affiliations, July 29 poster scheduling, analysis modes, and reported speed and trimming results."
     }

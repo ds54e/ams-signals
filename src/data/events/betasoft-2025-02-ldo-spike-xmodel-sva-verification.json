@@ -17,12 +17,16 @@
     {
       "title": "DVCon U.S. 2025 program: session 12",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/DVCon-U.S.-2025-Proceedings.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-25",
       "summary": "Program page 32 places paper 1128 and Charles Dancak of Betasoft on February 26, 2025."
     },
     {
       "title": "Catching the Elusive Voltage Spike with Analog/Mixed-Signal SVA/PSL Assertions",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/1128.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-25",
       "summary": "The sole author is affiliated with Betasoft. The paper explicitly refers to the earlier LDO UVM work, then adds analytic-extrema instrumentation and SVA/PSL checks for injected bias-line spikes; XMODEL use does not establish Scientific Analog coauthorship."
     }

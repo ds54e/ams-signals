@@ -15,18 +15,22 @@
     {
       "title": "Analog Devices Careers: Staff Design Verification Engineer (AI/ML)",
       "url": "https://analogdevices.wd1.myworkdayjobs.com/en-US/External/job/Staff-Design-Verification-Engineer--AI-ML-_R263414",
+      "kind": "job-posting",
+      "dateBasis": "posted",
       "checkedAt": "2026-08-31",
       "summary": "Official ADI requisition R263414, posted June 11, 2026, lists the mixed-signal/UVM scope and AI/ML applications in failure clustering, regression triage, anomaly detection, and coverage optimization."
     },
     {
       "title": "ADI Careers: Staff Design Verification Engineer, Shanghai (R262078)",
       "url": "https://analogdevices.wd1.myworkdayjobs.com/External/job/China-Shanghai-Puxi/Staff-Engineer--Digital-Design-Engineering_R262078",
+      "kind": "job-posting",
       "checkedAt": "2026-10-15",
       "summary": "Official public Workday startDate is July 14, 2026. Full duties explicitly connect AI/ML verification analysis with analog behavioral modeling and analog/digital interface checks; Verilog-AMS/RNM appears in qualifications."
     },
     {
       "title": "ADI Careers: Digital Verification Engineer, Shanghai (R266482)",
       "url": "https://analogdevices.wd1.myworkdayjobs.com/External/job/China-Shanghai-Pudong-ZuChongzhi/Digital-Verification-Engineer_R266482",
+      "kind": "job-posting",
       "checkedAt": "2026-10-15",
       "summary": "Official public Workday startDate is September 22, 2026. Graduate MDV duties assign agentic AI testbench/debug/regression work with reviewed outputs; Shanghai-specific preferred experience includes AMS co-simulation. Neither later source changes the original June Event date."
     }

@@ -13,12 +13,16 @@
     {
       "title": "Digitizing Mixed Signal Verification on the LMA Project",
       "url": "https://dvcon-proceedings.org/document/digitizing-mixed-signal-verification-digital-verification-techniques-applied-to-mixed-signal-and-analog-blocks-on-the-lma-project/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "2014 Analog Devices presentation documenting local organizational heterogeneity and the LMA project's planning, automation, SPICE co-simulation, UVM, and RNM practices."
     },
     {
       "title": "Metric Driven Mixed-Signal Verification Methodology and Practices for Complex Mixed-signal ASSPs",
       "url": "https://dvcon-proceedings.org/document/metric-driven-mixed-signal-verification-methodology-and-practices-for-complex-mixed-signal-assps/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "2014 paper from an Analog Devices Beijing team describing UVM, assertions, real-number coverage, regression, and metric sign-off on a mixed-signal ASSP."
     }

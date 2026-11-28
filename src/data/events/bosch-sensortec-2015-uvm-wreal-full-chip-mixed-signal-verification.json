@@ -18,6 +18,8 @@
     {
       "title": "A concept for expanding a UVM testbench to the analog-centric toplevel",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/a-concept-for-expanding-a-uvm-testbench-to-the-analog-centric-toplevel.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "The 2015 DVCon Europe paper identifies Felix Assmann and Axel Strobel with Bosch Sensortec and Hans Zander with Cadence, and reports a reusable UVM/wreal testbench spanning analog, digital, and full-chip verification."
     }

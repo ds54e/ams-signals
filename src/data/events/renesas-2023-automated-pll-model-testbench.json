@@ -13,6 +13,8 @@
     {
       "title": "Automated Modeling Testbench Methodology Tested with Four Types of PLL Models",
       "url": "https://dvcon-proceedings.org/document/automated-modeling-testbench-methodology-tested-with-four-types-of-pll-models/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-30",
       "summary": "2023 Renesas paper on automated PLL model testbenches, four abstraction choices, and model-to-schematic comparison."
     }

@@ -17,6 +17,8 @@
     {
       "title": "DESN: Designing the Future, Analogue Mixed Signal",
       "url": "https://desn.org.uk/event/designing-the-future-analogue-mixed-signal-ams/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-19",
       "summary": "The March 31, 2026 program and speaker abstract name Glaros and EnSilica and explicitly describe AMS/DMS verification of multichannel and safety-critical ASICs."
     }

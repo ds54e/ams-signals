@@ -15,12 +15,15 @@
     {
       "title": "Cirrus Logic: Fall 2026 Mixed Signal Modeling & Verification co-op announcement",
       "url": "https://www.linkedin.com/posts/cirrus-logic_hiring-activity-7456302537520971776-cUHQ",
+      "kind": "job-posting",
+      "dateBasis": "posted",
       "checkedAt": "2026-10-06",
       "summary": "The employer's public announcement identifies the role and Austin location. Its JSON-LD datePublished is May 2, 2026 at 11:24 UTC."
     },
     {
       "title": "Dice: Cirrus Logic Fall 2026 Co-Op - Mixed Signal Modeling & Verification Engineer",
       "url": "https://www.dice.com/job-detail/c88ff87a-5f0c-4e27-a386-73996aaa8979",
+      "kind": "job-posting",
       "checkedAt": "2026-10-06",
       "status": "unavailable",
       "summary": "Indexed employer-description copy supplies the audio ASIC, AMS/UVM, SV-RNM/SV-UDT/Verilog-AMS, schematic-abstraction and regression duties. The direct page returns HTTP 410 when checked; this is a historical recruiting record."

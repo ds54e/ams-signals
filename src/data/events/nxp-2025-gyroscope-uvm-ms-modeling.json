@@ -15,12 +15,16 @@
     {
       "title": "UVM-MS Based Verification of an Automotive Gyroscope",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/DVConEU_2025_paper_104.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The full paper describes the custom UDNs, Python/DPI and UVM-MS flow, safety checks, time-step considerations, and the bounded capacitor-model timing comparison."
     },
     {
       "title": "DVCon Europe 2025 proceedings program",
       "url": "https://dvcon-proceedings.org/wp-content/uploads/DVCon-Europe-2025_Proceedings.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The official proceedings program dates the NXP presentation to October 15, 2025."
     }

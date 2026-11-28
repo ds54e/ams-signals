@@ -18,12 +18,15 @@
     {
       "title": "HeaRT: arXiv version history",
       "url": "https://arxiv.org/abs/2511.19669",
+      "kind": "paper",
+      "dateBasis": "published",
       "checkedAt": "2026-10-19",
       "summary": "The public record dates v1 to November 24, 2025 and v2 to March 26, 2026."
     },
     {
       "title": "HeaRT v1 manuscript",
       "url": "https://arxiv.org/html/2511.19669v1",
+      "kind": "paper",
       "checkedAt": "2026-10-19",
       "summary": "The original manuscript describes hierarchical circuit reasoning and topology exploration, with NVIDIA and university author affiliations."
     }

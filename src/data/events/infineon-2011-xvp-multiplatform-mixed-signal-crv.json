@@ -13,12 +13,15 @@
     {
       "title": "Extending Constrained Random Verification to mixed-signal Automotive Power Devices using a non-stationary Markov process",
       "url": "https://project.edacentrum.de/rescar/system/files/ct_publication/2.2_nirmaier.pdf",
+      "kind": "paper",
       "checkedAt": "2026-09-02",
       "summary": "Infineon-authored 2011 paper describing XVP-linked constrained-random generation across simulation, PXI and ATE targets for automotive mixed-signal power devices."
     },
     {
       "title": "RESCAR Public Publications",
       "url": "https://project.edacentrum.de/rescar/show/public_publications",
+      "kind": "paper",
+      "dateBasis": "published",
       "checkedAt": "2026-09-02",
       "summary": "EDAcentrum publication index dating the Infineon paper to September 22, 2011."
     }

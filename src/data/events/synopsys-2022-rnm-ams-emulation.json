@@ -13,6 +13,8 @@
     {
       "title": "What Is AMS Verification?",
       "url": "https://www.synopsys.com/blogs/chip-design/what-is-ams-verification.html",
+      "kind": "company-page",
+      "dateBasis": "published",
       "checkedAt": "2026-08-30",
       "summary": "Synopsys's November 2022 account of DARPA POSH work on RNM-capable AMS emulation, a reported customer benchmark, and a planned 2023 commercialization."
     }

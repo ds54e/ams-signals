@@ -18,6 +18,8 @@
     {
       "title": "Comprehensive SoC Power System Verification Using Optimized Mixed-Signal Verification Methodology",
       "url": "https://63dac.conference-program.com/presentation/?id=ENGPOST281&sess=sess296",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-10-19",
       "summary": "The official DAC 2026 record identifies Microchip and Siemens authors and describes the selective-SPICE, RTL, UPF, and AI-accelerated flow with a reported greater-than-22× result. Neel Natekar is explicitly listed as a Siemens coauthor."
     }

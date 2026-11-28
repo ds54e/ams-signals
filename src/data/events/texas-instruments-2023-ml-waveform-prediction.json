@@ -18,12 +18,15 @@
     {
       "title": "ISQED 2023 program",
       "url": "https://www.isqed.org/English/Archives/2023/ISQED2023-Program-Rev2.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
       "checkedAt": "2026-08-31",
       "summary": "The official program identifies the TI authors and dates the waveform-prediction paper to April 6, 2023."
     },
     {
       "title": "Analysis of Machine Learning Techniques for Time Domain Waveform Prediction in Analog and Mixed Signal IC Verification",
       "url": "https://doi.org/10.1109/ISQED57927.2023.10129327",
+      "kind": "proceedings",
       "checkedAt": "2026-08-31",
       "summary": "The IEEE record describes the ML behavioral-model method, operational-amplifier proof of concept, and reported 32 dB average output-prediction SNR."
     }

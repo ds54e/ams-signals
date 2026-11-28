@@ -15,12 +15,15 @@
     {
       "title": "Astera Labs: Principal Design Verification Engineer — SerDes/PHY IP",
       "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4729354005",
+      "kind": "job-posting",
+      "dateBasis": "posted",
       "checkedAt": "2026-09-09",
       "summary": "The official Greenhouse posting describes the SerDes verification scope; its public job-board API gives first publication as August 31, 2026. It lists RNM and emulation responsibilities but does not state that RNM models execute on the emulators."
     },
     {
       "title": "Astera Labs: Design verification tech lead, SerDes/PHY IP",
       "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4733710005",
+      "kind": "job-posting",
       "checkedAt": "2026-10-05",
       "summary": "Related official Greenhouse listing checked October 5, 2026 repeats RNM/model collaboration, AMS simulation, interface verification and emulation-planning duties. Retained as another source for the existing mandate; its first publication is not established."
     }

@@ -421,9 +421,12 @@ test('Timeline and Events expose their final surface-specific controls and termi
       await expect(page.getByRole('combobox', { name: 'Signal type', exact: true })).toBeVisible();
       await expect(page.locator('[data-kind] option')).toHaveText(['All types', 'Technical', 'Organizational']);
       expect(new URL(page.url()).searchParams.get('kind')).toBe('technical');
-      await expect(page.locator('.event-filters > *')).toHaveCount(2);
+      await expect(page.locator('label:has([data-source-kind]) > span')).toHaveText('Source type');
+      await expect(page.locator('label:has([data-source-kind]) > span')).toHaveClass(/visually-hidden/);
+      await expect(page.getByRole('combobox', { name: 'Source type', exact: true })).toBeVisible();
+      await expect(page.locator('.event-filters > *')).toHaveCount(3);
     } else {
-      await expect(page.locator('[data-kind]')).toHaveCount(0);
+      await expect(page.locator('[data-kind], [data-source-kind]')).toHaveCount(0);
       expect(new URL(page.url()).searchParams.has('kind')).toBe(false);
       await expect(page.locator('.event-filters > *')).toHaveCount(2);
       await expect(page.locator('.kind-legend span')).toHaveText(['Technical', 'Organizational']);
@@ -461,6 +464,10 @@ test('Timeline and Events expose their final surface-specific controls and termi
       expect(kindBox).not.toBeNull();
       expect(Math.abs(searchBox.y - kindBox.y)).toBeLessThanOrEqual(1);
       expect(Math.abs(searchBox.height - kindBox.height)).toBeLessThanOrEqual(1);
+      const sourceBox = await page.locator('[data-source-kind]').boundingBox();
+      expect(sourceBox).not.toBeNull();
+      expect(Math.abs(searchBox.y - sourceBox.y)).toBeLessThanOrEqual(1);
+      expect(Math.abs(searchBox.height - sourceBox.height)).toBeLessThanOrEqual(1);
     }
 
     await page.locator('[data-search]').fill('');
