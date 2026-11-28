@@ -519,7 +519,7 @@ test('narrow viewports retain basic access without a mobile chronology fallback'
   await page.goto('./timeline/?companies=apple,renesas&q=PLL');
   await expectExplorerReady(page);
   await expect(page.locator('.event-filters > *')).toHaveCount(2);
-  await expect(page.locator('[data-kind], [data-view]')).toHaveCount(0);
+  await expect(page.locator('[data-kind], [data-view], [data-source-kind]')).toHaveCount(0);
   await expect(page.locator('[data-company-picker]')).toHaveCount(1);
   await expect(page.locator('[data-reset]')).toHaveCount(0);
   const narrowUtility = await page.locator('.event-filter-utility').evaluate((utility) => {
@@ -560,8 +560,14 @@ test('narrow viewports retain basic access without a mobile chronology fallback'
 
   await page.goto('./events/?companies=apple,renesas&q=PLL');
   await expectExplorerReady(page, 'events');
-  await expect(page.locator('.event-filters > *')).toHaveCount(2);
+  await expect(page.locator('.event-filters > *')).toHaveCount(3);
   await expect(page.locator('[data-kind]')).toBeVisible();
+  await expect(page.locator('[data-source-kind]')).toBeVisible();
+  const narrowEventsWidth = await page.evaluate(() => ({
+    clientWidth: document.documentElement.clientWidth,
+    scrollWidth: document.documentElement.scrollWidth,
+  }));
+  expect(narrowEventsWidth.scrollWidth).toBe(narrowEventsWidth.clientWidth);
   await expect(page.locator('[data-view]')).toHaveCount(0);
   await expect(page.locator('[data-company-picker]')).toHaveCount(0);
   await expect(page.locator('[data-reset]')).toHaveCount(0);
