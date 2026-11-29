@@ -57,13 +57,13 @@ jobs:
           RELEASE: ${{ inputs.release }}
           BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
         run: |
-          if [ "$EVENT_NAME" = schedule ] || { [ "$EVENT_NAME" = workflow_dispatch ] && [ "$DISPATCH_FULL" != false ]; }; then
-            echo scope=full >> "$GITHUB_OUTPUT"
-          elif [ "$RELEASE" = true ]; then
+          if [ "$RELEASE" = true ]; then
             {
               echo scope=core
               echo core_grep=@core
             } >> "$GITHUB_OUTPUT"
+          elif [ "$EVENT_NAME" = schedule ] || { [ "$EVENT_NAME" = workflow_dispatch ] && [ "$DISPATCH_FULL" != false ]; }; then
+            echo scope=full >> "$GITHUB_OUTPUT"
           else
             # Fetch the immutable before/base SHA if a normal multi-commit push
             # (or the synthetic PR merge) omitted it from the shallow checkout.
