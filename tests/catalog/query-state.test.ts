@@ -4,18 +4,18 @@ import { catalogUrl, emptyCatalogQuery, normalizeCatalogQuery, parseCatalogQuery
 
 const stages = ['design', 'simulation', 'verification'];
 
-test('parse reads q, a valid scope and dev=assisted', () => {
-  assert.deepEqual(parseCatalogQuery('?q=ai+design&scope=design&dev=assisted', stages), { q: 'ai design', scope: 'design', dev: 'assisted' });
-  assert.deepEqual(parseCatalogQuery('q=%EF%BC%A1%EF%BC%A9', stages), { q: 'ＡＩ', scope: '', dev: '' });
+test('parse reads q and a valid scope', () => {
+  assert.deepEqual(parseCatalogQuery('?q=ai+design&scope=design', stages), { q: 'ai design', scope: 'design' });
+  assert.deepEqual(parseCatalogQuery('q=%EF%BC%A1%EF%BC%A9', stages), { q: 'ＡＩ', scope: '' });
   assert.deepEqual(parseCatalogQuery('', stages), emptyCatalogQuery);
-  assert.deepEqual(parseCatalogQuery('?q=a&q=b', stages), { q: 'a', scope: '', dev: '' });
+  assert.deepEqual(parseCatalogQuery('?q=a&q=b', stages), { q: 'a', scope: '' });
 });
 
 test('parse drops empty, whitespace-only and invalid values', () => {
-  assert.deepEqual(parseCatalogQuery('?q=&scope=&dev=', stages), emptyCatalogQuery);
-  assert.deepEqual(parseCatalogQuery('?q=%20%E3%80%80&scope=Design&dev=Assisted', stages), emptyCatalogQuery);
-  assert.deepEqual(parseCatalogQuery('?scope=control&dev=runtime', stages), emptyCatalogQuery);
-  assert.deepEqual(parseCatalogQuery('?q=%20pll%20', stages), { q: 'pll', scope: '', dev: '' });
+  assert.deepEqual(parseCatalogQuery('?q=&scope=', stages), emptyCatalogQuery);
+  assert.deepEqual(parseCatalogQuery('?q=%20%E3%80%80&scope=Design', stages), emptyCatalogQuery);
+  assert.deepEqual(parseCatalogQuery('?scope=control&dev=assisted', stages), emptyCatalogQuery);
+  assert.deepEqual(parseCatalogQuery('?q=%20pll%20', stages), { q: 'pll', scope: '' });
 });
 
 test('scope is validated against the domain stages only', () => {
@@ -24,27 +24,27 @@ test('scope is validated against the domain stages only', () => {
   assert.equal(normalizeCatalogQuery({ scope: 'design' }, []).scope, '');
 });
 
-test('serialize is canonical, ordered q, scope, dev, and empty when unfiltered', () => {
+test('serialize is canonical, ordered q then scope, and empty when unfiltered', () => {
   assert.equal(serializeCatalogQuery(emptyCatalogQuery, stages), '');
-  assert.equal(serializeCatalogQuery({ q: '', scope: 'design', dev: '' }, stages), '?scope=design');
-  assert.equal(serializeCatalogQuery({ q: 'ai', scope: 'design', dev: 'assisted' }, stages), '?q=ai&scope=design&dev=assisted');
-  assert.equal(serializeCatalogQuery({ q: ' verilog-a ', scope: '', dev: 'assisted' }, stages), '?q=verilog-a&dev=assisted');
-  assert.equal(serializeCatalogQuery({ q: 'gm/id & more', scope: 'bogus', dev: '' }, stages), '?q=gm%2Fid+%26+more');
-  const query = { q: 'ＡＩ 設計', scope: 'simulation', dev: 'assisted' } as const;
+  assert.equal(serializeCatalogQuery({ q: '', scope: 'design' }, stages), '?scope=design');
+  assert.equal(serializeCatalogQuery({ q: 'ai', scope: 'design' }, stages), '?q=ai&scope=design');
+  assert.equal(serializeCatalogQuery({ q: ' verilog-a ', scope: '' }, stages), '?q=verilog-a');
+  assert.equal(serializeCatalogQuery({ q: 'gm/id & more', scope: 'bogus' }, stages), '?q=gm%2Fid+%26+more');
+  const query = { q: 'ＡＩ 設計', scope: 'simulation' } as const;
   assert.deepEqual(parseCatalogQuery(serializeCatalogQuery(query, stages), stages), query);
 });
 
-test('unknown parameters, including Timeline/Events keys, never survive normalization', () => {
+test('unknown parameters, including Timeline/Events keys and retired dev, never survive normalization', () => {
   const search = '?companies=apple&kind=organizational&foo=bar&q=pll&scope=nope&dev=assisted';
   const query = parseCatalogQuery(search, stages);
-  assert.deepEqual(query, { q: 'pll', scope: '', dev: 'assisted' });
-  assert.equal(serializeCatalogQuery(query, stages), '?q=pll&dev=assisted');
-  assert.equal(serializeCatalogQuery(parseCatalogQuery('?companies=apple&kind=x&foo=1', stages), stages), '');
+  assert.deepEqual(query, { q: 'pll', scope: '' });
+  assert.equal(serializeCatalogQuery(query, stages), '?q=pll');
+  assert.equal(serializeCatalogQuery(parseCatalogQuery('?companies=apple&kind=x&foo=1&dev=assisted', stages), stages), '');
 });
 
 test('catalogUrl keeps the path and the hash and replaces only the query', () => {
   const location = { pathname: '/ams-signals/analog/', hash: '#ngspice--name' };
-  assert.equal(catalogUrl(location, { q: 'ai', scope: 'design', dev: 'assisted' }, stages), '/ams-signals/analog/?q=ai&scope=design&dev=assisted#ngspice--name');
+  assert.equal(catalogUrl(location, { q: 'ai', scope: 'design' }, stages), '/ams-signals/analog/?q=ai&scope=design#ngspice--name');
   assert.equal(catalogUrl(location, emptyCatalogQuery, stages), '/ams-signals/analog/#ngspice--name');
   assert.equal(catalogUrl({ pathname: '/lab/', hash: '' }, emptyCatalogQuery, stages), '/lab/');
 });

@@ -8,9 +8,9 @@
 .catalog-rail { display: flex; flex-direction: column; align-items: start; gap: 10px; }
 .catalog-toolbar { margin-bottom: 22px; }
 .catalog-search { flex: 0 1 328px; min-width: 0; }
-.catalog-scope-filter, .catalog-dev-filter { flex: 0 0 160px; }
+.catalog-scope-filter { flex: 0 0 160px; }
 /* Grid labels keep native inputs from reserving an inline baseline gap. */
-.catalog-search, .catalog-scope-filter, .catalog-dev-filter { display: grid; }
+.catalog-search, .catalog-scope-filter { display: grid; }
 .catalog-empty { margin: 0; padding-block: var(--index-row-before); }
 .catalog-scope, .catalog-quicklinks, .activity-strip { list-style: none; padding: 0; margin: 0; }
 .catalog-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: 6px 16px; }

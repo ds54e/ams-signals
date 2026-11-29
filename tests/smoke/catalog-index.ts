@@ -99,7 +99,7 @@ export function catalogIndexTests(fixture: Awaited<ReturnType<typeof catalogFixt
   test(`${label} starts with one sparse, activity-ordered project index`, { tag: core }, async ({ page }) => {
     expect((await open(page))!.ok()).toBe(true);
     const nav = page.getByRole('navigation', { name: 'Primary' });
-    await expect(nav.getByRole('link')).toHaveText(['Home', 'Timeline', 'Events', 'Analog', 'Digital', 'Lab', 'Search', 'GitHub ↗']);
+    await expect(nav.getByRole('link')).toHaveText(['Home', 'Timeline', 'Events', 'Analog', 'Digital', 'Lab', 'GitHub ↗']);
     await expect(page.locator('[data-catalog-search]')).toHaveAttribute('placeholder', placeholder);
     await expect(nav.locator('[aria-current="page"]')).toHaveText(label);
     for (const [text, route] of [['Analog', 'analog'], ['Digital', 'digital'], ['Lab', 'lab']]) {
@@ -226,111 +226,64 @@ export function catalogIndexTests(fixture: Awaited<ReturnType<typeof catalogFixt
     await expect.poll(visibleIds).toEqual(ordered.map((p) => p.id));
   });
 
-  test(`${label} Development filter matches AI-ASSISTED provenance and combines with Scope and Search using AND`, { tag: core }, async ({ page }) => {
-    await open(page);
-    const dev = page.getByRole('combobox', { name: 'Development', exact: true });
-    const scope = page.getByRole('combobox', { name: 'Scope', exact: true });
-    const search = page.getByRole('searchbox', { name: 'Search projects' });
-    const visibleIds = () => rows(page).filter({ visible: true }).evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-catalog-project')));
-    await expect(dev.locator('option')).toHaveText(['All development', 'AI-assisted']);
-
-    const assisted = ordered.filter((p) => p.scope.aiDevelopment === 'assisted').map((p) => p.id);
-    expect(assisted.length).toBeGreaterThan(0); expect(assisted.length).toBeLessThan(projects.length);
-    await dev.selectOption('assisted');
-    await expect.poll(visibleIds).toEqual(assisted);
-    await expect(page.getByRole('status')).toHaveText(`${assisted.length} of ${projects.length} projects`);
-    expect(new URL(page.url()).search).toBe('?dev=assisted');
-
-    const assistedDesign = ordered.filter((p) => p.scope.aiDevelopment === 'assisted' && p.scope.design);
-    expect(assistedDesign.length).toBeGreaterThan(0); expect(assistedDesign.length).toBeLessThan(assisted.length);
-    await scope.selectOption('design');
-    await expect.poll(visibleIds).toEqual(assistedDesign.map((p) => p.id));
-    await expect(page.getByRole('status')).toHaveText(`${assistedDesign.length} of ${projects.length} projects`);
-    expect(new URL(page.url()).search).toBe('?scope=design&dev=assisted');
-
-    const target = assistedDesign[0];
-    await search.fill(target.name);
-    await expect(row(page, target.id)).toBeVisible();
-    const narrowed = await visibleIds();
-    expect(narrowed).toContain(target.id);
-    expect(narrowed.every((id) => assistedDesign.some((p) => p.id === id))).toBe(true);
-    await expect(page.getByRole('status')).toHaveText(`${narrowed.length} of ${projects.length} projects`);
-    const params = new URL(page.url()).searchParams;
-    expect([...params.entries()]).toEqual([['q', target.name], ['scope', 'design'], ['dev', 'assisted']]);
-
-    await dev.selectOption(''); await scope.selectOption(''); await search.fill('');
-    await expect.poll(visibleIds).toEqual(ordered.map((p) => p.id));
-    await expect(page.getByRole('status')).toHaveText(`${projects.length} projects`);
-    expect(new URL(page.url()).search).toBe('');
-  });
-
   test(`${label} URL query state restores filters on load, reload, pageshow and popstate and strips unknown parameters`, { tag: core }, async ({ page }) => {
-    const dev = page.getByRole('combobox', { name: 'Development', exact: true });
     const scope = page.getByRole('combobox', { name: 'Scope', exact: true });
     const search = page.getByRole('searchbox', { name: 'Search projects' });
     const visibleIds = () => rows(page).filter({ visible: true }).evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-catalog-project')));
-    const assistedDesign = ordered.filter((p) => p.scope.aiDevelopment === 'assisted' && p.scope.design);
-    const target = assistedDesign[0];
+    const designProjects = ordered.filter((p) => p.scope.design);
+    const target = designProjects[0];
     const hash = `#${target.id}--name`;
 
-    await page.goto(`./${domain}/?q=${encodeURIComponent(target.name)}&scope=design&dev=assisted${hash}`);
+    await page.goto(`./${domain}/?q=${encodeURIComponent(target.name)}&scope=design${hash}`);
     await expect(search).toHaveValue(target.name);
     await expect(scope).toHaveValue('design');
-    await expect(dev).toHaveValue('assisted');
     await expect(row(page, target.id)).toBeVisible();
     const matched = await visibleIds();
     expect(matched).toContain(target.id);
-    expect(matched.every((id) => assistedDesign.some((p) => p.id === id))).toBe(true);
+    expect(matched.every((id) => designProjects.some((p) => p.id === id))).toBe(true);
     await expect(page.getByRole('status')).toHaveText(`${matched.length} of ${projects.length} projects`);
     expect(new URL(page.url()).hash).toBe(hash);
 
     await page.reload();
     await expect(search).toHaveValue(target.name);
     await expect(scope).toHaveValue('design');
-    await expect(dev).toHaveValue('assisted');
     await expect.poll(visibleIds).toEqual(matched);
     expect(new URL(page.url()).hash).toBe(hash);
 
-    // Unknown or invalid parameters (including Timeline/Events keys) are stripped in place while keeping valid state and hash.
-    await page.goto(`./${domain}/?companies=apple&kind=organizational&foo=bar&scope=invalid-stage&dev=runtime&q=AI${hash}`);
+    // Unknown or invalid parameters (including Timeline/Events keys and retired dev) are stripped in place while keeping valid state and hash.
+    await page.goto(`./${domain}/?companies=apple&kind=organizational&foo=bar&scope=invalid-stage&dev=assisted&q=AI${hash}`);
     await expect(search).toHaveValue('AI');
     await expect(scope).toHaveValue('');
-    await expect(dev).toHaveValue('');
     expect(new URL(page.url()).search).toBe('?q=AI');
     expect(new URL(page.url()).hash).toBe(hash);
     await expect(page.getByRole('status')).toContainText(`of ${projects.length} projects`);
 
-    await page.goto(`./${domain}/?companies=apple&kind=technical&foo=1&scope=bogus&dev=nope`);
+    await page.goto(`./${domain}/?companies=apple&kind=technical&foo=1&scope=bogus&dev=assisted`);
     expect(new URL(page.url()).search).toBe('');
     await expect(search).toHaveValue('');
     await expect(scope).toHaveValue('');
-    await expect(dev).toHaveValue('');
     await expect.poll(visibleIds).toEqual(ordered.map((p) => p.id));
     await expect(page.getByRole('status')).toHaveText(`${projects.length} projects`);
 
     // pageshow and popstate reconcile controls and rows against the URL.
-    await page.goto(`./${domain}/?scope=design&dev=assisted`);
-    await expect.poll(visibleIds).toEqual(assistedDesign.map((p) => p.id));
+    await page.goto(`./${domain}/?scope=design`);
+    await expect.poll(visibleIds).toEqual(designProjects.map((p) => p.id));
     await page.evaluate(() => {
       document.querySelector<HTMLInputElement>('[data-catalog-search]')!.value = 'stale';
       document.querySelector<HTMLSelectElement>('[data-catalog-scope]')!.value = '';
-      document.querySelector<HTMLSelectElement>('[data-catalog-dev]')!.value = '';
       window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
     });
     await expect(search).toHaveValue('');
     await expect(scope).toHaveValue('design');
-    await expect(dev).toHaveValue('assisted');
-    await expect.poll(visibleIds).toEqual(assistedDesign.map((p) => p.id));
+    await expect.poll(visibleIds).toEqual(designProjects.map((p) => p.id));
 
     await page.evaluate(() => {
-      history.pushState(null, '', `${location.pathname}?dev=assisted`);
+      history.pushState(null, '', `${location.pathname}?q=AI-ASSISTED`);
       window.dispatchEvent(new PopStateEvent('popstate'));
     });
-    const assisted = ordered.filter((p) => p.scope.aiDevelopment === 'assisted').map((p) => p.id);
     await expect(scope).toHaveValue('');
-    await expect(dev).toHaveValue('assisted');
-    await expect.poll(visibleIds).toEqual(assisted);
-    await expect(page.getByRole('status')).toHaveText(`${assisted.length} of ${projects.length} projects`);
+    await expect(search).toHaveValue('AI-ASSISTED');
+    await expect(page.getByRole('status')).toContainText(`of ${projects.length} projects`);
   });
 
   test(`${label} search waits for composed text and keeps focus while updating`, async ({ page }) => {
@@ -534,7 +487,6 @@ export function catalogIndexTests(fixture: Awaited<ReturnType<typeof catalogFixt
     await expect(search).toBeFocused();
     expect(await search.evaluate((el) => getComputedStyle(el).outlineStyle)).not.toBe('none');
     await page.keyboard.press('Tab'); await expect(page.getByRole('combobox', { name: 'Scope', exact: true })).toBeFocused();
-    await page.keyboard.press('Tab'); await expect(page.getByRole('combobox', { name: 'Development', exact: true })).toBeFocused();
     await page.keyboard.press('Tab');
     const actions = rows(page).locator('[data-provenance-toggle], h2 a, .catalog-quicklinks a');
     await expect(actions.first()).toBeFocused();
@@ -610,32 +562,22 @@ export function catalogIndexTests(fixture: Awaited<ReturnType<typeof catalogFixt
         const s = getComputedStyle(el);
         const rect = (selector: string) => { const r = el.querySelector(selector)!.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }; };
         return { borders: [s.borderTopWidth, s.borderBottomWidth], shadow: s.boxShadow,
-          search: rect('[data-catalog-search]'), scope: rect('[data-catalog-scope]'), dev: rect('[data-catalog-dev]'), count: rect('[role="status"]') };
+          search: rect('[data-catalog-search]'), scope: rect('[data-catalog-scope]'), count: rect('[role="status"]') };
       });
       expect(geometry.borders).toEqual(['0px', '0px']); expect(geometry.shadow).toBe('none');
       expect(geometry.search.height).toBeGreaterThanOrEqual(40);
       expect(geometry.scope.height).toBeGreaterThanOrEqual(40);
-      expect(geometry.dev.height).toBeGreaterThanOrEqual(40);
-      expect(Math.abs(geometry.scope.height - geometry.dev.height)).toBeLessThanOrEqual(1);
       if (width >= 1024) {
-        expect(geometry.search.width).toBe(328); expect(geometry.scope.width).toBe(160); expect(geometry.dev.width).toBe(160);
+        expect(geometry.search.width).toBe(328); expect(geometry.scope.width).toBe(160);
         expect(Math.abs(geometry.search.top - geometry.scope.top)).toBeLessThanOrEqual(1);
-        expect(Math.abs(geometry.scope.top - geometry.dev.top)).toBeLessThanOrEqual(1);
-        expect(geometry.dev.left - geometry.scope.right).toBeCloseTo(12, 1);
-        expect(geometry.count.left - geometry.dev.right).toBeCloseTo(12, 1);
+        expect(geometry.count.left - geometry.scope.right).toBeCloseTo(12, 1);
       } else {
         expect(geometry.search.bottom).toBeLessThan(geometry.scope.top);
         expect(geometry.search.left).toBe(geometry.scope.left);
-        if (geometry.dev.top < geometry.scope.bottom) {
-          expect(geometry.dev.left - geometry.scope.right).toBeCloseTo(12, 1);
+        if (geometry.count.top < geometry.scope.bottom) {
+          expect(geometry.count.left - geometry.scope.right).toBeCloseTo(12, 1);
         } else {
-          expect(geometry.scope.bottom).toBeLessThan(geometry.dev.top);
-          expect(geometry.dev.left).toBe(geometry.search.left);
-        }
-        if (geometry.count.top < geometry.dev.bottom) {
-          expect(geometry.count.left - geometry.dev.right).toBeCloseTo(12, 1);
-        } else {
-          expect(geometry.dev.bottom).toBeLessThan(geometry.count.top);
+          expect(geometry.scope.bottom).toBeLessThan(geometry.count.top);
           expect(geometry.count.left).toBeCloseTo(geometry.search.left, 1);
         }
       }
@@ -643,14 +585,12 @@ export function catalogIndexTests(fixture: Awaited<ReturnType<typeof catalogFixt
       if (width < 1024) {
         await page.getByRole('searchbox', { name: 'Search projects' }).fill('AI');
         await page.getByRole('combobox', { name: 'Scope', exact: true }).selectOption('design');
-        await page.getByRole('combobox', { name: 'Development', exact: true }).selectOption('assisted');
         await noOverflow(page);
         await expect(page.getByRole('status')).toHaveText(`${await rows(page).filter({ visible: true }).count()} of ${projects.length} projects`);
         await expect(page.getByRole('status')).toBeInViewport();
         await captureSmokeEvidence(page, info, `${domain}-filtered-${width}.png`);
         await page.getByRole('searchbox', { name: 'Search projects' }).fill('');
         await page.getByRole('combobox', { name: 'Scope', exact: true }).selectOption('');
-        await page.getByRole('combobox', { name: 'Development', exact: true }).selectOption('');
       }
       const selected = new Set([ordered[0].id, ordered[Math.floor(projects.length / 2)].id, ordered.at(-1)!.id, ...inspect]);
       for (const id of selected) {
@@ -673,8 +613,7 @@ export function catalogIndexTests(fixture: Awaited<ReturnType<typeof catalogFixt
     await link.click(); await expect(rows(page)).toHaveCount(projects.length);
     await page.getByRole('searchbox', { name: 'Search projects' }).fill('AI');
     await page.getByRole('combobox', { name: 'Scope', exact: true }).selectOption('design');
-    await page.getByRole('combobox', { name: 'Development', exact: true }).selectOption('assisted');
-    expect(new URL(page.url()).search).toBe('?q=AI&scope=design&dev=assisted');
+    expect(new URL(page.url()).search).toBe('?q=AI&scope=design');
     expect(await page.evaluate(() => Object.entries(localStorage))).toEqual(before);
     // The shared layout deliberately adds the Cloudflare Web Analytics beacon on
     // the production target, so its own requests are expected during a
@@ -692,10 +631,9 @@ export function catalogIndexTests(fixture: Awaited<ReturnType<typeof catalogFixt
       await expect(page.locator('[data-search]')).toHaveValue('');
       await page.goBack();
       await expect(rows(page)).toHaveCount(projects.length);
-      expect(new URL(page.url()).search).toBe('?q=AI&scope=design&dev=assisted');
+      expect(new URL(page.url()).search).toBe('?q=AI&scope=design');
       await expect(page.getByRole('searchbox', { name: 'Search projects' })).toHaveValue('AI');
       await expect(page.getByRole('combobox', { name: 'Scope', exact: true })).toHaveValue('design');
-      await expect(page.getByRole('combobox', { name: 'Development', exact: true })).toHaveValue('assisted');
     }
   });
 

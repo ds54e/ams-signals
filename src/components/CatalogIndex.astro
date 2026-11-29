@@ -48,13 +48,6 @@ const windowLabel = `${monthLabel(months[0])}–${monthLabel(months[11])} (oldes
           {Object.entries(stages).map(([id, label]) => <option value={id}>{label}</option>)}
         </select>
       </label>
-      <label class="catalog-dev-filter">
-        <span class="visually-hidden">Development</span>
-        <select class="filter-input" data-catalog-dev aria-controls="catalog:projects">
-          <option value="">All development</option>
-          <option value="assisted">AI-assisted</option>
-        </select>
-      </label>
       <p class="index-count" data-catalog-count role="status" aria-live="polite" aria-atomic="true">{projects.length} projects</p>
     </form>
     <p class="catalog-empty index-meta" data-catalog-empty hidden>No projects match.</p>
