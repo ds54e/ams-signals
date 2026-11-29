@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-11-28",
-  "capturedAt": "2026-11-28T07:39:06.000Z",
+  "reviewedAt": "2026-11-29",
+  "capturedAt": "2026-11-29T06:58:59.415Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2025-12",
@@ -2791,6 +2791,131 @@
       "lastCommitAt": "2026-09-08",
       "lastMeaningfulCommitAt": "2026-08-03",
       "lastMeaningfulCommitSha": "521fbd95082304e1cf4fae76d5b599fd7bf762eb"
+    },
+    "bus-pirate-5-firmware": {
+      "kind": "github",
+      "repository": "DangerousPrototypes/BusPirate5-firmware",
+      "repositoryId": 675342672,
+      "capturedAt": "2026-11-29T06:58:59.415Z",
+      "defaultBranch": "main",
+      "headSha": "4c9a2d9f77de775240dac383857c8198342367d5",
+      "commits": [
+        0,
+        10,
+        135,
+        21,
+        1,
+        3,
+        0,
+        0,
+        6,
+        3,
+        2,
+        28
+      ],
+      "lastCommitAt": "2026-11-26",
+      "lastMeaningfulCommitAt": "2026-11-20",
+      "lastMeaningfulCommitSha": "fa70d3b73799f5308bea868f57d2f5d60b65e0e9"
+    },
+    "chipwhisperer": {
+      "kind": "github",
+      "repository": "newaetech/chipwhisperer",
+      "repositoryId": 23514290,
+      "capturedAt": "2026-11-29T06:58:59.415Z",
+      "defaultBranch": "develop",
+      "headSha": "2a32315e41c4719d3f4eef9364b1650ff51b424f",
+      "commits": [
+        2,
+        1,
+        21,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        11,
+        20,
+        11
+      ],
+      "lastCommitAt": "2026-11-24",
+      "lastMeaningfulCommitAt": "2026-11-24",
+      "lastMeaningfulCommitSha": "780b6533ef0538328d6b535c3316c51625445fcf"
+    },
+    "hardpy": {
+      "kind": "github",
+      "repository": "everypinio/hardpy",
+      "repositoryId": 771468183,
+      "capturedAt": "2026-11-29T06:58:59.415Z",
+      "defaultBranch": "main",
+      "headSha": "4b5613dd292bdee5fac2568b4b5c7f4911dff51a",
+      "commits": [
+        6,
+        5,
+        7,
+        3,
+        1,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lastCommitAt": "2026-06-09",
+      "lastMeaningfulCommitAt": "2026-06-09",
+      "lastMeaningfulCommitSha": "4b5613dd292bdee5fac2568b4b5c7f4911dff51a"
+    },
+    "mahos": {
+      "kind": "github",
+      "repository": "ToyotaCRDL/mahos",
+      "repositoryId": 669964934,
+      "capturedAt": "2026-11-29T06:58:59.415Z",
+      "defaultBranch": "main",
+      "headSha": "608799e3f113ed20bbecae52f7ab2962f819c247",
+      "commits": [
+        0,
+        23,
+        66,
+        47,
+        16,
+        7,
+        2,
+        0,
+        0,
+        4,
+        3,
+        0
+      ],
+      "lastCommitAt": "2026-10-13",
+      "lastMeaningfulCommitAt": "2026-10-13",
+      "lastMeaningfulCommitSha": "608799e3f113ed20bbecae52f7ab2962f819c247"
+    },
+    "pylablib": {
+      "kind": "github",
+      "repository": "AlexShkarin/pyLabLib",
+      "repositoryId": 367301387,
+      "capturedAt": "2026-11-29T06:58:59.415Z",
+      "defaultBranch": "main",
+      "headSha": "96d9504d3e668f18beb3b75503c01b93152dbcd5",
+      "commits": [
+        8,
+        10,
+        2,
+        3,
+        1,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lastCommitAt": "2026-05-02",
+      "lastMeaningfulCommitAt": "2026-05-02",
+      "lastMeaningfulCommitSha": "3a60b846855211ad0c609900eafbf76e96d7b0d1"
     }
   }
 }

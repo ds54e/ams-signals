@@ -1,0 +1,33 @@
+{
+  "id": "cxmt-2026-11-execution-grounded-analog-eda-agents",
+  "when": {
+    "start": "2026-11-14",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "cxmt"
+  ],
+  "people": [],
+  "headline": "CXMT authors report an execution-grounded LLM agent for custom and analog EDA scripting workflows",
+  "fact": "A November 14, 2026 arXiv preprint (revised November 18, 2026) by authors affiliated with Changxin Memory Technologies (CXMT) describes an execution-grounded LLM agent closing a generate-execute-refine loop over MCP tools for PyAether, SKILL and Tcl EDA scripting, covering custom/analog schematic and waveform tool workflows alongside digital scripting. On the authors' EDA-Scripting-Bench (449 tasks across four commercial runtimes), the paper reports 76.5% pooled Pass@1 versus 19.7% for an ungrounded LLM. This records the authors' preprint report rather than independent confirmation of autonomous analog circuit design or silicon outcomes.",
+  "sources": [
+    {
+      "title": "Run, Read Back, Refine: Observation Fidelity in Execution-Grounded EDA Agents (arXiv:2611.19056)",
+      "url": "https://arxiv.org/abs/2611.19056",
+      "kind": "paper",
+      "dateBasis": "published",
+      "checkedAt": "2026-11-29",
+      "summary": "arXiv record submitted November 14, 2026 (v2 November 18, 2026) describing the PyAether, SKILL and Tcl execution-grounded agent and reported benchmark results."
+    },
+    {
+      "title": "arXiv v1 HTML confirming CXMT author affiliation",
+      "url": "https://arxiv.org/html/2611.19056v1",
+      "kind": "paper",
+      "dateBasis": "published",
+      "checkedAt": "2026-11-29",
+      "summary": "November 14, 2026 v1 preprint listing Changxin Memory Technologies, Inc. (CXMT) as the authors' affiliation."
+    }
+  ],
+  "addedAt": "2026-11-29"
+}

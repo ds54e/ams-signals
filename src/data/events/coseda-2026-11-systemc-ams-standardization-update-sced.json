@@ -1,0 +1,25 @@
+{
+  "id": "coseda-2026-11-systemc-ams-standardization-update-sced",
+  "when": {
+    "start": "2026-11-19",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "coseda-technologies"
+  ],
+  "people": [],
+  "headline": "SystemC Evolution Day 2026 program lists a COSEDA SystemC-AMS standardization update",
+  "fact": "The official SystemC Evolution Day 2026 workshop program in Munich lists a November 19, 2026 session titled \"SystemC-AMS Standardization update\" presented by Karsten Einwich of COSEDA Technologies. This records COSEDA's listed participation in the SystemC-AMS standardization forum on that date; the program entry alone does not document revised specification text or an issued standard.",
+  "sources": [
+    {
+      "title": "SystemC Evolution Day 2026 Official Program",
+      "url": "https://systemc.org/events/sced2026/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
+      "checkedAt": "2026-11-29",
+      "summary": "Official Accellera SystemC Evolution Day 2026 agenda listing the November 19, 2026 SystemC-AMS Standardization update by Karsten Einwich of COSEDA Technologies."
+    }
+  ],
+  "addedAt": "2026-11-29"
+}

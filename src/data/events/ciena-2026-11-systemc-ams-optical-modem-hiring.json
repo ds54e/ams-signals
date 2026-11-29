@@ -1,0 +1,25 @@
+{
+  "id": "ciena-2026-11-systemc-ams-optical-modem-hiring",
+  "when": {
+    "start": "2026-11-29",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "ciena"
+  ],
+  "people": [],
+  "headline": "Ciena posts an Analog and Mixed-Signal Modelling Architect role using SystemC-AMS for coherent optical modems",
+  "fact": "A Ciena careers job posting (requisition R031915, observed November 29, 2026) advertises an Analog and Mixed-Signal Modelling Architect role assigned to build C++ and SystemC-AMS continuous-time and mixed-signal behavioral models for coherent optical modem blocks including PLLs, ADCs, DACs and SerDes, construct verification flows and correlate models with measurement and silicon data. Because the careers listing does not establish a verified original posting date, November 29, 2026 records the observation date; a job posting establishes advertised responsibilities rather than confirmed deployment.",
+  "sources": [
+    {
+      "title": "Ciena Careers: Analog and Mixed-Signal Modelling Architect (R031915)",
+      "url": "https://ciena.wd5.myworkdayjobs.com/en-US/Careers/job/Analog-and-Mixed-Signal-Modelling-Architect--Masters-or-PhD-New-Grad-_R031915",
+      "kind": "job-posting",
+      "dateBasis": "observed",
+      "checkedAt": "2026-11-29",
+      "summary": "Ciena Workday job posting observed November 29, 2026 describing assigned SystemC-AMS and C++ modeling and verification responsibilities for coherent optical modem circuits."
+    }
+  ],
+  "addedAt": "2026-11-29"
+}

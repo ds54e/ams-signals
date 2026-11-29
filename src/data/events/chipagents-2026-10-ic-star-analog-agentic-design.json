@@ -1,0 +1,26 @@
+{
+  "id": "chipagents-2026-10-ic-star-analog-agentic-design",
+  "when": {
+    "start": "2026-10-27",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "chipagents",
+    "nvidia"
+  ],
+  "people": [],
+  "headline": "ChipAgents announces IC-star expansion across analog topology, schematic, behavioral modeling and layout workflows",
+  "fact": "In an October 27, 2026 press release, ChipAgents announced the expansion of its IC-star agentic AI platform across digital and analog chip design, stating that its analog workflows cover topology and schematic design, simulation, behavioral modeling, layout generation and physical verification. The release also announced an expanded collaboration with NVIDIA to fine-tune NVIDIA Nemotron open models for digital and analog chip design so agents can act on simulation and verification feedback. This records the company's announcement rather than independent verification of analog adoption or silicon results.",
+  "sources": [
+    {
+      "title": "ChipAgents Expands Full-Stack Agentic AI Across Digital and Analog Chip Design",
+      "url": "https://chipagents.ai/newsroom/chipagents-ic-star-full-stack-agentic-ai",
+      "kind": "press-release",
+      "dateBasis": "published",
+      "checkedAt": "2026-11-29",
+      "summary": "Official October 27, 2026 ChipAgents press release describing analog topology, schematic, simulation, behavioral modeling and layout workflows and the NVIDIA Nemotron fine-tuning collaboration."
+    }
+  ],
+  "addedAt": "2026-11-29"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "scientific-analog-2025-10-uvm-pcie-receiver-detection-margin",
+  "when": {
+    "start": "2025-10-14",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "scientific-analog"
+  ],
+  "people": [
+    "jaeha-kim"
+  ],
+  "headline": "Scientific Analog presents a UVM and Bayesian-optimization testbench for PCIe receiver-detection AMS margin exploration",
+  "fact": "On October 14, 2025, Scientific Analog announced a DVCon Europe 2025 paper (scheduled October 15, Session 7C) presenting a SystemVerilog/XMODEL and UVM testbench that combines reactive stimulus with Bayesian optimization to explore worst-case design margins of a PCI Express receiver-detection circuit across continuous capacitance and termination-resistance parameters. While the proceedings paper lists academic affiliation, the official presentation slides identify Jaeha Kim with Scientific Analog and the company's announcement highlights the XMODEL-based verification workflow. This records the announced and presented methodology rather than independent customer adoption.",
+  "sources": [
+    {
+      "title": "Meet XMODEL at DVCon Europe 2025",
+      "url": "https://www.scianalog.com/news/dvconeurope2025/",
+      "kind": "press-release",
+      "dateBasis": "published",
+      "checkedAt": "2026-11-29",
+      "summary": "October 14, 2025 Scientific Analog newsroom announcement highlighting the DVCon Europe 2025 Session 7C UVM and Bayesian-optimization AMS margin paper."
+    },
+    {
+      "title": "DVCon Europe 2025 Paper 136: A UVM Testbench for Exploring Design Margins of Analog/Mixed-Signal Circuits",
+      "url": "https://dvcon-proceedings.org/wp-content/uploads/DVConEU_2025_paper_136.pdf",
+      "kind": "proceedings",
+      "checkedAt": "2026-11-29",
+      "summary": "Proceedings paper detailing the reactive-stimulus UVM testbench and Bayesian optimization applied to a PCIe receiver-detection circuit."
+    },
+    {
+      "title": "DVCon Europe 2025 Slides: PCI-Express Receiver Detection Circuit Example",
+      "url": "https://dvcon-proceedings.org/wp-content/uploads/A-UVM-Testbench-for-Exploring-Design-Margins-of-AnalogMixed-Signal-Circuits-A-PCI-Express-Receiver-Detection-Circuit-Example.pdf",
+      "kind": "proceedings",
+      "checkedAt": "2026-11-29",
+      "summary": "Official DVCon Europe 2025 presentation slides identifying Jaeha Kim's Scientific Analog affiliation."
+    }
+  ],
+  "addedAt": "2026-11-29"
+}

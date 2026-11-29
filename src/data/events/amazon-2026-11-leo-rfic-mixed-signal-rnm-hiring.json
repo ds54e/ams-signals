@@ -1,0 +1,25 @@
+{
+  "id": "amazon-2026-11-leo-rfic-mixed-signal-rnm-hiring",
+  "when": {
+    "start": "2026-11-29",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "amazon"
+  ],
+  "people": [],
+  "headline": "Amazon Leo posts a Senior Mixed-Signal Modeling Engineer role for RFIC real-number modeling and UVM verification",
+  "fact": "An Amazon Kuiper Manufacturing Enterprises LLC job posting (Job ID 10609770, observed November 29, 2026) for Amazon Leo advertises a Senior Mixed-Signal Modeling Engineer role assigned to own behavioral modeling for RFIC and mixed-signal ASICs, including writing SystemVerilog and Verilog-AMS real number models of PLLs, data converters, bias circuits and RF transmit/receive paths, correlating them against schematics through AMS co-simulation, verifying models with UVM testbenches and assertions, and delivering staged model releases to DV and firmware teams. Because the Amazon Jobs listing does not display an original posting date, November 29, 2026 records the observation date; a job posting establishes advertised responsibilities rather than confirmed production deployment.",
+  "sources": [
+    {
+      "title": "Amazon Jobs: Senior Mixed-Signal Modeling Engineer, Leo RFIC (Job ID 10609770)",
+      "url": "https://www.amazon.jobs/en/jobs/10609770/senior-mixed-signal-modeling-engineer-leo-rfic",
+      "kind": "job-posting",
+      "dateBasis": "observed",
+      "checkedAt": "2026-11-29",
+      "summary": "Official Amazon Jobs posting observed November 29, 2026 listing assigned SystemVerilog/Verilog-AMS RNM development, AMS co-simulation correlation and UVM verification responsibilities for Amazon Leo RFICs."
+    }
+  ],
+  "addedAt": "2026-11-29"
+}
