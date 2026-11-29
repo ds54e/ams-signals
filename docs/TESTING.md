@@ -8,7 +8,7 @@ For code or published-content changes, `npm run check` is the deterministic gate
 
 Viewer/navigation/release changes also use `npm run test:smoke`, which builds and tests a local preview by default. Catalog presentation changes use the relevant browser coverage and visual checks. Targeted checks are useful while iterating; do not repeatedly run unrelated suites after every small edit or replace a required final gate with a narrow test.
 
-Documentation/guidance-only changes require whitespace, Markdown parsing, local link/anchor and instruction-consistency checks, plus confirmation that application/content/configuration inputs are unchanged. No full build/browser run is needed for those changes alone. This exception does not bypass CI. Report what ran, what did not and any access limitation separately from a test failure.
+Documentation/guidance-only changes use `npm run check:docs` (`tools/check-docs.mjs`) for whitespace, conflict-marker and local link/anchor checks, plus instruction-consistency review and confirmation that application/content/configuration inputs are unchanged. No full build/browser run is needed for those changes alone. This exception does not bypass CI. Report what ran, what did not and any access limitation separately from a test failure.
 
 ## Deterministic versus browser contracts
 

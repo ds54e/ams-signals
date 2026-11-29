@@ -106,7 +106,7 @@ Repository cells retain counts; point cells identify paper/release/public-update
 
 ### Index and provenance
 
-Support `/analog/`, `/digital/`, `/lab/` indexes and per-project `/<domain>/<slug>/` detail pages, without compatibility routes, redirects or self-permalink aliases. Use domain-defined hidden H1/browser titles on indexes, visible project H1 titles on detail pages, correct base-path links, indexable self-canonical metadata and Home | Timeline | Events | Analog | Digital | Lab | Search | GitHub navigation. Indexes have no visible section title, introduction, review-date/methodology block, overview cards, legend, tabs or rankings.
+Support `/analog/`, `/digital/`, `/lab/` indexes and per-project `/<domain>/<slug>/` detail pages, without compatibility routes, redirects or self-permalink aliases. Use domain-defined hidden H1/browser titles on indexes, visible project H1 titles on detail pages, correct base-path links, indexable self-canonical metadata and Home | Timeline | Events | Analog | Digital | Lab | GitHub navigation. Indexes have no visible section title, introduction, review-date/methodology block, overview cards, legend, tabs or rankings.
 
 The English index has a metadata rail and project body, without column headings. The rail order is latest public date, twelve binary activity cells, then vertically stacked Scope labels; no month totals or repeated Scope/Activity labels. The body starts with an H2 project name (`id="<slug>--name"` preserved for Home links) linking to `/<domain>/<slug>/`, followed by authored Website / Paper / Code / Results links in that order on one left-aligned wrapping title line. No title classification badge or replacement icon.
 
@@ -126,7 +126,7 @@ The native Scope selector offers All scopes and ordered domain stages, matching 
 
 Catalog URL state shares only `?q=&scope=` via `history.replaceState` while preserving any `#` hash. Load, `pageshow` and `popstate` restore valid parameters to the controls and strip unknown or invalid parameters (including Timeline/Events keys) in place, with no storage or runtime fetching.
 
-Show `N projects` unfiltered or `N of TOTAL projects` whenever any of Search, Scope or Development is active, even if all match. Announce counts politely. Zero results shows only `No projects match.` below controls; clearing controls restores all rows and removes the query string. Catalog filters remain independent from Timeline/Events.
+Show `N projects` unfiltered or `N of TOTAL projects` whenever Search or Scope is active, even if all match. Announce counts politely. Zero results shows only `No projects match.` below controls; clearing controls restores all rows and removes the query string. Catalog filters remain independent from Timeline/Events.
 
 ## Maintenance and verification
 

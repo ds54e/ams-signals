@@ -19,11 +19,11 @@
 | Verification and test ownership | [docs/TESTING.md](docs/TESTING.md) |
 | Publication | [RELEASING.md](RELEASING.md) |
 
-Read the sections needed for the task, including the relevant scoped guide explicitly. Codex discovers project instructions along the root-to-current-directory ancestor path; this does not load every descendant guide. Scoped guides also cover associated sibling content/page/test/documentation paths. Repository skills under `.agents/skills/` apply only to their stated workflows.
+Read the sections needed for the task, including the relevant scoped guide explicitly. Coding agents load root or ancestor `AGENTS.md` files automatically, not every descendant guide; always open the scoped guide for associated sibling content, page, test and documentation paths. Shared repository skills under `.agents/skills/` apply only to their stated workflows.
 
 ## Verification and Git
 
-- Code/content changes use `npm run check`; viewer/navigation/release changes also use `npm run test:smoke`. Documentation-only checks and test placement are defined in [Testing](docs/TESTING.md). Local checks can be run and change-caused failures fixed without repeated approval; deployed-site tests follow the release checklist.
+- Docs/guidance-only changes use `npm run check:docs`. Code/content changes use `npm run check`; viewer/navigation/release changes also run `npm run test:smoke -- --grep @core` (or targeted specs while iterating, plus full `npm run test:smoke` for broad visual/layout changes) as defined in [Testing](docs/TESTING.md). Local checks can be run and change-caused failures fixed without repeated approval; deployed-site tests follow the release checklist.
 - Never weaken a gate to obtain a pass or report an unperformed check as successful. After relevant checks pass, repeat or broaden them only for new changes or unresolved failures.
 - Use `ds54e <17592097+ds54e@users.noreply.github.com>` as author and committer for authorized commits. No assistant/bot authors, co-authors, private email or `Co-authored-by` trailers. Keep identity configuration repository-local.
 - Work on temporary branches. During authorized cleanup, delete only branches fully contained in main, after checking for unrelated working-tree changes. Force pushes, main history rewrites and tags/Releases require explicit authorization.

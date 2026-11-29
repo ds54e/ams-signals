@@ -47,7 +47,7 @@ Only `.index-description` has the #f7f8fa surface: Event facts and catalog descr
 
 `index.css` owns these shared measures and the Description primitive. At or below 760px, catalog content comes first with metadata below; Event dates come before the body. Stacked panes have no external gap: Events retains 8px before its body text and catalogs 13px after the overview as internal spacing. No visible Project/Scope/Activity header row or horizontal page scroll is introduced. Timeline and its fallback rows retain their existing geometry and local visualization scrolling.
 
-Navigation is Home | Timeline | Events | Analog | Digital | Lab | Search | GitHub, with compact 13px links, a gray active-page fill and blue active text. Narrow headers put navigation on its own locally scrollable row. Catalog descriptions keep their 15px size rather than shrinking to fit.
+Navigation is Home | Timeline | Events | Analog | Digital | Lab | GitHub, with compact 13px links, a gray active-page fill and blue active text. Narrow headers put navigation on its own locally scrollable row. Catalog descriptions keep their 15px size rather than shrinking to fit.
 
 ## Activity and toolbars
 

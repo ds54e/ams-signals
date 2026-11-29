@@ -28,7 +28,7 @@ npm ci
 npm run dev
 ```
 
-[package.json](../package.json) owns executable commands; [Testing](TESTING.md) owns check selection, including `npm run check` and the browser suite. Install Chromium with `npx playwright install chromium` before running that suite. Activity refreshes are manual networked operations, separate from builds and tests; see the reusable workflows below. Publication and its authorization remain in the [release checklist](../RELEASING.md).
+[package.json](../package.json) owns executable commands; [Testing](TESTING.md) owns check selection, including `npm run check:docs`, `npm run check` and the browser suite. Install Chromium with `npx playwright install chromium` before running that suite. Activity refreshes are manual networked operations, separate from builds and tests; see the reusable workflows below. Publication and its authorization remain in the [release checklist](../RELEASING.md).
 
 ### Repository layout
 
@@ -54,8 +54,15 @@ Current guides explain intent, contracts, necessary technical rationale and unre
 
 ## Reusable workflows
 
-Repository skills live in `.agents/skills/`. The analytics skill handles fresh traffic/search metrics; the catalog-refresh skill handles new activity registrations, recapture and month rollover. Their descriptions are task-specific, and their full instructions are read only when needed. Ordinary code/content edits do not require either workflow.
+Shared repository skills live in `.agents/skills/` and are discovered by compatible coding agents (such as Antigravity and Codex). Their descriptions are task-specific, and their full instructions are read only when needed:
+
+- [`ams-signals-analytics`](../.agents/skills/ams-signals-analytics/SKILL.md): fresh Cloudflare Web Analytics and Google Search Console queries.
+- [`ams-signals-catalog-refresh`](../.agents/skills/ams-signals-catalog-refresh/SKILL.md): catalog activity registration, targeted recapture and month rollover.
+- [`ams-signals-golden-research`](../.agents/skills/ams-signals-golden-research/SKILL.md): bounded Golden Event/Company/Person research, candidate triage and cross-agent source handoff.
+- [`ams-signals-release`](../.agents/skills/ams-signals-release/SKILL.md): authorized merge, exact-SHA CI/Pages deployment and live verification.
+
+Ordinary code/content edits do not require these workflows.
 
 `node tools/candidates.mjs` is a manual research aid for Golden candidates: it reads feeds, local JSON or an explicit arXiv query, drops URLs already cited in Golden, and flags likely duplicates and company mentions. It prints to stdout by default and writes only to git-ignored `.research/` with `--write`; candidates stay out of the repository per the no-candidate-ledger rule in the [Golden evidence contract](GOLDEN.md). Its tests are offline.
 
-Keep guidance outside Astro-loaded content collections. Root task routing points to scoped guides for associated content, implementation, tests and docs because Codex's automatic `AGENTS.md` discovery follows the current working directory's ancestor path.
+Keep guidance outside Astro-loaded content collections. Root task routing points to scoped guides for associated content, implementation, tests and docs because coding agents load root or ancestor `AGENTS.md` files automatically rather than every descendant guide.

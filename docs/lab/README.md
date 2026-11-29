@@ -34,4 +34,4 @@ Use the canonical implementation, not a mirror or companion repository. For a re
 
 Run `npm run validate:lab` for the content and snapshot contract and `npm run refresh:lab-activity` only when explicitly collecting activity. Use the [catalog refresh skill](../../.agents/skills/ams-signals-catalog-refresh/SKILL.md) for new registrations, captures and rollover. A failed new fetch remains marked unfetched without guessed counts; an existing good snapshot is not overwritten on failure. Build and tests work from checked-in records without contacting repository hosts.
 
-The public surface is `/lab/`. Search, functional Scope filters, `#<id>--name` anchors and primary links follow the shared catalog index. No public ranking, status taxonomy, project detail route or JSON export is defined.
+The public surface is `/lab/` and per-project `/lab/<slug>/` detail pages. Search, functional Scope filters, `#<id>--name` anchors and primary links follow the shared catalog contract. No public ranking, status taxonomy or JSON export is defined.
