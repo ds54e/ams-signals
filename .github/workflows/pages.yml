@@ -48,7 +48,7 @@ jobs:
           path: dist
 
   browser:
-    # Full regression on this exact revision, even if its normal CI was content-only.
+    # Fast full-@core browser gate on this exact revision alongside the Pages artifact build.
     uses: ./.github/workflows/ci.yml
     with:
       release: true

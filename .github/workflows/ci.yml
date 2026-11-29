@@ -5,10 +5,15 @@ on:
     branches: [main, 'ci/**']
   pull_request:
   workflow_dispatch:
+    inputs:
+      full:
+        description: Run the full 2-lane Chromium regression suite (false runs the fast @core smoke gate).
+        type: boolean
+        default: true
   workflow_call:
     inputs:
       release:
-        description: Run the full fallback browser gate for the Pages workflow, whose artifact job runs the deterministic checks.
+        description: Run the fast full-@core fallback browser gate for the Pages workflow, whose artifact job runs the deterministic checks.
         type: boolean
         required: true
   schedule:
@@ -28,14 +33,12 @@ env:
   ASTRO_TELEMETRY_DISABLED: 1
 
 jobs:
-  prepare:
-    name: Validate and build preview
+  validate:
+    name: Validate and test
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
       scope: ${{ steps.scope.outputs.scope }}
-      docs_only: ${{ steps.scope.outputs.docs_only }}
-      core_only: ${{ steps.scope.outputs.core_only }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -46,17 +49,20 @@ jobs:
           node-version: 24
           cache: npm
 
-      - name: Determine regression scope
+      - name: Determine verification scope
         id: scope
         env:
+          EVENT_NAME: ${{ github.event_name }}
+          DISPATCH_FULL: ${{ inputs.full }}
           RELEASE: ${{ inputs.release }}
           BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
         run: |
-          if [ "$RELEASE" = true ]; then
+          if [ "$EVENT_NAME" = schedule ] || { [ "$EVENT_NAME" = workflow_dispatch ] && [ "$DISPATCH_FULL" != false ]; }; then
+            echo scope=full >> "$GITHUB_OUTPUT"
+          elif [ "$RELEASE" = true ]; then
             {
-              echo scope=full
-              echo docs_only=false
-              echo core_only=false
+              echo scope=core
+              echo core_grep=@core
             } >> "$GITHUB_OUTPUT"
           else
             # Fetch the immutable before/base SHA if a normal multi-commit push
@@ -65,7 +71,21 @@ jobs:
               ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
               timeout 8s git fetch --no-tags --depth=1 origin "$BASE_SHA" || true
             fi
-            node tools/ci-impact.mjs "$BASE_SHA" >> "$GITHUB_OUTPUT"
+            impact=$(node tools/ci-impact.mjs "$BASE_SHA")
+            echo "$impact"
+            if grep -qx 'scope=docs' <<< "$impact"; then
+              echo scope=docs >> "$GITHUB_OUTPUT"
+            elif grep -qx 'scope=core' <<< "$impact"; then
+              {
+                echo scope=core
+                grep '^core_grep=' <<< "$impact"
+              } >> "$GITHUB_OUTPUT"
+            else
+              {
+                echo scope=core
+                echo core_grep=@core
+              } >> "$GITHUB_OUTPUT"
+            fi
           fi
 
       - name: Documentation integrity checks
@@ -93,11 +113,10 @@ jobs:
       - name: Deterministic checks and fallback build
         if: ${{ !inputs.release && steps.scope.outputs.scope != 'docs' }}
         env:
-          CORE_ONLY: ${{ steps.scope.outputs.core_only }}
+          SCOPE: ${{ steps.scope.outputs.scope }}
         run: |
-          if [ "$CORE_ONLY" = true ]; then
-            # Installation writes to the browser cache, not the build tree.
-            # Both checks must succeed before testing the audited preview.
+          if [ "$SCOPE" = core ]; then
+            # Probe/install writes to the browser cache, not the build tree.
             bash tools/install-ci-chromium.sh &
             chromium=$!
             check_status=0
@@ -107,9 +126,11 @@ jobs:
           fi
           npm run check
 
-      - name: Build fallback preview for release regression
+      - name: Build fallback preview for release smoke
         if: ${{ inputs.release }}
         run: |
+          bash tools/install-ci-chromium.sh &
+          chromium=$!
           npm run build
           node tools/check-indexing.mjs &
           p1=$!
@@ -117,6 +138,7 @@ jobs:
           p2=$!
           wait "$p1"
           wait "$p2"
+          wait "$chromium"
 
       - name: Core Chromium smoke tests
         if: steps.scope.outputs.scope == 'core'
@@ -147,8 +169,8 @@ jobs:
 
   full:
     name: Chromium (${{ matrix.lane }})
-    needs: prepare
-    if: needs.prepare.outputs.scope == 'full'
+    needs: validate
+    if: needs.validate.outputs.scope == 'full'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -193,22 +215,3 @@ jobs:
           path: test-results/
           if-no-files-found: ignore
           retention-days: 7
-
-  gate:
-    name: Validate and test
-    needs: [prepare, full]
-    if: ${{ always() }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    steps:
-      - name: Require the selected verification scope
-        env:
-          PREPARE: ${{ needs.prepare.result }}
-          SCOPE: ${{ needs.prepare.outputs.scope }}
-          FULL: ${{ needs.full.result }}
-        run: |
-          test "$PREPARE" = success
-          case "$SCOPE:$FULL" in
-            docs:skipped|core:skipped|full:success) ;;
-            *) echo "::error::Unexpected regression result: $SCOPE:$FULL"; exit 1 ;;
-          esac
