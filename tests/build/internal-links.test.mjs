@@ -5,7 +5,6 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { expectedSiteSearch } from '../../tools/lib/search-index-audit.mjs';
 
 const auditScript = fileURLToPath(new URL('../../tools/internal-link-check.mjs', import.meta.url));
 const corpusRoute = '_astro/golden-events.0123456789ab.json';
@@ -50,17 +49,6 @@ async function fixture(t, siteBase = '/') {
     await write(`dist/${collection}/${active}/index.html`, viewer(collection === 'companies' ? 'company' : 'person', active));
     await write(`dist/${collection}/${empty}/index.html`, '<h1>No events are currently indexed</h1>');
   }
-  // The cross-site search index audited with every build, regenerated from the fixture source.
-  const writeSearch = async () => {
-    const expected = await expectedSiteSearch(projectRoot);
-    const index = Object.fromEntries(Object.entries(expected).map(([group, records]) => [
-      group,
-      records.map(({ id, ...rest }) => ({ id, url: `${siteBase}${group}/${id}/`, ...rest })),
-    ]));
-    await write('dist/search-index.json', JSON.stringify(index));
-    await write('dist/search/index.html', `<section data-site-search data-search-index-src="${siteBase}search-index.json"></section>`);
-  };
-  await writeSearch();
   const audit = () => {
     const result = spawnSync(process.execPath, [auditScript], {
       cwd: projectRoot,
@@ -70,7 +58,7 @@ async function fixture(t, siteBase = '/') {
     assert.ifError(result.error);
     return { status: result.status, output: result.stdout + result.stderr };
   };
-  return { write, read, audit, event, href, viewer, writeCorpus, writeSearch };
+  return { write, read, audit, event, href, viewer, writeCorpus };
 }
 
 for (const siteBase of ['/', '/ams-signals/', '/a+b/']) {
@@ -79,16 +67,6 @@ for (const siteBase of ['/', '/ams-signals/', '/a+b/']) {
     const result = f.audit();
     assert.equal(result.status, 0, result.output);
     assert.match(result.output, /1 Event inspector link\(s\) in 1 shared corpus asset\(s\)/);
-    assert.match(result.output, /Validated search-index\.json: 5 record\(s\)/);
-  });
-
-  test(`internal-link audit includes the search-index audit at ${siteBase}`, async (t) => {
-    const f = await fixture(t, siteBase);
-    await f.write('src/data/companies/new-company.json', JSON.stringify({ id: 'new-company', name: 'New company' }));
-    await f.write('dist/companies/new-company/index.html', '<h1>No events are currently indexed</h1>');
-    const result = f.audit();
-    assert.equal(result.status, 1);
-    assert.match(result.output, /search-index\.json companies is missing: new-company/);
   });
 }
 
@@ -153,7 +131,6 @@ test('an empty Person becomes subject to link and inspector checks when evidence
   const f = await fixture(t);
   const linked = { ...f.event, people: [...f.event.people, 'empty-person'] };
   await f.write('src/data/events/event-one.json', JSON.stringify(linked));
-  await f.writeSearch();
   await f.writeCorpus([linked]);
   await f.write('dist/events/event-one/index.html', (await f.read('dist/events/event-one/index.html')) + f.href('people/empty-person/'));
   const failed = f.audit();

@@ -3,7 +3,6 @@ import test from 'node:test';
 import { validateGoldenCorpus } from '../../src/lib/golden-schema.mjs';
 import { affiliationPeriod, companySearchNames, formatPartialDate } from '../../src/lib/entity-lineage.ts';
 import { explorerSearchFields, serializeExplorerEvents } from '../../src/lib/explorer-events.ts';
-import { buildSiteSearchData, prepareSiteSearch, searchSite } from '../../src/lib/site-search.ts';
 import { createSearchIndex, searchIndexMatches, searchTerms } from '../../src/lib/search.ts';
 import { loadGoldenCorpus } from './corpus.ts';
 
@@ -128,15 +127,9 @@ test('presentation helpers keep stated precision and never infer an end', () => 
   assert.equal(affiliationPeriod({}), '');
 });
 
-test('historical Company names reach Event, Company and picker search without new associations', async () => {
+test('historical Company names reach Event search without new associations', async () => {
   const corpus = await loadGoldenCorpus();
   const events = serializeExplorerEvents(corpus.events, corpus.companies, corpus.people, (route) => `/${route}`);
-  const site = prepareSiteSearch(buildSiteSearchData({
-    events: corpus.events.map(({ data }) => data),
-    companies: corpus.companies.map(({ data }) => data),
-    people: corpus.people.map(({ data }) => data),
-    catalogs: { analog: [], digital: [], lab: [] },
-  }, (route) => `/${route}`));
   const lineaged = corpus.companies.filter(({ data }) => companySearchNames(data).length);
   assert.ok(lineaged.some(({ data }) => data.predecessors?.length), 'at least one Company carries a sourced predecessor');
 
@@ -150,13 +143,6 @@ test('historical Company names reach Event, Company and picker search without ne
         const source = corpus.events.find(({ data }) => data.id === event.id)!.data;
         assert.deepEqual(event.companies.map(({ id }) => id), source.companies);
       }
-      // Cross-site Search: the canonical Company record is found by the historical name.
-      const companies = searchSite(site, name).groups.find(({ id }) => id === 'companies')!.hits;
-      const hit = companies.find(({ id }) => id === company.id);
-      assert.ok(hit, `${company.id} must be a Company hit for ${name}`);
-      assert.ok(hit.matched.some(({ label, value }) => label === 'alias' && value === name), `${name} is reported as an alias match`);
     }
   }
-  // People records are not given Company names.
-  assert.equal(searchSite(site, 'Qorvo').groups.find(({ id }) => id === 'people')!.hits.length, 0);
 });

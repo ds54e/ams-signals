@@ -34,7 +34,6 @@ const inDigital = Astro.url.pathname.startsWith(sitePath('digital/'));
 const inLab = Astro.url.pathname.startsWith(sitePath('lab/'));
 const inHome = Astro.url.pathname === sitePath('');
 const inTimeline = Astro.url.pathname === sitePath('timeline/');
-const inSearch = Astro.url.pathname.startsWith(sitePath('search/'));
 // Self-referential canonical, derived from the configured deployment target
 // (Astro `site` + base) so no page hard-codes a production origin.
 const siteOrigin = Astro.site ?? new URL(Astro.url.origin);
@@ -92,7 +91,6 @@ const analyticsEnabled = analyticsEnabledFor(Astro.site);
           <a href={sitePath('analog/')} aria-current={inAnalog ? 'page' : undefined}>Analog</a>
           <a href={sitePath('digital/')} aria-current={inDigital ? 'page' : undefined}>Digital</a>
           <a href={sitePath('lab/')} aria-current={inLab ? 'page' : undefined}>Lab</a>
-          <a href={sitePath('search/')} aria-current={inSearch ? 'page' : undefined}>Search</a>
           <a class="nav-github" href="https://github.com/ds54e/ams-signals">GitHub ↗</a>
         </nav>
       </div>

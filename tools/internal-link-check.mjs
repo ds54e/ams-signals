@@ -3,7 +3,6 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { exists, filesUnder, publicPathFor, readRecords } from './lib/built-site.mjs';
 import { auditCatalogDetails } from './lib/catalog-detail-audit.mjs';
-import { auditSiteSearch } from './lib/search-index-audit.mjs';
 import { readCatalogProjects } from './lib/catalog-input.mjs';
 import { eventsForExplorerContext } from '../src/lib/explorer-events.ts';
 import { resolveSiteDeployment } from '../src/lib/site-deployment.mjs';
@@ -252,8 +251,6 @@ for (const domain of ['analog', 'digital', 'lab']) {
 
 const catalogAudit = await auditCatalogDetails({ projectRoot, outputRoot, origin, siteBase });
 errors.push(...catalogAudit.errors);
-const searchAudit = await auditSiteSearch({ projectRoot, outputRoot, siteBase });
-errors.push(...searchAudit.errors);
 
 if (errors.length > 0) {
   console.error(`Internal-link audit failed with ${errors.length} issue(s):`);
@@ -267,8 +264,4 @@ console.log(
   + `and ${catalogAudit.stats.pages} catalog detail page(s) (${catalogAudit.stats.sourceAnchors} #source-* anchor(s), ${catalogAudit.stats.sources} source(s)) `
   + `across ${htmlFiles.length} built HTML page(s) at ${origin}${siteBase}, `
   + 'including Timeline, Events, Event, Company, People and Catalog relationships.',
-);
-console.log(
-  `Validated search-index.json: ${searchAudit.stats.records} record(s), `
-  + `${searchAudit.stats.rawBytes} bytes raw, ${searchAudit.stats.gzipBytes} bytes gzipped.`,
 );

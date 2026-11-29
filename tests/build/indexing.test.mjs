@@ -29,15 +29,12 @@ async function fixture(t, siteBase) {
     </head><body><nav aria-label="Primary">
     <a href="${siteBase}">Home</a><a href="${siteBase}timeline/">Timeline</a><a href="${siteBase}events/">Events</a>
     <a href="${siteBase}analog/">Analog</a><a href="${siteBase}digital/">Digital</a><a href="${siteBase}lab/">Lab</a>
-    <a href="${siteBase}search/">Search</a>
     <a href="https://github.com/ds54e/ams-signals">GitHub ↗</a>
     </nav></body></html>`;
   const emptyHtml = (route) => html(route, 'noindex, follow')
     .replace('</nav>', '</nav><h2>No events are currently indexed</h2>');
   const page = (route, body = html(route)) => write(`dist/${route}index.html`, body);
   for (const route of routes) await page(route);
-  // The declared noindex search utility is built but never advertised.
-  await page('search/', html('search/', 'noindex, follow'));
   const sitemap = (paths) => `<urlset>${paths.map((route) => `<url><loc>${origin}${siteBase}${route}</loc></url>`).join('')}</urlset>`;
   await write('dist/sitemap.xml', sitemap(routes));
   await write('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${origin}${siteBase}sitemap.xml\n`);
@@ -49,7 +46,7 @@ for (const siteBase of ['/', '/a+b/']) {
     const f = await fixture(t, siteBase);
     const result = await auditIndexing(f.options);
     assert.deepEqual(result.errors, []);
-    assert.equal(result.stats.pages, f.routes.length + 1);
+    assert.equal(result.stats.pages, f.routes.length);
     assert.equal(result.stats.indexable, f.routes.length);
     assert.equal(result.stats.sitemapUrls, f.routes.length);
   });
@@ -185,7 +182,7 @@ for (const siteBase of ['/', '/a+b/']) {
     await f.page('utility/', f.html('utility/', 'noindex, follow'));
     const accepted = await auditIndexing(options);
     assert.deepEqual(accepted.errors, []);
-    assert.equal(accepted.stats.pages, f.routes.length + 2);
+    assert.equal(accepted.stats.pages, f.routes.length + 1);
     assert.equal(accepted.stats.indexable, f.routes.length);
 
     // The same page without the declaration remains an error.
@@ -201,26 +198,6 @@ for (const siteBase of ['/', '/a+b/']) {
     const advertised = await auditIndexing(options);
     assert(advertised.errors.includes('sitemap.xml contents or ordering differ from the indexable route set'));
     assert(advertised.errors.some((error) => error.startsWith('sitemap.xml advertises non-indexable page(s):')));
-  });
-
-  test(`the search page is a required declared noindex route at ${siteBase}`, async (t) => {
-    const f = await fixture(t, siteBase);
-    assert.deepEqual(DECLARED_NOINDEX_ROUTES, [{ route: 'search/' }]);
-    await rm(path.join(f.options.outputRoot, 'search', 'index.html'));
-    assert((await auditIndexing(f.options)).errors.includes(`${siteBase}search/ is missing its declared noindex page`));
-    await f.page('search/');
-    assert((await auditIndexing(f.options)).errors.some((error) => error.startsWith(`${siteBase}search/ robots is "index, follow", expected "noindex, follow"`)));
-    await f.page('search/', f.html('search/', 'noindex, follow'));
-    await f.write('dist/sitemap.xml', f.sitemap([...f.routes, 'search/']));
-    assert((await auditIndexing(f.options)).errors.some((error) => error.startsWith('sitemap.xml advertises non-indexable page(s):')));
-  });
-
-  test(`primary navigation must include Search before GitHub at ${siteBase}`, async (t) => {
-    const f = await fixture(t, siteBase);
-    await f.page('events/', f.html('events/').replace(`<a href="${siteBase}search/">Search</a>`, ''));
-    const { errors } = await auditIndexing(f.options);
-    assert(errors.some((error) => error.startsWith(`${siteBase}events/ primary navigation is [`) && error.includes('expected [Home, Timeline, Events, Analog, Digital, Lab, Search, GitHub ↗]')));
-    assert(errors.includes(`${siteBase}events/ primary navigation has incorrect destinations`));
   });
 }
 
@@ -249,7 +226,7 @@ for (const siteBase of ['/', '/a+b/']) {
     await f.write('dist/sitemap.xml', f.sitemap(routes));
     const accepted = await auditIndexing(f.options);
     assert.deepEqual(accepted.errors, []);
-    assert.equal(accepted.stats.pages, routes.length + 1);
+    assert.equal(accepted.stats.pages, routes.length);
     assert.equal(accepted.stats.sitemapUrls, routes.length);
 
     await rm(path.join(f.options.outputRoot, 'analog/b-tool/index.html'));
