@@ -99,13 +99,21 @@ test('labels and Source type groups cover every kind exactly once', () => {
   assert.equal(sourceKindLabel('unknown-kind'), sourceKindLabels.other);
 });
 
-test('Source type filtering matches any source of the group and ignores unsupported values', () => {
-  const sources = [{ kind: 'proceedings' }, { kind: 'news' }];
+test('Source type filtering matches the primary source only and ignores unsupported values', () => {
+  const sources = [{ kind: 'proceedings' }, { kind: 'other' }, { kind: 'news' }];
   assert.equal(sourcesMatchKindFilter(sources, 'paper'), true);
-  assert.equal(sourcesMatchKindFilter(sources, 'press'), true);
+  assert.equal(sourcesMatchKindFilter(sources, 'company-press'), false);
   assert.equal(sourcesMatchKindFilter(sources, 'job-posting'), false);
-  assert.equal(sourcesMatchKindFilter(sources, 'patent'), false);
-  for (const value of ['all', '', 'proceedings', 'unknown']) assert.equal(sourcesMatchKindFilter(sources, value), true, value);
+  assert.equal(sourcesMatchKindFilter(sources, 'other'), false);
+  assert.equal(sourcesMatchKindFilter([{ kind: 'thesis' }], 'paper'), true);
+  assert.equal(sourcesMatchKindFilter([{ kind: 'company-page' }], 'company-press'), true);
+  assert.equal(sourcesMatchKindFilter([{ kind: 'press-release' }], 'company-press'), true);
+  assert.equal(sourcesMatchKindFilter([{ kind: 'patent' }], 'other'), true);
+  assert.equal(sourcesMatchKindFilter([{ kind: 'standard' }], 'other'), true);
+  assert.equal(sourcesMatchKindFilter([], 'paper'), false);
+  for (const value of ['all', '', 'proceedings', 'patent', 'press', 'unknown']) {
+    assert.equal(sourcesMatchKindFilter(sources, value), true, value);
+  }
 });
 
 test('structured job-posting sources require hiring modality in the fact', () => {

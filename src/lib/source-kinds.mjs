@@ -38,18 +38,13 @@ export const sourceKindLabels = Object.freeze({
 
 /**
  * Events `Source type` filter groups in display order. `value` is the `?source=` URL value; an
- * Event matches when at least one of its sources has one of the group's kinds.
+ * Event matches when its primary source (`sources[0]`) belongs to the group's kinds.
  */
 export const sourceKindFilters = Object.freeze([
+  { value: 'paper', label: 'Paper / Proceedings', kinds: ['paper', 'proceedings', 'thesis'] },
   { value: 'job-posting', label: 'Job posting', kinds: ['job-posting'] },
-  { value: 'paper', label: 'Paper / Proceedings', kinds: ['paper', 'proceedings'] },
-  { value: 'patent', label: 'Patent', kinds: ['patent'] },
-  { value: 'press', label: 'Press / News', kinds: ['press-release', 'news'] },
-  { value: 'company-page', label: 'Company page', kinds: ['company-page'] },
-  { value: 'standard', label: 'Standard', kinds: ['standard'] },
-  { value: 'thesis', label: 'Thesis', kinds: ['thesis'] },
-  { value: 'repository', label: 'Repository', kinds: ['repository'] },
-  { value: 'other', label: 'Other', kinds: ['other'] },
+  { value: 'company-press', label: 'Company / Press', kinds: ['company-page', 'press-release', 'news'] },
+  { value: 'other', label: 'Other', kinds: ['standard', 'patent', 'repository', 'other'] },
 ].map((group) => Object.freeze({ ...group, kinds: Object.freeze(group.kinds) })));
 
 /** Label of a source kind; unknown values fall back to the generic label. */
@@ -58,11 +53,12 @@ export function sourceKindLabel(kind) {
 }
 
 /**
- * Whether an Event's sources satisfy a `Source type` filter value. `all`, empty and unknown values
- * match every Event, so a stale URL never silently narrows the record.
+ * Whether an Event's primary source (`sources[0]`) satisfies a `Source type` filter value. `all`,
+ * empty and unknown values match every Event, so a stale URL never silently narrows the record.
  */
 export function sourcesMatchKindFilter(sources, value) {
   const group = sourceKindFilters.find((entry) => entry.value === value);
   if (!group) return true;
-  return sources.some((source) => group.kinds.includes(source.kind));
+  const primary = sources?.[0];
+  return Boolean(primary && group.kinds.includes(primary.kind));
 }

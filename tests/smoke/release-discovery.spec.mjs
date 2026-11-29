@@ -440,26 +440,29 @@ test('Events Source type filters by structured source kind and keeps ?source= st
   await expectExplorerReady(page, 'events');
   const corpus = await viewerCorpus(page);
   const idsWith = (kinds, events = corpus.events) => events
-    .filter((event) => event.sources.some((source) => kinds.includes(source.kind)))
+    .filter((event) => Boolean(event.sources[0]) && kinds.includes(event.sources[0].kind))
     .map(({ id }) => id).sort();
   const sourceType = page.getByRole('combobox', { name: 'Source type', exact: true });
   await expect(sourceType).toBeVisible();
   await expect(page.locator('[data-source-kind] option')).toHaveText(['All sources', ...sourceKindFilters.map(({ label }) => label)]);
   await expect(sourceType).toHaveValue('all');
 
-  // Every group narrows to exactly the Events with at least one source of its kinds.
+  // Every group narrows to exactly the Events whose primary source belongs to its kinds, partitioning the corpus.
+  let partitioned = 0;
   for (const { value, kinds } of sourceKindFilters) {
     const expected = idsWith(kinds);
+    partitioned += expected.length;
     await sourceType.selectOption(value);
     await expect(page.locator('[data-status]')).toHaveText(countStatus(expected.length, corpus.total));
     expect(new URL(page.url()).searchParams.get('source')).toBe(value);
     if (expected.length > 0) expect(await visibleListedEventIds(page), value).toEqual(expected);
   }
+  expect(partitioned).toBe(corpus.total);
   expect(idsWith(['job-posting']).length, 'the corpus supplies job-posting evidence').toBeGreaterThan(0);
 
   // URL state restores the control and combines with Signal type and Search.
   const technical = corpus.events.filter((event) => event.kind === 'technical');
-  const technicalPapers = idsWith(['paper', 'proceedings'], technical);
+  const technicalPapers = idsWith(['paper', 'proceedings', 'thesis'], technical);
   await page.goto('./events/?source=paper&kind=technical');
   await expectExplorerReady(page, 'events');
   await expect(sourceType).toHaveValue('paper');
