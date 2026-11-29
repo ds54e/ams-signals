@@ -3,6 +3,8 @@ import test from 'node:test';
 import {
   ACTIVITY_MATRIX_BASE_ROW_HEIGHT,
   ACTIVITY_MATRIX_BUNDLE_PROXIMITY,
+  ACTIVITY_MATRIX_MAX_BUNDLE_COLUMNS,
+  ACTIVITY_MATRIX_RECENT_MAX_BUNDLE_COLUMNS,
   buildActivityMatrixGeometry,
   orderEntitiesByRecentActivity,
   type ActivityMatrixGeometry,
@@ -205,8 +207,11 @@ test('recent bundles use proximity semantics and earlier bundles use period sema
       assert.deepEqual(bundle.eventIds, ordered.map(({ eventId }) => eventId), `${bundle.key} member order`);
       assert.equal(bundle.xPx, bundle.members.reduce((sum, member) => sum + member.originalXPx, 0) / bundle.members.length);
       // Packing uses the fewest columns that still achieve the minimum row count.
-      assert.ok(bundle.columnCount >= 1 && bundle.columnCount <= 3);
-      assert.equal(bundle.rowCount, Math.ceil(bundle.members.length / 3));
+      const maxCols = bundle.mode === 'proximity'
+        ? ACTIVITY_MATRIX_RECENT_MAX_BUNDLE_COLUMNS
+        : ACTIVITY_MATRIX_MAX_BUNDLE_COLUMNS;
+      assert.ok(bundle.columnCount >= 1 && bundle.columnCount <= maxCols);
+      assert.equal(bundle.rowCount, Math.ceil(bundle.members.length / maxCols));
       assert.equal(Math.ceil(bundle.members.length / bundle.columnCount), bundle.rowCount);
       if (bundle.columnCount > 1) assert.ok(Math.ceil(bundle.members.length / (bundle.columnCount - 1)) > bundle.rowCount);
       assert.equal(bundle.bundleWidthPx, (bundle.columnCount * 18) + ((bundle.columnCount - 1) * 2));

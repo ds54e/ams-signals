@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   ACTIVITY_MATRIX_BUNDLE_GAP,
   ACTIVITY_MATRIX_MAX_BUNDLE_COLUMNS,
+  ACTIVITY_MATRIX_RECENT_MAX_BUNDLE_COLUMNS,
   ACTIVITY_MATRIX_VISUAL_ROW_PITCH,
   activityMatrixBundleColumns,
   activityMatrixBundleRows,
@@ -90,7 +91,7 @@ test('band sizing clamps recent density and protects earlier labels and bundles'
     'year-2024': 1,
     'year-2023': 3,
   });
-  assert.deepEqual(dense.slice(0, 3).map(({ widthPx }) => widthPx), [160, 154, 100]);
+  assert.deepEqual(dense.slice(0, 3).map(({ widthPx }) => widthPx), [200, 154, 100]);
   assert.equal(dense[3].widthPx, 74);
 });
 
@@ -167,9 +168,18 @@ test('bundle modes cross recent year boundaries but never cross period boundarie
 
 test('bundles use the narrowest columns that preserve minimum rows and actual collision width', () => {
   assert.equal(ACTIVITY_MATRIX_MAX_BUNDLE_COLUMNS, 3);
+  assert.equal(ACTIVITY_MATRIX_RECENT_MAX_BUNDLE_COLUMNS, 5);
   assert.deepEqual([1, 2, 3, 4, 5, 6].map(activityMatrixBundleColumns), [1, 2, 3, 2, 3, 3]);
   assert.deepEqual([1, 2, 3, 4, 5, 6].map(activityMatrixBundleRows), [1, 1, 1, 2, 2, 2]);
   assert.deepEqual([1, 2, 3, 4, 5, 6].map(activityMatrixBundleWidthPx), [18, 38, 58, 38, 58, 58]);
+  assert.deepEqual(
+    [1, 2, 3, 4, 5, 6].map((n) => activityMatrixBundleColumns(n, { maxColumns: ACTIVITY_MATRIX_RECENT_MAX_BUNDLE_COLUMNS })),
+    [1, 2, 3, 4, 5, 3],
+  );
+  assert.deepEqual(
+    [1, 2, 3, 4, 5, 6].map((n) => activityMatrixBundleRows(n, { maxColumns: ACTIVITY_MATRIX_RECENT_MAX_BUNDLE_COLUMNS })),
+    [1, 1, 1, 1, 1, 2],
+  );
 
   for (const [memberCount, collisionWidthPx] of [[1, 18], [2, 38], [3, 58], [4, 38], [5, 58], [6, 58]]) {
     const [bundle] = buildActivityMatrixBundles(
@@ -180,7 +190,16 @@ test('bundles use the narrowest columns that preserve minimum rows and actual co
     assert.equal(bundle.collisionWidthPx, collisionWidthPx);
   }
 
-  const bands = deriveActivityMatrixTimeBands(2026, { 'year-2026': 20 });
+  // A 160px year band puts 73 calendar days at exactly 32.0px (160 * 73 / 365 = 32).
+  const bandsWithYearWidth160 = (density: Record<string, number> = {}) => {
+    const base = deriveActivityMatrixTimeBands(2026, density);
+    const delta = 160 - base[0].widthPx;
+    return base.map((band, index) => (index === 0
+      ? { ...band, widthPx: 160, startPx: 0, endPx: 160 }
+      : { ...band, startPx: band.startPx + delta, endPx: band.endPx + delta }));
+  };
+
+  const bands = bandsWithYearWidth160({ 'year-2026': 20 });
   const separatedSingles = buildActivityMatrixBundles([
     event('single-new', '2026-12-31'),
     event('single-old', '2026-10-13'),
@@ -217,7 +236,11 @@ test('bundles use the narrowest columns that preserve minimum rows and actual co
 });
 
 test('recent proximity includes the exact 32px boundary and excludes the next day', () => {
-  const bands = deriveActivityMatrixTimeBands(2026, { 'year-2026': 20 });
+  const base = deriveActivityMatrixTimeBands(2026, { 'year-2026': 20 });
+  const delta = 160 - base[0].widthPx;
+  const bands = base.map((band, index) => (index === 0
+    ? { ...band, widthPx: 160, startPx: 0, endPx: 160 }
+    : { ...band, startPx: band.startPx + delta, endPx: band.endPx + delta }));
   const newer = event('newer', '2026-03-15');
   const boundary = event('boundary', '2026-01-01');
   const outside = event('outside', '2025-12-31');
@@ -236,7 +259,7 @@ test('recent bundles use their first Event as the anchor without percentage-roun
     // A 708px track reproduces the percentage-rounding failure independently of live content.
     { 'year-2026': 20, 'year-2025': 6, 'year-2024': 4, 'year-2023': 3, 'through-2014': 5 },
   ];
-  // These dates exercise the 73-day/32px boundary exposed by the student corpus update.
+  // These dates exercise the 73-day/32px boundary on a 160px year band.
   const events = [
     event('anchor', '2026-08-20'),
     event('middle', '2026-07-06'),
@@ -245,7 +268,11 @@ test('recent bundles use their first Event as the anchor without percentage-roun
   ];
   const expected = [['anchor', 'middle', 'boundary'], ['outside']];
   for (const density of densities) {
-    const bands = deriveActivityMatrixTimeBands(2026, density);
+    const base = deriveActivityMatrixTimeBands(2026, density);
+    const delta = 160 - base[0].widthPx;
+    const bands = base.map((band, index) => (index === 0
+      ? { ...band, widthPx: 160, startPx: 0, endPx: 160 }
+      : { ...band, startPx: band.startPx + delta, endPx: band.endPx + delta }));
     for (const input of [events, [...events].reverse()]) {
       assert.deepEqual(buildActivityMatrixBundles(input, bands).map(({ eventIds }) => eventIds), expected);
     }

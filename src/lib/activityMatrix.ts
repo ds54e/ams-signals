@@ -7,12 +7,13 @@ export const ACTIVITY_MATRIX_BUNDLE_CELL_SIZE = TIMELINE_HIT_SIZE;
 export const ACTIVITY_MATRIX_BUNDLE_GAP = 2;
 export const ACTIVITY_MATRIX_VISUAL_ROW_PITCH = ACTIVITY_MATRIX_BUNDLE_CELL_SIZE + ACTIVITY_MATRIX_BUNDLE_GAP;
 export const ACTIVITY_MATRIX_MAX_BUNDLE_COLUMNS = 3;
+export const ACTIVITY_MATRIX_RECENT_MAX_BUNDLE_COLUMNS = 5;
 export const ACTIVITY_MATRIX_BASE_ROW_HEIGHT = 28;
 export const ACTIVITY_MATRIX_ROW_PADDING = 5;
 export const ACTIVITY_MATRIX_RECENT_WIDTH_BASE = 74;
 export const ACTIVITY_MATRIX_RECENT_WIDTH_PER_EVENT = 10;
 export const ACTIVITY_MATRIX_RECENT_MIN_WIDTH = 100;
-export const ACTIVITY_MATRIX_RECENT_MAX_WIDTH = 160;
+export const ACTIVITY_MATRIX_RECENT_MAX_WIDTH = 200;
 /**
  * Band-boundary guide positions are published once per Matrix as `--guide-1`…`--guide-N` on
  * the shell; src/styles/event-explorer.css maps that many guide slots onto every row.
@@ -221,11 +222,17 @@ function densityForBand(density: BandDensity, key: string): number {
   return Math.max(Number(value) || 0, 0);
 }
 
-export function activityMatrixBundleColumns(memberCount: number): number {
+export function activityMatrixBundleColumns(
+  memberCount: number,
+  options?: { maxColumns?: number },
+): number {
   const count = Math.max(Math.trunc(memberCount), 0);
   if (count === 0) return 0;
 
-  const maxColumns = Math.min(count, ACTIVITY_MATRIX_MAX_BUNDLE_COLUMNS);
+  const limit = typeof options === 'object' && options?.maxColumns !== undefined
+    ? Math.max(Math.trunc(options.maxColumns), 1)
+    : ACTIVITY_MATRIX_MAX_BUNDLE_COLUMNS;
+  const maxColumns = Math.min(count, limit);
   const minimumRows = Math.ceil(count / maxColumns);
   for (let columns = 1; columns <= maxColumns; columns += 1) {
     if (Math.ceil(count / columns) === minimumRows) return columns;
@@ -234,14 +241,20 @@ export function activityMatrixBundleColumns(memberCount: number): number {
   return maxColumns;
 }
 
-export function activityMatrixBundleRows(memberCount: number): number {
+export function activityMatrixBundleRows(
+  memberCount: number,
+  options?: { maxColumns?: number },
+): number {
   const count = Math.max(Math.trunc(memberCount), 0);
-  const columns = activityMatrixBundleColumns(count);
+  const columns = activityMatrixBundleColumns(count, options);
   return columns === 0 ? 0 : Math.ceil(count / columns);
 }
 
-export function activityMatrixBundleWidthPx(memberCount: number): number {
-  const columns = activityMatrixBundleColumns(memberCount);
+export function activityMatrixBundleWidthPx(
+  memberCount: number,
+  options?: { maxColumns?: number },
+): number {
+  const columns = activityMatrixBundleColumns(memberCount, options);
   return columns === 0
     ? 0
     : (columns * ACTIVITY_MATRIX_BUNDLE_CELL_SIZE) + ((columns - 1) * ACTIVITY_MATRIX_BUNDLE_GAP);
@@ -401,8 +414,8 @@ function deriveBandDensity(
   return density;
 }
 
-function bundleHeight(memberCount: number): number {
-  const rowCount = Math.max(activityMatrixBundleRows(memberCount), 1);
+function bundleHeight(memberCount: number, options?: { maxColumns?: number }): number {
+  const rowCount = Math.max(activityMatrixBundleRows(memberCount, options), 1);
   return (rowCount * ACTIVITY_MATRIX_BUNDLE_CELL_SIZE)
     + ((rowCount - 1) * ACTIVITY_MATRIX_BUNDLE_GAP);
 }
@@ -513,9 +526,14 @@ export function buildActivityMatrixBundles(
     const maxOriginalX = Math.max(...bundleMembers.map(({ originalX }) => originalX));
     const eventIds = bundleMembers.map(({ eventId }) => eventId);
     const timeBandKeys = [...new Set(bundleMembers.map(({ timeBandKey }) => timeBandKey))];
-    const columnCount = activityMatrixBundleColumns(bundleMembers.length);
-    const rowCount = Math.max(activityMatrixBundleRows(bundleMembers.length), 1);
-    const bundleWidthPx = activityMatrixBundleWidthPx(bundleMembers.length);
+    const bundleOptions = {
+      maxColumns: mode === 'proximity'
+        ? ACTIVITY_MATRIX_RECENT_MAX_BUNDLE_COLUMNS
+        : ACTIVITY_MATRIX_MAX_BUNDLE_COLUMNS,
+    };
+    const columnCount = activityMatrixBundleColumns(bundleMembers.length, bundleOptions);
+    const rowCount = Math.max(activityMatrixBundleRows(bundleMembers.length, bundleOptions), 1);
+    const bundleWidthPx = activityMatrixBundleWidthPx(bundleMembers.length, bundleOptions);
     return {
       key: eventIds.join('|'),
       x,
@@ -530,7 +548,7 @@ export function buildActivityMatrixBundles(
       rowCount,
       bundleWidthPx,
       collisionWidthPx: bundleWidthPx,
-      height: bundleHeight(bundleMembers.length),
+      height: bundleHeight(bundleMembers.length, bundleOptions),
       rowStart: 0,
       rowEnd: rowCount,
       top: ACTIVITY_MATRIX_ROW_PADDING,
