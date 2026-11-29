@@ -12,7 +12,7 @@ developmentEvidence:
   reviewedAt: "2026-11-12"
 access: "Public browser frontend, Rust server and Surelog-based HDL extraction backend. Source navigation uses generated KDB data and waveform inspection uses existing FST artifacts."
 addedAt: "2026-09-05"
-reviewedAt: "2026-11-24"
+reviewedAt: "2026-11-29"
 sources:
   - id: "code"
     title: "Canonical WHAT repository"
@@ -33,6 +33,12 @@ sources:
   - id: release-entry
     title: "Packaged interpreter/server and source-navigation corrections"
     url: https://github.com/rain91508-cmd/what/releases/tag/v1.1.1
+  - id: review-20261129-activity
+    title: "Fix Drivers-tab const jump, dead source traces and repeat line jumps"
+    url: "https://github.com/rain91508-cmd/what/commit/f0889cd107db6779de0bcaae4cff13f47c1ef04e"
+  - id: review-20261129-interpreter
+    title: "Align instance signal records with definitions and fix phantom widths"
+    url: "https://github.com/rain91508-cmd/what/commit/cf10ec6308edcfa6e5ade4ccf425e5bbd6e4453b"
 ---
 
 ### Implementation
@@ -46,3 +52,7 @@ Published packages provide interpreter/server entry points for the documented pl
 Source/database navigation and recorded-waveform inspection support conventional Verification. The extractor prepares read-only debug information rather than authoring the DUT or simulating it. The maintainer credits AI-assisted implementation of the application interface and functional logic; that provenance does not establish runtime AI or independently verified correctness. [Maintainer account](#source-readme) · [Reviewed implementation](#source-implementation).
 
 This review inspected the public code, release entry points and canonical branch history; it did not rerun the viewer or simulate a design.
+
+### Maintenance evidence
+
+Reviewed November 29, 2026. November 29 commits on `master` aligned interpreter instance signal records with definitions to remove phantom widths and fixed web-client Drivers-tab const jumps, dead source traces after the first jump and repeat line jumps. [Interpreter width fix](#source-review-20261129-interpreter) · [Web-client trace fixes](#source-review-20261129-activity).

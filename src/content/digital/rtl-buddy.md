@@ -59,6 +59,9 @@ sources:
   - id: review-20261125-saif
     title: "November 24 SAIF naming and instance mapping integration"
     url: "https://github.com/rtl-buddy/rtl_buddy/commit/185507eaac1df019cddf88d3ce58cc95b3c3289b"
+  - id: related-xeno
+    title: "Companion source-mutation library (rtl-buddy-xeno)"
+    url: "https://github.com/rtl-buddy/rtl-buddy-xeno"
 ---
 
 ### Implementation
@@ -84,3 +87,7 @@ Claude is co-credited for repairing SDC clock resolution and unresolved-clock re
 Reviewed November 25. The retained mutation runner supports generated xeno mutants and user-supplied patches, materializing independent source copies and invoking configured simulation/assertion or formal oracles. The score is killed divided by killed plus survived; unscorable build or formal tool errors are excluded. This is not formal equivalence classification of surviving mutants. The implementation warns about non-PASS unmutated baselines but continues execution, so a valid passing baseline must be checked separately before interpreting the score. The FPV oracle compares verdicts with the baseline and treats some incomplete proof outcomes as errors; users must distinguish a real counterexample from inconclusive proof behavior. [Runner](#source-review-20261125-mutation) · [Scoring](#source-review-20261125-score) · [FPV regression cases](#source-review-20261125-fpv-test).
 
 November 24 integrates SAIF naming corrections and explicit instance mapping for the power workflow, and separately adds latch-borrow margin reporting from OpenSTA timing reports, distinguishing rising and falling checks across corners. The latter is the current meaningful default-branch checkpoint. These changes improve interpretation of existing external-engine results, not independent physical signoff. The source and regression cases were reviewed without independently running the tools. [SAIF integration](#source-review-20261125-saif) · [Latch report integration](#source-review-20261125-latch).
+
+### Selection boundary
+
+The companion [rtl-buddy-xeno](#source-related-xeno) library emits mutated HDL source files consumed by RTL Buddy's mutation runner without executing or scoring campaigns on its own, so it is referenced here rather than listed separately; its separate repository activity and provenance are not attributed to RTL Buddy.

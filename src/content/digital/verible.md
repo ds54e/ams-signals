@@ -42,6 +42,15 @@ sources:
   - id: "development-retained-20261018"
     title: "Retained executable code at the reviewed canonical head"
     url: "https://github.com/chipsalliance/verible/blob/0f26265133bda3ade669bc36fc71a6e1f39ad809/verible/common/util/container-proxy_test.cc"
+  - id: "related-asfigo-cnstlint"
+    title: "Related Verible-based SystemVerilog constraint linter (AsFigo cnstlint)"
+    url: "https://github.com/AsFigo/cnstlint"
+  - id: "related-asfigo-fcovlint"
+    title: "Related Verible-based functional coverage linter (AsFigo fcovlint)"
+    url: "https://github.com/AsFigo/fcovlint"
+  - id: "related-asfigo-svalint"
+    title: "Related Verible-based SVA assertion linter (AsFigo svalint)"
+    url: "https://github.com/AsFigo/svalint"
 ---
 
 ### Implementation
@@ -55,3 +64,7 @@ The September 23 merge corrects spacing for nested member selects inside explici
 ### Development provenance
 
 The maintainer credits Gemini-generated changes in executable C++ container tests, then human review and refinement. The canonical project retains the corrected allocation-capacity assertions. This supports AI-assisted development. [AI-credited executable implementation](#source-development-implementation-20261018) · [Retained executable code at the reviewed canonical head](#source-development-retained-20261018).
+
+### Selection boundary
+
+AsFigo's narrow single-topic Python wrappers over Verible syntax trees — [cnstlint](#source-related-asfigo-cnstlint), [fcovlint](#source-related-asfigo-fcovlint) and [svalint](#source-related-asfigo-svalint) — are consolidated here as related references rather than separate catalog listings; their separate rules, provenance and activity are not attributed to Verible.

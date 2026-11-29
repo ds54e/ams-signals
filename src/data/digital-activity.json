@@ -1,6 +1,6 @@
 {
   "reviewedAt": "2026-11-29",
-  "capturedAt": "2026-11-29T06:59:02.853Z",
+  "capturedAt": "2026-11-29T12:27:01.570Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2025-12",
@@ -597,9 +597,9 @@
       "kind": "github",
       "repository": "rain91508-cmd/what",
       "repositoryId": 1178921350,
-      "capturedAt": "2026-11-19T23:03:09.211Z",
+      "capturedAt": "2026-11-29T12:27:01.570Z",
       "defaultBranch": "master",
-      "headSha": "e176ca3e0b981031ca2e47da368d8c84df21f4ab",
+      "headSha": "f0889cd107db6779de0bcaae4cff13f47c1ef04e",
       "commits": [
         0,
         0,
@@ -608,15 +608,15 @@
         33,
         0,
         0,
-        55,
+        61,
         0,
         0,
         0,
-        0
+        10
       ],
-      "lastCommitAt": "2026-07-24",
-      "lastMeaningfulCommitAt": "2026-07-24",
-      "lastMeaningfulCommitSha": "6c0348fb8ac87ea384023ef8237fe4b4f0b2a99f"
+      "lastCommitAt": "2026-11-29",
+      "lastMeaningfulCommitAt": "2026-11-29",
+      "lastMeaningfulCommitSha": "f0889cd107db6779de0bcaae4cff13f47c1ef04e"
     },
     "xezim": {
       "kind": "github",
@@ -1531,31 +1531,6 @@
       "lastMeaningfulCommitAt": "2026-11-01",
       "lastMeaningfulCommitSha": "01a1f85a9a17d3e949ec446044701b8607c6c2e2"
     },
-    "cnstlint": {
-      "kind": "github",
-      "repository": "AsFigo/cnstlint",
-      "repositoryId": 1337743826,
-      "capturedAt": "2026-11-19T23:03:09.211Z",
-      "defaultBranch": "main",
-      "headSha": "0b1c68328b520ce527589992ae2e6b7b496b9045",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        6,
-        0,
-        1,
-        0
-      ],
-      "lastCommitAt": "2026-10-20",
-      "lastMeaningfulCommitAt": "2026-10-20",
-      "lastMeaningfulCommitSha": "0b1c68328b520ce527589992ae2e6b7b496b9045"
-    },
     "codev-sva": {
       "kind": "github",
       "repository": "wyt2000/CodeV-SVA",
@@ -1630,31 +1605,6 @@
       "lastCommitAt": "2026-11-02",
       "lastMeaningfulCommitAt": "2026-10-29",
       "lastMeaningfulCommitSha": "aa34c10d164ae9c077ed9636b3cb6dcb404e41fa"
-    },
-    "fcovlint": {
-      "kind": "github",
-      "repository": "AsFigo/fcovlint",
-      "repositoryId": 1326059926,
-      "capturedAt": "2026-11-19T23:03:09.211Z",
-      "defaultBranch": "main",
-      "headSha": "9be9f9e4573094b5b8fedd2b51fbd7e48d127f0d",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        9,
-        1,
-        0,
-        0
-      ],
-      "lastCommitAt": "2026-09-13",
-      "lastMeaningfulCommitAt": "2026-09-13",
-      "lastMeaningfulCommitSha": "9be9f9e4573094b5b8fedd2b51fbd7e48d127f0d"
     },
     "opencdc": {
       "kind": "github",
@@ -1855,31 +1805,6 @@
       "lastCommitAt": "2026-11-24",
       "lastMeaningfulCommitAt": "2026-11-24",
       "lastMeaningfulCommitSha": "6cbf80822110ee634e00c03b723f8ab171bbb604"
-    },
-    "svalint": {
-      "kind": "github",
-      "repository": "AsFigo/svalint",
-      "repositoryId": 872368317,
-      "capturedAt": "2026-11-19T23:03:09.211Z",
-      "defaultBranch": "main",
-      "headSha": "f794fa4b1e30bd4f7f8b70bc1097a01ad177fbfb",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        2,
-        0,
-        0,
-        0
-      ],
-      "lastCommitAt": "2026-08-23",
-      "lastMeaningfulCommitAt": "2026-08-23",
-      "lastMeaningfulCommitSha": "3f4f77765f577cfa24b90c4afb6441cf3dd96b48"
     },
     "pssc": {
       "kind": "github",
@@ -2712,31 +2637,6 @@
       "lastMeaningfulCommitAt": "2026-08-24",
       "lastMeaningfulCommitSha": "264319c17f0869e4d0efb15ad0e6d74e3bef453c"
     },
-    "cocotbext-i2c": {
-      "kind": "github",
-      "repository": "alexforencich/cocotbext-i2c",
-      "repositoryId": 325913285,
-      "capturedAt": "2026-11-24T10:04:13.333Z",
-      "defaultBranch": "master",
-      "headSha": "a1a4d5da1cffe7b317a0ca2f3aff15e72df35bea",
-      "commits": [
-        0,
-        0,
-        0,
-        2,
-        0,
-        0,
-        0,
-        0,
-        4,
-        0,
-        0,
-        0
-      ],
-      "lastCommitAt": "2026-08-24",
-      "lastMeaningfulCommitAt": "2026-08-24",
-      "lastMeaningfulCommitSha": "a1a4d5da1cffe7b317a0ca2f3aff15e72df35bea"
-    },
     "svgap": {
       "kind": "github",
       "repository": "shsridhar-beep/svgap",
@@ -2862,31 +2762,6 @@
       "lastMeaningfulCommitAt": "2026-11-08",
       "lastMeaningfulCommitSha": "76d3368dfa18e4e8d6c9b1635c606a792e4a7139"
     },
-    "rtl-buddy-xeno": {
-      "kind": "github",
-      "repository": "rtl-buddy/rtl-buddy-xeno",
-      "repositoryId": 1249322607,
-      "capturedAt": "2026-11-25T03:44:07.000Z",
-      "defaultBranch": "main",
-      "headSha": "19c9f54d9e6a58a4f691652c54b31ab74b062c52",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        9,
-        6,
-        0,
-        1,
-        6,
-        0,
-        0
-      ],
-      "lastCommitAt": "2026-09-16",
-      "lastMeaningfulCommitAt": "2026-09-16",
-      "lastMeaningfulCommitSha": "19c9f54d9e6a58a4f691652c54b31ab74b062c52"
-    },
     "cocotb-coverage": {
       "kind": "github",
       "repository": "mciepluc/cocotb-coverage",
@@ -2987,31 +2862,6 @@
       "lastMeaningfulCommitAt": "2026-11-28",
       "lastMeaningfulCommitSha": "70785f19b018e4c105f31d549970bbf981d834b5"
     },
-    "openserdes-bfm": {
-      "kind": "github",
-      "repository": "chili-chips/openSERDES_BFM",
-      "repositoryId": 1458253421,
-      "capturedAt": "2026-11-28T06:59:21.000Z",
-      "defaultBranch": "main",
-      "headSha": "14c4fef849de8f2faa9f46dbb77e3a77ebc41855",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        15
-      ],
-      "lastCommitAt": "2026-11-24",
-      "lastMeaningfulCommitAt": "2026-11-24",
-      "lastMeaningfulCommitSha": "14c4fef849de8f2faa9f46dbb77e3a77ebc41855"
-    },
     "vyges-syn": {
       "kind": "github",
       "repository": "vyges-tools/syn",
@@ -3036,31 +2886,6 @@
       "lastCommitAt": "2026-11-22",
       "lastMeaningfulCommitAt": "2026-11-21",
       "lastMeaningfulCommitSha": "29ac691c68c0a38c6dfd8fb7bad4a1a798be4135"
-    },
-    "waveq": {
-      "kind": "github",
-      "repository": "IshaanDugar/waveq",
-      "repositoryId": 1299717570,
-      "capturedAt": "2026-11-28T07:09:30.000Z",
-      "defaultBranch": "main",
-      "headSha": "eeb88e9045244e4816d18b0aa3d4ca1688baf0a1",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        14
-      ],
-      "lastCommitAt": "2026-11-24",
-      "lastMeaningfulCommitAt": "2026-11-24",
-      "lastMeaningfulCommitSha": "eeb88e9045244e4816d18b0aa3d4ca1688baf0a1"
     },
     "enzan": {
       "kind": "github",
@@ -3136,31 +2961,6 @@
       "lastCommitAt": "2026-11-23",
       "lastMeaningfulCommitAt": "2026-11-23",
       "lastMeaningfulCommitSha": "b9ce73a2160fec5304fd7771508bdbede1596ef8"
-    },
-    "cocotbext-interface": {
-      "kind": "github",
-      "repository": "RasmusGOlsen/cocotbext-interface",
-      "repositoryId": 1167872427,
-      "capturedAt": "2026-11-28T07:52:20.000Z",
-      "defaultBranch": "main",
-      "headSha": "05ab6211813b5cac876a0553087dc3cd565d2c6b",
-      "commits": [
-        0,
-        0,
-        3,
-        16,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        2
-      ],
-      "lastCommitAt": "2026-11-03",
-      "lastMeaningfulCommitAt": "2026-11-03",
-      "lastMeaningfulCommitSha": "e3ffd4dbc3c4c823ac5697fe0b95fb7951ea63c2"
     },
     "mivon": {
       "kind": "github",

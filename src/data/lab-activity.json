@@ -2142,31 +2142,6 @@
       "lastMeaningfulCommitAt": "2026-11-06",
       "lastMeaningfulCommitSha": "19ba082a10d42c901ade5f47d6e65281d1c2eb94"
     },
-    "lab-instrument-control": {
-      "kind": "github",
-      "repository": "daskals/lab-instrument-control",
-      "repositoryId": 1271586225,
-      "capturedAt": "2026-11-25T04:51:56.000Z",
-      "defaultBranch": "master",
-      "headSha": "601a287e3c1fa6d1022b01bf8a6030a6f377479a",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        5,
-        0,
-        0,
-        2,
-        0,
-        0
-      ],
-      "lastCommitAt": "2026-09-23",
-      "lastMeaningfulCommitAt": "2026-09-23",
-      "lastMeaningfulCommitSha": "4c05492e63b7438cba7dc5143fa8216d05ede64a"
-    },
     "gpsdo-pynq-z2": {
       "kind": "github",
       "repository": "gallicchio/GPSDO-PYNQ-Z2",
@@ -2442,31 +2417,6 @@
       "lastMeaningfulCommitAt": "2026-11-17",
       "lastMeaningfulCommitSha": "7f1d85c5127ba470b6a1259167c3463e26ed35d2"
     },
-    "qibocal-mcp": {
-      "kind": "github",
-      "repository": "qiboteam/qibocal-mcp",
-      "repositoryId": 1399532333,
-      "capturedAt": "2026-11-25T05:51:15.724Z",
-      "defaultBranch": "main",
-      "headSha": "8efde09e88d72d956412cd5b6bd7c5d652033169",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        25,
-        4
-      ],
-      "lastCommitAt": "2026-11-24",
-      "lastMeaningfulCommitAt": "2026-11-05",
-      "lastMeaningfulCommitSha": "245c656c10d829035d5b8750bf56475aa82181fe"
-    },
     "laboneq": {
       "kind": "github",
       "repository": "zhinst/laboneq",
@@ -2591,31 +2541,6 @@
       "lastCommitAt": "2026-11-20",
       "lastMeaningfulCommitAt": "2026-11-20",
       "lastMeaningfulCommitSha": "8cbcec2d4155c3969077f6343c53969f40688fd9"
-    },
-    "tiled": {
-      "kind": "github",
-      "repository": "bluesky/tiled",
-      "repositoryId": 335642034,
-      "capturedAt": "2026-11-25T06:10:43.509Z",
-      "defaultBranch": "main",
-      "headSha": "0732d02df6fb3dd4f193181d0e4f28bd495cfef6",
-      "commits": [
-        15,
-        14,
-        12,
-        7,
-        30,
-        35,
-        8,
-        14,
-        23,
-        21,
-        49,
-        39
-      ],
-      "lastCommitAt": "2026-11-24",
-      "lastMeaningfulCommitAt": "2026-11-24",
-      "lastMeaningfulCommitSha": "438da00f2fb42c75db7b93dff4b11d5a800d840b"
     },
     "openpauw": {
       "kind": "github",

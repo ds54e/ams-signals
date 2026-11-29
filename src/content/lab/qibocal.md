@@ -45,6 +45,9 @@ sources:
   - id: release-version
     title: "November 26 release version bump"
     url: "https://github.com/qiboteam/qibocal/commit/6f5c51f48e703d3d2ac788d240b1ffa62ccc770d"
+  - id: related-qibocal-mcp
+    title: "Companion experimental MCP and agent wrapper (qibocal-mcp)"
+    url: "https://github.com/qiboteam/qibocal-mcp"
 ---
 
 ### Scope and limits
@@ -58,3 +61,7 @@ The implemented measurement and analysis protocols are specific to quantum hardw
 July 8 separates qubit spectroscopy fitting and data types from resonator spectroscopy. November 17 introduces explicit rectangular probes and range specifications for punchout experiments, including a separately stored starting amplitude rather than indiscriminately replacing other measurements. The current implementation retains the separate acquisition, fit and update paths. No physical calibration, instrument execution or upstream tests were independently reproduced. [July integration](#source-earlier) · [November integration](#source-activity).
 
 Reviewed November 28, 2026. The supplied single-shot classifiers implement two specific calibration estimators: QubitFit rotates the IQ plane according to the two state means and chooses a threshold from empirical cumulative distributions; QbloxFit uses a rotated midpoint threshold. These are conventional state-discrimination calibration operations, not evidence of a separate machine-learning surrogate or LLM-selected calibration workflow. The November 26 default-branch changes bump the package version and lockfile, without a new numerical protocol implementation in those commits. The saved activity checkpoint is retained. [QubitFit](#source-qubit-fit) · [QbloxFit](#source-qblox-fit) · [Version change](#source-release-version).
+
+### Selection boundary
+
+The companion [qibocal-mcp](#source-related-qibocal-mcp) repository wraps Qibocal behind an experimental MCP/agent interface with a short initial history and cannot operate independently, so it is referenced here rather than listed separately; its runtime-AI orchestration, development provenance and activity are not attributed to Qibocal.

@@ -24,6 +24,9 @@ sources:
 - id: retained
   title: Current implementation at review
   url: https://github.com/iic-jku/prep-ic/blob/cbf049eca0ea204a4e75b7b5b0385171a8224f97/src/prep_ic/model/layout.py
+- id: related-ihp-chip-template
+  title: "Related single-PDK IHP SG13G2 AMS chip Makefile template"
+  url: https://github.com/iic-jku/ihp-sg13g2-ams-chip-template
 ---
 
 ### Implementation
@@ -33,3 +36,7 @@ Bond routing and power-pad fixes with regression tests establish active iteratio
 ### Scope and limits
 
 Canonical default-branch history was checked, including first-parent integration of the reviewed implementation. Activity capture is separate from this substantive review. Code and tests were inspected; upstream EDA runs, benchmark results and numerical accuracy were not independently reproduced. [Integration](#source-activity).
+
+### Selection boundary
+
+The same group's [ihp-sg13g2-ams-chip-template](#source-related-ihp-chip-template) is a single-PDK Makefile project template delegating DRC, LVS and extraction to separately cataloged EDA tools, so it is linked here as a related resource rather than listed as an independent tool; its template recipes and activity are not attributed to PREP-IC.

@@ -48,6 +48,9 @@ sources:
 - id: development-20261107-retained
   title: "Retained attestation check handlers at the reviewed canonical head"
   url: https://github.com/2AMLogic/klayout-tools/blob/1552d754ce1494e3f2dbf866b99fa4abffd23d23/src/klayout_tools/signoff_attest_text.py
+- id: related-gf180-efuse-otp
+  title: "Related single-macro GF180 eFuse OTP reference design"
+  url: https://github.com/2AMLogic/gf180-efuse-otp
 developmentEvidence:
   summary: "Claude-coauthored changes implement and test rendering of citation, recorded-hash and metric checks in attestation reports; the canonical module retains the handlers after refactoring. This attributes those changes, not the whole toolkit."
   sources: [development-20261107-implementation, development-20261107-refactor, development-20261107-retained]
@@ -67,3 +70,7 @@ The November 3 source review must not be read as a feature list for v0.5.0. Some
 ### Maintenance evidence
 
 Reviewed in November. Claude Sonnet 5.5 is explicitly credited on executable changes implementing and testing citation, recorded-hash and metric checks in attestation report rendering. The refactored canonical module retains those handlers. This establishes AI-ASSISTED for these code contributions, not an additional runtime-AI stage. Source version bumps alone do not establish a published release or independently verified signoff result. [Credited implementation and tests](#source-development-20261107-implementation) · [Refactoring](#source-development-20261107-refactor) · [Retained handlers](#source-development-20261107-retained).
+
+### Selection boundary
+
+The same organization's [gf180-efuse-otp](#source-related-gf180-efuse-otp) is a fixed 32x8 GF180 macro reference design rather than a general compiler or reusable tool, so it is referenced here rather than listed separately; its macro artifacts, provenance and activity are not attributed to klayout-tools.

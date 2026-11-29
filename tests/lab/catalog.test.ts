@@ -83,7 +83,7 @@ test('Lab separates implemented characterization, virtual benches and adaptive p
   for (const id of ['gpsdo-pynq-z2', 'openpauw']) check(id, { design: conventional, ...bench });
   check('optimaldesign-jl', { analysis: conventional, test: conventional });
   check('gpcam', { analysis: { ai: true }, test: { ai: true } });
-  check('qibocal-mcp', Object.fromEntries(Object.keys(bench).map((stage) => [stage, { ai: true }])));
+  check('bluesky-adaptive', { control: { ai: true }, acquisition: { ai: true }, test: { ai: true } });
 });
 
 test('Lab Scope stays functional and strict; development provenance requires real source IDs', () => {

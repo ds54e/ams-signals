@@ -1,6 +1,6 @@
 {
   "reviewedAt": "2026-11-29",
-  "capturedAt": "2026-11-29T06:58:56.160Z",
+  "capturedAt": "2026-11-29T12:28:00.008Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2025-12",
@@ -624,31 +624,6 @@
       "lastMeaningfulCommitAt": "2026-11-13",
       "lastMeaningfulCommitSha": "941b4b2a2774d5db581dfb3538c0b4f83165dcfc"
     },
-    "ihp-sg13g2-ams-chip-template": {
-      "kind": "github",
-      "repository": "iic-jku/ihp-sg13g2-ams-chip-template",
-      "repositoryId": 1228233737,
-      "capturedAt": "2026-11-19T23:05:25.745Z",
-      "defaultBranch": "main",
-      "headSha": "789d094e184f52d6728344f447fc4fc481df35e9",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        323,
-        9,
-        102,
-        2,
-        0,
-        2,
-        1
-      ],
-      "lastCommitAt": "2026-11-18",
-      "lastMeaningfulCommitAt": "2026-08-26",
-      "lastMeaningfulCommitSha": "6524ffdd01daf7065d1669f268091b40cc4e3c21"
-    },
     "glayout": {
       "kind": "github",
       "repository": "ReaLLMASIC/gLayout",
@@ -773,31 +748,6 @@
       "lastCommitAt": "2026-11-19",
       "lastMeaningfulCommitAt": "2026-10-11",
       "lastMeaningfulCommitSha": "a1157e9aee3fd3c959f9f15767aedb437b7b30d9"
-    },
-    "agentic-ai-analog-ic-auto-designer": {
-      "kind": "github",
-      "repository": "SunCherry/agentic-AI_analog_IC_auto-designer",
-      "repositoryId": 1338610160,
-      "capturedAt": "2026-11-19T23:05:25.745Z",
-      "defaultBranch": "main",
-      "headSha": "bfc0fd5e006c05d13472080fe9a3254eba3321e7",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        15,
-        6,
-        0,
-        0
-      ],
-      "lastCommitAt": "2026-09-08",
-      "lastMeaningfulCommitAt": "2026-09-08",
-      "lastMeaningfulCommitSha": "54c8d699b0f2f87e5a2013dde50596c506ec3aaf"
     },
     "vacask": {
       "kind": "repository",
@@ -1024,31 +974,6 @@
       "lastCommitAt": "2026-11-17",
       "lastMeaningfulCommitAt": "2026-10-28",
       "lastMeaningfulCommitSha": "44e7b8c04a9b6e884f45d4d7d40732c636c1dd32"
-    },
-    "vagen": {
-      "kind": "github",
-      "repository": "rpm2003rpm/vagen",
-      "repositoryId": 605641263,
-      "capturedAt": "2026-11-19T23:05:25.745Z",
-      "defaultBranch": "main",
-      "headSha": "c632252a46965309c31e0d3c1364e79fcaf4f8b5",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        11,
-        0,
-        0
-      ],
-      "lastCommitAt": "2026-09-24",
-      "lastMeaningfulCommitAt": "2026-09-23",
-      "lastMeaningfulCommitSha": "d580b43f9e4baece3d7b013de0f9efe30c094597"
     },
     "gnucap": {
       "kind": "repository",
@@ -2033,31 +1958,6 @@
       "lastMeaningfulCommitAt": "2026-11-06",
       "lastMeaningfulCommitSha": "1545468f8eba34003acb32301ffd7a73acc04495"
     },
-    "ice": {
-      "kind": "github",
-      "repository": "ldapx/ice",
-      "repositoryId": 1409348397,
-      "capturedAt": "2026-11-19T23:03:17.154Z",
-      "defaultBranch": "dev",
-      "headSha": "e222cf370632a85bfdb5b64b4577e48c85a97524",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        61,
-        64
-      ],
-      "lastCommitAt": "2026-11-19",
-      "lastMeaningfulCommitAt": "2026-11-19",
-      "lastMeaningfulCommitSha": "e222cf370632a85bfdb5b64b4577e48c85a97524"
-    },
     "iclayout-bench": {
       "kind": "github",
       "repository": "lizhangmai/ICLayout-Bench",
@@ -2785,31 +2685,6 @@
       "lastMeaningfulCommitAt": "2026-11-01",
       "lastMeaningfulCommitSha": "95f462d33c7b82cd9a4eaaacf58773803b672919"
     },
-    "pcb-thermal-lab": {
-      "kind": "github",
-      "repository": "gerhardmalberg/pcb-thermal-lab",
-      "repositoryId": 1440743413,
-      "capturedAt": "2026-11-25T02:41:17.428Z",
-      "defaultBranch": "main",
-      "headSha": "df0f63b753a11d865cbe7128c5cdfece37c38258",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        6
-      ],
-      "lastCommitAt": "2026-11-15",
-      "lastMeaningfulCommitAt": "2026-11-15",
-      "lastMeaningfulCommitSha": "df0f63b753a11d865cbe7128c5cdfece37c38258"
-    },
     "3d-ice": {
       "kind": "github",
       "repository": "esl-epfl/3d-ice",
@@ -3060,31 +2935,6 @@
       "lastMeaningfulCommitAt": "2026-10-13",
       "lastMeaningfulCommitSha": "dcbdeb5e497a12d973d68ae15c809308c0599af4"
     },
-    "gf180-efuse-otp": {
-      "kind": "github",
-      "repository": "2AMLogic/gf180-efuse-otp",
-      "repositoryId": 1423556597,
-      "capturedAt": "2026-11-25T05:09:51.361Z",
-      "defaultBranch": "main",
-      "headSha": "f103081b06270707f48be8ebd2f8bd8f792a6b5d",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        57,
-        200
-      ],
-      "lastCommitAt": "2026-11-25",
-      "lastMeaningfulCommitAt": "2026-11-24",
-      "lastMeaningfulCommitSha": "9494dee471f469c481c77246cb5110ecd32073ec"
-    },
     "tcadopt": {
       "kind": "github",
       "repository": "rskrishna2004/tcad-optimization-engine",
@@ -3210,31 +3060,6 @@
       "lastMeaningfulCommitAt": "2026-11-07",
       "lastMeaningfulCommitSha": "13c3583cd2416dcb527d2e5ffd8447ae727fa129"
     },
-    "pcb-pi-lab": {
-      "kind": "github",
-      "repository": "gerhardmalberg/pcb-pi-lab",
-      "repositoryId": 1448788707,
-      "capturedAt": "2026-11-25T06:50:11.000Z",
-      "defaultBranch": "main",
-      "headSha": "8b57a4f70e175a6f37477bf7a177d2b9454e33b4",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        2
-      ],
-      "lastCommitAt": "2026-11-15",
-      "lastMeaningfulCommitAt": "2026-11-15",
-      "lastMeaningfulCommitSha": "8b57a4f70e175a6f37477bf7a177d2b9454e33b4"
-    },
     "tpt-electronics": {
       "kind": "github",
       "repository": "tpt-solutions/tpt-electronics",
@@ -3334,31 +3159,6 @@
       "lastCommitAt": "2026-08-03",
       "lastMeaningfulCommitAt": "2026-08-03",
       "lastMeaningfulCommitSha": "73dfdd49a51b86dd1822af91811f756ded05d8e2"
-    },
-    "tt-vco-adc": {
-      "kind": "github",
-      "repository": "Arcadia-1/tt-vco-adc",
-      "repositoryId": 1465160857,
-      "capturedAt": "2026-11-28T06:51:22.000Z",
-      "defaultBranch": "main",
-      "headSha": "69998f2aaabf1f16d9d853119a80cfc1e8912636",
-      "commits": [
-        0,
-        0,
-        1,
-        0,
-        0,
-        2,
-        0,
-        0,
-        0,
-        1,
-        0,
-        15
-      ],
-      "lastCommitAt": "2026-11-28",
-      "lastMeaningfulCommitAt": "2026-11-28",
-      "lastMeaningfulCommitSha": "69998f2aaabf1f16d9d853119a80cfc1e8912636"
     },
     "mosplot": {
       "kind": "github",
@@ -3609,6 +3409,31 @@
       "lastCommitAt": "2026-11-27",
       "lastMeaningfulCommitAt": "2026-11-27",
       "lastMeaningfulCommitSha": "e67b841e9d39a88554ddff7cea5ef6d887385871"
+    },
+    "ice": {
+      "kind": "github",
+      "repository": "openvlsi/openvlsi",
+      "repositoryId": 1409348397,
+      "capturedAt": "2026-11-29T12:28:00.008Z",
+      "defaultBranch": "main",
+      "headSha": "5cb1bde424537010f7105fa30c50d6d5eb3cd8e9",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        61,
+        110
+      ],
+      "lastCommitAt": "2026-11-27",
+      "lastMeaningfulCommitAt": "2026-11-27",
+      "lastMeaningfulCommitSha": "5cb1bde424537010f7105fa30c50d6d5eb3cd8e9"
     }
   }
 }

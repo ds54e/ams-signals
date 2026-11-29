@@ -7,7 +7,7 @@ const fixture = await catalogFixture('lab');
 // The same shared suite as Analog and Digital: NFKC/IME search, Scope AND Search, AI-ASSISTED
 // disclosure and search, no-JavaScript, forced-colors, activity strips and responsive geometry.
 catalogIndexTests(fixture, { design: 'Design', control: 'Control', acquisition: 'Acquisition', analysis: 'Analysis', test: 'Test' },
-  ['diode-pcb', 'kibot', 'gpcam', 'qibocal-mcp', 'libm2k', 'scopy', 'stdf-viewer', 'pyrpl', 'stabilizer']);
+  ['diode-pcb', 'kibot', 'gpcam', 'bluesky-adaptive', 'libm2k', 'scopy', 'stdf-viewer', 'pyrpl', 'stabilizer']);
 catalogSearchRegression(fixture, {
   'ＶＮＡ': ['librevna'],
   'ADALM2000': ['libm2k', 'scopy'],

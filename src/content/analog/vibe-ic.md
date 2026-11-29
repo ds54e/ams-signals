@@ -64,6 +64,9 @@ sources:
 - id: maintenance-cdc
   title: November 24 incomplete timing-class rejection and CDC regressions
   url: https://github.com/vibeic/vibe-ic/commit/6c1bc41e2dbd07110a6ad169fa7c1e4abfc6668e
+- id: related-analog-ic-auto-designer
+  title: "Related early Claude Code/ngspice/Magic analog workflow scaffold"
+  url: https://github.com/SunCherry/agentic-AI_analog_IC_auto-designer
 ---
 
 ### Scope and limits
@@ -89,3 +92,7 @@ Maintenance extends beyond the initial release: September's layout-netlist ident
 Claude Code runtime skills and an AI-native product description do not establish who implemented the software. [Project description](#source-readme)
 
 Codex is co-credited for implementing an ensure-only container setup mode in the deployment helper. The canonical helper retains validation that requires a distinct source and target and rejects image pulls in this mode. [Credited helper implementation](#source-development-codex) · [Retained guards](#source-development-retained).
+
+### Selection boundary
+
+[Agentic AI Analog IC Auto-Designer](#source-related-analog-ic-auto-designer) explores a similar Claude Code, ngspice, Magic and Netgen SKY130 workflow but remains an incomplete scaffold without demonstrated convergence or continued follow-through, so it is referenced here rather than kept as a separate listing; its code, provenance and activity are separate from Vibe-IC.

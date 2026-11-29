@@ -76,6 +76,12 @@ sources:
   - id: axi-extension
     title: "Related AXI and APB bus-functional models"
     url: "https://github.com/alexforencich/cocotbext-axi"
+  - id: related-i2c-extension
+    title: "Related I2C bus-functional model extension (cocotbext-i2c)"
+    url: "https://github.com/alexforencich/cocotbext-i2c"
+  - id: related-interface-extension
+    title: "Related signal-grouping helper extension (cocotbext-interface)"
+    url: "https://github.com/RasmusGOlsen/cocotbext-interface"
 ---
 
 ### Implementation
@@ -107,3 +113,7 @@ cocotb provides the coroutine test interface; cocotbext-axi separately implement
 ### Development provenance
 
 A Claude-credited correction changes the executable nox release backport tool to find consumed newsfragments from the release branch fork point. The correction remains in current code. This supports AI-assisted development. [AI-credited executable implementation](#source-development-implementation-20261018) · [Retained executable code at the reviewed canonical head](#source-development-retained-20261018).
+
+### Selection boundary
+
+Small companion extensions such as [cocotbext-i2c](#source-related-i2c-extension) (single-protocol I2C BFM) and [cocotbext-interface](#source-related-interface-extension) (Python handle-grouping wrapper) are referenced here rather than listed separately; their separate capabilities, provenance and repository activity are not attributed to cocotb.

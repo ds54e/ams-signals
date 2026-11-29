@@ -24,6 +24,12 @@ sources:
   - id: follow-up
     title: "November example-board and validation workflow revision"
     url: "https://github.com/gerhardmalberg/pcb-em-lab/commit/aa11742b218727fb48810b759712b87a9ba46308"
+  - id: related-pcb-pi-lab
+    title: "Related companion KiCad/Gmsh/Elmer power-integrity script workflow"
+    url: "https://github.com/gerhardmalberg/pcb-pi-lab"
+  - id: related-pcb-thermal-lab
+    title: "Related companion KiCad/Gmsh/Elmer PCB thermal script workflow"
+    url: "https://github.com/gerhardmalberg/pcb-thermal-lab"
 ---
 
 ### Scope and limits
@@ -33,3 +39,7 @@ The workflow prepares board-specific geometry, meshes, ports and solver inputs a
 ### Maintenance evidence
 
 Following the initial October 29 publication, November 1 corrects the per-port reference-impedance array when the number of frequency samples equals the number of ports, adds regression coverage and separates mesh-estimator controls from field-solve settings. The corrected network assembly remains in the reviewed tree. November 15 updates the example board/project and its validation workflow. Public history is short; continued maintenance beyond these follow-up changes has not yet been established. [Numerical and export corrections](#source-activity) · [Example revision](#source-follow-up).
+
+### Selection boundary
+
+The same author's companion [pcb-pi-lab](#source-related-pcb-pi-lab) and [pcb-thermal-lab](#source-related-pcb-thermal-lab) wrap KiCad, Gmsh and Elmer with very short initial histories and are consolidated here as related references rather than separate listings; their scope, provenance and activity are not attributed to PCB EM Lab.
