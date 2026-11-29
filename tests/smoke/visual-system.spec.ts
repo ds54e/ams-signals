@@ -235,9 +235,11 @@ function hue(rgb: number[]) {
 for (const mode of ['light', 'dark', 'forced'] as const) {
   test(`Timeline axis and latest period use readable Home palette surfaces in ${mode} mode`, async ({ page }) => {
     await page.emulateMedia(mode === 'forced' ? { forcedColors: 'active' } : { colorScheme: mode });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page, 'timeline');
     for (const width of [1440, 900, 390]) {
       await page.setViewportSize({ width, height: 900 });
-      await open(page, 'timeline');
+      await page.locator('[data-timeline-scroll]').evaluate((el) => { el.scrollLeft = 0; el.dispatchEvent(new Event('scroll')); });
       const measure = () => page.evaluate(() => {
         const rgb = (color: string) => color.match(/[\d.]+/g)!.map(Number);
         const root = document.querySelector('.activity-matrix-axis')!;

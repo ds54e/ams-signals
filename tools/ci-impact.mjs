@@ -6,6 +6,12 @@ import { pathToFileURL } from 'node:url';
 const catalogRecord = /^src\/content\/(analog|digital|lab)\/(?!AGENTS\.md$|README\.md$)[^/]+\.md$/;
 const catalogActivity = /^src\/data\/(analog|digital|lab)-activity\.json$/;
 const goldenRecord = /^src\/data\/(?:events|companies|people)\/[^/]+\.json$/;
+const docsPatterns = [
+  /^(?:AGENTS|PROJECT_CONTEXT|README|RELEASING)\.md$/,
+  /^docs\/(?:[^/]+\/)*[^/]+\.md$/,
+  /^src\/(?:data|lib\/(?:analog|digital|lab))\/AGENTS\.md$/,
+  /^\.agents\/skills\/[^/]+\/SKILL\.md$/,
+];
 
 export function contentAreas(paths) {
   const areas = new Set();
@@ -18,7 +24,11 @@ export function contentAreas(paths) {
   return areas.size > 0 ? [...areas].sort() : null;
 }
 
-export function coreAreasForBase(base, diff = execFileSync) {
+export function docsOnly(paths) {
+  return paths.length > 0 && paths.every((path) => docsPatterns.some((pattern) => pattern.test(path)));
+}
+
+function changedPathsForBase(base, diff = execFileSync) {
   if (!/^[a-f0-9]{40}$/.test(base ?? '') || /^0+$/.test(base)) return null;
   try {
     const output = diff('git', ['diff', '--name-only', '--no-renames', '-z', base, 'HEAD'], {
@@ -27,14 +37,31 @@ export function coreAreasForBase(base, diff = execFileSync) {
       stdio: ['ignore', 'pipe', 'ignore'],
     });
     if (!output.endsWith('\0')) return null;
-    return contentAreas(output.slice(0, -1).split('\0'));
+    const paths = output.slice(0, -1).split('\0').filter(Boolean);
+    return paths.length > 0 ? paths : null;
   } catch {
     return null;
   }
 }
 
+export function coreAreasForBase(base, diff = execFileSync) {
+  const paths = changedPathsForBase(base, diff);
+  return paths ? contentAreas(paths) : null;
+}
+
+export function impactForBase(base, diff = execFileSync) {
+  const paths = changedPathsForBase(base, diff);
+  if (!paths) return { mode: 'full', areas: null };
+  if (docsOnly(paths)) return { mode: 'docs', areas: null };
+  const areas = contentAreas(paths);
+  if (areas) return { mode: 'core', areas };
+  return { mode: 'full', areas: null };
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const areas = coreAreasForBase(process.argv[2]);
-  console.log(`core_only=${areas !== null}`);
-  if (areas) console.log(`core_grep=@core-(common|${areas.join('|')})(?:$|\\s)`);
+  const { mode, areas } = impactForBase(process.argv[2]);
+  console.log(`scope=${mode}`);
+  console.log(`docs_only=${mode === 'docs'}`);
+  console.log(`core_only=${mode === 'core'}`);
+  if (mode === 'core' && areas) console.log(`core_grep=@core-(common|${areas.join('|')})(?:$|\\s)`);
 }

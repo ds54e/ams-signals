@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# The hosted Ubuntu image already has Chromium's OS dependencies. Only install
-# missing packages if the exact locked headless shell fails its launch probe.
+# Probe the locked headless shell first so a warm CI browser cache skips network downloads.
+# Only install the headless shell (and OS dependencies if needed) when the launch probe fails.
 playwright=node_modules/.bin/playwright
-"$playwright" install --only-shell chromium
 probe='import { chromium } from "@playwright/test"; const browser = await chromium.launch(); await browser.close();'
+if node --input-type=module -e "$probe" 2>/dev/null; then
+  exit 0
+fi
+"$playwright" install --only-shell chromium
 if ! node --input-type=module -e "$probe"; then
   "$playwright" install-deps chromium
   node --input-type=module -e "$probe"

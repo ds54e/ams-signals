@@ -217,19 +217,24 @@ test('Timeline category shapes and selection remain visible in forced colors', a
 });
 
 for (const colorScheme of ['light', 'dark'] as const) {
-  test(`Timeline selection rings fit dense marks, shared Events and scroll edges in ${colorScheme}`, async ({ page }, info) => {
-    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
-    for (const width of [1440, 390, 320]) {
+  for (const width of [1440, 390, 320]) {
+    test(`Timeline selection rings fit dense marks, shared Events and scroll edges at ${width}px in ${colorScheme}`, async ({ page }, info) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
       await page.setViewportSize({ width, height: 900 });
       await page.goto('./timeline/?q=UVM-MS');
       await expectViewerInitialized(page);
       const shared = page.locator('[data-event-mark][data-event-id="ecosystem-2025-02-uvm-ms-1-standard"]:visible');
-      expect(await shared.count()).toBeGreaterThan(1);
+      const sharedCount = await shared.count();
+      expect(sharedCount).toBeGreaterThan(1);
       await shared.first().click();
-      for (const mark of await shared.all()) {
-        await expect(mark).toHaveAttribute('aria-pressed', 'true');
-        await expect(mark.locator('.timeline-glyph')).toHaveCSS('box-shadow', selectionShadow(colorScheme));
-      }
+      await expect.poll(() => shared.evaluateAll((nodes) => nodes.map((el) => ({
+        pressed: el.getAttribute('aria-pressed'),
+        boxShadow: getComputedStyle(el.querySelector('.timeline-glyph')!).boxShadow,
+      }))), { message: `all shared marks highlighted at ${width}px in ${colorScheme}` })
+        .toEqual(Array.from({ length: sharedCount }, () => ({
+          pressed: 'true',
+          boxShadow: selectionShadow(colorScheme),
+        })));
       await page.locator('[data-search]').fill('');
       const bundleIndex = await page.locator('.activity-bundle:visible').evaluateAll((nodes) =>
         nodes.reduce((best, el, i) => el.querySelectorAll('[data-event-mark]').length > nodes[best].querySelectorAll('[data-event-mark]').length ? i : best, 0));
@@ -241,7 +246,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await captureSmokeEvidence(page, info, `dense-${width}-${colorScheme}.png`);
 
       for (const route of layoutRoutes(width, appleTimeline)) {
-        await page.goto(`./${route}`);
+        if (route !== globalTimeline) await page.goto(`./${route}`);
         await expect(page.locator('[data-status]')).toHaveText(/\d+ of \d+ events?$/);
         const marks = page.locator('[data-event-mark]:visible');
         // A selected ring is 17px, so its whole painted extent remains inside
@@ -276,8 +281,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
           await captureSmokeEvidence(page, info, `edge-${route.replaceAll('/', '-') || 'global'}-${width}-${colorScheme}-${edge}.png`);
         }
       }
-    }
-  });
+    });
+  }
 }
 
 for (const colorScheme of ['light', 'dark'] as const) {

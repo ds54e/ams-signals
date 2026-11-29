@@ -24,7 +24,7 @@ test('the pilot names at least one Company and its Events are never rewritten', 
 for (const companyId of piloted) {
   const groups = companyCatalogLinks(companyId, catalogs);
 
-  test(`/companies/${companyId}/ lists naming projects by domain and name with the fixed note`, async ({ page }) => {
+  test(`/companies/${companyId}/ lists naming projects and round-trips to project detail pages`, async ({ page }) => {
     await page.goto(`./companies/${companyId}/`);
     const section = page.locator('[data-company-catalog-links]');
     await expect(section.getByRole('heading', { level: 2, name: heading })).toBeVisible();
@@ -42,12 +42,9 @@ for (const companyId of piloted) {
     } else {
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
     }
-  });
 
-  test(`/companies/${companyId}/ and its project pages link to each other`, async ({ page }) => {
     const { domain, items } = groups[0];
     const item = items[0];
-    await page.goto(`./companies/${companyId}/`);
     await page.locator(`[data-catalog-domain="${domain}"] li[data-catalog-project="${item.id}"] > a:first-child`).click();
     await expect(page).toHaveURL(new RegExp(`/${domain}/${item.id}/$`));
     const relation = page.locator(`[data-catalog-relations] [data-relation-company="${companyId}"]`).first();

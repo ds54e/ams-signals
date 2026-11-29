@@ -79,14 +79,15 @@ for (const [segment, { rows, heading, back }] of Object.entries(directories)) {
     }
   });
 
-  for (const width of [390, 320]) {
-    test(`/${segment}/ has no horizontal overflow at ${width}px`, async ({ page }) => {
+  test(`/${segment}/ has no horizontal overflow at 390px and 320px`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto(`./${segment}/`);
+    for (const width of [390, 320]) {
       await page.setViewportSize({ width, height: 800 });
-      await page.goto(`./${segment}/`);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      expect(overflow).toBeLessThanOrEqual(0);
-    });
-  }
+      expect(overflow, `${segment} @${width}px`).toBeLessThanOrEqual(0);
+    }
+  });
 }
 
 test('directory routes are linked from Timeline and Events and appear in the sitemap', async ({ page, request }) => {

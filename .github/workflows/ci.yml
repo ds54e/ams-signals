@@ -33,6 +33,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
+      scope: ${{ steps.scope.outputs.scope }}
+      docs_only: ${{ steps.scope.outputs.docs_only }}
       core_only: ${{ steps.scope.outputs.core_only }}
     steps:
       - uses: actions/checkout@v7
@@ -44,9 +46,6 @@ jobs:
           node-version: 24
           cache: npm
 
-      - name: Install dependencies
-        run: npm ci --no-audit --no-fund
-
       - name: Determine regression scope
         id: scope
         env:
@@ -54,7 +53,11 @@ jobs:
           BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
         run: |
           if [ "$RELEASE" = true ]; then
-            echo core_only=false >> "$GITHUB_OUTPUT"
+            {
+              echo scope=full
+              echo docs_only=false
+              echo core_only=false
+            } >> "$GITHUB_OUTPUT"
           else
             # Fetch the immutable before/base SHA if a normal multi-commit push
             # (or the synthetic PR merge) omitted it from the shallow checkout.
@@ -65,15 +68,30 @@ jobs:
             node tools/ci-impact.mjs "$BASE_SHA" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Documentation integrity checks
+        if: steps.scope.outputs.scope == 'docs'
+        run: node tools/check-docs.mjs
+
+      - name: Install dependencies
+        if: steps.scope.outputs.scope != 'docs'
+        run: npm ci --no-audit --no-fund
+
+      - name: Cache Chromium headless shell
+        if: steps.scope.outputs.scope == 'core'
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
       - name: Validate root-domain deployment shape
-        if: ${{ !inputs.release }}
+        if: ${{ !inputs.release && steps.scope.outputs.scope != 'docs' }}
         env:
           SITE: https://migration-test.invalid
           BASE_URL: /
         run: npm run build && node tools/internal-link-check.mjs
 
       - name: Deterministic checks and fallback build
-        if: ${{ !inputs.release }}
+        if: ${{ !inputs.release && steps.scope.outputs.scope != 'docs' }}
         env:
           CORE_ONLY: ${{ steps.scope.outputs.core_only }}
         run: |
@@ -91,10 +109,17 @@ jobs:
 
       - name: Build fallback preview for release regression
         if: ${{ inputs.release }}
-        run: npm run build && node tools/check-indexing.mjs && node tools/check-analytics.mjs
+        run: |
+          npm run build
+          node tools/check-indexing.mjs &
+          p1=$!
+          node tools/check-analytics.mjs &
+          p2=$!
+          wait "$p1"
+          wait "$p2"
 
       - name: Core Chromium smoke tests
-        if: steps.scope.outputs.core_only == 'true'
+        if: steps.scope.outputs.scope == 'core'
         env:
           CORE_GREP: ${{ steps.scope.outputs.core_grep }}
         run: |
@@ -102,7 +127,7 @@ jobs:
           npx playwright test --grep "$CORE_GREP"
 
       - name: Retain core browser failure evidence
-        if: failure() && steps.scope.outputs.core_only == 'true'
+        if: failure() && steps.scope.outputs.scope == 'core'
         uses: actions/upload-artifact@v7
         with:
           name: browser-failure-core
@@ -111,7 +136,7 @@ jobs:
           retention-days: 7
 
       - name: Share the exact fallback preview
-        if: steps.scope.outputs.core_only == 'false'
+        if: steps.scope.outputs.scope == 'full'
         uses: actions/upload-artifact@v7
         with:
           name: fallback-preview
@@ -123,13 +148,13 @@ jobs:
   full:
     name: Chromium (${{ matrix.lane }})
     needs: prepare
-    if: needs.prepare.outputs.core_only == 'false'
+    if: needs.prepare.outputs.scope == 'full'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        lane: [analog-timeline, digital-layout, integration]
+        lane: [catalogs, integration]
     steps:
       - uses: actions/checkout@v7
 
@@ -137,6 +162,12 @@ jobs:
         with:
           node-version: 24
           cache: npm
+
+      - name: Cache Chromium headless shell
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
@@ -173,11 +204,11 @@ jobs:
       - name: Require the selected verification scope
         env:
           PREPARE: ${{ needs.prepare.result }}
-          CORE_ONLY: ${{ needs.prepare.outputs.core_only }}
+          SCOPE: ${{ needs.prepare.outputs.scope }}
           FULL: ${{ needs.full.result }}
         run: |
           test "$PREPARE" = success
-          case "$CORE_ONLY:$FULL" in
-            true:skipped|false:success) ;;
-            *) echo "::error::Unexpected regression result: $CORE_ONLY:$FULL"; exit 1 ;;
+          case "$SCOPE:$FULL" in
+            docs:skipped|core:skipped|full:success) ;;
+            *) echo "::error::Unexpected regression result: $SCOPE:$FULL"; exit 1 ;;
           esac
