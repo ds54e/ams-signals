@@ -390,22 +390,24 @@ for (const colorScheme of ['light', 'dark'] as const) {
   });
 }
 
-test('Events toolbar is flat and retains search and Signal type controls', async ({ page }) => {
+test('Events toolbar is flat and retains search and Source type controls', async ({ page }) => {
   await open(page, 'events');
   const utility = page.locator('.event-filter-utility');
   const style = await utility.evaluate((el) => {
     const s = getComputedStyle(el); return { background: s.backgroundColor, shadow: s.boxShadow, radius: s.borderRadius, top: s.borderTopWidth, side: s.borderLeftWidth };
   });
   expect(style).toEqual({ background: 'rgba(0, 0, 0, 0)', shadow: 'none', radius: '0px', top: '0px', side: '0px' });
-  for (const selector of ['[data-search]', '[data-kind]', '[data-source-kind]']) {
+  await expect(utility.locator('[data-kind]')).toHaveCount(0);
+  for (const selector of ['[data-search]', '[data-source-kind]']) {
     const control = utility.locator(selector);
     expect((await control.boundingBox())!.height).toBeGreaterThanOrEqual(40);
     expect(await control.evaluate((el) => getComputedStyle(el).fontSize)).toBe('13px');
   }
   await page.locator('[data-search]').fill('PLL');
-  await page.locator('[data-kind]').selectOption('technical');
+  await page.locator('[data-source-kind]').selectOption('paper');
   await expect(page.locator('[data-event-result]:visible').first()).toBeVisible();
   await expect(page).toHaveURL(/q=PLL/);
+  await expect(page).toHaveURL(/source=paper/);
   await expect(page.locator('[data-company-picker]')).toHaveCount(0);
   await page.locator('[data-search]').focus();
   expect(await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle)).not.toBe('none');

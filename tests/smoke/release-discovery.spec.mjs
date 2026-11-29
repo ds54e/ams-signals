@@ -289,7 +289,7 @@ test('Company picker is readable, searchable, and independently clearable', asyn
   expect(new URL(page.url()).search).toBe('');
 });
 
-test('Timeline always shows both Signal types while Events retains kind filtering', { tag: '@core-golden' }, async ({ page }) => {
+test('Timeline and Events show both Signal types without a kind selector while preserving badges and detail labels', { tag: '@core-golden' }, async ({ page }) => {
   await page.goto('./timeline/');
   await expectExplorerReady(page);
 
@@ -325,19 +325,15 @@ test('Timeline always shows both Signal types while Events retains kind filterin
     await expect(page.locator('[data-matrix-mark].event-kind-organizational:visible').first()).toBeVisible();
   }
 
-  await page.goto('./events/');
-  await expectExplorerReady(page, 'events');
-  await expect(page.locator('[data-kind] option')).toHaveText(['All types', 'Technical', 'Organizational']);
-  await page.locator('[data-kind]').selectOption('technical');
-  await expect(page.locator('[data-status]')).toHaveText(countStatus(corpus.technical, corpus.total));
-  expect(new URL(page.url()).searchParams.get('kind')).toBe('technical');
-  await expect(page.locator('.signal-type[data-signal-type="organizational"]:visible')).toHaveCount(0);
-  await page.locator('[data-kind]').selectOption('organizational');
-  await expect(page.locator('[data-status]')).toHaveText(countStatus(corpus.organizational, corpus.total));
-  expect(new URL(page.url()).searchParams.get('kind')).toBe('organizational');
-  await expect(page.locator('[data-event-result]:visible .signal-type')).toHaveText(
-    Array(corpus.organizational).fill('Organizational'),
-  );
+  for (const kindValue of ['technical', 'organizational']) {
+    await page.goto(`./events/?kind=${kindValue}`);
+    await expectExplorerReady(page, 'events');
+    expect(new URL(page.url()).searchParams.has('kind')).toBe(false);
+    await expect(page.locator('[data-kind]')).toHaveCount(0);
+    await expect(page.locator('[data-status]')).toHaveText(countStatus(corpus.total, corpus.total));
+    await expect(page.locator('.signal-type[data-signal-type="technical"]:visible').first()).toBeVisible();
+    await expect(page.locator('.signal-type[data-signal-type="organizational"]:visible').first()).toBeVisible();
+  }
 
   await page.goto('./events/ecosystem-2025-02-uvm-ms-1-standard/');
   await expect(page.locator('.event-meta')).toContainText('Technical');
@@ -345,8 +341,8 @@ test('Timeline always shows both Signal types while Events retains kind filterin
   await expect(page.locator('.event-meta')).toContainText('Organizational');
 });
 
-// Legacy spellings are fixed viewer behavior, independent of corpus edits.
-test('Events canonicalizes every supported old Signal type and rejects other values', async ({ page }) => {
+// Legacy spellings are fixed viewer behavior on context Timelines that retain Signal type.
+test('Context Timelines canonicalize every supported old Signal type and reject other values', async ({ page }) => {
   const aliases = new Map([
     ['publication', 'technical'],
     ['conference', 'technical'],
@@ -356,40 +352,40 @@ test('Events canonicalizes every supported old Signal type and rejects other val
     ['business', 'organizational'],
   ]);
   for (const [legacy, canonical] of aliases) {
-    await page.goto(`./events/?kind=${legacy}`);
-    await expectExplorerReady(page, 'events');
+    await page.goto(`./companies/apple/?kind=${legacy}`);
+    await expectExplorerReady(page);
     await expect(page.locator('[data-kind]')).toHaveValue(canonical);
     expect(new URL(page.url()).searchParams.get('kind')).toBe(canonical);
   }
 
-  await page.goto('./events/?kind=other');
-  await expectExplorerReady(page, 'events');
+  await page.goto('./companies/apple/?kind=other');
+  await expectExplorerReady(page);
   await expect(page.locator('[data-kind]')).toHaveValue('all');
   expect(new URL(page.url()).searchParams.has('kind')).toBe(false);
-  expect(new Set(await page.locator('.signal-type').allTextContents())).toEqual(new Set(['Technical', 'Organizational']));
 });
 
-test('Events clears unsupported Company state while company-name search and kind filtering remain complete', async ({ page }) => {
+test('Events clears unsupported Company and Signal type state while company-name search and Source type filtering remain complete', async ({ page }) => {
    for (const companies of ['none', 'apple', 'apple,renesas']) {
      await page.goto('./events/?companies=' + companies);
      await expectExplorerReady(page, 'events');
      const corpus = await viewerCorpus(page);
      await expect(page.locator('[data-event-result]:visible')).toHaveCount(corpus.total);
      await expect(page.locator('[data-company-picker]')).toHaveCount(0);
+     await expect(page.locator('[data-kind]')).toHaveCount(0);
      expect(new URL(page.url()).searchParams.has('companies')).toBe(false);
    }
    await page.locator('[data-search]').fill('NXP');
    const corpus = await viewerCorpus(page);
    expect((await visibleListedEventIds(page)).length).toBeGreaterThan(0);
-   await page.locator('[data-kind]').selectOption('technical');
+   await page.locator('[data-source-kind]').selectOption('paper');
    const visible = await visibleListedEventIds(page);
    expect(visible.length).toBeGreaterThan(0);
-   expect(visible.every((id) => corpus.events.find((event) => event.id === id).kind === 'technical')).toBe(true);
+   expect(visible.every((id) => ['paper', 'proceedings', 'thesis'].includes(corpus.events.find((event) => event.id === id).sources[0].kind))).toBe(true);
    await page.locator('[data-search]').fill('no-such-company-xyz');
    await expect(page.locator('[data-filtered-empty]')).toBeVisible();
    await expect(page.locator('[data-event-result]:visible')).toHaveCount(0);
    await page.locator('[data-search]').fill('');
-   await page.locator('[data-kind]').selectOption('all');
+   await page.locator('[data-source-kind]').selectOption('all');
    await expect(page.locator('[data-event-result]:visible')).toHaveCount(corpus.total);
  });
 
@@ -460,18 +456,18 @@ test('Events Source type filters by structured source kind and keeps ?source= st
   expect(partitioned).toBe(corpus.total);
   expect(idsWith(['job-posting']).length, 'the corpus supplies job-posting evidence').toBeGreaterThan(0);
 
-  // URL state restores the control and combines with Signal type and Search.
-  const technical = corpus.events.filter((event) => event.kind === 'technical');
-  const technicalPapers = idsWith(['paper', 'proceedings', 'thesis'], technical);
+  // URL state restores the control, drops unsupported ?kind= and combines with Search.
+  const paperIds = idsWith(['paper', 'proceedings', 'thesis']);
   await page.goto('./events/?source=paper&kind=technical');
   await expectExplorerReady(page, 'events');
   await expect(sourceType).toHaveValue('paper');
-  await expect(page.locator('[data-kind]')).toHaveValue('technical');
-  await expect.poll(() => visibleListedEventIds(page)).toEqual(technicalPapers);
+  await expect(page.locator('[data-kind]')).toHaveCount(0);
+  expect(new URL(page.url()).searchParams.has('kind')).toBe(false);
+  await expect.poll(() => visibleListedEventIds(page)).toEqual(paperIds);
   await page.locator('[data-search]').fill('UVM');
   await expect(page.locator('[data-event-result]:visible').first()).toBeVisible();
   expect(new URL(page.url()).searchParams.get('source')).toBe('paper');
-  for (const id of await visibleListedEventIds(page)) expect(technicalPapers).toContain(id);
+  for (const id of await visibleListedEventIds(page)) expect(paperIds).toContain(id);
 
   // Unsupported values never narrow the record and are removed from the URL.
   await page.goto('./events/?source=blog');

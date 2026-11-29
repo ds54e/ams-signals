@@ -53,9 +53,9 @@ const companyEventCount = new Map(countOrderedCompanyRecords.map(({ company, eve
 const showGlobalControls = context === 'global';
 const showTimeline = surface === 'timeline';
 const showActivityMatrix = showTimeline && context === 'global';
-const showSignalTypeControl = !showActivityMatrix;
-// Source type narrows the textual Events record only; the global Timeline keeps Search and
-// Companies, and Company/Person Timelines keep Signal type (docs/TIMELINE.md).
+// Signal type lives only on Company/Person context Timelines; the global Timeline keeps Search and
+// Companies, and Events keeps Search and Source type (docs/TIMELINE.md).
+const showSignalTypeControl = showTimeline && !showActivityMatrix;
 const showSourceTypeControl = surface === 'events';
 const kindLegend = [
   { kind: 'technical', label: 'Technical' },

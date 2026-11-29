@@ -62,7 +62,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       badges.push(result);
     }
     expect(badges[0].background).not.toBe(badges[1].background);
-    await page.getByRole('combobox', { name: 'Signal type', exact: true }).selectOption('technical');
+    await page.getByRole('combobox', { name: 'Source type', exact: true }).selectOption('paper');
     await expect(page.locator('[data-event-result]:visible .signal-type-organizational')).toHaveCount(0);
     await expect(page.locator('[data-event-result]:visible .signal-type-technical').first()).toBeVisible();
   });

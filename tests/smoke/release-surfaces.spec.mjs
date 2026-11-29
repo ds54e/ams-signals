@@ -416,15 +416,12 @@ test('Timeline and Events expose their final surface-specific controls and termi
     await expect(page.locator('[data-view]')).toHaveCount(0);
     await expect(page.locator('.event-filters').getByText('Entity type', { exact: true })).toHaveCount(0);
     if (isEvents) {
-      await expect(page.locator('label:has([data-kind]) > span')).toHaveText('Signal type');
-      await expect(page.locator('label:has([data-kind]) > span')).toHaveClass(/visually-hidden/);
-      await expect(page.getByRole('combobox', { name: 'Signal type', exact: true })).toBeVisible();
-      await expect(page.locator('[data-kind] option')).toHaveText(['All types', 'Technical', 'Organizational']);
-      expect(new URL(page.url()).searchParams.get('kind')).toBe('technical');
+      await expect(page.locator('[data-kind]')).toHaveCount(0);
+      expect(new URL(page.url()).searchParams.has('kind')).toBe(false);
       await expect(page.locator('label:has([data-source-kind]) > span')).toHaveText('Source type');
       await expect(page.locator('label:has([data-source-kind]) > span')).toHaveClass(/visually-hidden/);
       await expect(page.getByRole('combobox', { name: 'Source type', exact: true })).toBeVisible();
-      await expect(page.locator('.event-filters > *')).toHaveCount(3);
+      await expect(page.locator('.event-filters > *')).toHaveCount(2);
     } else {
       await expect(page.locator('[data-kind], [data-source-kind]')).toHaveCount(0);
       expect(new URL(page.url()).searchParams.has('kind')).toBe(false);
@@ -460,10 +457,6 @@ test('Timeline and Events expose their final surface-specific controls and termi
       expect(Math.abs(searchBox.y - companyBox.y)).toBeLessThanOrEqual(1);
     }
     if (isEvents) {
-      const kindBox = await page.locator('[data-kind]').boundingBox();
-      expect(kindBox).not.toBeNull();
-      expect(Math.abs(searchBox.y - kindBox.y)).toBeLessThanOrEqual(1);
-      expect(Math.abs(searchBox.height - kindBox.height)).toBeLessThanOrEqual(1);
       const sourceBox = await page.locator('[data-source-kind]').boundingBox();
       expect(sourceBox).not.toBeNull();
       expect(Math.abs(searchBox.y - sourceBox.y)).toBeLessThanOrEqual(1);
@@ -471,14 +464,14 @@ test('Timeline and Events expose their final surface-specific controls and termi
     }
 
     await page.locator('[data-search]').fill('');
-    if (isEvents) await page.locator('[data-kind]').selectOption('all');
+    if (isEvents) await page.locator('[data-source-kind]').selectOption('all');
     if (!isEvents) {
       await page.locator('[data-company-picker] summary').click();
       await page.getByRole('button', { name: 'Select all', exact: true }).click();
     }
     expect(new URL(page.url()).search).toBe('');
     await expect(page.locator('[data-search]')).toHaveValue('');
-    if (isEvents) await expect(page.locator('[data-kind]')).toHaveValue('all');
+    if (isEvents) await expect(page.locator('[data-source-kind]')).toHaveValue('all');
     if (!isEvents) {
       const companyOptionCount = await page.locator('[data-company-options] input').count();
       await expect(page.locator('[data-company-options] input:checked')).toHaveCount(companyOptionCount);
@@ -560,8 +553,8 @@ test('narrow viewports retain basic access without a mobile chronology fallback'
 
   await page.goto('./events/?companies=apple,renesas&q=PLL');
   await expectExplorerReady(page, 'events');
-  await expect(page.locator('.event-filters > *')).toHaveCount(3);
-  await expect(page.locator('[data-kind]')).toBeVisible();
+  await expect(page.locator('.event-filters > *')).toHaveCount(2);
+  await expect(page.locator('[data-kind]')).toHaveCount(0);
   await expect(page.locator('[data-source-kind]')).toBeVisible();
   const narrowEventsWidth = await page.evaluate(() => ({
     clientWidth: document.documentElement.clientWidth,

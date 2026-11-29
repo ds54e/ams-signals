@@ -74,15 +74,14 @@ test('Timeline and Events navigation preserves shared state without carrying hid
   await page.goto('./events/?q=PLL&kind=organizational&source=job-posting&companies=apple&view=people');
   await expectExplorerReady(page, 'events');
   expect(queryState(page.url())).toEqual({
-    kind: 'organizational',
     q: 'PLL',
     source: 'job-posting',
   });
-  await expect(page.locator('[data-kind]')).toHaveValue('organizational');
+  await expect(page.locator('[data-kind]')).toHaveCount(0);
   await expect(page.locator('[data-source-kind]')).toHaveValue('job-posting');
-  // Events keeps its own Source type state; the Timeline link drops it with Signal type.
+  // Events keeps its own Source type state; the Timeline link drops it.
   expect(queryState(new URL(await page.getByRole('link', { name: 'Events', exact: true }).getAttribute('href'), page.url()).href))
-    .toEqual({ kind: 'organizational', q: 'PLL', source: 'job-posting' });
+    .toEqual({ q: 'PLL', source: 'job-posting' });
 
   await page.getByRole('link', { name: 'Timeline', exact: true }).click();
   await expectExplorerReady(page);
@@ -94,7 +93,7 @@ test('Timeline and Events navigation preserves shared state without carrying hid
   await expectExplorerReady(page, 'events');
   expect(new URL(page.url()).pathname).toBe(`${basePath}events/`);
   expect(queryState(page.url())).toEqual({ q: 'PLL' });
-  await expect(page.locator('[data-kind]')).toHaveValue('all');
+  await expect(page.locator('[data-kind]')).toHaveCount(0);
   await expect(page.locator('[data-source-kind]')).toHaveValue('all');
 });
 

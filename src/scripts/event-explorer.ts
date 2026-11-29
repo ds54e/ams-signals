@@ -344,9 +344,9 @@ async function startExplorer(root: HTMLElement, events: ExplorerEvent[]): Promis
       const url = new URL(href, window.location.href);
       const targetParams = new URLSearchParams(params);
       targetParams.delete('view');
-      // Timeline supports neither Signal type nor Source type; Events has no Company picker.
+      // Timeline supports neither Signal type nor Source type; Events supports Source type only.
+      targetParams.delete('kind');
       if (link.getAttribute('data-filter-surface') === 'timeline') {
-        targetParams.delete('kind');
         targetParams.delete('source');
       } else targetParams.delete('companies');
       url.search = targetParams.toString();
