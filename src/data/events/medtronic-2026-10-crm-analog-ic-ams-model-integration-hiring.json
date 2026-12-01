@@ -1,0 +1,32 @@
+{
+  "id": "medtronic-2026-10-crm-analog-ic-ams-model-integration-hiring",
+  "when": {
+    "start": "2026-10-22",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "medtronic"
+  ],
+  "people": [],
+  "headline": "Medtronic posts a Principal Analog IC Design Engineer role integrating CRM ASIC designs into chip-level AMS model verification",
+  "fact": "A Medtronic careers job posting (requisition R80359-1, Mounds View, Minnesota) for a Principal IC Design Engineer — Analog on Cardiac Rhythm Management (CRM) pacing, defibrillation and monitoring ASICs advertises assigned responsibilities integrating analog circuit designs into AMS behavioral-model simulations to support chip-level verification. October 22, 2026 reflects the repost date recorded on a job-board mirror for requisition R80359, consolidating recurring postings for the same AMS verification scope rather than marking initial methodology adoption. A job posting records advertised duties rather than deployed practice.",
+  "sources": [
+    {
+      "title": "Medtronic Careers: Principal IC Design Engineer - Analog (R80359-1)",
+      "url": "https://medtronic.wd1.myworkdayjobs.com/en-US/MedtronicCareers/job/Mounds-View-Minnesota-United-States-of-America/Principal-IC-Design-Engineer---Analog_R80359-1",
+      "kind": "job-posting",
+      "checkedAt": "2026-12-01",
+      "summary": "Canonical Medtronic Workday careers URL for requisition R80359-1."
+    },
+    {
+      "title": "LandOffer mirror for Medtronic Principal IC Design Engineer - Analog (R80359)",
+      "url": "https://landoffer.ai/jobs/board-medtronic-ee0ca20290/principal-ic-design-engineer-analog-315261",
+      "kind": "job-posting",
+      "dateBasis": "posted",
+      "checkedAt": "2026-12-01",
+      "summary": "Job-board mirror carrying the full R80359 description (integrating CRM analog designs into AMS model simulations for chip-level verification) and October 22, 2026 posting date."
+    }
+  ],
+  "addedAt": "2026-12-01"
+}

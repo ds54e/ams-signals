@@ -6,7 +6,7 @@ scope:
     ai: false
 access: Public GPL-3.0-or-later C++ source; requires a compatible Gnucap snapshot and C++ toolchain. Generated output follows the input model license under the documented conditions.
 addedAt: '2026-10-31'
-reviewedAt: '2026-10-31'
+reviewedAt: '2026-12-01'
 sources:
 - id: code
   title: Canonical public implementation
@@ -24,6 +24,9 @@ sources:
 - id: delay
   title: absdelay correction and interpolation update
   url: https://codeberg.org/gnucap/gnucap-modelgen-verilog/commit/f3758f729a42674217fdb69ea5aad77603475cd4
+- id: review-20261201-activity
+  title: "Fix matrix node count on develop"
+  url: https://codeberg.org/gnucap/gnucap-modelgen-verilog/commit/11ee70ea546bdd480b28b0902696a246fc83b59d
 ---
 
 ### Implementation
@@ -35,3 +38,5 @@ This separately distributed compiler adds behavioral-model support to the Gnucap
 The October 29 change makes generated modules request evaluation when a soft event is pending and adds a crossing-event regression. The October 27 change repairs the absdelay path while updating waveform interpolation. These are implementation and fixture changes, not claims of full Verilog-AMS conformance. This review inspected code and tests without rebuilding Gnucap. [Pending-event fix](#source-activity) · [Delay correction](#source-delay).
 
 Activity is captured from Codeberg's actual develop branch, repository ID 119338, using its full first-parent committer history. The GitHub repository describes itself as a mirror and is not the activity source. This article describes the compiler; the Gnucap article describes the host simulator. [Canonical source](#source-code).
+
+Reviewed December 1, 2026. On the rebased Codeberg `develop` branch, November 27 fixed matrix node counting following November 24 `vapot_br` fixes and `logic_nomatrix` synchronization. [November 27 fix](#source-review-20261201-activity).

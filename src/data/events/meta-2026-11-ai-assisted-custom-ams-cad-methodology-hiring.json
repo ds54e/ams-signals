@@ -1,0 +1,32 @@
+{
+  "id": "meta-2026-11-ai-assisted-custom-ams-cad-methodology-hiring",
+  "when": {
+    "start": "2026-11-11",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "meta"
+  ],
+  "people": [],
+  "headline": "Meta posts a Silicon CAD and Methodology Engineer role integrating AI-assisted tools into custom AMS design flows",
+  "fact": "A Meta Careers job posting (Job ID 2051551862208705) for a CAD and Methodology Engineer, Silicon advertises assigned work developing custom AMS silicon design infrastructure, analog and mixed-signal simulation and verification flows, and integrating AI/LLM-assisted tools into CAD design methodologies. Because the Meta Careers page restricts direct text retrieval, the November 11, 2026 employer posting date and full description were checked via matching job-board mirrors linking back to the canonical requisition. A job posting records advertised scope rather than confirmed internal deployment or performance gains.",
+  "sources": [
+    {
+      "title": "Meta Careers: CAD and Methodology Engineer, Silicon (2051551862208705)",
+      "url": "https://www.metacareers.com/jobs/2051551862208705/",
+      "kind": "job-posting",
+      "checkedAt": "2026-12-01",
+      "summary": "Canonical Meta Careers job URL for requisition 2051551862208705; automated body retrieval is restricted on the careers portal."
+    },
+    {
+      "title": "OpenNash job mirror for Meta CAD and Methodology Engineer, Silicon",
+      "url": "https://jobs.opennash.com/companies/meta-platforms/jobs/3c8cc4ad3ed14cc10b94/",
+      "kind": "job-posting",
+      "dateBasis": "posted",
+      "checkedAt": "2026-12-01",
+      "summary": "Job-board mirror linking Meta requisition 2051551862208705 with the November 11, 2026 posting date and full custom AMS simulation/AI CAD methodology duties."
+    }
+  ],
+  "addedAt": "2026-12-01"
+}

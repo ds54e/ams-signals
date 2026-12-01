@@ -199,7 +199,7 @@ test('pinned activity identity and meaningful-commit evidence are required and t
 
 test('Analog Scope reflects reviewed design, evaluation and layout operations', async () => {
   const scopes = {
-    'g-diffps': ['design', 'simulation'],
+    composer: ['design', 'layout'],
     emerge: ['simulation'], lctime: ['simulation'], cobra: ['design', 'simulation'], pybert: ['design', 'simulation'],
     'klayout-tools': ['design', 'simulation', 'layout'],
     'verilog-a-sim': ['simulation'], 'rnl': ['design'],
@@ -501,7 +501,7 @@ test('Scope rendering keeps functional labels plain and development provenance d
 test('Analog AI stages distinguish runtime decisions, explicit benchmark tasks, generic tools and provenance', async () => {
   const expected = {
     openpcells: [['layout', false]], ngspice: [['simulation', false]], klayout: [['layout', false]],
-    'g-diffps': [['design', true], ['simulation', false]],
+    composer: [['design', true], ['layout', false]],
     cobra: [['design', true], ['simulation', true]], emerge: [['simulation', false]], pybert: [['design', false], ['simulation', false]],
     'klayout-tools': [['design', true], ['simulation', false], ['layout', true]],
     'masala-chai': [['design', true], ['simulation', true]],

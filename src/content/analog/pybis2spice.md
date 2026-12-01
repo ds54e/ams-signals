@@ -6,7 +6,7 @@ scope:
   simulation: { ai: false }
 access: "MIT-licensed public source; requires valid supported IBIS inputs and a compatible simulator. The reviewed v1.3.0 distribution is a release candidate."
 addedAt: "2026-11-25"
-reviewedAt: "2026-11-25"
+reviewedAt: "2026-12-01"
 sources:
   - id: code
     title: "Canonical successor implementation"
@@ -37,7 +37,7 @@ sources:
 
 ### Scope and limits
 
-This workflow emits SPICE circuit models rather than reading compiled AMI interfaces or solving a complete channel. It complements PyIBIS-AMI's model inspection and KairoQ's IBIS termination path. The executable dispatch supports input and selected output/I/O types, including separate generic, LTspice and ngspice output functions. Differential model construction remains commented out in the reviewed builder; do not assume direct differential LVDS model support, IBIS-AMI, or complete IBIS compliance. Conversion depends on the supplied table/fixture data and simulator syntax, not an independent characterization of the original silicon. [Builder](#source-builder) · [Subcircuit implementation](#source-subcircuit) · [Model tests](#source-tests).
+This workflow emits SPICE circuit models rather than reading compiled AMI interfaces or solving a complete channel. It complements PyIBIS-AMI's model inspection. The executable dispatch supports input and selected output/I/O types, including separate generic, LTspice and ngspice output functions. Differential model construction remains commented out in the reviewed builder; do not assume direct differential LVDS model support, IBIS-AMI, or complete IBIS compliance. Conversion depends on the supplied table/fixture data and simulator syntax, not an independent characterization of the original silicon. [Builder](#source-builder) · [Subcircuit implementation](#source-subcircuit) · [Model tests](#source-tests).
 
 ### Maintenance evidence
 

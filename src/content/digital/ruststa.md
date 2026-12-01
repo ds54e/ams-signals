@@ -7,7 +7,7 @@ scope:
     ai: false
 access: "Apache-2.0 source with a standalone CPU build. Optional CUDA and ngspice cross-check paths are experimental."
 addedAt: "2026-11-23"
-reviewedAt: "2026-11-23"
+reviewedAt: "2026-12-01"
 sources:
   - id: code
     title: Canonical public RustSTA implementation
@@ -32,6 +32,9 @@ sources:
   - id: integration
     title: RustEDA benchmark inputs, measurements and caveats
     url: https://lab-emi.github.io/RustEDA/benchmarks/
+  - id: review-20261201-rebased
+    title: "Rebased November 14 merge of per-library Liberty units and lumped fallback on main"
+    url: https://github.com/lab-emi/RustSTA/commit/7f4399382f03f1721528f381d55e7c2a9b333021
 ---
 
 ### Implementation
@@ -43,3 +46,7 @@ The standalone RustSTA CLI imports a design revision, calculates timing across c
 RustSTA is the timing engine in RustEDA but can be built and invoked separately. The catalog tracks this canonical engine repository, not superproject or dependency history. The published code went beyond the October snapshot: November 1 adds mixed-library timing and bounded parallel RC preparation, and the November 14 integration adds per-library unit handling and an explicit lumped fallback for drivers that cannot be fitted. The later structural module split and branding changes are not used as the substantive activity checkpoint. [First implementation checkpoint](#source-implementation) · [Integrated correction](#source-activity)
 
 The maintainers compare against OpenSTA on specific inputs and use both tools in reported RustEDA signoff checks. Such results describe the selected platform, layouts, corners and timing modes rather than independent validation or a general replacement for OpenSTA. [Comparison and qualification](#source-integration)
+
+### Maintenance evidence
+
+Reviewed December 1, 2026. The November 29 rebase of `main` rewrote commit hashes while preserving the November 14 merge of per-library Liberty unit conversion and lumped-pi fallback for unfittable drivers at `7f439938`. [Rebased integration](#source-review-20261201-rebased).

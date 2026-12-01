@@ -1,0 +1,25 @@
+{
+  "id": "mathworks-2026-09-agentic-ai-pll-design-exploration",
+  "when": {
+    "start": "2026-09-08",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "mathworks"
+  ],
+  "people": [],
+  "headline": "MathWorks demonstrates agent-assisted integer-N PLL construction and design-space exploration",
+  "fact": "A September 8, 2026 MathWorks Semiconductors blog post demonstrates an AI-agent workflow that assembles and connects integer-N PLL blocks, selects circuit parameters, runs simulation iterations and generates an interactive app for exploring charge-pump current, VCO gain and lock-time trade-offs. Because the workflow spans PLL block assembly through simulation-backed design-space exploration under human specification guidance and review, it goes beyond standalone parameter sizing or generic Simulink modeling. This records MathWorks' own technical demonstration rather than transistor-level sign-off, silicon validation or customer deployment.",
+  "sources": [
+    {
+      "title": "Demystifying the Dark Art of Analog Design with Agentic AI",
+      "url": "https://blogs.mathworks.com/semiconductors/2026/09/08/demystifying-the-dark-art-of-analog-design-with-agentic-ai/",
+      "kind": "company-page",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-01",
+      "summary": "September 8, 2026 MathWorks Semiconductors technical blog post demonstrating agent-assisted integer-N PLL assembly, parameter determination, simulation iteration and design-space exploration."
+    }
+  ],
+  "addedAt": "2026-12-01"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "bosch-sensortec-2026-08-multilevel-ams-verification-hiring",
+  "when": {
+    "start": "2026-08-10",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "bosch-sensortec"
+  ],
+  "people": [],
+  "headline": "Bosch Sensortec posts a Senior AMS Verification Engineer role for MEMS-plus-ASIC multilevel verification",
+  "fact": "A Bosch Group careers job posting (requisition 744000142566629, employing entity Robert Bosch Oy in Oulu/Espoo for Bosch Sensortec MEMS-plus-ASIC development) advertises a Senior AMS Verification Engineer role assigned to develop analog IP and mixed-signal verification flows across transistor-level, behavioral-model and top-level verification. Because the official SmartRecruiters listing displays no posting date, August 10, 2026 uses the matching Duunitori job-board posting date, consolidating recurring listings for the same role into one Event. A job posting records advertised responsibilities rather than confirmed production deployment.",
+  "sources": [
+    {
+      "title": "Bosch Group Careers: Senior AMS Verification Engineer (Oulu / Bosch Sensortec)",
+      "url": "https://jobs.smartrecruiters.com/BoschGroup/744000142566629-senior-ams-verification-engineer-oulu",
+      "kind": "job-posting",
+      "checkedAt": "2026-12-01",
+      "summary": "Official Bosch SmartRecruiters job posting specifying Bosch Sensortec MEMS-plus-ASIC context and assigned transistor, behavioral-model and top-level AMS verification duties; no posting date is shown."
+    },
+    {
+      "title": "Duunitori listing copy for Bosch Senior AMS Verification Engineer (Oulu)",
+      "url": "https://duunitori.fi/tyopaikat/tyo/senior-ams-verification-engineer-oulu-scsom-20496171",
+      "kind": "job-posting",
+      "dateBasis": "posted",
+      "checkedAt": "2026-12-01",
+      "summary": "Matching Duunitori job-board copy recording the August 10, 2026 posting date for the same Oulu Senior AMS Verification Engineer opening."
+    }
+  ],
+  "addedAt": "2026-12-01"
+}

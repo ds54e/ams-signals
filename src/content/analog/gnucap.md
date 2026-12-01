@@ -6,7 +6,7 @@ scope:
     ai: false
 access: Public C++ source; build dependencies and additional model/language plugins follow the official project documentation.
 addedAt: '2026-10-18'
-reviewedAt: "2026-11-07"
+reviewedAt: "2026-12-01"
 sources:
 - id: code
   title: Canonical Gnucap Codeberg repository
@@ -40,6 +40,9 @@ sources:
 - id: review-20261107-implementation
   title: "Correct emitted Verilog directives and matching regression outputs"
   url: https://codeberg.org/gnucap/gnucap/commit/e09ea75d1e0c04c4d861259ebdf125728e9f346b
+- id: review-20261201-activity
+  title: "Fix unique_common static common tracking on develop"
+  url: https://codeberg.org/gnucap/gnucap/commit/92f6215b33bb758ca395c77bfc76cf7e9ab84b20
 ---
 
 ### Implementation
@@ -57,3 +60,5 @@ The official contribution guide points to Codeberg for project development. Its 
 The October 22 implementation adds an interpolation-order argument and Neville-style evaluation, and updates measurement/waveform callers and regression fixtures. Its own notes retain an extrapolation limitation; this review does not turn the new numerical path into a general accuracy or language-conformance claim. [Reviewed implementation change](#source-activity-reviewed-20261022).
 
 Reviewed in November. The maintained develop branch corrects emitted Verilog directive syntax by omitting semicolons after backtick directives and updates corresponding regression outputs. This is language/interchange maintenance, not expanded analog-language conformance. Source and expected outputs were inspected without running the simulator. [Reviewed implementation](#source-review-20261107-implementation).
+
+Reviewed December 1, 2026. On the rebased Codeberg `develop` branch, November 27 fixed `unique_common` so static commons are not tracked alongside November 24–25 transmission-line `q_load`/`q_accept` and `bm_cond` nullptr fixes. [November 27 fix](#source-review-20261201-activity).

@@ -5,6 +5,7 @@ import { parseFrontmatter } from 'astro/markdown';
 import { planActivityRegistration, preserveUnselectedCapture } from '../../tools/activity-registration.mjs';
 import { activityBand } from '../../src/lib/catalog-activity-band.ts';
 import { validateActivity } from '../../src/lib/analog/schema.ts';
+import { assertRepositoryIdentity } from '../../tools/strict-activity-support.mjs';
 
 const old = { id: 'old', data: { sources: [{ purpose: 'code', url: 'https://github.com/owner/old' }] } };
 const added = { id: 'added', data: { sources: [
@@ -78,7 +79,16 @@ test('Analog manual refresh and validation use the shared strict catalog entrypo
   const [refresh, validate] = await Promise.all(['refresh-analog-activity', 'validate-analog'].map(
     (name) => readFile(new URL(`../../tools/${name}.mjs`, import.meta.url), 'utf8'),
   ));
-  assert.match(refresh, /refreshStrictCatalog\(\{ \.\.\.contract, domain: 'analog' \}\)/);
+  assert.match(refresh, /refreshStrictCatalog\(\{\s*\.\.\.contract,\s*domain: 'analog'/);
   assert.match(refresh, /src\/lib\/analog\/schema\.ts/);
   assert.doesNotMatch(`${refresh}\n${validate}`, /analog-updates|updates/);
+});
+
+test('reviewed canonical pybis2spice fork exception is bound to exact public repository identity', async () => {
+  const analogSnapshot = JSON.parse(await readFile(new URL('../../src/data/analog-activity.json', import.meta.url), 'utf8'));
+  const record = analogSnapshot.projects.pybis2spice;
+  const meta = { id: record.repositoryId, full_name: record.repository, default_branch: record.defaultBranch, private: false, archived: false, fork: true };
+  assert.throws(() => assertRepositoryIdentity(record, meta), /identity/);
+  assert.doesNotThrow(() => assertRepositoryIdentity(record, meta, { allowFork: true }));
+  assert.throws(() => assertRepositoryIdentity(record, { ...meta, id: 1 }, { allowFork: true }), /identity/);
 });
