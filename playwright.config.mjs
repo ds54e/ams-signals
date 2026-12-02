@@ -21,7 +21,6 @@ const lanes = new Map([
     '**/analog.spec.ts',
     '**/digital.spec.ts',
     '**/lab.spec.ts',
-    '**/catalog-detail.spec.ts',
     '**/catalog-relations.spec.ts',
     '**/category-palette.spec.ts',
   ]],

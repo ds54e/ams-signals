@@ -11,7 +11,6 @@ const corpus = await loadGoldenCorpus();
 const catalogs = Object.fromEntries(await Promise.all(catalogDomains.map(async (domain) => [domain,
   (await readCatalogProjects(new URL(`../../src/content/${domain}/`, import.meta.url))) as RelationProject[] & { body: string }[]]))) as
   Record<typeof catalogDomains[number], RelationProject[]>;
-const companyNames = new Map(corpus.companies.map((company) => [company.id, company.data.name]));
 const piloted = [...new Set(catalogDomains.flatMap((domain) => catalogs[domain].flatMap((project) =>
   (project.data.relations ?? []).map((relation) => relation.company))))].sort();
 const eventCount = (id: string) => corpus.events.filter((event) => event.data.companies.includes(id)).length;
@@ -24,7 +23,7 @@ test('the pilot names at least one Company and its Events are never rewritten', 
 for (const companyId of piloted) {
   const groups = companyCatalogLinks(companyId, catalogs);
 
-  test(`/companies/${companyId}/ lists naming projects and round-trips to project detail pages`, async ({ page }) => {
+  test(`/companies/${companyId}/ lists naming projects and links to catalog index anchors and sources`, async ({ page }) => {
     await page.goto(`./companies/${companyId}/`);
     const section = page.locator('[data-company-catalog-links]');
     await expect(section.getByRole('heading', { level: 2, name: heading })).toBeVisible();
@@ -45,39 +44,26 @@ for (const companyId of piloted) {
 
     const { domain, items } = groups[0];
     const item = items[0];
-    await page.locator(`[data-catalog-domain="${domain}"] li[data-catalog-project="${item.id}"] > a:first-child`).click();
-    await expect(page).toHaveURL(new RegExp(`/${domain}/${item.id}/$`));
-    const relation = page.locator(`[data-catalog-relations] [data-relation-company="${companyId}"]`).first();
-    await expect(page.locator('dt', { hasText: 'Named organization' })).toBeVisible();
-    await expect(relation).toContainText(companyNames.get(companyId)!);
-    await expect(relation).toContainText(item.label);
-
-    await relation.locator(`a[href="#source-${item.source}"]`).click();
-    await expect(page).toHaveURL(new RegExp(`#source-${item.source}$`));
-    await expect(page.locator(`#source-${item.source}`)).toBeVisible();
-
-    await relation.locator(`a[href$="/companies/${companyId}/"]`).click();
-    await expect(page).toHaveURL(new RegExp(`/companies/${companyId}/$`));
-    await expect(page.locator('[data-company-catalog-links]')).toBeVisible();
+    const row = page.locator(`[data-catalog-domain="${domain}"] li[data-catalog-project="${item.id}"]`);
+    await expect(row).toContainText(item.label);
+    await expect(row.locator('a').nth(1)).toHaveAttribute('href', item.sourceUrl);
+    await row.locator('> a:first-child').click();
+    await expect(page).toHaveURL(new RegExp(`/${domain}/#${item.id}--name$`));
+    await expect(page.locator(`#${item.id}--name`)).toBeVisible();
   });
 }
 
-test('relations stay out of Event pages, the Companies directory and unrelated project pages', async ({ page, request }) => {
+test('relations stay out of Event pages and the Companies directory', async ({ page, request }) => {
   const companyId = piloted.find((id) => eventCount(id) > 0)!;
   const event = corpus.events.find((candidate) => candidate.data.companies.includes(companyId))!;
   await page.goto(`./events/${event.id}/`);
-  await expect(page.locator('[data-company-catalog-links], [data-catalog-relations]')).toHaveCount(0);
+  await expect(page.locator('[data-company-catalog-links]')).toHaveCount(0);
   await expect(page.locator('main')).not.toContainText(heading);
   const directory = await (await request.get('./companies/')).text();
   expect(directory).not.toContain(heading);
-
-  const related = new Set(catalogDomains.flatMap((domain) => catalogs[domain].filter((p) => p.data.relations?.length).map((p) => `${domain}/${p.id}`)));
-  const plain = catalogDomains.flatMap((domain) => catalogs[domain].map((p) => `${domain}/${p.id}`)).find((path) => !related.has(path))!;
-  await page.goto(`./${plain}/`);
-  await expect(page.locator('[data-catalog-relations]')).toHaveCount(0);
 });
 
-test('Company and project relation sections read without JavaScript', async ({ browser, baseURL }) => {
+test('Company relation sections read without JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
   try {
@@ -86,8 +72,8 @@ test('Company and project relation sections read without JavaScript', async ({ b
     await page.goto(`./companies/${companyId}/`);
     await expect(page.locator('[data-company-catalog-links]')).toContainText(relationDisclaimer);
     await page.locator(`[data-catalog-domain="${domain}"] li[data-catalog-project="${items[0].id}"] > a:first-child`).click();
-    await expect(page.locator('[data-catalog-relations]')).toBeVisible();
-    await expect(page.locator('[data-catalog-relations] a[href$="/companies/' + companyId + '/"]')).toBeVisible();
+    await expect(page).toHaveURL(new RegExp(`/${domain}/#${items[0].id}--name$`));
+    await expect(page.locator(`#${items[0].id}--name`)).toBeVisible();
   } finally {
     await context.close();
   }
@@ -95,14 +81,12 @@ test('Company and project relation sections read without JavaScript', async ({ b
 
 test('relation sections fit narrow and desktop viewports without horizontal overflow', async ({ page }) => {
   const companyId = piloted[0];
-  const { domain, items } = companyCatalogLinks(companyId, catalogs)[0];
   for (const width of [1280, 390, 320]) {
     await page.setViewportSize({ width, height: 844 });
-    for (const path of [`companies/${companyId}/`, `${domain}/${items[0].id}/`]) {
-      await page.goto(`./${path}`);
-      await expect(page.locator('[data-company-catalog-links], [data-catalog-relations]').first()).toBeVisible();
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path} @${width}`).toBe(true);
-    }
+    const path = `companies/${companyId}/`;
+    await page.goto(`./${path}`);
+    await expect(page.locator('[data-company-catalog-links]').first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path} @${width}`).toBe(true);
   }
   expect(basePath).toBeTruthy();
 });

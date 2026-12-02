@@ -207,48 +207,37 @@ test('a route cannot be both indexable and declared noindex', async (t) => {
 });
 
 for (const siteBase of ['/', '/a+b/']) {
-  test(`catalog detail pages are registered indexable routes in deterministic sitemap order at ${siteBase}`, async (t) => {
+  test(`catalog entries stay index-only without per-project detail routes at ${siteBase}`, async (t) => {
     const f = await fixture(t, siteBase);
     for (const [domain, slugs] of [['analog', ['b-tool', 'a-tool']], ['digital', ['d-sim']], ['lab', ['l-bench']]]) {
       for (const slug of slugs) {
         await f.write(`src/content/${domain}/${slug}.md`, `---\nname: "${slug}"\n---\n`);
-        await f.page(`${domain}/${slug}/`);
       }
     }
-    const routes = [
-      '', 'timeline/', 'events/', 'events/event-one/',
-      'analog/', 'analog/a-tool/', 'analog/b-tool/',
-      'digital/', 'digital/d-sim/',
-      'lab/', 'lab/l-bench/',
-      'companies/', 'people/',
-      'companies/company-one/', 'people/person-one/',
-    ];
-    await f.write('dist/sitemap.xml', f.sitemap(routes));
     const accepted = await auditIndexing(f.options);
     assert.deepEqual(accepted.errors, []);
-    assert.equal(accepted.stats.pages, routes.length);
-    assert.equal(accepted.stats.sitemapUrls, routes.length);
+    assert.equal(accepted.stats.pages, f.routes.length);
+    assert.equal(accepted.stats.sitemapUrls, f.routes.length);
 
-    await rm(path.join(f.options.outputRoot, 'analog/b-tool/index.html'));
-    const missing = await auditIndexing(f.options);
-    assert(missing.errors.includes(`${siteBase}analog/b-tool/ is missing its generated indexable page`));
+    await f.page('analog/b-tool/');
+    const stray = await auditIndexing(f.options);
+    assert(stray.errors.includes(`${siteBase}analog/b-tool/ is not a registered route`));
   });
 }
 
 // --- sitemap <lastmod> audit -------------------------------------------------------------------
 // Expected dates are derived from the source records alone: Event = latest source checkedAt,
-// catalog detail = reviewedAt, Company = lastReviewed and linked Events, Person = linked Events,
-// listings = latest child, Home and Timeline = none.
+// catalog index = latest project reviewedAt, Company = lastReviewed and linked Events, Person =
+// linked Events, listings = latest child, Home and Timeline = none.
 
 const LASTMOD_ROUTES = [
-  '', 'timeline/', 'events/', 'events/event-one/', 'analog/', 'analog/a-tool/', 'digital/', 'lab/',
+  '', 'timeline/', 'events/', 'events/event-one/', 'analog/', 'digital/', 'lab/',
   'companies/', 'people/', 'companies/company-one/', 'people/person-one/',
 ];
 const LASTMODS = {
   'events/': '2026-03-04',
   'events/event-one/': '2026-03-04',
   'analog/': '2026-04-10',
-  'analog/a-tool/': '2026-04-10',
   'companies/': '2026-05-01',
   'companies/company-one/': '2026-05-01',
   'people/': '2026-03-04',
@@ -265,7 +254,6 @@ async function datedFixture(t, siteBase, lastmods = LASTMODS) {
   }));
   await f.write('src/data/companies/record.json', JSON.stringify({ id: 'company-one', lastReviewed: '2026-05-01' }));
   await f.write('src/content/analog/a-tool.md', '---\nname: "a-tool"\naddedAt: "2026-01-01"\nreviewedAt: "2026-04-10"\n---\n');
-  await f.page('analog/a-tool/');
   const write = (overrides = {}) => f.write('dist/sitemap.xml', `<urlset>${LASTMOD_ROUTES.map((route) => {
     const lastmod = route in overrides ? overrides[route] : lastmods[route];
     return `<url><loc>https://example.com${siteBase}${route}</loc>${lastmod === undefined ? '' : `<lastmod>${lastmod}</lastmod>`}</url>`;
@@ -290,8 +278,8 @@ test('a lastmod that differs from the source-derived date is rejected', async (t
     'sitemap.xml <lastmod> for /events/event-one/ is "2026-03-01", expected "2026-03-04"',
   ]);
 
-  await f.writeSitemap({ 'analog/a-tool/': '2026-01-01' });
-  assert((await auditIndexing(f.options)).errors.includes('sitemap.xml <lastmod> for /analog/a-tool/ is "2026-01-01", expected "2026-04-10"'));
+  await f.writeSitemap({ 'analog/': '2026-01-01' });
+  assert((await auditIndexing(f.options)).errors.includes('sitemap.xml <lastmod> for /analog/ is "2026-01-01", expected "2026-04-10"'));
 });
 
 test('a missing, malformed or unexpected lastmod is rejected', async (t) => {

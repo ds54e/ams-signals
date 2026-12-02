@@ -27,9 +27,9 @@ export const GET: APIRoute = async ({ site }) => {
     selfHref: absolute('feeds/catalog.xml'),
     alternateHref: absolute(''),
     entries: projects.map((project) => ({
-      id: absolute(`${project.domain}/${project.slug}/`),
+      id: absolute(`${project.domain}/#${project.slug}--name`),
       title: `${project.name} · ${DOMAIN_TITLES[project.domain]}`,
-      href: absolute(`${project.domain}/${project.slug}/`),
+      href: absolute(`${project.domain}/#${project.slug}--name`),
       published: project.addedAt,
       updated: project.addedAt,
       summary: project.description,

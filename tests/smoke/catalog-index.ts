@@ -132,7 +132,6 @@ export function catalogIndexTests(fixture: Awaited<ReturnType<typeof catalogFixt
     const rendered = await rows(page).evaluateAll((nodes, attribute) => nodes.map((el) => ({
       id: el.getAttribute(attribute), rowId: el.id,
       name: el.querySelector('h2')!.textContent, nameLinks: el.querySelectorAll('h2 a').length,
-      nameHref: el.querySelector<HTMLAnchorElement>('h2 a')?.getAttribute('href'),
       description: el.querySelector(`.catalog-description`)!.textContent,
       descriptions: el.querySelectorAll(`.catalog-description`).length,
       title: el.querySelector<HTMLElement>(`.catalog-title`)!.innerText.replace(/\s+/g, ' ').trim(),
@@ -143,9 +142,9 @@ export function catalogIndexTests(fixture: Awaited<ReturnType<typeof catalogFixt
     expect(rendered).toEqual(ordered.map((p) => {
       const links = p.sources.filter((s: any) => s.purpose).sort((a: any, b: any) => Object.keys(linkLabels).indexOf(a.purpose) - Object.keys(linkLabels).indexOf(b.purpose))
         .map((s: any) => ({ label: linkLabels[s.purpose as keyof typeof linkLabels], href: s.url }));
-      return { id: p.id, rowId: '', name: p.name, nameLinks: 1, nameHref: `${basePath}${domain}/${p.id}/`, description: p.description, descriptions: 1,
+      return { id: p.id, rowId: '', name: p.name, nameLinks: 0, description: p.description, descriptions: 1,
         title: [p.name, ...links.map((link: { label: string }) => link.label)].join(' '), titleChildren: ['H2', 'UL'],
-        links, linkCount: 1 + links.length + (p.developmentEvidence?.sources.length ?? 0) };
+        links, linkCount: links.length + (p.developmentEvidence?.sources.length ?? 0) };
     }));
     const ids = await page.locator('[id]').evaluateAll((nodes) => nodes.map((el) => el.id));
     expect(new Set(ids).size).toBe(ids.length);
@@ -488,17 +487,14 @@ export function catalogIndexTests(fixture: Awaited<ReturnType<typeof catalogFixt
     expect(await search.evaluate((el) => getComputedStyle(el).outlineStyle)).not.toBe('none');
     await page.keyboard.press('Tab'); await expect(page.getByRole('combobox', { name: 'Scope', exact: true })).toBeFocused();
     await page.keyboard.press('Tab');
-    const actions = rows(page).locator('[data-provenance-toggle], h2 a, .catalog-quicklinks a');
+    const actions = rows(page).locator('[data-provenance-toggle], .catalog-quicklinks a');
     await expect(actions.first()).toBeFocused();
-    const detailLink = rows(page).first().locator('h2 a');
     const first = rows(page).first().locator(`.catalog-quicklinks a`).first();
-    // A provenance button precedes the H2 detail link and quick links when the first row has a label.
+    // A provenance button precedes the quick links when the first row has a label.
     if (ordered[0].scope.aiDevelopment) await page.keyboard.press('Tab');
-    await expect(detailLink).toBeFocused();
-    await page.keyboard.press('Tab');
     await expect(first).toBeFocused();
     await page.keyboard.press('Tab');
-    await expect(actions.nth(ordered[0].scope.aiDevelopment ? 3 : 2)).toBeFocused();
+    await expect(actions.nth(ordered[0].scope.aiDevelopment ? 2 : 1)).toBeFocused();
     await page.keyboard.press('Shift+Tab'); await expect(first).toBeFocused();
     const href = (await first.getAttribute('href'))!;
     await page.route(href, (route) => route.fulfill({ contentType: 'text/html', body: '<h1>Primary source destination</h1>' }));

@@ -25,8 +25,6 @@ export const GET: APIRoute = async ({ site }) => {
     events.filter((event) => event.data[field].includes(id));
   const byId = <T extends { data: { id: string } }>(entries: T[]) => [...entries]
     .sort((left, right) => compareIds(left.data.id, right.data.id));
-  const bySlug = <T extends { id: string }>(entries: T[]) => [...entries]
-    .sort((left, right) => compareIds(left.id, right.id));
 
   type Item = { path: string; lastmod?: string };
   const listing = (path: string, children: Item[]): Item[] => [
@@ -37,11 +35,10 @@ export const GET: APIRoute = async ({ site }) => {
     path: sitePath(`events/${event.data.id}/`),
     lastmod: eventLastmod(event.data),
   }));
-  const catalogItems = (domain: string, entries: { id: string; data: { reviewedAt: string } }[]) =>
-    listing(sitePath(`${domain}/`), bySlug(entries).map((entry) => ({
-      path: sitePath(`${domain}/${entry.id}/`),
-      lastmod: entry.data.reviewedAt,
-    })));
+  const catalogIndex = (domain: string, entries: { data: { reviewedAt: string } }[]): Item => ({
+    path: sitePath(`${domain}/`),
+    lastmod: maxDate(entries.map((entry) => entry.data.reviewedAt)),
+  });
   const companyItems = byId(companies)
     .map((company) => ({ company, linked: eventsFor('companies', company.data.id) }))
     .filter(({ linked }) => linked.length > 0)
@@ -62,9 +59,9 @@ export const GET: APIRoute = async ({ site }) => {
     { path: sitePath('') },
     { path: sitePath('timeline/') },
     ...listing(sitePath('events/'), eventItems),
-    ...catalogItems('analog', analog),
-    ...catalogItems('digital', digital),
-    ...catalogItems('lab', lab),
+    catalogIndex('analog', analog),
+    catalogIndex('digital', digital),
+    catalogIndex('lab', lab),
     // Directory pages come before their detail pages in the existing order.
     { path: sitePath('companies/'), lastmod: maxDate(companyItems.map((item) => item.lastmod)) },
     { path: sitePath('people/'), lastmod: maxDate(personItems.map((item) => item.lastmod)) },

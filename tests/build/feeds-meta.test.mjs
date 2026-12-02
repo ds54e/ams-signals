@@ -9,7 +9,7 @@ import {
 } from '../../src/lib/feeds.ts';
 import { companyLastmod, eventLastmod, maxDate, personLastmod } from '../../src/lib/lastmod.ts';
 import {
-  breadcrumbListJsonLd, serializeJsonLd, softwareSourceCodeJsonLd, websiteJsonLd,
+  breadcrumbListJsonLd, serializeJsonLd, websiteJsonLd,
 } from '../../src/lib/structured-data.ts';
 import { auditFeedsMeta } from '../../tools/lib/feeds-meta-audit.mjs';
 
@@ -113,12 +113,8 @@ test('Atom rendering escapes markup, orders fields and has a deterministic empty
 
 // --- Limited JSON-LD ----------------------------------------------------------
 
-test('structured data is limited to WebSite, SoftwareSourceCode and BreadcrumbList', () => {
+test('structured data is limited to WebSite and BreadcrumbList', () => {
   assert.equal(websiteJsonLd({ name: 'N', description: 'D', url: 'https://example.com/' })['@type'], 'WebSite');
-  const code = softwareSourceCodeJsonLd({ name: 'N', description: 'D', url: 'https://example.com/a/', codeRepository: 'https://github.com/o/r', aliases: ['x'] });
-  assert.equal(code['@type'], 'SoftwareSourceCode');
-  assert.deepEqual(code.alternateName, ['x']);
-  assert.equal('alternateName' in softwareSourceCodeJsonLd({ name: 'N', description: 'D', url: 'u' }), false);
   const crumbs = breadcrumbListJsonLd(
     [{ name: 'Home', href: '/b/' }, { name: 'Events', href: '/b/events/' }, { name: 'Current' }],
     (href) => `https://example.com${href}`,
@@ -209,28 +205,20 @@ async function fixture(t, siteBase) {
 <meta name="twitter:description" content="Desc &amp; more"><meta name="twitter:image" content="${absolute('og-default.png')}">
 ${overrides.alternates ?? alternates}
 ${withCurrent.map((block) => `<script type="application/ld+json">${serializeJsonLd(block)}</script>`).join('')}
-<title>Title &amp; more</title></head><body></body></html>`;
+<title>Title &amp; more</title></head><body>${overrides.body ?? ''}</body></html>`;
   };
 
   const routePages = {
-    '': [websiteJsonLd({ name: 'AMS Signals', description: 'Desc', url: absolute('') })],
-    'events/': [],
-    'analog/': [],
-    'lab/': [],
-    'events/event-one/': [crumbs('First', ['Events', 'events/'])],
-    'events/event-two/': [crumbs('Second', ['Events', 'events/'])],
-    'analog/tool/': [
-      softwareSourceCodeJsonLd({ name: 'Tool', description: 'A tool.', url: absolute('analog/tool/'), codeRepository: 'https://github.com/o/tool' }),
-      crumbs('Tool', ['Analog', 'analog/']),
-    ],
-    'lab/bench/': [
-      softwareSourceCodeJsonLd({ name: 'Bench', description: 'A bench.', url: absolute('lab/bench/'), codeRepository: 'https://github.com/o/bench' }),
-      crumbs('Bench', ['Lab', 'lab/']),
-    ],
+    '': { blocks: [websiteJsonLd({ name: 'AMS Signals', description: 'Desc', url: absolute('') })] },
+    'events/': { blocks: [] },
+    'analog/': { blocks: [], body: '<h2 id="tool--name">Tool</h2>' },
+    'lab/': { blocks: [], body: '<h2 id="bench--name">Bench</h2>' },
+    'events/event-one/': { blocks: [crumbs('First', ['Events', 'events/'])] },
+    'events/event-two/': { blocks: [crumbs('Second', ['Events', 'events/'])] },
   };
   // The Home-page WebSite block names the canonical URL directly; the breadcrumb placeholder is
   // resolved per page by `page`.
-  for (const [route, blocks] of Object.entries(routePages)) await write(`dist/${route}index.html`, page(route, blocks));
+  for (const [route, { blocks, body }] of Object.entries(routePages)) await write(`dist/${route}index.html`, page(route, blocks, { body }));
   await write('dist/og-default.png', PNG_HEADER);
 
   const eventEntries = sortEventsForFeed(EVENTS.map((event) => ({ data: event, event })))
@@ -239,8 +227,8 @@ ${withCurrent.map((block) => `<script type="application/ld+json">${serializeJson
       published: event.addedAt, updated: event.addedAt, summary: event.fact,
     }));
   const catalogEntries = sortCatalogForFeed(CATALOG).map((project) => ({
-    id: absolute(`${project.domain}/${project.slug}/`), title: `${project.name} · ${project.domain}`,
-    href: absolute(`${project.domain}/${project.slug}/`), published: project.addedAt, updated: project.addedAt,
+    id: absolute(`${project.domain}/#${project.slug}--name`), title: `${project.name} · ${project.domain}`,
+    href: absolute(`${project.domain}/#${project.slug}--name`), published: project.addedAt, updated: project.addedAt,
     summary: project.description, category: project.domain,
   }));
   const eventsFeed = (entries = eventEntries) => renderAtomFeed({
@@ -261,7 +249,7 @@ for (const siteBase of ['/', '/a+b/']) {
     const f = await fixture(t, siteBase);
     const result = await auditFeedsMeta(f.options);
     assert.deepEqual(result.errors, []);
-    assert.deepEqual(result.stats, { pages: 8, feeds: 2, events: 2, catalogProjects: 2 });
+    assert.deepEqual(result.stats, { pages: 6, feeds: 2, events: 2, catalogProjects: 2 });
   });
 }
 
@@ -285,14 +273,17 @@ test('the audit rejects malformed XML and wrong feed ordering', async (t) => {
   assert((await auditFeedsMeta(f.options)).errors.some((error) => error.startsWith('/feeds/events.xml entries differ from the source-derived order')));
 });
 
-test('the audit rejects catalog entries dated by reviewedAt or pointing at unbuilt pages', async (t) => {
+test('the audit rejects catalog entries dated by reviewedAt or pointing at missing index anchors', async (t) => {
   const f = await fixture(t, '/');
-  const reviewedDated = f.catalogEntries.map((entry) => (entry.id.endsWith('/analog/tool/') ? { ...entry, updated: '2026-12-01' } : entry));
+  const reviewedDated = f.catalogEntries.map((entry) => (entry.id.endsWith('/analog/#tool--name') ? { ...entry, updated: '2026-12-01' } : entry));
   await f.write('dist/feeds/catalog.xml', f.catalogFeed(reviewedDated));
   assert((await auditFeedsMeta(f.options)).errors.some((error) => error.includes('<updated> must be 2026-01-10T00:00:00Z')));
 
   await f.write('dist/feeds/catalog.xml', f.catalogFeed());
-  await rm(path.join(f.root, 'dist/lab/bench/index.html'));
+  await f.write('dist/lab/index.html', f.page('lab/', [], { body: '' }));
+  assert((await auditFeedsMeta(f.options)).errors.some((error) => error.includes('points at a missing anchor #bench--name')));
+
+  await rm(path.join(f.root, 'dist/lab/index.html'));
   assert((await auditFeedsMeta(f.options)).errors.some((error) => error.includes('points at a page that was not built')));
 });
 
@@ -334,19 +325,10 @@ test('the audit allows only the declared JSON-LD per route and never schema.org 
   assert(errors.some((error) => error.startsWith('/ JSON-LD types are [], expected [WebSite]')));
 });
 
-test('the audit rejects a SoftwareSourceCode block without a repository and a breadcrumb that does not end at the page', async (t) => {
+test('the audit rejects a breadcrumb that does not end at the page', async (t) => {
   const f = await fixture(t, '/');
-  await f.write('dist/analog/tool/index.html', f.page('analog/tool/', [
-    { '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: 'Tool', description: 'A tool.', url: f.absolute('analog/tool/') },
-    f.crumbs('Tool', ['Analog', 'analog/']),
-  ]));
-  assert((await auditFeedsMeta(f.options)).errors.some((error) => error.includes('must carry an http(s) codeRepository')));
-
-  const wrong = { ...f.crumbs('Tool', ['Analog', 'analog/']) };
-  wrong.itemListElement = wrong.itemListElement.map((item, index, all) => (index === all.length - 1 ? { ...item, item: f.absolute('lab/bench/') } : item));
-  await f.write('dist/analog/tool/index.html', f.page('analog/tool/', [
-    { '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: 'Tool', description: 'A tool.', url: f.absolute('analog/tool/'), codeRepository: 'https://github.com/o/tool' },
-    wrong,
-  ]).replace(/"item":""/g, ''));
+  const wrong = { ...f.crumbs('First', ['Events', 'events/']) };
+  wrong.itemListElement = wrong.itemListElement.map((item, index, all) => (index === all.length - 1 ? { ...item, item: f.absolute('events/event-two/') } : item));
+  await f.write('dist/events/event-one/index.html', f.page('events/event-one/', [wrong]).replace(/"item":""/g, ''));
   assert((await auditFeedsMeta(f.options)).errors.some((error) => error.includes('BreadcrumbList must end at the canonical URL')));
 });

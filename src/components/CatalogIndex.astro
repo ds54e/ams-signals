@@ -4,7 +4,6 @@ import type { DevelopmentEvidence, scopeItems } from '../lib/catalog-scope';
 import type { activityBand } from '../lib/catalog-activity-band';
 import { monthLabel } from '../lib/catalog-activity-band';
 import { formatDate } from '../lib/date-format';
-import { sitePath } from '../lib/paths';
 import '../styles/catalog.css';
 
 const linkLabels = { official: 'Website', paper: 'Paper', code: 'Code', results: 'Results' };
@@ -72,7 +71,7 @@ const windowLabel = `${monthLabel(months[0])}–${monthLabel(months[11])} (oldes
           </div>
           <div class="catalog-overview">
             <div class="catalog-title">
-              <h2 class="index-title" id={`${project.id}--name`}><a href={sitePath(`${domain}/${project.id}/`)}>{project.name}</a></h2>
+              <h2 class="index-title" id={`${project.id}--name`}>{project.name}</h2>
               <ul class="catalog-quicklinks index-links" aria-label={`${project.name} primary links`}>
                 {project.sources.filter((source) => source.purpose).sort((a, b) => Object.keys(linkLabels).indexOf(a.purpose!) - Object.keys(linkLabels).indexOf(b.purpose!)).map((source) => <li><a href={source.url}>{linkLabels[source.purpose!]}</a></li>)}
               </ul>

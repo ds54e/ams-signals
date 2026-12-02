@@ -94,7 +94,11 @@ export async function auditFeedsMeta({ projectRoot, outputRoot, origin, siteBase
     readRecords(path.join(projectRoot, 'src/data/events')),
     ...CATALOG_DOMAINS.map((domain) => readCatalogEntries(path.join(projectRoot, 'src/content', domain))),
   ]);
-  const builtPages = new Set(htmlFiles.map((file) => publicPathFor(outputRoot, siteBase, file)));
+  const builtHtml = new Map(await Promise.all(htmlFiles.map(async (file) => [
+    publicPathFor(outputRoot, siteBase, file),
+    await readFile(file, 'utf8'),
+  ])));
+  const builtPages = new Set(builtHtml.keys());
 
   // --- Social image -----------------------------------------------------
   const imageFile = path.join(outputRoot, 'og-default.png');
@@ -121,7 +125,12 @@ export async function auditFeedsMeta({ projectRoot, outputRoot, origin, siteBase
     {
       file: 'feeds/catalog.xml',
       alternate: '',
-      entries: catalogProjects.map((project) => ({ route: `${project.domain}/${project.slug}/`, date: project.addedAt })),
+      entries: catalogProjects.map((project) => ({
+        route: `${project.domain}/#${project.slug}--name`,
+        pageRoute: `${project.domain}/`,
+        anchor: `${project.slug}--name`,
+        date: project.addedAt,
+      })),
     },
   ];
   for (const feed of feeds) {
@@ -161,7 +170,11 @@ export async function auditFeedsMeta({ projectRoot, outputRoot, origin, siteBase
       expect(one(entry, 'updated') === timestamp(expected.date), `${label} entry ${id} <updated> must be ${timestamp(expected.date)}`);
       if (expected.title !== undefined) expect(one(entry, 'title') === expected.title, `${label} entry ${id} <title> differs from the source headline`);
       if (expected.summary !== undefined) expect(one(entry, 'summary') === expected.summary, `${label} entry ${id} <summary> differs from the source fact`);
-      expect(builtPages.has(`${siteBase}${expected.route}`), `${label} entry ${id} points at a page that was not built`);
+      const targetPage = `${siteBase}${expected.pageRoute ?? expected.route}`;
+      expect(builtPages.has(targetPage), `${label} entry ${id} points at a page that was not built`);
+      if (expected.anchor && builtPages.has(targetPage)) {
+        expect(builtHtml.get(targetPage).includes(`id="${expected.anchor}"`), `${label} entry ${id} points at a missing anchor #${expected.anchor}`);
+      }
     });
   }
 
@@ -213,7 +226,6 @@ export async function auditFeedsMeta({ projectRoot, outputRoot, origin, siteBase
     const segments = relative.split('/').filter(Boolean);
     let expectedTypes = [];
     if (relative === '') expectedTypes = ['WebSite'];
-    else if (segments.length === 2 && CATALOG_DOMAINS.includes(segments[0])) expectedTypes = ['SoftwareSourceCode', 'BreadcrumbList'];
     else if (segments.length === 2 && ['events', 'companies', 'people'].includes(segments[0])) expectedTypes = ['BreadcrumbList'];
     const blocks = [];
     for (const match of html.matchAll(/<script\b[^>]*\btype="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
@@ -227,10 +239,6 @@ export async function auditFeedsMeta({ projectRoot, outputRoot, origin, siteBase
         expect(!FORBIDDEN_JSON_LD_TYPES.has(type), `${where} must not emit schema.org/${type} JSON-LD`);
       }
       if (block['@type'] === 'WebSite') expect(block.url === absolute('') && block.name === SITE_NAME, `${where} WebSite must name ${SITE_NAME} and use ${absolute('')}`);
-      if (block['@type'] === 'SoftwareSourceCode') {
-        expect(block.url === canonical && Boolean(block.name) && Boolean(block.description), `${where} SoftwareSourceCode must carry name, description and its canonical url`);
-        expect(/^https?:\/\//.test(block.codeRepository ?? ''), `${where} SoftwareSourceCode must carry an http(s) codeRepository`);
-      }
       if (block['@type'] === 'BreadcrumbList') {
         const items = block.itemListElement ?? [];
         expect(items.length >= 2, `${where} BreadcrumbList needs at least two items`);

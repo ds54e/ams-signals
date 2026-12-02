@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
-import { parseFrontmatter } from 'astro/markdown';
 import { installBrowserErrorGuards, expectExplorerReady } from '../smoke/release-helpers.mjs';
 import { ANALYTICS_BEACON_SRC, ANALYTICS_SITE_TOKEN } from '../../src/lib/analytics.mjs';
 
@@ -15,26 +14,15 @@ const representative = events[0];
 const diff = execFileSync('git', [
   'diff', '--name-status', '--no-renames', process.env.LIVE_PREVIOUS_SHA, process.env.LIVE_EXPECTED_SHA, '--',
   'src/data/events', 'src/data/companies', 'src/data/people',
-  'src/content/analog', 'src/content/digital', 'src/content/lab',
 ], { encoding: 'utf8' });
 const changes = diff.trim().split('\n').filter(Boolean).map((line) => {
   const [status, path] = line.split('\t');
   const goldenMatch = path.match(/^src\/data\/(events|companies|people)\/([^/]+)\.json$/);
-  if (goldenMatch) {
-    const record = JSON.parse(status === 'D'
-      ? execFileSync('git', ['show', `${process.env.LIVE_PREVIOUS_SHA}:${path}`], { encoding: 'utf8' })
-      : readFileSync(path, 'utf8'));
-    return { status, kind: goldenMatch[1], id: record.id, record, route: `${goldenMatch[1]}/${record.id}/` };
-  }
-  const catalogMatch = path.match(/^src\/content\/(analog|digital|lab)\/(?!AGENTS\.md$|README\.md$)([^/]+)\.md$/);
-  if (catalogMatch) {
-    const slug = catalogMatch[2];
-    const record = status === 'D'
-      ? { id: slug }
-      : { id: slug, ...parseFrontmatter(readFileSync(path, 'utf8')).frontmatter };
-    return { status, kind: catalogMatch[1], id: slug, record, route: `${catalogMatch[1]}/${slug}/` };
-  }
-  return null;
+  if (!goldenMatch) return null;
+  const record = JSON.parse(status === 'D'
+    ? execFileSync('git', ['show', `${process.env.LIVE_PREVIOUS_SHA}:${path}`], { encoding: 'utf8' })
+    : readFileSync(path, 'utf8'));
+  return { status, kind: goldenMatch[1], id: record.id, record, route: `${goldenMatch[1]}/${record.id}/` };
 }).filter(Boolean);
 
 for (const route of ['', 'timeline/', 'events/', 'analog/', 'digital/', 'lab/']) {
@@ -57,6 +45,7 @@ for (const route of ['', 'timeline/', 'events/', 'analog/', 'digital/', 'lab/'])
 test('retired export returns 404 and robots and sitemap reflect this release', async ({ request }) => {
   const get = async (route) => { const r = await request.get(`./${route}`); expect(r.status(), route).toBe(200); return r; };
   expect((await request.get('./export.json', { maxRedirects: 0 })).status()).toBe(404);
+  expect((await request.get('./analog/ngspice/', { maxRedirects: 0 })).status()).toBe(404);
   const robots = await (await get('robots.txt')).text();
   expect(robots).toContain(`Sitemap: ${origin}/sitemap.xml`);
   expect(robots).toContain('Allow: /');
@@ -64,9 +53,10 @@ test('retired export returns 404 and robots and sitemap reflect this release', a
   const sitemap = await (await get('sitemap.xml')).text();
   for (const route of ['', 'timeline/', 'events/', 'analog/', 'digital/', 'lab/']) expect(sitemap).toContain(`<loc>${origin}/${route}</loc>`);
   expect(sitemap).not.toContain('export.json');
+  expect(sitemap).not.toContain(`${origin}/analog/ngspice/`);
   for (const change of changes) {
     if (change.status === 'D') expect(sitemap).not.toContain(`${origin}/${change.route}`);
-    else if (change.kind === 'events' || ['analog', 'digital', 'lab'].includes(change.kind)) expect(sitemap).toContain(`${origin}/${change.route}`);
+    else if (change.kind === 'events') expect(sitemap).toContain(`${origin}/${change.route}`);
   }
 });
 

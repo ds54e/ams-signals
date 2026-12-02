@@ -23,7 +23,7 @@ export interface CatalogRelation { company: string; kind: RelationKind; source: 
 
 export interface RelationProject {
   id: string;
-  data: { name: string; relations?: readonly CatalogRelation[]; sources: readonly { id: string; title: string }[] };
+  data: { name: string; relations?: readonly CatalogRelation[]; sources: readonly { id: string; title: string; url: string }[] };
 }
 
 const compareText = (left: string, right: string) => left.localeCompare(right, 'en');
@@ -55,6 +55,7 @@ export interface CompanyCatalogLink {
   label: string;
   source: string;
   sourceTitle: string;
+  sourceUrl: string;
 }
 export interface CompanyCatalogGroup { domain: CatalogDomain; items: CompanyCatalogLink[] }
 
@@ -68,34 +69,19 @@ export function companyCatalogLinks(
 ): CompanyCatalogGroup[] {
   return catalogDomains.flatMap((domain) => {
     const items = catalogs[domain].flatMap((project): CompanyCatalogLink[] =>
-      (project.data.relations ?? []).filter((relation) => relation.company === companyId).map((relation) => ({
-        id: project.id,
-        name: project.data.name,
-        kind: relation.kind,
-        label: relationKindLabels[relation.kind],
-        source: relation.source,
-        sourceTitle: project.data.sources.find((source) => source.id === relation.source)?.title ?? relation.source,
-      })));
+      (project.data.relations ?? []).filter((relation) => relation.company === companyId).map((relation) => {
+        const matched = project.data.sources.find((source) => source.id === relation.source);
+        return {
+          id: project.id,
+          name: project.data.name,
+          kind: relation.kind,
+          label: relationKindLabels[relation.kind],
+          source: relation.source,
+          sourceTitle: matched?.title ?? relation.source,
+          sourceUrl: matched?.url ?? '',
+        };
+      }));
     items.sort((left, right) => compareText(left.name, right.name) || compareText(left.id, right.id) || compareText(left.kind, right.kind));
     return items.length ? [{ domain, items }] : [];
   });
-}
-
-export interface ProjectRelationView { company: string; companyName: string; kind: RelationKind; label: string; source: string; sourceTitle: string }
-
-/** A project's own relations with Company names, ordered by Company name then kind. */
-export function projectRelationViews(
-  relations: readonly CatalogRelation[] | undefined,
-  companies: readonly { data: { id: string; name: string } }[],
-  sources: readonly { id: string; title: string }[],
-): ProjectRelationView[] {
-  const names = new Map(companies.map(({ data }) => [data.id, data.name]));
-  return (relations ?? []).map((relation) => ({
-    company: relation.company,
-    companyName: names.get(relation.company) ?? relation.company,
-    kind: relation.kind,
-    label: relationKindLabels[relation.kind],
-    source: relation.source,
-    sourceTitle: sources.find((source) => source.id === relation.source)?.title ?? relation.source,
-  })).sort((left, right) => compareText(left.companyName, right.companyName) || compareText(left.kind, right.kind));
 }

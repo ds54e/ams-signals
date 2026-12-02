@@ -32,6 +32,7 @@ test('unsupported and retired routes return 404', { tag: '@core-common' }, async
       'pre-post-silicon-pss',
     ].map((slug) => `articles/${slug}/`),
     'analysis/', 'analysis/from-behavioral-models-to-managed-verification-assets/',
+    'analog/ngspice/', 'digital/verilator/', 'lab/qcodes/',
   ];
   await Promise.all(routes.map(async (route) => {
     const response = await request.get(`./${route}`, { maxRedirects: 0 });

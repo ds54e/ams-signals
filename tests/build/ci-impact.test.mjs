@@ -39,7 +39,7 @@ test('only known factual data and catalog records qualify for core regression', 
     'src/content.config.ts', 'src/content/analog/AGENTS.md',
     'src/content/analog/subdir/example.md', 'src/data/events/README.md',
     'src/scripts/catalog.ts', 'src/pages/index.astro', 'src/styles/global.css',
-    'src/pages/analog/[slug].astro', 'src/components/CatalogProject.astro',
+    'src/pages/analog/index.astro', 'src/components/CatalogIndex.astro',
     'package-lock.json', '.github/workflows/ci.yml', 'docs/TESTING.md',
     'tests/smoke/catalog-index.ts', 'public/example.json', 'tools/ci-impact.mjs',
   ]) {

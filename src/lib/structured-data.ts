@@ -1,7 +1,7 @@
-// Deliberately limited schema.org vocabulary (see docs/TESTING.md): WebSite for the Home page,
-// SoftwareSourceCode for catalog projects and BreadcrumbList for navigation context. Golden Events,
-// Companies and People are never described as schema.org Event/Organization/Person: the
-// types would overstate dated observations and publish a roster of named individuals.
+// Deliberately limited schema.org vocabulary (see docs/TESTING.md): WebSite for the Home page
+// and BreadcrumbList for navigation context. Golden Events, Companies and People are never
+// described as schema.org Event/Organization/Person: the types would overstate dated observations
+// and publish a roster of named individuals.
 
 const CONTEXT = 'https://schema.org';
 
@@ -9,20 +9,6 @@ export interface Breadcrumb { name: string; href?: string }
 
 export function websiteJsonLd({ name, description, url }: { name: string; description: string; url: string }) {
   return { '@context': CONTEXT, '@type': 'WebSite', name, description, url };
-}
-
-export function softwareSourceCodeJsonLd({ name, description, url, codeRepository, aliases = [] }: {
-  name: string; description: string; url: string; codeRepository?: string; aliases?: readonly string[];
-}) {
-  return {
-    '@context': CONTEXT,
-    '@type': 'SoftwareSourceCode',
-    name,
-    ...(aliases.length ? { alternateName: [...aliases] } : {}),
-    description,
-    url,
-    ...(codeRepository ? { codeRepository } : {}),
-  };
 }
 
 /** `resolve` turns a site path into an absolute URL; the final crumb defaults to `current`. */

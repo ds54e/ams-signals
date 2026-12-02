@@ -51,7 +51,7 @@ test('the catalog registry covers exactly the three independent domains with com
     const { catalog } = domains[domain];
     assert.deepEqual(Object.keys(catalog.scopeStageLabels), [...catalog.scopeStageIds], `${domain}: labels cover every stage in order`);
     assert(catalog.scopeStageIds.length > 0, domain);
-    for (const artifact of [`src/pages/${domain}/index.astro`, `src/pages/${domain}/[slug].astro`, `tests/${domain}/catalog.test.ts`, `tests/smoke/${domain}.spec.ts`]) {
+    for (const artifact of [`src/pages/${domain}/index.astro`, `tests/${domain}/catalog.test.ts`, `tests/smoke/${domain}.spec.ts`]) {
       assert((await text(artifact)).length > 0, `${domain}: ${artifact}`);
     }
   }

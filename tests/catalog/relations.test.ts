@@ -5,7 +5,7 @@ import { readCatalogProjects } from '../../tools/lib/catalog-input.mjs';
 import { readGoldenCompanyIds } from '../../tools/lib/golden-company-ids.mjs';
 import { catalogDomains } from '../../src/lib/catalog-domains.ts';
 import {
-  companyCatalogLinks, maxRelationsPerProject, projectRelationViews, relationDisclaimer, relationKinds, validateCatalogRelations,
+  companyCatalogLinks, maxRelationsPerProject, relationDisclaimer, relationKinds, validateCatalogRelations,
   type CatalogRelation, type RelationProject,
 } from '../../src/lib/catalog-relations.ts';
 import { analogSchema } from '../../src/lib/analog/schema.ts';
@@ -66,12 +66,12 @@ test('every authored relation validates against its domain schema, sources and t
 const catalogs = (): Record<typeof catalogDomains[number], RelationProject[]> => ({
   analog: [],
   digital: [
-    { id: 'zeta', data: { name: 'Zeta', sources: [{ id: 'code', title: 'Zeta code' }], relations: [{ company: 'google', kind: 'organization-named-in-source', source: 'code' }] } },
-    { id: 'alpha', data: { name: 'Alpha', sources: [{ id: 'code', title: 'Alpha code' }], relations: [{ company: 'google', kind: 'developed-by', source: 'code' }] } },
-    { id: 'other', data: { name: 'Other', sources: [{ id: 'code', title: 'Other code' }], relations: [{ company: 'meta', kind: 'developed-by', source: 'code' }] } },
+    { id: 'zeta', data: { name: 'Zeta', sources: [{ id: 'code', title: 'Zeta code', url: 'https://example.org/zeta' }], relations: [{ company: 'google', kind: 'organization-named-in-source', source: 'code' }] } },
+    { id: 'alpha', data: { name: 'Alpha', sources: [{ id: 'code', title: 'Alpha code', url: 'https://example.org/alpha' }], relations: [{ company: 'google', kind: 'developed-by', source: 'code' }] } },
+    { id: 'other', data: { name: 'Other', sources: [{ id: 'code', title: 'Other code', url: 'https://example.org/other' }], relations: [{ company: 'meta', kind: 'developed-by', source: 'code' }] } },
   ],
   lab: [
-    { id: 'mid', data: { name: 'Mid', sources: [{ id: 'code', title: 'Mid code' }], relations: [{ company: 'google', kind: 'maintained-by', source: 'code' }] } },
+    { id: 'mid', data: { name: 'Mid', sources: [{ id: 'code', title: 'Mid code', url: 'https://example.org/mid' }], relations: [{ company: 'google', kind: 'maintained-by', source: 'code' }] } },
   ],
 });
 
@@ -79,22 +79,11 @@ test('Company links group by domain and sort by project name, never by count or 
   const groups = companyCatalogLinks('google', catalogs());
   assert.deepEqual(groups.map((group) => group.domain), ['digital', 'lab']);
   assert.deepEqual(groups[0].items.map((item) => item.name), ['Alpha', 'Zeta']);
+  assert.equal(groups[0].items[0].sourceUrl, 'https://example.org/alpha');
   const reversed = catalogs();
   reversed.digital.reverse();
   assert.deepEqual(companyCatalogLinks('google', reversed), groups);
   assert.deepEqual(companyCatalogLinks('nvidia', catalogs()), []);
-});
-
-test('project relation views are ordered by Company name then kind and tolerate absence', () => {
-  const companies = [{ data: { id: 'google', name: 'Google' } }, { data: { id: 'amd', name: 'AMD' } }];
-  const sources = [{ id: 'code', title: 'Canonical code' }];
-  const views = projectRelationViews([
-    { company: 'google', kind: 'maintained-by', source: 'code' },
-    { company: 'amd', kind: 'developed-by', source: 'code' },
-  ], companies, sources);
-  assert.deepEqual(views.map((view) => view.companyName), ['AMD', 'Google']);
-  assert.equal(views[0].sourceTitle, 'Canonical code');
-  assert.deepEqual(projectRelationViews(undefined, companies, sources), []);
   assert.match(relationDisclaimer, /does not indicate company adoption, Event causation, or internal capability\.$/);
 });
 

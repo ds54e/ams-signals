@@ -86,8 +86,8 @@ const predecessors = company.data.predecessors ?? [];
           <ul aria-label={`${domainTitles[group.domain]} projects`}>
             {group.items.map((item) => (
               <li data-catalog-project={item.id}>
-                <a href={sitePath(`${group.domain}/${item.id}/`)}>{item.name}</a>
-                <span class="quiet-meta"> · {item.label} · <a href={`${sitePath(`${group.domain}/${item.id}/`)}#source-${item.source}`}>{item.sourceTitle}</a></span>
+                <a href={sitePath(`${group.domain}/#${item.id}--name`)}>{item.name}</a>
+                <span class="quiet-meta"> · {item.label} · <a href={item.sourceUrl} target="_blank" rel="noreferrer">{item.sourceTitle} ↗</a></span>
               </li>
             ))}
           </ul>

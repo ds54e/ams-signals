@@ -2,7 +2,6 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { exists, filesUnder, publicPathFor, readRecords } from './lib/built-site.mjs';
-import { auditCatalogDetails } from './lib/catalog-detail-audit.mjs';
 import { readCatalogProjects } from './lib/catalog-input.mjs';
 import { eventsForExplorerContext } from '../src/lib/explorer-events.ts';
 import { resolveSiteDeployment } from '../src/lib/site-deployment.mjs';
@@ -232,6 +231,7 @@ for (const person of people) {
   }
 }
 
+let catalogAnchorCount = 0;
 for (const domain of ['analog', 'digital', 'lab']) {
   const contentDir = path.join(projectRoot, 'src/content', domain);
   if (!(await exists(contentDir))) continue;
@@ -245,12 +245,12 @@ for (const domain of ['analog', 'digital', 'lab']) {
   }
   const indexHtml = await readFile(indexFile, 'utf8');
   for (const project of projects) {
-    requireHref(indexHtml, `${siteBase}${domain}/${project.id}/`, `${domain} catalog index`);
+    catalogAnchorCount += 1;
+    if (!indexHtml.includes(`id="${project.id}--name"`)) {
+      errors.push(`${domain} catalog index is missing anchor id="${project.id}--name"`);
+    }
   }
 }
-
-const catalogAudit = await auditCatalogDetails({ projectRoot, outputRoot, origin, siteBase });
-errors.push(...catalogAudit.errors);
 
 if (errors.length > 0) {
   console.error(`Internal-link audit failed with ${errors.length} issue(s):`);
@@ -261,7 +261,7 @@ if (errors.length > 0) {
 console.log(
   `Validated ${internalLinkCount} internal anchor(s), ${internalAssetCount} same-site asset reference(s), `
   + `${inspectorUrlCount} Event inspector link(s) in ${corpusAssets.size} shared corpus asset(s), `
-  + `and ${catalogAudit.stats.pages} catalog detail page(s) (${catalogAudit.stats.sourceAnchors} #source-* anchor(s), ${catalogAudit.stats.sources} source(s)) `
+  + `and ${catalogAnchorCount} catalog index anchor(s) `
   + `across ${htmlFiles.length} built HTML page(s) at ${origin}${siteBase}, `
   + 'including Timeline, Events, Event, Company, People and Catalog relationships.',
 );

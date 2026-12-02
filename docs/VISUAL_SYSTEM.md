@@ -12,9 +12,9 @@ AMS Signals is a text-first technical research index. Equivalent information sha
 | `event-explorer.css` | Company picker, Timeline glyphs, geometry/inspector and Events row structure |
 | `global.css` | Ordered global imports plus factual/entity document context; loaded by BaseLayout |
 | `dashboard.css` | Home cards, activity chart and recent project updates |
-| `catalog.css` | Shared catalog index and detail presentation loaded by CatalogIndex and CatalogProject; no second domain stylesheet |
+| `catalog.css` | Shared catalog index presentation loaded by CatalogIndex; no second domain stylesheet |
 
-CSS owns implemented values. Keep this contract aligned when values deliberately change, without cloning literals into unrelated components. Shared catalog markup uses `CatalogIndex.astro` and `CatalogProject.astro`; catalogs and factual Event pages use shared primitives while retaining their own semantics. No remote webfonts, frontend framework or runtime data fetching is introduced for styling. The Event viewer may fetch its own build-generated, content-hashed static JSON corpus asset from the same origin; no other runtime data source is used.
+CSS owns implemented values. Keep this contract aligned when values deliberately change, without cloning literals into unrelated components. Shared catalog markup uses `CatalogIndex.astro`; catalogs and factual Event pages use shared primitives while retaining their own semantics. No remote webfonts, frontend framework or runtime data fetching is introduced for styling. The Event viewer may fetch its own build-generated, content-hashed static JSON corpus asset from the same origin; no other runtime data source is used.
 
 ## Typography and rhythm
 
@@ -27,7 +27,7 @@ CSS owns implemented values. Keep this contract aligned when values deliberately
 | Event / Scope category labels | 11px / 500 | 1.4 |
 | Dates | 12px / 400 | 1.45 |
 
-Rows use 20px top / 22px bottom padding and subtle one-pixel separators. The first visible row has no top rule, including after filtering. Title-to-summary gap is 8px. Catalog H2 project names link to their `/<domain>/<slug>/` detail page using `.index-title a` (dark text at rest, blue underline on hover); external context links sit directly beside them, with baseline-aligned wrapping and 16px gaps. Scope is a vertical stack of fit-content labels with 4px gaps.
+Rows use 20px top / 22px bottom padding and subtle one-pixel separators. The first visible row has no top rule, including after filtering. Title-to-summary gap is 8px. Catalog H2 project names are plain text (`.index-title`); external context links sit directly beside them, with baseline-aligned wrapping and 16px gaps. Scope is a vertical stack of fit-content labels with 4px gaps.
 
 Fonts start with Segoe UI, Helvetica Neue and Arial, followed by local Japanese fallbacks. Index titles use zero tracking. `text-wrap: pretty` is progressive enhancement.
 
@@ -37,7 +37,7 @@ Dates share `formatDate` in `src/lib/date-format.ts` and `.index-date`: title-ca
 
 | Token | Maximum | Surface |
 | --- | --- | --- |
-| `--layout-reading` | 800px | Factual Event reading pages and catalog project detail pages |
+| `--layout-reading` | 800px | Factual Event reading pages |
 | `--layout-listing` | 1040px | Entity headers |
 | `--layout-explorer` | 1200px | Shell, Timeline, Events, Analog, Digital and Lab indexes |
 

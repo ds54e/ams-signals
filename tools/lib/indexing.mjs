@@ -45,10 +45,10 @@ const checkedAtOf = (event) => latest((event.sources ?? []).map((source) => sour
 
 /**
  * Expected sitemap `<lastmod>` per indexable route, derived from the source records alone:
- * Event = latest source `checkedAt`; catalog detail = `reviewedAt`; Company = `lastReviewed` and
- * linked Events' latest `checkedAt`; Person = linked Events' latest `checkedAt`; each listing =
- * the latest of its indexable children. Home and Timeline (and any route without a date) are
- * absent from the map and must not carry a `<lastmod>`.
+ * Event = latest source `checkedAt`; catalog index = latest project `reviewedAt`; Company =
+ * `lastReviewed` and linked Events' latest `checkedAt`; Person = linked Events' latest `checkedAt`;
+ * each listing = the latest of its indexable children. Home and Timeline (and any route without a
+ * date) are absent from the map and must not carry a `<lastmod>`.
  */
 export function deriveLastmods({ siteBase, events, companies, people, catalogReviews = {} }) {
   const at = (route) => `${siteBase}${route}`;
@@ -60,7 +60,6 @@ export function deriveLastmods({ siteBase, events, companies, people, catalogRev
 
   for (const domain of CATALOG_DOMAINS) {
     const reviews = catalogReviews[domain] ?? {};
-    for (const [slug, reviewedAt] of Object.entries(reviews)) set(`${domain}/${slug}/`, reviewedAt);
     set(`${domain}/`, latest(Object.values(reviews)));
   }
 
@@ -99,11 +98,9 @@ export function buildRouteTable({
   events,
   companies,
   people,
-  catalogs = { analog: [], digital: [], lab: [] },
   noindexRoutes = DECLARED_NOINDEX_ROUTES,
 }) {
   const ids = (records) => records.map((record) => record.id).sort(compareIds);
-  const slugs = (domain) => [...(catalogs[domain] ?? [])].sort(compareIds);
   const active = {
     companies: new Set(events.flatMap((event) => event.companies)),
     people: new Set(events.flatMap((event) => event.people)),
@@ -116,10 +113,7 @@ export function buildRouteTable({
     at('timeline/'),
     at('events/'),
     ...ids(events).map((id) => at(`events/${id}/`)),
-    ...CATALOG_DOMAINS.flatMap((domain) => [
-      at(`${domain}/`),
-      ...slugs(domain).map((slug) => at(`${domain}/${slug}/`)),
-    ]),
+    ...CATALOG_DOMAINS.map((domain) => at(`${domain}/`)),
     at('companies/'),
     at('people/'),
     ...ENTITY_COLLECTIONS.flatMap(([kind, segment]) => entityIds[kind]
@@ -164,12 +158,11 @@ export async function auditIndexing({ projectRoot, outputRoot, origin, siteBase,
     readRecords(path.join(projectRoot, 'src/data/people')),
     ...CATALOG_DOMAINS.map((domain) => readCatalogEntries(path.join(projectRoot, 'src/content', domain))),
   ]);
-  const catalogs = Object.fromEntries(CATALOG_DOMAINS.map((domain, index) => [domain, catalogEntryLists[index].map((entry) => entry.slug)]));
   const catalogReviews = Object.fromEntries(CATALOG_DOMAINS.map((domain, index) => [
     domain,
     Object.fromEntries(catalogEntryLists[index].map((entry) => [entry.slug, entry.reviewedAt])),
   ]));
-  const routeTable = buildRouteTable({ siteBase, events, companies, people, catalogs, noindexRoutes });
+  const routeTable = buildRouteTable({ siteBase, events, companies, people, noindexRoutes });
   const expectedIndexable = new Set(routeTable.indexable);
   const emptyEntityPaths = new Set(
     [...routeTable.noindex].filter(([, entry]) => entry.reason === 'empty-entity').map(([route]) => route),

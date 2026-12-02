@@ -24,9 +24,8 @@ export interface CatalogActivityLike {
 }
 
 /**
- * Render-only projection of one catalog project. Shared by the domain index
- * pages and per-project pages so both read the same activity band and scope
- * items from validated records.
+ * Render-only projection of one catalog project for the domain index pages,
+ * reading the activity band and scope items from validated records.
  */
 export function catalogProjectView<T extends string>(
   entry: CatalogEntryLike<T>,
