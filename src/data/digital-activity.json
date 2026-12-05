@@ -1,6 +1,6 @@
 {
   "reviewedAt": "2026-12-05",
-  "capturedAt": "2026-12-05T02:14:48.695Z",
+  "capturedAt": "2026-12-05T13:29:12.745Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -3186,6 +3186,31 @@
       "lastCommitAt": "2026-11-29",
       "lastMeaningfulCommitAt": "2026-11-29",
       "lastMeaningfulCommitSha": "7ed9d8116278b06e012e916a6a12179a53fa062d"
+    },
+    "labwired-core": {
+      "kind": "github",
+      "repository": "w1ne/labwired-core",
+      "repositoryId": 1154470875,
+      "capturedAt": "2026-12-05T13:29:12.745Z",
+      "defaultBranch": "main",
+      "headSha": "3cc409ff9852823be678567837c958906e1279ba",
+      "commits": [
+        0,
+        54,
+        47,
+        41,
+        121,
+        290,
+        273,
+        320,
+        181,
+        265,
+        531,
+        115
+      ],
+      "lastCommitAt": "2026-12-05",
+      "lastMeaningfulCommitAt": "2026-12-05",
+      "lastMeaningfulCommitSha": "5b9c8c9df4301f15cd9f2602a4bdc9b060fbc23b"
     }
   }
 }

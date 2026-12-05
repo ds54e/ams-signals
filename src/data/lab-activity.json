@@ -1,6 +1,6 @@
 {
   "reviewedAt": "2026-12-05",
-  "capturedAt": "2026-12-05T02:15:42.911Z",
+  "capturedAt": "2026-12-05T13:29:15.589Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -2916,6 +2916,31 @@
       "lastCommitAt": "2026-08-07",
       "lastMeaningfulCommitAt": "2026-08-07",
       "lastMeaningfulCommitSha": "9b7d1442be236d38c87959eb1475ce17a6e2cdd9"
+    },
+    "scpi-sim": {
+      "kind": "github",
+      "repository": "steitec/scpi-sim",
+      "repositoryId": 1434924134,
+      "capturedAt": "2026-12-05T13:29:15.589Z",
+      "defaultBranch": "main",
+      "headSha": "fe24e107e788700fc85113b07099f679069e59cd",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        77,
+        15,
+        1
+      ],
+      "lastCommitAt": "2026-12-01",
+      "lastMeaningfulCommitAt": "2026-11-08",
+      "lastMeaningfulCommitSha": "ca1cd78dca433387e9ba63192a596a5c65e64113"
     }
   }
 }
