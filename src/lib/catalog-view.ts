@@ -27,7 +27,7 @@ export interface CatalogActivityLike {
  * Render-only projection of one catalog project for the domain index pages,
  * reading the activity band and scope items from validated records.
  */
-export function catalogProjectView<T extends string>(
+function catalogProjectView<T extends string>(
   entry: CatalogEntryLike<T>,
   activity: CatalogActivityLike,
   stageLabels: Record<T, string>,
@@ -46,8 +46,6 @@ export function catalogProjectView<T extends string>(
     activity: { ...band, kind: record.kind },
   };
 }
-
-export type CatalogProjectView = ReturnType<typeof catalogProjectView>;
 
 /**
  * Orders validated entries with the domain's own `sortProjects` (Analog,

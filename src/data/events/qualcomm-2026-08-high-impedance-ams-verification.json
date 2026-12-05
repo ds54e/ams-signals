@@ -1,0 +1,26 @@
+{
+  "id": "qualcomm-2026-08-high-impedance-ams-verification",
+  "when": {
+    "start": "2026-08-19",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "qualcomm",
+    "siemens-eda"
+  ],
+  "people": [],
+  "headline": "Qualcomm presents automated high-impedance verification framework for complex AMS IPs",
+  "fact": "At Siemens EDA's Solido Custom IC Forum 2026 in Bengaluru on August 19, 2026, Qualcomm presented a user case study titled “Mastering high-impedance verification: A robust automated framework for complex analog/mixed-signal IPs.” Siemens' October 5 forum recap establishes the listed AMS high-impedance verification topic and Qualcomm presentation; it does not expose slide details, implementation methods, or measured coverage results.",
+  "sources": [
+    {
+      "title": "Inside Bengaluru’s semiconductor hub: Key highlights from the Solido Custom IC Forum 2026",
+      "url": "https://blogs.sw.siemens.com/cicv/2026/10/05/inside-bengalurus-semiconductor-hub-key-highlights-from-the-solido-custom-ic-forum-2026/",
+      "kind": "company-page",
+      "dateBasis": "presented",
+      "checkedAt": "2026-12-05",
+      "summary": "Siemens EDA's October 5, 2026 Custom IC blog recap dates the Bengaluru Solido Custom IC Forum to August 19, 2026 and lists Qualcomm's user presentation on an automated high-impedance verification framework for complex analog/mixed-signal IPs."
+    }
+  ],
+  "addedAt": "2026-12-05"
+}

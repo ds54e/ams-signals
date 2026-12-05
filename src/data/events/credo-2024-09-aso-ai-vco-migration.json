@@ -1,0 +1,26 @@
+{
+  "id": "credo-2024-09-aso-ai-vco-migration",
+  "when": {
+    "start": "2024-09-30",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "credo",
+    "synopsys"
+  ],
+  "people": [],
+  "headline": "Credo reports migrating a 5 nm VCO to 7 nm with Synopsys ASO.ai",
+  "fact": "A Synopsys blog post published September 30, 2024 summarizes a joint webinar featuring Credo Semiconductor AVP of technology foundry Yvonne Lin and Synopsys engineer Sidd Devalapalli on using Synopsys ASO.ai for analog circuit process-node migration. The post reports that Credo migrated a VCO design from 5 nm to 7 nm in a few hours rather than multiple weeks and ran more than 10,000 automated parameter searches in about two hours; these are vendor- and webinar-reported figures for one described VCO migration, not independent benchmarks or evidence of company-wide deployment.",
+  "sources": [
+    {
+      "title": "Accelerating Analog IC Design Migration w/ AI",
+      "url": "https://www.synopsys.com/blogs/chip-design/analog-ic-design-migration-ai.html",
+      "kind": "company-page",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-05",
+      "summary": "Synopsys' September 30, 2024 blog post summarizes the joint webinar with Credo Semiconductor's Yvonne Lin reporting 5 nm-to-7 nm VCO migration and over 10,000 automated optimization searches using Synopsys ASO.ai."
+    }
+  ],
+  "addedAt": "2026-12-05"
+}

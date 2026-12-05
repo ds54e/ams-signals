@@ -63,7 +63,7 @@ Catalog Search is about 328px and the Scope select is 160px; the 12px normal-wei
 
 ## Company relations
 
-Company pages append the "Public projects naming this company in their sources" section after the Event area (or the empty-state notice) without changing the page's index/noindex state. It uses a top rule, the muted fixed note, domain H3 groups in Analog, Digital, Lab order and plain name-ordered links with quiet relation labels and source links: no counts, badges, activity marks or ranking cues. Catalog detail pages show the same facts as a muted "Named organization" metadata row. Both wrap at 320px without horizontal overflow and read without JavaScript.
+Company pages append the "Public projects naming this company in their sources" section after the Event area (or the empty-state notice) without changing the page's index/noindex state. It uses a top rule, the muted fixed note, domain H3 groups in Analog, Digital, Lab order and plain name-ordered links with quiet relation labels and source links: no counts, badges, activity marks or ranking cues. The section wraps at 320px without horizontal overflow and reads without JavaScript.
 
 ## Category labels and palette
 
@@ -84,8 +84,6 @@ Category text uses its named palette token over a corresponding `--category-*-so
 The AI-ASSISTED provenance label uses muted-purple text, a 1px light-purple border and transparent background through `[data-ai-development="assisted"]`, with opacity 1 and the shared label typography and interaction styling. Padding is 2px by 6px to account for the border; it retains the same 21.4px total height as functional labels. A 4px extra top margin creates an 8px gap after functional stages. Enhanced buttons have visible focus and a 3px hit-area extension on each edge.
 
 The inline row-spanning evidence panel uses a restrained purple rule, 13px heading, 14px factual explanation and 13px source links. Evidence remains readable without JavaScript; inactive controls are not exposed. The [catalog contract](catalog/CONTRACT.md#presentation-and-disclosure) owns behavior.
-
-Catalog project detail pages share the centered `--layout-reading` (800px) `.document-page` measure with factual Event pages. A metadata definition list presents Activity (twelve-cell binary strip plus provenance text), horizontal wrapping Scope labels (plus a muted factual runtime-AI stage note when present), Access prerequisites and review dates. Optional development provenance uses the same muted-purple left rule; rendered Markdown notes sit under an H2 section heading (`Review notes`) above a ruled source list where each `<li id="source-<id>">` displays the linked title, optional quick-link role and URL, highlighting `:target` on in-page jumps without horizontal overflow.
 
 Text and shapes carry meaning without color. Shared forced-color labels use CanvasText/Canvas and a system outline; provenance uses the same system text and outline treatment. Activity preserves binary filled/open distinctions independently from Scope.
 

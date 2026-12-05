@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // Warning-only lint for Markdown body headings of the Analog, Digital and Lab catalogs.
-// Public detail pages publish the body as written, so every body heading must be one of
+// Repository review notes keep a consistent structure, so every body heading must be one of
 // the standard `###` headings, appear at most once per article and never be a dated review title.
 
 export const DOMAINS = ['analog', 'digital', 'lab'];

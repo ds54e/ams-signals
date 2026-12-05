@@ -22,6 +22,13 @@
       "dateBasis": "presented",
       "checkedAt": "2026-10-19",
       "summary": "The official DAC 2026 record identifies the Microchip and Siemens authors, July 28 presentation, SAR/digital-plus-analog PVT-calibration architecture, full-chip verification scope, and reported approximately-3x simulation-time and 2-3x memory improvements. Neel Natekar is listed among the Siemens authors."
+    },
+    {
+      "title": "Inside Bengaluru’s semiconductor hub: Key highlights from the Solido Custom IC Forum 2026",
+      "url": "https://blogs.sw.siemens.com/cicv/2026/10/05/inside-bengalurus-semiconductor-hub-key-highlights-from-the-solido-custom-ic-forum-2026/",
+      "kind": "company-page",
+      "checkedAt": "2026-12-05",
+      "summary": "Siemens EDA's October 5, 2026 recap lists Microchip presenting the same full-chip AMS verification approach for FPGA PVT calibration at the Bengaluru Solido Custom IC Forum on August 19, 2026."
     }
   ],
   "addedAt": "2026-10-01"
