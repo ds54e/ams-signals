@@ -1,0 +1,33 @@
+{
+  "id": "chipagents-2026-12-analog-behavioral-modeling-webinar",
+  "when": {
+    "start": "2026-12-01",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "chipagents"
+  ],
+  "people": [],
+  "headline": "ChipAgents analog-design webinar presents agentic loop for generating and verifying behavioral models",
+  "fact": "On December 1, 2026, ChipAgents hosted its Accelerate Analog Design webinar featuring ChipAgents speakers covering how to generate and verify analog behavioral models in a single agentic loop. This records a company-presented technical webinar workflow following its June behavioral-modeling post and October IC-star announcement rather than independent benchmark results or customer deployment; the registration-gated recording itself was not inspected.",
+  "sources": [
+    {
+      "title": "ChipAgents: Accelerate Analog Design Webinar (December 1, 2026)",
+      "url": "https://chipagents.ai/events/analog-design-webinar-2026",
+      "kind": "company-page",
+      "dateBasis": "presented",
+      "checkedAt": "2026-12-05",
+      "summary": "Official ChipAgents webinar page dating the December 1, 2026 session and describing generating and verifying behavioral models in one agentic loop."
+    },
+    {
+      "title": "ChipAgents Events Index",
+      "url": "https://chipagents.ai/events",
+      "kind": "company-page",
+      "dateBasis": "presented",
+      "checkedAt": "2026-12-05",
+      "summary": "Official ChipAgents events listing summarizing the completed December 1, 2026 analog design webinar."
+    }
+  ],
+  "addedAt": "2026-12-05"
+}

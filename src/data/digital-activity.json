@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-01",
-  "capturedAt": "2026-12-01T11:41:37.293Z",
+  "reviewedAt": "2026-12-05",
+  "capturedAt": "2026-12-05T01:44:42.599Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -3086,6 +3086,106 @@
       "lastCommitAt": "2026-11-30",
       "lastMeaningfulCommitAt": "2026-11-28",
       "lastMeaningfulCommitSha": "de0920ee199d5b0035efa8d6a7680c1be908558a"
+    },
+    "rohd-wave-viewer": {
+      "kind": "github",
+      "repository": "intel/rohd-wave-viewer",
+      "repositoryId": 781703435,
+      "capturedAt": "2026-12-05T01:44:42.599Z",
+      "defaultBranch": "main",
+      "headSha": "3951b937d6f32fb3adbccb0632b3ae86e40784b4",
+      "commits": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        10,
+        12,
+        0
+      ],
+      "lastCommitAt": "2026-11-10",
+      "lastMeaningfulCommitAt": "2026-11-06",
+      "lastMeaningfulCommitSha": "c387203009d1248c054a681a1be0de78a2d74be1"
+    },
+    "vcd-analyzer": {
+      "kind": "github",
+      "repository": "neveltyc/VcdAnalyzer",
+      "repositoryId": 1248772557,
+      "capturedAt": "2026-12-05T01:44:42.599Z",
+      "defaultBranch": "main",
+      "headSha": "f1f260482122c59dd18c605c181324dc4667a945",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        66,
+        0,
+        2,
+        3,
+        3,
+        14,
+        9,
+        0
+      ],
+      "lastCommitAt": "2026-11-10",
+      "lastMeaningfulCommitAt": "2026-11-10",
+      "lastMeaningfulCommitSha": "530de00a035019abc707ce0987a60c7dc9139345"
+    },
+    "wal": {
+      "kind": "github",
+      "repository": "ics-jku/wal",
+      "repositoryId": 419785116,
+      "capturedAt": "2026-12-05T01:44:42.599Z",
+      "defaultBranch": "main",
+      "headSha": "e02fc0308ffbd7609302f9510efe4ef15bf80248",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        1,
+        4,
+        0,
+        0,
+        0
+      ],
+      "lastCommitAt": "2026-09-22",
+      "lastMeaningfulCommitAt": "2026-09-22",
+      "lastMeaningfulCommitSha": "a2d7753eb67f347ffe6666517a160b588780880f"
+    },
+    "wavekit": {
+      "kind": "github",
+      "repository": "cxzzzz/wavekit",
+      "repositoryId": 823169409,
+      "capturedAt": "2026-12-05T01:44:42.599Z",
+      "defaultBranch": "main",
+      "headSha": "7ed9d8116278b06e012e916a6a12179a53fa062d",
+      "commits": [
+        32,
+        0,
+        22,
+        9,
+        7,
+        10,
+        15,
+        22,
+        18,
+        7,
+        3,
+        0
+      ],
+      "lastCommitAt": "2026-11-29",
+      "lastMeaningfulCommitAt": "2026-11-29",
+      "lastMeaningfulCommitSha": "7ed9d8116278b06e012e916a6a12179a53fa062d"
     }
   }
 }

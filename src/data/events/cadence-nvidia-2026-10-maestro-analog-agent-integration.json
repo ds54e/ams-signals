@@ -1,0 +1,33 @@
+{
+  "id": "cadence-nvidia-2026-10-maestro-analog-agent-integration",
+  "when": {
+    "start": "2026-10-26",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "cadence",
+    "nvidia"
+  ],
+  "people": [],
+  "headline": "Cadence and NVIDIA collaborate on Maestro AI model portfolio integrated with ViraStack analog agents",
+  "fact": "On October 26, 2026, Cadence introduced Maestro, a domain-specialized AI model portfolio developed in collaboration with NVIDIA (contributing NVIDIA Nemotron, OpenShell, and engineering expertise) and integrated with Cadence's ViraStack analog/custom design super-agent. The announcement states Maestro was scheduled for select early-access customers in Q4 2026; it documents model and orchestration infrastructure collaboration rather than general availability or NVIDIA internal analog-design deployment.",
+  "sources": [
+    {
+      "title": "Cadence Newsroom: Cadence Introduces Maestro, a Domain-Specialized AI Model Portfolio to Revolutionize Agentic Chip and System Design",
+      "url": "https://newsroom.cadence.com/press-releases/press-release-details/2026/Cadence-Introduces-Maestro-a-Domain-Specialized-AI-Model-Portfolio-to-Revolutionize-Agentic-Chip-and-System-Design/default.aspx",
+      "kind": "press-release",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-05",
+      "summary": "October 26, 2026 Cadence press release announcing Maestro with NVIDIA Nemotron and OpenShell collaboration and integration with ViraStack for Q4 2026 early-access customers."
+    },
+    {
+      "title": "Cadence AI Blog: Reimagining Chip Design from Spec to Signoff with Cadence AI Super Agents",
+      "url": "https://community.cadence.com/cadence_blogs_8/b/artificial-intelligence/posts/reimagining-chip-design-from-spec-to-signoff-with-cadence-ai-super-agents",
+      "kind": "company-page",
+      "checkedAt": "2026-12-05",
+      "summary": "Corroborating Cadence technical post establishing ViraStack's analog schematic creation, testbench development, and circuit optimization scope."
+    }
+  ],
+  "addedAt": "2026-12-05"
+}

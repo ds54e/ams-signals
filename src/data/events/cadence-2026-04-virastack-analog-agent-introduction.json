@@ -1,0 +1,32 @@
+{
+  "id": "cadence-2026-04-virastack-analog-agent-introduction",
+  "when": {
+    "start": "2026-04-15",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "cadence"
+  ],
+  "people": [],
+  "headline": "Cadence introduces ViraStack AI super-agent for analog schematic, testbench, sizing and migration workflows",
+  "fact": "In CadenceLive Silicon Valley keynote coverage published April 15–16, 2026, Cadence introduced ViraStack as an AI super-agent for custom and analog circuit design with skills spanning schematic creation, testbench development, circuit optimization, and layout migration. The April technical post describes early engagements with development partners rather than general availability or independent customer deployment.",
+  "sources": [
+    {
+      "title": "Cadence Corporate News Blog: Key Takeaways from CadenceLIVE Silicon Valley Keynotes",
+      "url": "https://community.cadence.com/cadence_blogs_8/b/corporate-news/posts/key-takeaways-from-cadencelive-silicon-valley-keynotes",
+      "kind": "company-page",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-05",
+      "summary": "Cadence April 15, 2026 keynote recap introducing Cadence AI super-agents including ViraStack."
+    },
+    {
+      "title": "Cadence AI Blog: Reimagining Chip Design from Spec to Signoff with Cadence AI Super Agents",
+      "url": "https://community.cadence.com/cadence_blogs_8/b/artificial-intelligence/posts/reimagining-chip-design-from-spec-to-signoff-with-cadence-ai-super-agents",
+      "kind": "company-page",
+      "checkedAt": "2026-12-05",
+      "summary": "April 16, 2026 Cadence technical post detailing ViraStack skills in schematic creation, testbench development, circuit optimization, and layout migration with early development partners."
+    }
+  ],
+  "addedAt": "2026-12-05"
+}

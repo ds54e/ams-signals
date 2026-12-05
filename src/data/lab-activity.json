@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-01",
-  "capturedAt": "2026-12-01T11:37:39.154Z",
+  "reviewedAt": "2026-12-05",
+  "capturedAt": "2026-12-05T01:44:47.000Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -2841,6 +2841,81 @@
       "lastCommitAt": "2026-05-02",
       "lastMeaningfulCommitAt": "2026-05-02",
       "lastMeaningfulCommitSha": "3a60b846855211ad0c609900eafbf76e96d7b0d1"
+    },
+    "openosc": {
+      "kind": "github",
+      "repository": "bve/OpenOSC",
+      "repositoryId": 1456669244,
+      "capturedAt": "2026-12-05T01:44:47.000Z",
+      "defaultBranch": "main",
+      "headSha": "3b8f45ec7557aa7c8ae37d7a8182916b06d9b2c1",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        222,
+        99
+      ],
+      "lastCommitAt": "2026-12-05",
+      "lastMeaningfulCommitAt": "2026-12-04",
+      "lastMeaningfulCommitSha": "97241f845eddf19b29c8674e089ee5bedf9862af"
+    },
+    "qtdmm": {
+      "kind": "github",
+      "repository": "qtdmm/QtDMM",
+      "repositoryId": 32583898,
+      "capturedAt": "2026-12-05T01:44:47.000Z",
+      "defaultBranch": "master",
+      "headSha": "c02ab5e7edab21ef6174d82187667439a08731ad",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        106,
+        220,
+        305,
+        35
+      ],
+      "lastCommitAt": "2026-12-04",
+      "lastMeaningfulCommitAt": "2026-12-04",
+      "lastMeaningfulCommitSha": "c02ab5e7edab21ef6174d82187667439a08731ad"
+    },
+    "sigrok-pico": {
+      "kind": "github",
+      "repository": "pico-coder/sigrok-pico",
+      "repositoryId": 456351764,
+      "capturedAt": "2026-12-05T01:44:47.000Z",
+      "defaultBranch": "main",
+      "headSha": "9b7d1442be236d38c87959eb1475ce17a6e2cdd9",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lastCommitAt": "2026-08-07",
+      "lastMeaningfulCommitAt": "2026-08-07",
+      "lastMeaningfulCommitSha": "9b7d1442be236d38c87959eb1475ce17a6e2cdd9"
     }
   }
 }

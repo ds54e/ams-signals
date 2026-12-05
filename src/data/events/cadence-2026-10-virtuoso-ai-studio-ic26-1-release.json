@@ -1,0 +1,32 @@
+{
+  "id": "cadence-2026-10-virtuoso-ai-studio-ic26-1-release",
+  "when": {
+    "start": "2026-10-14",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "cadence"
+  ],
+  "people": [],
+  "headline": "Cadence releases Virtuoso AI Studio IC26.1 production build integrating ViraStack analog agent workflows",
+  "fact": "On October 14, 2026, Cadence announced that the Virtuoso AI Studio IC26.1 production release was available at Cadence Downloads, incorporating ViraStack's LLM-driven custom and analog workflows across design intent, migration, and verification. A follow-up November 19, 2026 Cadence technical post illustrates amplifier testbench setup, simulation debug, and analog/RF migration examples; these vendor posts establish a software release milestone rather than independent customer adoption.",
+  "sources": [
+    {
+      "title": "Cadence Custom IC Blog: Virtuoso AI Studio IC26.1 Now Available",
+      "url": "https://community.cadence.com/cadence_blogs_8/b/cic/posts/virtuoso-ai-studio-ic26-1-now-available",
+      "kind": "company-page",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-05",
+      "summary": "Official October 14, 2026 Cadence release announcement making Virtuoso AI Studio IC26.1 production release available with ViraStack workflows."
+    },
+    {
+      "title": "Cadence AI Blog: Meet ViraStack AI Super Agent — Bringing Agentic AI to Custom and Analog Design",
+      "url": "https://community.cadence.com/cadence_blogs_8/b/artificial-intelligence/posts/meet-virastack-ai-super-agent-bringing-agentic-ai-to-custom-and-analog-design",
+      "kind": "company-page",
+      "checkedAt": "2026-12-05",
+      "summary": "November 19, 2026 Cadence technical overview providing concrete amplifier-testbench, simulation-debug, and analog/RF migration workflow examples."
+    }
+  ],
+  "addedAt": "2026-12-05"
+}

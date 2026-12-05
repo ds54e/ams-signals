@@ -12,36 +12,36 @@ developmentEvidence:
   reviewedAt: "2026-11-28"
 access: "MIT; browser execution or a local Rust, Node.js and WASM build."
 addedAt: "2026-11-28"
-reviewedAt: "2026-11-28"
+reviewedAt: "2026-12-05"
 sources:
   - id: code
     title: "Canonical repath source"
-    url: "https://github.com/Agustin-Delgado/repath"
+    url: "https://github.com/repath-sim/repath"
     purpose: code
   - id: readme
     title: "Browser workflow and explicit simulator limits"
-    url: "https://github.com/Agustin-Delgado/repath/blob/be973dba0e7af3e16b731f536b2b07d91d6af253/README.md"
+    url: "https://github.com/repath-sim/repath/blob/be973dba0e7af3e16b731f536b2b07d91d6af253/README.md"
   - id: activity
     title: "November 21 interactive execution and editor integration"
-    url: "https://github.com/Agustin-Delgado/repath/commit/be973dba0e7af3e16b731f536b2b07d91d6af253"
+    url: "https://github.com/repath-sim/repath/commit/be973dba0e7af3e16b731f536b2b07d91d6af253"
   - id: earlier
     title: "September 22 credited solver and diode AC corrections"
-    url: "https://github.com/Agustin-Delgado/repath/commit/79de9a5c5db54c81890594ab9581c53b472a11c0"
+    url: "https://github.com/repath-sim/repath/commit/79de9a5c5db54c81890594ab9581c53b472a11c0"
   - id: diode
     title: "Retained diode small-signal stamp"
-    url: "https://github.com/Agustin-Delgado/repath/blob/be973dba0e7af3e16b731f536b2b07d91d6af253/crates/repath-core/src/elements/semiconductor.rs"
+    url: "https://github.com/repath-sim/repath/blob/be973dba0e7af3e16b731f536b2b07d91d6af253/crates/repath-core/src/elements/semiconductor.rs"
   - id: bridge
     title: "Analog/digital thresholds and bridge implementations"
-    url: "https://github.com/Agustin-Delgado/repath/blob/be973dba0e7af3e16b731f536b2b07d91d6af253/crates/repath-core/src/bridge.rs"
+    url: "https://github.com/repath-sim/repath/blob/be973dba0e7af3e16b731f536b2b07d91d6af253/crates/repath-core/src/bridge.rs"
   - id: solver
     title: "Coupled transient scheduler and analog solver"
-    url: "https://github.com/Agustin-Delgado/repath/blob/be973dba0e7af3e16b731f536b2b07d91d6af253/crates/repath-core/src/solver.rs"
+    url: "https://github.com/repath-sim/repath/blob/be973dba0e7af3e16b731f536b2b07d91d6af253/crates/repath-core/src/solver.rs"
   - id: editor
     title: "Retained browser schematic editing implementation"
-    url: "https://github.com/Agustin-Delgado/repath/blob/be973dba0e7af3e16b731f536b2b07d91d6af253/web/src/lib/canvas/editor.ts"
+    url: "https://github.com/repath-sim/repath/blob/be973dba0e7af3e16b731f536b2b07d91d6af253/web/src/lib/canvas/editor.ts"
   - id: interactive-test
     title: "Interactive execution workload"
-    url: "https://github.com/Agustin-Delgado/repath/blob/be973dba0e7af3e16b731f536b2b07d91d6af253/crates/repath-core/examples/press_storm.rs"
+    url: "https://github.com/repath-sim/repath/blob/be973dba0e7af3e16b731f536b2b07d91d6af253/crates/repath-core/examples/press_storm.rs"
 ---
 
 ### Implementation

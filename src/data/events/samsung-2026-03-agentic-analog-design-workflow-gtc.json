@@ -1,0 +1,33 @@
+{
+  "id": "samsung-2026-03-agentic-analog-design-workflow-gtc",
+  "when": {
+    "start": "2026-03-17",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "samsung"
+  ],
+  "people": [],
+  "headline": "Samsung presents prospective agentic AI workflow coordinating analog schematic PPA prediction and layout",
+  "fact": "At NVIDIA GTC 2026 on March 17, 2026, Samsung Electronics DS AI Center EVP Yong Ho Song presented Samsung's semiconductor engineering AI work, including a prospective agentic AI workflow for analog circuit design. In Samsung's technical report, the forward-looking workflow coordinates a schematic design agent that predicts performance, power, and area (PPA) prior to layout generation with layout responses to schematic changes and cross-stage feedback; the report presents this coordinated agent workflow prospectively rather than claiming full autonomous production deployment.",
+  "sources": [
+    {
+      "title": "Samsung Semiconductor Tech Blog: Samsung Showcases Agentic AI-Driven Semiconductor Engineering Innovation at NVIDIA GTC 2026",
+      "url": "https://semiconductor.samsung.com/news-events/tech-blog/samsung-showcases-agentic-ai-driven-semiconductor-engineering-innovation-at-nvidia-gtc-2026/",
+      "kind": "company-page",
+      "dateBasis": "presented",
+      "checkedAt": "2026-12-05",
+      "summary": "Official Samsung DS technical blog dating the March 17, 2026 GTC presentation and describing the prospective analog schematic-PPA-prediction and layout-coordination agent workflow."
+    },
+    {
+      "title": "NVIDIA GTC 2026 Session S81834: Transforming Semiconductor Manufacturing with Agentic AI from Design and Engineering to Production",
+      "url": "https://www.nvidia.com/en-us/on-demand/session/gtc26-s81834/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
+      "checkedAt": "2026-12-05",
+      "summary": "Official NVIDIA GTC 2026 session record for Samsung Electronics' design-to-production agentic AI presentation."
+    }
+  ],
+  "addedAt": "2026-12-05"
+}

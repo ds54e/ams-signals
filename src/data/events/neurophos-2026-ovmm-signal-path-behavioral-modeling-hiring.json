@@ -1,0 +1,33 @@
+{
+  "id": "neurophos-2026-ovmm-signal-path-behavioral-modeling-hiring",
+  "when": {
+    "start": "2026-12-05",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "neurophos"
+  ],
+  "people": [],
+  "headline": "Neurophos posts Staff Systems Engineer role for TX-channel-RX optical-analog behavioral modeling",
+  "fact": "A Neurophos Staff Systems Engineer, Signal-Path Performance and Modeling posting observed on December 5, 2026 assigns building and maintaining a reference behavioral model of the full TX-channel-RX signal path for its optical vector-matrix multiplier (OVMM) platform, capturing optical, analog, and quantization effects including noise, distortion, jitter, mismatch, and nonlinearity alongside architecture trade studies and measurement correlation. This records an active hiring mandate observed on December 5 rather than an established original posting date or completed silicon validation.",
+  "sources": [
+    {
+      "title": "Neurophos on LinkedIn: Staff Systems Engineer, Signal-Path Performance & Modeling",
+      "url": "https://www.linkedin.com/jobs/view/staff-systems-engineer-signal-path-performance-modeling-at-neurophos-4467821791",
+      "kind": "job-posting",
+      "dateBasis": "observed",
+      "checkedAt": "2026-12-05",
+      "summary": "Employer LinkedIn posting observed December 5, 2026 detailing reference behavioral modeling of the optical/analog TX-channel-RX signal path; original posting date is not established."
+    },
+    {
+      "title": "Neurophos Careers (Ashby): Staff Systems Engineer, Signal-Path Performance & Modeling",
+      "url": "https://jobs.ashbyhq.com/neurophos/1551582f-4a9f-4125-a899-410b3cec2bf8",
+      "kind": "job-posting",
+      "dateBasis": "observed",
+      "checkedAt": "2026-12-05",
+      "summary": "Corresponding official Neurophos Ashby requisition page for the OVMM signal-path behavioral modeling role."
+    }
+  ],
+  "addedAt": "2026-12-05"
+}

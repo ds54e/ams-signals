@@ -1,0 +1,32 @@
+{
+  "id": "advantest-2026-04-specification-driven-adc-behavioral-models",
+  "when": {
+    "start": "2026-04-08",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "advantest"
+  ],
+  "people": [],
+  "headline": "ISQED 2026 paper with Advantest Europe presents specification-driven behavioral ADC models",
+  "fact": "The ISQED 2026 technical program scheduled Session 1C.1 on April 8, 2026 for a paper coauthored with Advantest Europe GmbH presenting an algorithm to construct behavioral ADC models with specification-driven control of static ADC errors including integral nonlinearity (INL), offset, and gain errors for virtual test-program validation. The abstract establishes circuit-block behavioral modeling for ADC test validation without specifying a particular HDL or claiming production ATE deployment.",
+  "sources": [
+    {
+      "title": "ISQED 2026 Technical Sessions Program",
+      "url": "https://www.isqed.org/English/Archives/2026/Technical_Sessions/index.html",
+      "kind": "proceedings",
+      "dateBasis": "presented",
+      "checkedAt": "2026-12-05",
+      "summary": "Official ISQED 2026 technical sessions schedule listing Session 1C.1 on April 8, 2026."
+    },
+    {
+      "title": "ISQED 2026 Session 1C.1 Paper Abstract: Specification-Driven Behavioral ADC Models",
+      "url": "https://www.isqed.org/English/Archives/2026/Technical_Sessions/14.html",
+      "kind": "proceedings",
+      "checkedAt": "2026-12-05",
+      "summary": "Official ISQED 2026 abstract naming Advantest Europe GmbH coauthor Khaled Karoonlatifi and describing behavioral ADC models with controlled static INL, offset, and gain errors."
+    }
+  ],
+  "addedAt": "2026-12-05"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "mythic-2026-08-nvm-controller-rnm-verification-hiring",
+  "when": {
+    "start": "2026-08-18",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "mythic"
+  ],
+  "people": [],
+  "headline": "Mythic Senior NVM Digital Designer posting assigns RNM and functional verification of NVM circuits",
+  "fact": "A Mythic Senior NVM Digital Designer job listing retained on the DCVC portfolio job board on August 18, 2026 assigns responsibility to drive verification of real-number models (RNM) and functional models of non-volatile memory circuits alongside NVM controller development. This documents a specific hiring mandate distinct from Mythic's earlier general analog-compute-core verification role rather than proof of completed silicon or deployed verification infrastructure; August 18 is the earliest directly inspected dated portfolio copy.",
+  "sources": [
+    {
+      "title": "DCVC Portfolio Job Board: Senior NVM Digital Designer at Mythic",
+      "url": "https://jobs.dcvc.com/companies/mythic/jobs/90297223-senior-nvm-digital-designer",
+      "kind": "job-posting",
+      "dateBasis": "posted",
+      "checkedAt": "2026-12-05",
+      "summary": "Investor portfolio job-board listing dated August 18, 2026 assigning verification of RNM and functional models of NVM circuits."
+    }
+  ],
+  "addedAt": "2026-12-05"
+}

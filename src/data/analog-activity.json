@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-01",
-  "capturedAt": "2026-12-01T11:41:26.911Z",
+  "reviewedAt": "2026-12-05",
+  "capturedAt": "2026-12-05T01:45:25.855Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -3187,11 +3187,11 @@
     },
     "repath": {
       "kind": "github",
-      "repository": "Agustin-Delgado/repath",
+      "repository": "repath-sim/repath",
       "repositoryId": 1319733079,
-      "capturedAt": "2026-12-01T11:41:26.911Z",
+      "capturedAt": "2026-12-05T01:45:25.855Z",
       "defaultBranch": "main",
-      "headSha": "be973dba0e7af3e16b731f536b2b07d91d6af253",
+      "headSha": "ab12364b847615c8c277ced72e033cc0de1de30b",
       "commits": [
         0,
         0,
@@ -3204,9 +3204,9 @@
         87,
         0,
         15,
-        0
+        2
       ],
-      "lastCommitAt": "2026-11-21",
+      "lastCommitAt": "2026-12-04",
       "lastMeaningfulCommitAt": "2026-11-21",
       "lastMeaningfulCommitSha": "be973dba0e7af3e16b731f536b2b07d91d6af253"
     },
@@ -3384,6 +3384,106 @@
       "lastCommitAt": "2026-11-27",
       "lastMeaningfulCommitAt": "2026-11-27",
       "lastMeaningfulCommitSha": "5cb1bde424537010f7105fa30c50d6d5eb3cd8e9"
+    },
+    "clay": {
+      "kind": "github",
+      "repository": "bzr2915/clay",
+      "repositoryId": 1433359361,
+      "capturedAt": "2026-12-05T01:45:25.855Z",
+      "defaultBranch": "main",
+      "headSha": "f29e3839bbbcf5bd7f6011afc11b1c347b1e41ea",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        13,
+        0
+      ],
+      "lastCommitAt": "2026-11-25",
+      "lastMeaningfulCommitAt": "2026-11-25",
+      "lastMeaningfulCommitSha": "649c30ac2c764c965d2473b6b1d9bc8b6720d999"
+    },
+    "ltspice-mcp": {
+      "kind": "github",
+      "repository": "Cognitohazard/ltspice-mcp",
+      "repositoryId": 1170990531,
+      "capturedAt": "2026-12-05T01:45:25.855Z",
+      "defaultBranch": "master",
+      "headSha": "cdcb71d775a52941ddfecd19d28e3eabd90e2714",
+      "commits": [
+        0,
+        40,
+        28,
+        64,
+        34,
+        96,
+        75,
+        0,
+        47,
+        89,
+        144,
+        2
+      ],
+      "lastCommitAt": "2026-12-01",
+      "lastMeaningfulCommitAt": "2026-12-01",
+      "lastMeaningfulCommitSha": "cdcb71d775a52941ddfecd19d28e3eabd90e2714"
+    },
+    "slic-agent": {
+      "kind": "github",
+      "repository": "slic-agent/slic-agent",
+      "repositoryId": 1451835601,
+      "capturedAt": "2026-12-05T01:45:25.855Z",
+      "defaultBranch": "main",
+      "headSha": "6f266231252c6462d7785a879ed1b728b3edd900",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        11,
+        1
+      ],
+      "lastCommitAt": "2026-12-01",
+      "lastMeaningfulCommitAt": "2026-11-30",
+      "lastMeaningfulCommitSha": "8589d3758639e788c360eb2c2a236b9cf174e2d9"
+    },
+    "spice-ts": {
+      "kind": "github",
+      "repository": "spicets/spice-ts",
+      "repositoryId": 1205265112,
+      "capturedAt": "2026-12-05T01:45:25.855Z",
+      "defaultBranch": "main",
+      "headSha": "a3c782eb2d2b133709a947dc45a3a082ef9ff3ab",
+      "commits": [
+        0,
+        0,
+        0,
+        317,
+        8,
+        1,
+        0,
+        0,
+        0,
+        997,
+        183,
+        59
+      ],
+      "lastCommitAt": "2026-12-04",
+      "lastMeaningfulCommitAt": "2026-12-04",
+      "lastMeaningfulCommitSha": "a3c782eb2d2b133709a947dc45a3a082ef9ff3ab"
     }
   }
 }

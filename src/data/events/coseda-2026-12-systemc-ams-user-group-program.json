@@ -1,0 +1,34 @@
+{
+  "id": "coseda-2026-12-systemc-ams-user-group-program",
+  "when": {
+    "start": "2026-12-02",
+    "end": "2026-12-03",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "coseda-technologies"
+  ],
+  "people": [],
+  "headline": "COSEDA User Group Meeting 2026 program features COSIDE RF front-end AMS modeling and SystemC-AMS updates",
+  "fact": "COSEDA Technologies published the program for its December 2–3, 2026 User Group Meeting in Dresden. The agenda includes an Innatera presentation on end-to-end RF modeling, integration, and verification of an RX front-end pipeline in the AMS flow using COSIDE, alongside COSEDA-led sessions and a December 3 SystemC-AMS standardization and implementation update. The program documents scheduled sessions and COSEDA's organizing and contributing role rather than independent confirmation of delivered results or user-side deployment.",
+  "sources": [
+    {
+      "title": "COSEDA Technologies: COSEDA User Group Meeting 2026",
+      "url": "https://www.coseda-tech.com/news-reader/coseda-user-group-meeting-2026",
+      "kind": "press-release",
+      "dateBasis": "presented",
+      "checkedAt": "2026-12-05",
+      "summary": "Official COSEDA event announcement for the December 2–3, 2026 User Group Meeting linking the published program."
+    },
+    {
+      "title": "COSEDA User Group Meeting 2026 Agenda (PDF)",
+      "url": "https://www.coseda-tech.com/news-reader/coseda-user-group-meeting-2026?_hash=VyHJH2DlF353ZW9ni5YiJqeW4tzULpsVQUyD7ed8R0c&ctx=a%3A1%3A%7Bs%3A2%3A%22id%22%3Bi%3A610%3B%7D&d=attachment&f=UGM+Agenda+2026.pdf&p=Files%2FDokumente%2FUGM+Agenda+2026.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
+      "checkedAt": "2026-12-05",
+      "summary": "Official meeting agenda listing Innatera's COSIDE RX front-end RF modeling/verification talk and COSEDA's December 3 SystemC-AMS standard and implementation update."
+    }
+  ],
+  "addedAt": "2026-12-05"
+}

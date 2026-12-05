@@ -1,0 +1,25 @@
+{
+  "id": "ayar-labs-2026-12-electro-optic-link-modeling-hiring",
+  "when": {
+    "start": "2026-12-05",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "ayar-labs"
+  ],
+  "people": [],
+  "headline": "Ayar Labs posts San Jose SerDes and electro-optic link modeling role assigning Verilog-A co-design",
+  "fact": "An Ayar Labs Staff Engineer, SerDes and Electro-Optic Link Modeling (San Jose) job listing observed on December 5, 2026 assigns co-designing Verilog-A models of the electrical/optical interface, building analog front-end and DSP models for BER and link-margin prediction, and anchoring models to silicon measurements. This records a distinct San Jose electro-optic Verilog-A modeling hiring mandate observed on December 5 rather than an established original posting date or completed silicon correlation.",
+  "sources": [
+    {
+      "title": "Ayar Labs on LinkedIn: Staff Engineer, SerDes & Electro-Optic Link Modeling",
+      "url": "https://www.linkedin.com/jobs/view/sr-staff-engineer-electrical-link-architecture-at-ayar-labs-4471325590",
+      "kind": "job-posting",
+      "dateBasis": "observed",
+      "checkedAt": "2026-12-05",
+      "summary": "Employer LinkedIn posting observed December 5, 2026 assigning Verilog-A electrical/optical interface modeling, AFE/DSP link modeling, and silicon correlation; original posting date is not established."
+    }
+  ],
+  "addedAt": "2026-12-05"
+}
