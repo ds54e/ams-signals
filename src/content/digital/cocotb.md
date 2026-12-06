@@ -1,7 +1,7 @@
 ---
 name: "cocotb"
 aliases: []
-description: "Python coroutine-based verification framework for driving and observing Verilog, SystemVerilog and VHDL designs in HDL simulators. The 2.1 release adds managed concurrent tasks and an experimental pytest regression plugin with fixtures and test selection; simulation still executes in a separately installed HDL simulator."
+description: "Python coroutine-based verification framework for driving and observing HDL designs, with managed tasks and an experimental pytest regression plugin. It supports AMS testbenches through compatible simulator interfaces and Python behavioral analog models; electrical solving requires a separate analog-capable simulator, and direct analog-domain access is limited."
 scope:
   verification:
     ai: false
@@ -12,7 +12,7 @@ developmentEvidence:
   reviewedAt: '2026-10-18'
 access: "BSD-3-Clause Python/C++ source and versioned releases; requires a supported external HDL simulator and compatible Python/native build setup. The 2.1 pytest plugin is opt-in and its API is experimental."
 addedAt: "2026-09-05"
-reviewedAt: '2026-11-19'
+reviewedAt: "2026-12-05"
 sources:
   - id: "code"
     title: "Canonical cocotb repository"
@@ -82,9 +82,17 @@ sources:
   - id: related-interface-extension
     title: "Related signal-grouping helper extension (cocotbext-interface)"
     url: "https://github.com/RasmusGOlsen/cocotbext-interface"
+  - id: mixed-signal-testbench
+    title: "cocotb AMS testbench example and analog-domain interface limitations"
+    url: "https://github.com/cocotb/cocotb/blob/master/docs/source/mixed_signal.rst"
+  - id: python-afe-model
+    title: "Python analog front-end model with PGA, ADC and digital control"
+    url: "https://github.com/cocotb/cocotb/blob/master/docs/source/analog_model.rst"
 ---
 
 ### Implementation
+
+The AMS example uses a simulator with digital and analog kernels plus HDL helper code to exchange values; VPI/VHPI/FLI limitations prevent cocotb from directly accessing the analog domain. A separate example models an analog front end in Python, passing behavioral PGA/ADC values through queues to a digital controller. Python behavioral modeling is distinct from solving electrical circuit equations. Both workflows support Verification, with electrical simulation delegated to a compatible external engine when needed. [AMS example and interface boundary](#source-mixed-signal-testbench) · [Python AFE model](#source-python-afe-model).
 
 Coroutine scheduling, triggers and simulator bindings drive and observe HDL through an existing simulator. This is conventional Verification; externally AI-authored testbenches do not turn cocotb itself into a model-driven stage. It is neither an HDL execution engine nor DUT-generation software. [Project overview](#source-readme); [bridge implementation](#source-implementation).
 

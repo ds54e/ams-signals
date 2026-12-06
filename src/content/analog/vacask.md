@@ -1,7 +1,7 @@
 ---
 name: "VACASK"
 aliases: ["Verilog-A Circuit Analysis Kernel"]
-description: "Analog simulator loading compiled Verilog-A models through OSDI for DC, AC, transient, noise and periodic analyses, with scripted controls and file-driven stimuli. Periodic noise uses a driven-circuit algorithm rather than oscillator phase-noise analysis; SPICE/Spectre import remains experimental, and model compilation requires OpenVAF-Reloaded."
+description: "Analog simulator loading OSDI device models, with on-demand Verilog-A compilation, Python bindings and Latin-hypercube Monte Carlo alongside DC, AC, transient, noise and periodic analyses. Compiler and host interfaces must match; foreign SPICE/Spectre parsers remain experimental, and periodic noise does not provide oscillator phase-noise analysis."
 scope:
   simulation:
     ai: false
@@ -10,9 +10,9 @@ developmentEvidence:
   summary: "Claude Code is credited with co-developing the ng2vc parameter-parser correction. The canonical converter retains comparison-aware assignment splitting after the code moved into the Python package."
   sources: [development-code-20261022, development-retained-20261022]
   reviewedAt: '2026-10-22'
-access: "Public AGPL-3.0 C++ source and prebuilt packages; model compilation, numerical libraries and process-specific models are separate dependencies."
+access: "AGPL-3.0 C++ source, Python bindings and prebuilt packages. Binary distributions bundle OpenVAF-Reloaded; source builds require a compatible compiler and numerical/build dependencies. Process-specific models remain separate."
 addedAt: "2026-10-05"
-reviewedAt: "2026-11-07"
+reviewedAt: "2026-12-05"
 sources:
   - id: "site"
     title: "Official VACASK overview and distributions"
@@ -52,9 +52,16 @@ sources:
   - id: review-20261107-pss
     title: "PSS accepted-point timestep bounds passed to transient stepping"
     url: https://codeberg.org/arpadbuermen/VACASK/commit/7c38094790eb41852b6e52f9771237f194611717
+  - id: package-capabilities
+    title: "VACASK package documentation, compiler compatibility and installation requirements"
+    url: "https://pypi.org/project/vacask/"
 ---
 
 ### Implementation
+
+A `load` directive naming a `.va` file invokes OpenVAF-Reloaded on demand and loads the resulting model library. Binary packages bundle the compiler; source builds need a suitable compiler plus the documented numerical and build libraries. The package documents OSDI 0.4 compatibility and development OSDI 0.5 support, with bundled binaries using 0.5. Its compiler reference is the distinct `OpenVAF-Reloaded/OpenVAF` lineage (`master` for 0.4, `mb-experimental` for 0.5), so compatibility must be checked against the actual host/compiler pair. [Package and build contract](#source-package-capabilities).
+
+Python bindings expose simulator operations, and Latin-hypercube Monte Carlo supports repeated parameterized analyses. Optional foreign parsers cover subsets of ngspice, HSPICE, PSPICE, Xyce and Spectre syntax; parser availability does not guarantee netlist equivalence. [Supported workflows](#source-package-capabilities).
 
 The public C++ simulator loads OpenVAF-Reloaded device libraries through OSDI. Implemented analyses include DC, AC, transient, noise, periodic steady state, harmonic balance and their small-signal/noise variants. Control scripting, parameter changes and optional parallel device evaluation support repeated circuit analyses. The native input language is Spectre-like; experimental foreign parsers do not establish complete SPICE or Spectre compatibility. [Reviewed overview](#source-readme); [simulator implementation](#source-implementation).
 

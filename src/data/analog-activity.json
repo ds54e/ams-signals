@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-05",
-  "capturedAt": "2026-12-05T13:32:38.760Z",
+  "reviewedAt": "2026-12-06",
+  "capturedAt": "2026-12-06T06:01:10.795Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -3660,6 +3660,81 @@
       "lastCommitAt": "2026-04-07",
       "lastMeaningfulCommitAt": "2026-03-30",
       "lastMeaningfulCommitSha": "5ae5deefa600e037ba8891d2e033b425cdddcd3b"
+    },
+    "gdsfactory-gf180mcu": {
+      "kind": "github",
+      "repository": "gdsfactory/gf180mcu",
+      "repositoryId": 991636241,
+      "capturedAt": "2026-12-06T06:01:10.795Z",
+      "defaultBranch": "main",
+      "headSha": "2a29517ae6851a5d0cbdd1669cb585915b16aad6",
+      "commits": [
+        0,
+        2,
+        10,
+        22,
+        13,
+        11,
+        5,
+        3,
+        12,
+        8,
+        11,
+        0
+      ],
+      "lastCommitAt": "2026-11-18",
+      "lastMeaningfulCommitAt": "2026-11-18",
+      "lastMeaningfulCommitSha": "2a29517ae6851a5d0cbdd1669cb585915b16aad6"
+    },
+    "gdsfactory-skywater130": {
+      "kind": "github",
+      "repository": "gdsfactory/skywater130",
+      "repositoryId": 485474441,
+      "capturedAt": "2026-12-06T06:01:10.795Z",
+      "defaultBranch": "main",
+      "headSha": "c96f8e56423d11082493016812cffd4afb45c3c8",
+      "commits": [
+        2,
+        6,
+        1,
+        21,
+        17,
+        10,
+        5,
+        0,
+        9,
+        13,
+        15,
+        6
+      ],
+      "lastCommitAt": "2026-12-04",
+      "lastMeaningfulCommitAt": "2026-10-12",
+      "lastMeaningfulCommitSha": "21f1383543b5b7dc5bd917a6135884c726fff2af"
+    },
+    "ihp-open-pdk": {
+      "kind": "github",
+      "repository": "IHP-GmbH/IHP-Open-PDK",
+      "repositoryId": 533473538,
+      "capturedAt": "2026-12-06T06:01:10.795Z",
+      "defaultBranch": "main",
+      "headSha": "e73adb4045731ddec21634146d536380057f6a26",
+      "commits": [
+        0,
+        1,
+        3,
+        1,
+        0,
+        2,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "lastCommitAt": "2026-11-10",
+      "lastMeaningfulCommitAt": "2026-11-10",
+      "lastMeaningfulCommitSha": "e73adb4045731ddec21634146d536380057f6a26"
     }
   }
 }

@@ -1,0 +1,32 @@
+{
+  "id": "imms-2026-11-mixed-signal-fuzz-testing",
+  "when": {
+    "start": "2026-11-25",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "imms"
+  ],
+  "people": [],
+  "headline": "IMMS preprint reports fuzz testing of a Verilog-AMS LED-driver model",
+  "fact": "In a preprint posted November 25, 2026, IMMS authors report the simulator-agnostic What The Fuzz framework and evaluate a mixed-signal LED driver combining digital control with a Verilog-AMS analog model. An analog monitor detects supply-current threshold crossings while the fuzzer uses digital coverage feedback. The experiments use Xcelium co-simulation. This version is not peer reviewed and reports a research evaluation, not production deployment or mixed-signal-specific coverage feedback.",
+  "sources": [
+    {
+      "title": "Preprints.org: What The Fuzz mixed-signal fuzz-testing preprint",
+      "url": "https://www.preprints.org/manuscript/202611.2607",
+      "kind": "paper",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-06",
+      "summary": "Publication metadata distinguishes November 24 submission from November 25, 2026 posting and identifies this version as not peer reviewed. Full-text methodology and evaluation sections 5.2.2–5.4 describe the Verilog-AMS LED-driver model, analog supply-current monitor, digital coverage feedback and Xcelium co-simulation."
+    },
+    {
+      "title": "IMMS publications index: What The Fuzz preprint",
+      "url": "https://www.imms.de/en/references/publications.html?tx_kesearch_pi1%5BsortByDir%5D=desc&tx_kesearch_pi1%5BsortByField%5D=sortdate",
+      "kind": "company-page",
+      "checkedAt": "2026-12-06",
+      "summary": "The official publications index matches the preprint title and DOI and establishes contemporaneous IMMS affiliations for Georg Gläser, Henning Siemen, Manuel Jirsak and Eric Schäfer."
+    }
+  ],
+  "addedAt": "2026-12-06"
+}

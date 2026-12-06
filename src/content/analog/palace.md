@@ -7,7 +7,9 @@ scope:
     ai: false
 access: "Public C++ implementation; its MPI/MFEM/libCEED-based build or supported packaged environment and prepared meshes are required."
 addedAt: "2026-10-22"
-reviewedAt: "2026-11-25"
+reviewedAt: "2026-12-05"
+relations:
+  - { company: "amazon", kind: "developed-by", source: "readme" }
 sources:
   - id: "code"
     title: "Canonical public implementation"

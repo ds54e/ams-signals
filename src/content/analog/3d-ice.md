@@ -6,7 +6,9 @@ scope:
   simulation: { ai: false }
 access: "GPL-3.0 repository license; requires the documented numerical build dependencies and physically justified stack, power and boundary-condition inputs."
 addedAt: "2026-11-25"
-reviewedAt: "2026-11-25"
+reviewedAt: "2026-12-05"
+relations:
+  - { company: "ibm", kind: "organization-named-in-source", source: "website" }
 sources:
   - id: code
     title: "Canonical public implementation"

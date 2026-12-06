@@ -7,8 +7,8 @@
   "kind": "organizational",
   "companies": ["sitime"],
   "people": [],
-  "headline": "SiTime lists SV-RNM verification roles spanning UVM, assertions, coverage, and digital-top sign-off",
-  "fact": "SiTime posted a verification role whose responsibilities included developing SystemVerilog real-number models, a digital-top SystemVerilog verification plan, UVM scoreboards, monitors, and sequencers, SVA, functional coverage, simulation debug, and tape-out sign-off. The listing named wreal/V-AMS, UVM-AMS, and formal property verification as relevant experience. A Munich listing checked in September 2026 repeats this responsibility and qualification pattern.",
+  "headline": "SiTime lists SV-RNM verification roles spanning UVM, assertions, coverage and digital-top sign-off",
+  "fact": "SiTime posted a verification role whose responsibilities included developing SystemVerilog real-number models, a digital-top SystemVerilog verification plan, UVM scoreboards, monitors, and sequencers, SVA, functional coverage, simulation debug, and tape-out sign-off. The listing named wreal/V-AMS, UVM-AMS, and formal property verification as relevant experience. A Munich listing checked in September 2026 repeats this responsibility and qualification pattern. Current Rijswijk role 1432, checked December 6, 2026, corroborates the mandate by explicitly assigning SV-RNM model development for analog/mixed-signal circuits and digital-top verification; wreal/V-AMS and UVM-AMS remain desired experience.",
   "sources": [
     {
       "title": "SiTime Sr. Engineer, Verifications — official application",
@@ -31,6 +31,13 @@
       "kind": "job-posting",
       "checkedAt": "2026-09-09",
       "summary": "The official Munich listing repeats the SV-RNM, UVM, digital-top, SVA, coverage, sign-off, wreal/V-AMS, UVM-AMS, and formal-property scope. It exposes only a relative posting age; this source records its September 2026 visibility without assigning it the original 2025 role's date."
+    },
+    {
+      "title": "SiTime: Rijswijk verification role 1432",
+      "url": "https://job-boards.greenhouse.io/sitimecorporation/jobs/4451763009",
+      "kind": "job-posting",
+      "checkedAt": "2026-12-06",
+      "summary": "Current official Greenhouse role 1432 in Rijswijk explicitly assigns developing SV-RNM models for analog/mixed-signal circuits and digital-top verification. The posting lists wreal/V-AMS and UVM-AMS as desired experience; it corroborates the existing hiring family without establishing its original date."
     }
   ],
   "addedAt": "2026-10-01"

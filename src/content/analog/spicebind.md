@@ -6,7 +6,7 @@ scope:
     ai: false
 access: Public BSD-3-Clause C++/Python source; requires libngspice, a C++17 toolchain and a supported VPI simulator. Examples use Python/cocotb; Verilator needs a recent timing/VPI-capable build.
 addedAt: '2026-10-31'
-reviewedAt: '2026-10-31'
+reviewedAt: "2026-12-05"
 sources:
 - id: "official"
   title: "Official project website"
@@ -28,9 +28,17 @@ sources:
 - id: barrier
   title: Inter-engine timing barrier
   url: https://github.com/themperek/spicebind/blob/668b9a6a1b474f7b5181b5caed915e8d0a1505bd/cpp/TimeBarrier.h
+- id: ngspice-cosim
+  title: "ngspice-hosted d_cosim and the reciprocal HDL-hosted SpiceBind approach"
+  url: "https://ngspice.sourceforge.io/extras.html"
+- id: ngspice-release-history
+  title: "ngspice release history for Verilator, Icarus and GHDL co-simulation"
+  url: "https://ngspice.sourceforge.io/news.html"
 ---
 
 ### Implementation
+
+SpiceBind keeps the HDL simulator and testbench in control and embeds `libngspice` through a VPI plugin. In the reciprocal `d_cosim` arrangement, ngspice hosts HDL blocks inside its XSPICE mixed-signal netlist. The ngspice extras page links to SpiceBind as the HDL-hosted alternative. Verilator support in `d_cosim` dates to ngspice 42, Icarus to 44 and GHDL to 45; those host integrations are separate from SpiceBind's implementation and activity. [SpiceBind architecture](#source-readme) · [ngspice comparison](#source-ngspice-cosim) · [Release boundaries](#source-ngspice-release-history).
 
 The VPI plugin binds selected HDL module instances to ngspice netlists, exchanges analog/digital values and coordinates two simulation engines. The September 9 synchronization implementation cuts proposed analog steps before XSPICE event processing, handles exact event boundaries and adds timing regressions. The bridge provides Simulation, without replacing the HDL testbench or claiming a complete Verilog-AMS language implementation. [Architecture](#source-readme) · [Synchronization implementation and tests](#source-activity) · [Callbacks](#source-sync).
 

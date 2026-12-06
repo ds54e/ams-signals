@@ -1,13 +1,14 @@
 ---
 name: "Instro"
 aliases: ["Nominal Instro"]
-description: "Vendor-agnostic Python instrumentation library with typed instrument and driver interfaces, measurement and command publishers, and optional adapters for supported devices. A PyMeasure integration can publish property reads and writes to the same file or streaming destinations without requiring the Nominal service for local instrument operation."
+description: "Vendor-agnostic Python instrumentation library with typed drivers, measurement and command publishers, and optional PyMeasure integration. Virtual DMM, PSU, oscilloscope and electronic-load drivers plus reusable TCP SCPI simulators support tests without hardware; physical operation needs compatible devices, while local use does not require the Nominal service."
 scope:
   control: { ai: false }
   acquisition: { ai: false }
-access: "Apache-2.0; physical operation requires compatible instruments and drivers. Nominal cloud publishing requires separate service access."
+  test: { ai: false }
+access: "Apache-2.0; virtual drivers and local SCPI simulators support software tests without hardware. Physical operation requires compatible instruments and drivers; Nominal cloud publishing requires separate service access."
 addedAt: "2026-11-25"
-reviewedAt: "2026-11-25"
+reviewedAt: "2026-12-05"
 sources:
   - id: code
     title: "Canonical public implementation"
@@ -28,11 +29,22 @@ sources:
   - id: driver
     title: "Retained experimental Fluke serial implementation"
     url: "https://github.com/nominal-io/instro/blob/6fa91f45f5d178ab0013d9146143603e9df0a505/packages/instro-unstable/instro/unstable/dmm/drivers/fluke_8808a.py"
+  - id: simulated-instruments
+    title: "Virtual instrument drivers and reusable local TCP SCPI simulators"
+    url: "https://github.com/nominal-io/instro/blob/main/docs/library/simulated-instruments.md"
+  - id: scpi-psu-server
+    title: "Reusable SCPI power-supply server implementation"
+    url: "https://github.com/nominal-io/instro/blob/main/instro/psu/scpi_sim_server.py"
+  - id: scpi-psu-tests
+    title: "PSU simulator command and end-to-end regression tests"
+    url: "https://github.com/nominal-io/instro/blob/main/tests/psu/test_scpi_sim_server.py"
 ---
 
 ### Scope and limits
 
-Instro combines instrument-category interfaces with structured measurement and command publishers. It has its own drivers and can also wrap existing PyMeasure properties: reads publish measurements and writes publish command channels. The latter is an optional integration, not a second source of independent driver validation. Local operation does not require the Nominal service, and separate service dependencies apply to its cloud publishers. Neither ordinary driver unit tests nor publishing a reading establishes an independent Test or Analysis stage. [Publishing adapter](#source-pymeasure) · [Standalone operation](#source-standalone).
+`VirtualDMM`, `VirtualPSU`, `VirtualScope` and `VirtualELoad` provide in-process instrument substitutes. Bundled TCP SCPI simulators expose executable instrument fixtures for driver and system tests without physical hardware. The PSU server models channel settings, load/sense behavior, protection and error queues, with command and end-to-end regression coverage. These reusable fixtures establish conventional Test alongside existing Control and Acquisition. They do not demonstrate hardware accuracy or calibration, and this review inspected source/tests without running them. [Virtual and TCP workflows](#source-simulated-instruments) · [Server implementation](#source-scpi-psu-server) · [Regression cases](#source-scpi-psu-tests).
+
+Instro combines instrument-category interfaces with structured measurement and command publishers. It has its own drivers and can also wrap existing PyMeasure properties: reads publish measurements and writes publish command channels. The latter is an optional integration, not a second source of independent driver validation. Local operation does not require the Nominal service, and separate service dependencies apply to its cloud publishers. Publishing readings alone does not establish Analysis; Test is supported separately by the reusable instrument fixtures described below. [Publishing adapter](#source-pymeasure) · [Standalone operation](#source-standalone).
 
 ### Maintenance evidence
 

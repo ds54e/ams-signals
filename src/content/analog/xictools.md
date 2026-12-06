@@ -1,7 +1,7 @@
 ---
 name: "XicTools"
 aliases: []
-description: "Integrated electronic-design tools combining Xic schematic and layout editing with WRspice circuit simulation. Xic supplies process-dependent design-rule checking and extraction, while the shared repository also maintains simulator and support components with platform-specific build and device-model requirements."
+description: "Integrated electronic-design tools combining Xic schematic and layout editing, process-dependent design-rule checking and extraction with WRspice circuit simulation. WRspice supports embedded Verilog mixed-mode simulation and runtime-loadable Verilog-A device models; platform dependencies, technology files and model compatibility still govern usable workflows."
 scope:
   design:
     ai: false
@@ -11,7 +11,7 @@ scope:
     ai: false
 access: "Public C/C++ implementation; supported GUI/build dependencies, technology files and device models are required."
 addedAt: "2026-10-22"
-reviewedAt: '2026-10-23'
+reviewedAt: "2026-12-05"
 sources:
   - id: "code"
     title: "Canonical public implementation"
@@ -30,9 +30,14 @@ sources:
     title: Official project website and documentation
     url: https://wrcad.com
     purpose: official
+  - id: wrspice-mixed-mode
+    title: "WRspice embedded Verilog mixed-mode simulation and loadable Verilog-A models"
+    url: "https://wrcad.com/wrspice.html"
 ---
 
 ### Implementation
+
+WRspice includes a Verilog parser and embedded Verilog blocks in circuit descriptions for mixed analog/digital simulation. Its separate Verilog-A model compiler produces runtime-loadable device modules, with precompiled modules for selected models. These established capabilities complement Xic schematic entry, layout, checking and extraction; they do not imply complete Verilog-AMS conformance or universal model compatibility. [WRspice capabilities](#source-wrspice-mixed-mode).
 
 Xic and WRspice are assessed as one canonical repository. Platform/build maintenance is meaningful activity but does not establish a new electrical-analysis capability in every component.
 

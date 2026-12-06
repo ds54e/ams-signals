@@ -5,7 +5,7 @@ description: "Verilog-A compact-device models and example decks for supported ng
 scope: {"simulation": {"ai": false}}
 access: "Public model sources; individual licenses and compiler/simulator support vary. The reviewed BSIM4 source carries CC BY-NC 4.0 terms."
 addedAt: "2026-11-24"
-reviewedAt: "2026-11-24"
+reviewedAt: "2026-12-05"
 sources:
   - id: code
     title: "Canonical public implementation"
@@ -29,9 +29,14 @@ sources:
   - id: bsim4-license
     title: "BSIM4 source-specific license notice"
     url: "https://github.com/dwarning/VA-Models/blob/f04299a330591a591f309f4be1e208f83883ba2a/code/bsim4/vacode/bsim4.va"
+  - id: bsimsoi-4-7-1
+    title: "November 30 BSIMSOI 4.7.1 source and example-card update"
+    url: "https://github.com/dwarning/VA-Models/commit/bae7b09f6c423cad8564a220151d894619e30d1b"
 ---
 
 ### Scope and limits
+
+The November 30 default-branch update moves BSIMSOI to 4.7.1, changes its Verilog-A source and changelog, and updates NMOS/PMOS example-card model names. Its compatibility-matrix row marks ngspice and Xyce support, but those marks remain model-specific; other rows and source licenses must be checked separately. This is source/example maintenance after the older tag, not independent model calibration or a new activity capture. [BSIMSOI source, matrix and examples](#source-bsimsoi-4-7-1).
 
 This is executable model code plus example/build material, not the OpenVAF compiler or the host simulator. The source describes supported OpenVAF/OSDI plus ngspice and ADMS plus Xyce paths by model. Access and reuse terms belong to each model; a portable formulation is not a measured PDK card. [Compatibility and notices](#source-guide).
 

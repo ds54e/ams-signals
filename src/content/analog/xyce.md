@@ -1,13 +1,13 @@
 ---
 name: "Xyce"
 aliases: []
-description: "Sandia-developed SPICE-compatible circuit simulator with DC, transient, AC, noise and harmonic-balance analyses. Its C++ implementation supports MPI-based parallel execution and compact-device models, with an XDM netlist translator for adapting supported external SPICE syntax."
+description: "Sandia-developed SPICE-compatible simulator for DC, transient, AC, noise and harmonic-balance analyses, with MPI parallel execution. Verilog-A models compile through ADMS into Xyce devices; GeneralExternal coupling and C, Python and VPI interfaces connect external models or mixed-signal workflows, subject to build and interface requirements."
 scope:
   simulation:
     ai: false
 access: "Public C++ implementation; build and solver-library requirements are documented by Sandia."
 addedAt: "2026-09-05"
-reviewedAt: "2026-11-25"
+reviewedAt: "2026-12-05"
 sources:
   - id: "site"
     title: "Official project documentation"
@@ -56,13 +56,19 @@ sources:
   - id: removal-note
     title: "Development release notes for removal of the old REST interface"
     url: "https://github.com/Xyce/Xyce/blob/369a7be860d0d55b147d7fe5defd47c992439859/doc/Release_Notes/Release_Notes_7.11/fixedDefectsTbl.tex"
+  - id: adms-model-workflow
+    title: "Sandia tutorial for compiling Verilog-A devices into Xyce with ADMS"
+    url: "https://xyce.sandia.gov/documentation-tutorials/tutorial-adding-a-device-to-xyce/"
+  - id: mixed-signal-interfaces
+    title: "Sandia application note on C, Python and VPI mixed-signal interfaces"
+    url: "https://xyce.sandia.gov/files/xyce/AppNote-MixedSignal.pdf"
 ---
 
 ### Scope and limits
 
 Takes circuit netlists and device models into numerical analyses, including harmonic balance and sensitivity calculations. These are Simulation operations. Parallel execution is implemented through MPI and solver interfaces. [Project scope](#source-readme).
 
-SPICE-compatible analyses, compact models and parallel circuit execution are the central user-facing capabilities. [Reviewed source](#source-readme).
+The documented device path translates Verilog-A through ADMS into C++ for Xyce compilation; this does not establish native OSDI loading. GeneralExternal provides external-model coupling, including the optional Python-model harness. C/Python simulator interfaces and a VPI route support mixed-signal integration with an external digital engine. These interfaces have separate setup and synchronization requirements and remain conventional Simulation. [ADMS workflow](#source-adms-model-workflow) · [Mixed-signal application note](#source-mixed-signal-interfaces) · [GeneralExternal harness](#source-review-20261115-pymi).
 
 Parallel SPICE-compatible analyses and compact-device evaluation are conventional Simulation. Parallel numerical algorithms do not imply AI. [AI/stage evidence](#source-readme).
 

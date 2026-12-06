@@ -1,15 +1,15 @@
 ---
 name: "Qucs-S"
 aliases: []
-description: "Qt GUI for schematic capture, circuit-analysis setup and result visualization using ngspice, Xyce, SpiceOpus or Qucsator backends. Current-branch net-name overlays and a Net Properties display help relate schematics to generated node names; available analyses and device support depend on the selected engine."
+description: "Qt GUI for schematic capture, circuit-analysis setup and result visualization using ngspice, Xyce, SpiceOpus or Qucsator backends. Version 26.2.0 includes Monte Carlo setup, schematic validation and net-name overlays; available analyses and device support depend on the selected engine."
 scope:
   design:
     ai: false
   simulation:
     ai: false
-access: "GPL-2.0-or-later source and desktop packages; the Qt GUI requires the selected external simulation backend and appropriate device models for circuit analyses. Net-name overlays are reviewed current-branch work beyond stable 26.1.1."
+access: "GPL-2.0-or-later source and desktop packages; the Qt GUI requires the selected external simulation backend and appropriate device models for circuit analyses. Stable 26.2.0 includes net-name overlays and configurable digital-tool execution."
 addedAt: "2026-09-07"
-reviewedAt: "2026-11-15"
+reviewedAt: "2026-12-05"
 sources:
   - id: "site"
     title: "Official Qucs-S overview and stable download channel"
@@ -49,6 +49,9 @@ sources:
   - id: "license"
     title: "Qucs-S GNU General Public License version 2 text"
     url: "https://github.com/ra3xdh/qucs_s/blob/941b4b2a2774d5db581dfb3538c0b4f83165dcfc/COPYING"
+  - id: release-26-2
+    title: "Qucs-S 26.2.0 release, December 1, 2026"
+    url: "https://github.com/ra3xdh/qucs_s/releases/tag/26.2.0"
 ---
 
 ### Implementation
@@ -57,13 +60,13 @@ Qucs-S provides schematic capture, analysis setup, component libraries and resul
 
 ### Maintenance evidence
 
-Stable 26.1.1 was published April 26, 2026. At the October 1 review, `continuous_build` is the September 27 prerelease at `d13470fb87809a4e80f472a1a5aad002d69dac84`, not a newer stable release. Its latest translation update changes the raw activity date, not the meaningful implementation baseline. [Stable release](#source-release); [continuous channel](#source-continuous).
+Stable 26.2.0 was published December 1, 2026, superseding April's 26.1.1. It ships Monte Carlo simulation, pre-simulation schematic validation, net-name overlays, configurable digital-tool execution and Xyce harmonic-balance improvements. The continuous-build channel remains distinct from a stable release. [Current release](#source-release-26-2) · [Earlier release](#source-release) · [Continuous channel](#source-continuous).
 
-The September 1 implementation, merged September 4, applies structural checks on save while retaining full validation before simulation. This avoids demanding simulation blocks when editing subcircuits. It is later development/prerelease behavior beyond the stable release. [Implementation diff](#source-validation-change); [meaningful merge](#source-activity).
+The September 1 implementation, merged September 4, applies structural checks on save while retaining full validation before simulation. This avoids demanding simulation blocks when editing subcircuits. This behavior is included in stable 26.2.0. [Implementation diff](#source-validation-change); [meaningful merge](#source-activity).
 
-Later `current` merges add Monte Carlo parameter variation and validation, then replace HDL simulator shell/batch wrappers with QProcess stages and configurable Icarus/GHDL executables. These changes are development-branch behavior beyond stable 26.1.1. [Monte Carlo implementation](#source-monte-carlo); [simulation execution](#source-activity-refresh).
+The subsequent `current` merges added Monte Carlo parameter variation and validation, then replaced HDL simulator shell/batch wrappers with QProcess stages and configurable Icarus/GHDL executables. These changes shipped in 26.2.0. [Monte Carlo implementation](#source-monte-carlo); [simulation execution](#source-activity-refresh).
 
-The November 15 review reconfirmed 26.1.1 as the latest stable release and inspected the November 13 `current` integration. It computes names for connected nets, draws overlays for otherwise unlabeled nets and exposes the corresponding name in Net Properties. This is implemented schematic inspection, not a new simulation engine or electrical-correctness guarantee, and is not claimed as shipped in 26.1.1. The November 13 integration is the new meaningful-activity checkpoint. [Integrated diff](#source-net-name-integration) · [Retained implementation](#source-net-name-implementation) · [Stable release](#source-release)
+The November 13 integration computes names for connected nets, draws overlays for otherwise unlabeled nets and exposes the corresponding name in Net Properties. It now ships in 26.2.0. This is schematic inspection, not a new simulation engine or electrical-correctness guarantee. The saved activity checkpoint remains the November integration; release verification does not recapture repository history. [Integrated diff](#source-net-name-integration) · [Retained implementation](#source-net-name-implementation) · [Stable release](#source-release-26-2)
 
 Same-month activity buckets extend the previously pinned history by the verified first-parent suffix through its unchanged ancestor, so side branches are not counted again. Commit timestamps are not independently verified push times.
 

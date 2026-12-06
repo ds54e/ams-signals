@@ -1,0 +1,25 @@
+{
+  "id": "synopsys-2026-11-analog-design-agentic-ai-operations-hiring",
+  "when": {
+    "start": "2026-11-29",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "synopsys"
+  ],
+  "people": [],
+  "headline": "Synopsys posts an architect role for AI workflows across analog circuit design",
+  "fact": "Synopsys posted Interface IP architect role 19426 on November 29, 2026 to organize AI initiatives across analog circuit design, layout and methodology. Assigned work includes integrating initiatives with design-tool flows, leading teams pairing AI operators with circuit or methodology experts, and delivering reusable agents with adoption and quality measurements. This records an explicit hiring mandate, not demonstrated deployment or productivity gains.",
+  "sources": [
+    {
+      "title": "Synopsys: R&D Engineering Architect (19426)",
+      "url": "https://careers.synopsys.com/job/sunnyvale/r-and-d-engineering-architect-19426/44408/104025101360",
+      "kind": "job-posting",
+      "dateBasis": "posted",
+      "checkedAt": "2026-12-06",
+      "summary": "Official posting dated November 29, 2026 assigns an Interface IP AI program across analog circuit design, layout and methodology, including design-flow integration, teams pairing AI operators with domain experts, reusable agents and adoption and quality measurements."
+    }
+  ],
+  "addedAt": "2026-12-06"
+}

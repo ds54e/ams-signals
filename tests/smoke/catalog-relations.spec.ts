@@ -49,7 +49,7 @@ for (const companyId of piloted) {
     await expect(row.locator('a').nth(1)).toHaveAttribute('href', item.sourceUrl);
     await row.locator('> a:first-child').click();
     await expect(page).toHaveURL(new RegExp(`/${domain}/#${item.id}--name$`));
-    await expect(page.locator(`#${item.id}--name`)).toBeVisible();
+    await expect(page.locator(`[id="${item.id}--name"]`)).toBeVisible();
   });
 }
 
@@ -73,7 +73,7 @@ test('Company relation sections read without JavaScript', async ({ browser, base
     await expect(page.locator('[data-company-catalog-links]')).toContainText(relationDisclaimer);
     await page.locator(`[data-catalog-domain="${domain}"] li[data-catalog-project="${items[0].id}"] > a:first-child`).click();
     await expect(page).toHaveURL(new RegExp(`/${domain}/#${items[0].id}--name$`));
-    await expect(page.locator(`#${items[0].id}--name`)).toBeVisible();
+    await expect(page.locator(`[id="${items[0].id}--name"]`)).toBeVisible();
   } finally {
     await context.close();
   }

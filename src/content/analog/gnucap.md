@@ -6,7 +6,7 @@ scope:
     ai: false
 access: Public C++ source; build dependencies and additional model/language plugins follow the official project documentation.
 addedAt: '2026-10-18'
-reviewedAt: "2026-12-01"
+reviewedAt: "2026-12-05"
 sources:
 - id: code
   title: Canonical Gnucap Codeberg repository
@@ -43,9 +43,14 @@ sources:
 - id: review-20261201-activity
   title: "Fix unique_common static common tracking on develop"
   url: https://codeberg.org/gnucap/gnucap/commit/92f6215b33bb758ca395c77bfc76cf7e9ab84b20
+- id: fosdem-architecture
+  title: "February 1 FOSDEM 2026 talk on Gnucap and Modelgen-Verilog architecture"
+  url: "https://archive.fosdem.org/2026/schedule/event/NLEESQ-gnucap-verilog-ams/"
 ---
 
 ### Implementation
+
+The February 1 FOSDEM 2026 presentation distinguishes Gnucap extensions that elaborate Verilog circuit descriptions and provide simulation algorithms from Modelgen-Verilog, which turns behavioral mixed-signal device models into loadable Gnucap plugins. This supports the simulator/compiler separation without establishing complete Verilog-AMS conformance or combining their repository activity. [Architectural account](#source-fosdem-architecture).
 
 The numerical core and device/command plugins implement conventional Simulation. Partial Verilog-AMS support is not complete language conformance. The reviewed transmission-line fix updates TIME_PAIR access and adds a transient regression case, establishing meaningful technical maintenance. [Architecture](#source-readme) · [Device implementation](#source-implementation) · [Fix and test](#source-activity).
 

@@ -1,7 +1,7 @@
 ---
 name: "Icarus Verilog"
 aliases: []
-description: "Verilog compiler and event-driven simulator supporting a SystemVerilog subset. The VVP runtime and VPI extensions support testbench-driven verification, while a separate source-translation target emits Verilog-1995 for supported newer constructs, with documented language and conversion limitations."
+description: "Verilog compiler and event-driven simulator supporting a SystemVerilog subset. Its VVP runtime and VPI extensions drive verification and connect to ngspice co-simulation through d_cosim or SpiceBind; a separate translation target emits Verilog-1995 for supported newer constructs. Electrical solving remains in ngspice, and language/conversion limits remain."
 scope:
   design:
     ai: false
@@ -14,7 +14,7 @@ developmentEvidence:
   reviewedAt: '2026-10-18'
 access: "Public source implementation; tool and environment requirements are documented by the project."
 addedAt: "2026-09-05"
-reviewedAt: "2026-11-15"
+reviewedAt: "2026-12-05"
 sources:
   - id: "code"
     title: "Canonical Icarus Verilog repository"
@@ -75,9 +75,17 @@ sources:
   - id: "release-review-20261115"
     title: "Published stable Icarus Verilog 13.0"
     url: "https://github.com/steveicarus/iverilog/releases/tag/v13_0"
+  - id: ngspice-cosim-release
+    title: "ngspice 44 adds Icarus Verilog co-simulation through d_cosim"
+    url: "https://ngspice.sourceforge.io/news.html"
+  - id: spicebind-host
+    title: "SpiceBind uses Icarus Verilog as a VPI-capable HDL host"
+    url: "https://github.com/themperek/spicebind/blob/668b9a6a1b474f7b5181b5caed915e8d0a1505bd/README.md"
 ---
 
 ### Implementation
+
+Icarus supplies HDL execution and VPI integration in two mixed-signal arrangements: ngspice 44 introduced an Icarus-backed `d_cosim` path, while SpiceBind uses Icarus as the HDL host and embeds ngspice for selected analog blocks. These interfaces connect simulators; they do not add native analog solving or broaden Icarus's SystemVerilog conformance. Design remains grounded in `vlog95` translation and Verification in HDL execution. [ngspice release boundary](#source-ngspice-cosim-release) · [SpiceBind host contract](#source-spicebind-host).
 
 The compiler and VVP event runtime provide conventional HDL Verification, with VPI connecting external testbench infrastructure. Separately, the exposed vlog95 target converts supported newer Verilog constructs into Verilog-1995 source; this implemented user-facing source transformation supports conventional Design. The classification does not follow merely from the simulator's internal parser or elaborator. [Project overview](#source-readme); [translation contract](#source-translation); [source generator](#source-translation-code).
 

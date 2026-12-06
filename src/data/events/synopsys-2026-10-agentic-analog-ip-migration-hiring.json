@@ -1,0 +1,25 @@
+{
+  "id": "synopsys-2026-10-agentic-analog-ip-migration-hiring",
+  "when": {
+    "start": "2026-10-04",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "synopsys"
+  ],
+  "people": [],
+  "headline": "Synopsys posts an AMS agentic-AI role including analog schematic migration",
+  "fact": "Synopsys posted product-engineering role 19091 on October 4, 2026 assigning analog schematic migration, analog layout synthesis and customer adoption of AMS agentic-AI workflows. Responsibilities include building and validating node-to-node and fab-to-fab migration flows for hierarchical analog IP. The qualifying scope is the explicit schematic/IP migration assignment; the posting's productivity expectations are not established results.",
+  "sources": [
+    {
+      "title": "Synopsys: Senior Staff Engineer, Analog and Mixed-Signal Agentic AI (19091)",
+      "url": "https://careers.synopsys.com/job/seongnam-si/senior-staff-engineer-analog-and-mixed-signal-agentic-ai/44408/101594460304",
+      "kind": "job-posting",
+      "dateBasis": "posted",
+      "checkedAt": "2026-12-06",
+      "summary": "Official posting dated October 4, 2026 explicitly assigns analog schematic migration alongside layout synthesis and customer adoption. The duties include building and validating node-to-node and fab-to-fab migration flows for hierarchical analog IP."
+    }
+  ],
+  "addedAt": "2026-12-06"
+}

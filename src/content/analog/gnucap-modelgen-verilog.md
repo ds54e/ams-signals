@@ -6,7 +6,7 @@ scope:
     ai: false
 access: Public GPL-3.0-or-later C++ source; requires a compatible Gnucap snapshot and C++ toolchain. Generated output follows the input model license under the documented conditions.
 addedAt: '2026-10-31'
-reviewedAt: '2026-12-01'
+reviewedAt: "2026-12-05"
 sources:
 - id: code
   title: Canonical public implementation
@@ -27,9 +27,14 @@ sources:
 - id: review-20261201-activity
   title: "Fix matrix node count on develop"
   url: https://codeberg.org/gnucap/gnucap-modelgen-verilog/commit/11ee70ea546bdd480b28b0902696a246fc83b59d
+- id: fosdem-architecture
+  title: "February 1 FOSDEM 2026 explanation of behavioral-model plugins and simulator extensions"
+  url: "https://archive.fosdem.org/2026/schedule/event/NLEESQ-gnucap-verilog-ams/"
 ---
 
 ### Implementation
+
+The February 1 FOSDEM 2026 account assigns behavioral mixed-signal device compilation to Modelgen-Verilog and circuit elaboration/simulation algorithms to Gnucap extensions. The compiler produces device plugins for the host; it is not a standalone electrical solver. This architectural evidence supports the separate entry without asserting full Verilog-AMS coverage. [Architecture](#source-fosdem-architecture).
 
 This separately distributed compiler adds behavioral-model support to the Gnucap numerical simulator. It emits C++ that is compiled and loaded as a simulator plugin; the experimental language plugin is also packaged here. Simulation coverage follows that executable model deliverable, rather than treating parsing as complete AMS execution. Develop snapshots generally require the corresponding Gnucap develop tree. [Workflow and license](#source-readme).
 

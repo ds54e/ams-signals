@@ -12,7 +12,7 @@ developmentEvidence:
   reviewedAt: "2026-11-24"
 access: "Public Rust/LLVM compiler; generated libraries require a simulator implementing the matching OSDI interface."
 addedAt: "2026-09-05"
-reviewedAt: "2026-11-24"
+reviewedAt: "2026-12-05"
 sources:
   - id: "code"
     title: "Canonical public source repository"
@@ -60,6 +60,15 @@ sources:
   - id: va-models-corpus
     title: "Related portable compact-model implementations"
     url: "https://github.com/dwarning/VA-Models"
+  - id: related-compiler-lineage
+    title: "Distinct OpenVAF-Reloaded/OpenVAF repository and OSDI branch documentation"
+    url: "https://github.com/OpenVAF-Reloaded/OpenVAF"
+  - id: legacy-compiler-endpoint
+    title: "Former arpadbuermen/OpenVAF endpoint redirects to the distinct compiler repository"
+    url: "https://github.com/arpadbuermen/OpenVAF"
+  - id: numerical-jacobian-fixes
+    title: "December 2 numerical, sensing-current and output-multiplicity corrections"
+    url: "https://github.com/OpenVAF/OpenVAF-Reloaded/commit/0aad5faf43b3d3f8a79e20b9ea46b1a86c0baeb5"
 ---
 
 ### Scope and limits
@@ -76,6 +85,8 @@ The October 25 batch-compiler corrections incorporate target/CPU/optimization/co
 
 ### Maintenance evidence
 
+The December 2 change corrects principal-range math simplification, preserves observable zero-voltage sensing currents and applies model multiplicity to annotated real outputs without scaling internal arithmetic. Compiled numerical and Jacobian regressions cover these paths. This is development-source evidence after the saved activity checkpoint, not a release or activity recapture. [Correction and regressions](#source-numerical-jacobian-fixes).
+
 The verified default branch is mob, despite older master wording in the README. The October review established OSDI 0.4 on that earlier lineage; the November source review below supersedes the current-interface claim. The legacy OSDI 0.3 branch was documented as unmaintained. Simulator compatibility and available OSDI features are separate from compiler generation. [Interface boundary](#source-readme).
 
 The named-event and jump-statement sources now point to their credited replacements on the current mob lineage. Both replacements are ancestors of the reviewed head, and the current lowering file retains the executable paths. Earlier commit IDs becoming non-ancestors did not remove the implementation or its attribution. [Named events](#source-development-audit-implementation) · [Jump statements](#source-development-audit-extension) · [Current lowering](#source-development-audit-retained).
@@ -85,6 +96,8 @@ The named-event and jump-statement sources now point to their credited replaceme
 Named-event declaration/trigger/detection and break/continue/return support span syntax, HIR, semantic diagnostics and control-flow lowering, with compiler/OSDI regression fixtures. This is executable language implementation within OpenVAF-Reloaded; attribution is not borrowed from the separately cataloged ngspice/OpenVAF enhancement repository. [Implementation](#source-development-audit-implementation) · [Implementation](#source-development-audit-extension) · [Retained code](#source-development-audit-retained)
 
 ### Selection boundary
+
+Two repositories use similar names. This entry's Code remains `OpenVAF/OpenVAF-Reloaded` (repository ID 896282056), whose default branch is `mob` and whose current output uses OSDI 0.5. `OpenVAF-Reloaded/OpenVAF` is a distinct repository (ID 748163781): its default `master` documents OSDI 0.4, with OSDI 0.5 work on `mb-experimental`. The old `arpadbuermen/OpenVAF` endpoint redirects to that second identity. Their histories and activity counts remain separate. A compatible compiler artifact and host OSDI implementation are both required; similarly named branches do not establish interchangeable binaries. [Catalog implementation](#source-code) · [Other lineage](#source-related-compiler-lineage) · [Former endpoint](#source-legacy-compiler-endpoint).
 
 The canonical default remains mob. Its November history was rewritten: the previously reviewed cache-key SHA is absent from the captured first-parent lineage. The replacement checkpoint is the inspected OSDI 0.5 reconciliation (2b5909b, replacing the former 9a75d3d checkpoint), including lowering, limiting-delta handling and diagnostic/integration-test changes; it retains the code-generation cache fix on the new lineage. First-parent committer counts are not verified push times. The current header/descriptor and README establish OSDI 0.5 development output, while older README references to master/mb-experimental describe other lines. Do not infer released host support from that compiler interface or transfer this update to the August v24.0.2mob tag. The unscheduled_event lint and fixtures still warn for cross/above/timer/absdelta. Existing credited named-event/jump implementation remains independent software-development provenance. [Reconciliation](#source-review-20261103-integration) · [Current interface](#source-review-20261103-interface) · [Retained scheduling limitation](#source-review-20261103-events).
 

@@ -10,6 +10,9 @@ scope:
 access: "Apache-2.0 Python implementation; training requires GPU resources, open model weights and local SPICE simulation dependencies."
 addedAt: "2026-12-05"
 reviewedAt: "2026-12-05"
+relations:
+  - { company: "analog-devices", kind: "organization-named-in-source", source: "paper" }
+  - { company: "ibm", kind: "organization-named-in-source", source: "paper" }
 sources:
   - id: code
     title: "Canonical SLIC repository"

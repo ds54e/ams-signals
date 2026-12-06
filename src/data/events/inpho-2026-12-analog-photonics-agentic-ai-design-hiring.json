@@ -1,0 +1,33 @@
+{
+  "id": "inpho-2026-12-analog-photonics-agentic-ai-design-hiring",
+  "when": {
+    "start": "2026-12-06",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "inpho"
+  ],
+  "people": [],
+  "headline": "Inpho advertises agentic-AI development for TIA and optical-modulator-driver design",
+  "fact": "Inpho publicly lists an Analog Agentic AI Design Engineer role to develop agents that interpret engineering intent, interact with EDA tools, generate design artifacts and coordinate simulation, verification and reporting. Assigned applications explicitly include designing and simulating high-speed analog circuits, including transimpedance amplifiers (TIAs) and optical modulator drivers. December 6, 2026 records inspection of the listing; its original posting date remains unverified.",
+  "sources": [
+    {
+      "title": "Inpho: Analog Agentic AI Design Engineer",
+      "url": "https://ca.linkedin.com/jobs/view/analog-agentic-ai-design-engineer-at-inpho-4495554266",
+      "kind": "job-posting",
+      "dateBasis": "observed",
+      "checkedAt": "2026-12-06",
+      "summary": "The employer's LinkedIn listing assigns agent development, EDA-tool interaction, design-artifact generation and coordinated simulation, verification and reporting, with explicit TIA and optical-modulator-driver design and simulation responsibilities. December 6, 2026 is the observation date; the original posting date is unverified."
+    },
+    {
+      "title": "Inpho official openings: Analog Agentic AI Design Engineer",
+      "url": "https://www.inpho.io/open-roles",
+      "kind": "job-posting",
+      "dateBasis": "observed",
+      "checkedAt": "2026-12-06",
+      "summary": "The official openings page inspected December 6, 2026 links to the Analog Agentic AI Design Engineer listing and a Kanata variant. Its footer identifies Inpho as ElectroPhotonic-IC Inc.; the page does not establish the original posting date."
+    }
+  ],
+  "addedAt": "2026-12-06"
+}

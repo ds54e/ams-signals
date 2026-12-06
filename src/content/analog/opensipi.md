@@ -6,7 +6,9 @@ scope:
   simulation: { ai: false }
 access: "Apache-2.0 automation source; extraction requires separately licensed Cadence Sigrity solvers. Local reporting may require wkhtmltopdf."
 addedAt: "2026-11-25"
-reviewedAt: "2026-11-25"
+reviewedAt: "2026-12-05"
+relations:
+  - { company: "meta", kind: "organization-named-in-source", source: "workflow" }
 sources:
   - id: code
     title: "Canonical public implementation"

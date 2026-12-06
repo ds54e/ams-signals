@@ -9,8 +9,8 @@
     "monolithic-power-systems"
   ],
   "people": [],
-  "headline": "MPS lists a lead role to define its mixed-signal design and verification framework",
-  "fact": "Monolithic Power Systems lists a Mixed-Signal Design & Verification Engineer Lead role to define and lead framework and infrastructure development for complex digital and mixed-signal ICs. The position covers behavioral modeling, analog and mixed-signal IP integration and verification, mixed-mode simulation, analog-digital interface definition, and post-silicon validation across power, sensing, motor-control, display, and audio products. This is evidence of a current hiring mandate, not proof of completed deployment.",
+  "headline": "MPS hiring assigns behavioral models to mixed-signal verification and architectural analysis",
+  "fact": "Monolithic Power Systems lists a Mixed-Signal Design & Verification Engineer Lead role to define and lead framework and infrastructure development for complex digital and mixed-signal ICs. The position covers behavioral modeling, analog and mixed-signal IP integration and verification, mixed-mode simulation, analog-digital interface definition, and post-silicon validation across power, sensing, motor-control, display, and audio products. A related Barcelona/Portugal Staff Digital Mixed-Signal Verification Engineer listing checked December 6, 2026 assigns Verilog-AMS/RNM analog-block models for fast top-level verification and architectural trade-off analysis, alongside interface definition, IP sign-off and co-simulation. These are hiring mandates, not proof of completed deployment.",
   "sources": [
     {
       "title": "MPS Careers: Mixed-Signal Design & Verification Engineer Lead",
@@ -18,6 +18,13 @@
       "kind": "job-posting",
       "checkedAt": "2026-08-31",
       "summary": "The official MPS job board lists the Barcelona or Portugal lead role and its framework, behavioral-modeling, IP-verification, mixed-mode-simulation, and validation responsibilities."
+    },
+    {
+      "title": "MPS Careers: Staff Digital Mixed-Signal Verification Engineer — Barcelona/Portugal",
+      "url": "https://www.monolithicpower.com/about-mps/careers/job-listings.html",
+      "kind": "job-posting",
+      "checkedAt": "2026-12-06",
+      "summary": "The related current staff listing on the official MPS board assigns Verilog-AMS/RNM analog-block models for fast top-level verification and architectural trade-off analysis, plus interface definition, IP sign-off and co-simulation. It supplements the original lead-role description without establishing that role's original date."
     }
   ],
   "addedAt": "2026-10-01"

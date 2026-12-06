@@ -9,8 +9,8 @@
     "astera-labs"
   ],
   "people": [],
-  "headline": "Astera Labs posts SerDes/PHY verification role covering RNM, AMS co-simulation, and emulation planning",
-  "fact": "Astera Labs posted a principal SerDes/PHY verification role for PCIe Gen6/7, UCIe, UALink, and Ethernet interfaces. The description calls for UVM environments, RNM and behavioral-model collaboration with analog designers, CDR and training checks, and analog handoff validation. It also assigns methodology decisions across AMS co-simulation, gate-level simulation, and emulation, and prefers emulator familiarity and pre/post-silicon correlation experience. A related tech-lead listing checked on October 5 repeats this SerDes/PHY verification scope.",
+  "headline": "Astera Labs posts SerDes/PHY verification roles covering RNM and AMS co-simulation",
+  "fact": "Astera Labs posted a principal SerDes/PHY verification role for PCIe Gen6/7, UCIe, UALink, and Ethernet interfaces. The description calls for UVM environments, RNM and behavioral-model collaboration with analog designers, CDR and training checks, and analog handoff validation. It also assigns methodology decisions across AMS co-simulation, gate-level simulation, and emulation, and prefers emulator familiarity and pre/post-silicon correlation experience. A related tech-lead listing checked on October 5 repeats this scope. A current principal listing checked December 6, 2026 corroborates RNM collaboration, analog handoff validation, CDR/training verification and methodology decisions across AMS co-simulation, gate-level simulation and emulation; it does not state that RNM models execute on emulators.",
   "sources": [
     {
       "title": "Astera Labs: Principal Design Verification Engineer — SerDes/PHY IP",
@@ -26,6 +26,13 @@
       "kind": "job-posting",
       "checkedAt": "2026-10-05",
       "summary": "Related official Greenhouse listing checked October 5, 2026 repeats RNM/model collaboration, AMS simulation, interface verification and emulation-planning duties. Retained as another source for the existing mandate; its first publication is not established."
+    },
+    {
+      "title": "Astera Labs: Principal Design Verification Engineer — SerDes/PHY IP (4759277005)",
+      "url": "https://job-boards.greenhouse.io/asteralabs/jobs/4759277005",
+      "kind": "job-posting",
+      "checkedAt": "2026-12-06",
+      "summary": "Current official Greenhouse principal listing assigns RNM collaboration, analog handoff validation, CDR/training verification and methodology decisions across AMS co-simulation, gate-level simulation and emulation. No original posting date is displayed, and it does not state that RNM models execute on emulators."
     }
   ],
   "addedAt": "2026-10-01"

@@ -1,7 +1,7 @@
 ---
 name: "Verilator"
 aliases: []
-description: "Compiled SystemVerilog simulator and lint system supporting timing, assertions, coverage, constrained randomization and VPI-based testbench access. It translates designs into C++/SystemC models and can export elaborated JSON representations for downstream tooling; feature availability depends on the selected version and build."
+description: "Compiled SystemVerilog simulator and lint system with timing, assertions, coverage, constrained randomization, VPI access and limited wreal modeling. It generates C++/SystemC models and elaborated JSON for downstream design tools; electrical mixed-signal simulation uses external engines such as ngspice, and language/interface support depends on the version."
 scope:
   design:
     ai: false
@@ -14,7 +14,7 @@ developmentEvidence:
   reviewedAt: "2026-11-15"
 access: "Public source implementation; tool and environment requirements are documented by the project."
 addedAt: "2026-09-05"
-reviewedAt: "2026-11-28"
+reviewedAt: "2026-12-05"
 sources:
   - id: "code"
     title: "Canonical Verilator repository"
@@ -78,6 +78,21 @@ sources:
   - id: review-20261128-vpi-test
     title: "Retained VPI driver test implementation"
     url: "https://github.com/verilator/verilator/blob/50b2d6fd0d97af716ba1536e86395d9c40d4c0e2/test_regress/t/t_vpi_drivers.cpp"
+  - id: ams-language-subset
+    title: "Documented limited Verilog AMS and wreal support"
+    url: "https://github.com/verilator/verilator/blob/master/docs/guide/languages.rst"
+  - id: nettype-resolution-limit
+    title: "Regression rejects custom nettype resolution functions"
+    url: "https://github.com/verilator/verilator/blob/master/test_regress/t/t_nettype.out"
+  - id: release-vpi-boundary
+    title: "Verilator 5.054 release changes including VPI interface and member access"
+    url: "https://github.com/verilator/verilator/blob/master/Changes"
+  - id: ngspice-cosim
+    title: "ngspice co-simulation with Verilator-generated HDL blocks"
+    url: "https://ngspice.sourceforge.io/extras.html"
+  - id: spicebind-host
+    title: "SpiceBind HDL-hosted ngspice integration and qualified hosts"
+    url: "https://github.com/themperek/spicebind/blob/668b9a6a1b474f7b5181b5caed915e8d0a1505bd/README.md"
 ---
 
 ### Implementation
@@ -86,6 +101,8 @@ Compiled simulation, lint, assertions, coverage and waveform output support conv
 
 ### Scope and limits
 
+The language guide documents only a small Verilog AMS subset, including `wreal` and real-valued behavioral modeling. The `t_nettype.out` regression still rejects custom nettype resolution functions, so this is not general resolved real-net support or an analog electrical solver. For electrical co-simulation, ngspice's `d_cosim` loads Verilator-generated digital blocks, while SpiceBind can use Verilator as the VPI host embedding ngspice. [Language subset](#source-ams-language-subset) · [Resolution limitation](#source-nettype-resolution-limit) · [ngspice-hosted path](#source-ngspice-cosim) · [HDL-hosted path](#source-spicebind-host).
+
 The JSON format is evolving, and performance/language compatibility depend on the design and enabled features. No catalog benchmark was run. The October 1 UTC change makes the last branch unconditional only for cases proven exhaustive beyond enum-only coverage, with regression tests. Later same-day commentary and test-label edits remain ordering history rather than the meaningful checkpoint. [Reviewed optimization](#source-activity-refresh); [case lowering](#source-implementation).
 
 ### Development provenance
@@ -93,6 +110,8 @@ The JSON format is evolving, and performance/language compatibility depend on th
 The November 15 assertion-action-block repair and executable regressions explicitly credit Claude Opus 5.5 as coauthor using an Anthropic address. Both remain in the canonical default-branch head, supporting AI-ASSISTED for this bounded contribution. The compiler/simulator operations remain conventional; software-development attribution does not establish runtime AI. [Attributed implementation and tests](#source-review-20261115-activity); [retained coverage visitor](#source-review-20261115-retained); [retained regression](#source-review-20261115-tests).
 
 ### Maintenance evidence
+
+Verilator 5.054, dated November 1, 2026, includes VPI interface references and their iteration, plus packed-struct/union member access. These capabilities have a published release boundary; later November SVA repairs and VPI driver regressions remain development evidence beyond 5.054. A VPI-capable build still needs the bridge's supported timing and interface configuration. [Release changes](#source-release-vpi-boundary).
 
 The randomization runtime gains a Windows solver subprocess/pipe path. VPI can access packed-struct/union members. Separate fixes cover whole-unpacked-array NBAs in suspendable/forked processes, intra-assignment timing and SVA consequents. [Windows SMT pipe](#source-review-20261011-1) · [Packed-member VPI](#source-review-20261011-2)
 

@@ -12,7 +12,9 @@ developmentEvidence:
   reviewedAt: "2026-10-12"
 access: "Public Python/C++ flow, examples and PDK abstractions; each target technology requires compatible primitive and rule definitions."
 addedAt: "2026-09-05"
-reviewedAt: "2026-10-18"
+reviewedAt: "2026-12-05"
+relations:
+  - { company: "intel", kind: "developed-by", source: "readme" }
 sources:
   - id: "site"
     title: "Official project documentation"
