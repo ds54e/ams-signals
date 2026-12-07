@@ -201,8 +201,8 @@ test('bundles use the narrowest columns that preserve minimum rows and actual co
 
   const bands = bandsWithYearWidth160({ 'year-2026': 20 });
   const separatedSingles = buildActivityMatrixBundles([
-    event('single-new', '2026-12-31'),
-    event('single-old', '2026-10-13'),
+    event('single-new', '2026-08-31'),
+    event('single-old', '2026-06-13'),
   ], bands);
   assert.equal(separatedSingles.length, 2);
   assert.ok(Math.abs(separatedSingles[1].xPx - separatedSingles[0].xPx) > 32);
@@ -213,12 +213,12 @@ test('bundles use the narrowest columns that preserve minimum rows and actual co
   ]);
 
   const bundles = buildActivityMatrixBundles([
-    event('new-a', '2026-12-31'),
-    event('new-b', '2026-12-20'),
-    event('new-c', '2026-12-10'),
-    event('old-a', '2026-09-20'),
-    event('old-b', '2026-09-10'),
-    event('old-c', '2026-09-01'),
+    event('new-a', '2026-08-31'),
+    event('new-b', '2026-08-20'),
+    event('new-c', '2026-08-10'),
+    event('old-a', '2026-05-20'),
+    event('old-b', '2026-05-10'),
+    event('old-c', '2026-05-01'),
   ], bands);
 
   assert.equal(bundles.length, 2);
@@ -233,6 +233,35 @@ test('bundles use the narrowest columns that preserve minimum rows and actual co
   assert.ok(Math.abs(bundles[1].xPx - bundles[0].xPx) > 32);
   assert.ok(Math.abs(bundles[1].xPx - bundles[0].xPx) < 52);
   assert.notEqual(bundles[0].rowStart, bundles[1].rowStart);
+});
+
+test('bundles clamp inside track edges before row packing while preserving newest-first order', () => {
+  const bands = deriveActivityMatrixTimeBands(2026, fixtureDensity);
+  const trackWidth = bands.at(-1)!.endPx;
+
+  // A 4-column late-December bundle (78px wide) would overflow x < 0 unclamped and,
+  // once clamped to xPx = 39, overlaps a nearby single-event bundle around xPx = 42.
+  const edgeBundles = buildActivityMatrixBundles([
+    event('dec-a', '2026-12-28'),
+    event('dec-b', '2026-12-20'),
+    event('dec-c', '2026-12-10'),
+    event('dec-d', '2026-12-01'),
+    event('sep-neighbor', '2026-09-15'),
+  ], bands);
+
+  assert.equal(edgeBundles.length, 2);
+  assert.deepEqual(edgeBundles[0].eventIds, ['dec-a', 'dec-b', 'dec-c', 'dec-d']);
+  assert.deepEqual(edgeBundles[1].eventIds, ['sep-neighbor']);
+  assert.equal(edgeBundles[0].bundleWidthPx, 78);
+  assert.equal(edgeBundles[0].xPx, 39);
+  assert.equal(edgeBundles[0].x, (39 / trackWidth) * 100);
+  assert.equal(edgeBundles[0].rowStart, 0);
+  assert.equal(edgeBundles[1].rowStart, 1);
+
+  for (const bundle of edgeBundles) {
+    assert.ok(bundle.xPx - (bundle.bundleWidthPx / 2) >= 0);
+    assert.ok(bundle.xPx + (bundle.bundleWidthPx / 2) <= trackWidth);
+  }
 });
 
 test('recent proximity includes the exact 32px boundary and excludes the next day', () => {

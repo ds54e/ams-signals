@@ -205,7 +205,14 @@ test('recent bundles use proximity semantics and earlier bundles use period sema
         right.placementTimestamp - left.placementTimestamp || left.eventId.localeCompare(right.eventId, 'en')
       ));
       assert.deepEqual(bundle.eventIds, ordered.map(({ eventId }) => eventId), `${bundle.key} member order`);
-      assert.equal(bundle.xPx, bundle.members.reduce((sum, member) => sum + member.originalXPx, 0) / bundle.members.length);
+      const meanXPx = bundle.members.reduce((sum, member) => sum + member.originalXPx, 0) / bundle.members.length;
+      const halfWidthPx = bundle.bundleWidthPx / 2;
+      const expectedXPx = geometry.trackWidth > bundle.bundleWidthPx
+        ? Math.min(Math.max(meanXPx, halfWidthPx), geometry.trackWidth - halfWidthPx)
+        : geometry.trackWidth / 2;
+      assert.equal(bundle.xPx, expectedXPx);
+      assert.ok(bundle.xPx - halfWidthPx >= 0, `${bundle.key} must not overflow the left track edge`);
+      assert.ok(bundle.xPx + halfWidthPx <= geometry.trackWidth, `${bundle.key} must not overflow the right track edge`);
       // Packing uses the fewest columns that still achieve the minimum row count.
       const maxCols = bundle.mode === 'proximity'
         ? ACTIVITY_MATRIX_RECENT_MAX_BUNDLE_COLUMNS

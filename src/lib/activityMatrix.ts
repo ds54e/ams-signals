@@ -515,13 +515,12 @@ export function buildActivityMatrixBundles(
     if (periodMembers.length > 0) memberGroups.push({ mode: 'period', members: periodMembers });
   }
 
-  const bundles = memberGroups.map(({ mode, members: groupedMembers }): ActivityMatrixBundle => {
+  const bundlesWithRawX = memberGroups.map(({ mode, members: groupedMembers }) => {
     const bundleMembers = [...groupedMembers].sort((left, right) => (
       right.placementTimestamp - left.placementTimestamp
       || left.eventId.localeCompare(right.eventId, 'en')
     ));
-    const xPx = bundleMembers.reduce((sum, member) => sum + member.originalXPx, 0) / bundleMembers.length;
-    const x = (xPx / trackWidth) * 100;
+    const rawXPx = bundleMembers.reduce((sum, member) => sum + member.originalXPx, 0) / bundleMembers.length;
     const minOriginalX = Math.min(...bundleMembers.map(({ originalX }) => originalX));
     const maxOriginalX = Math.max(...bundleMembers.map(({ originalX }) => originalX));
     const eventIds = bundleMembers.map(({ eventId }) => eventId);
@@ -534,7 +533,12 @@ export function buildActivityMatrixBundles(
     const columnCount = activityMatrixBundleColumns(bundleMembers.length, bundleOptions);
     const rowCount = Math.max(activityMatrixBundleRows(bundleMembers.length, bundleOptions), 1);
     const bundleWidthPx = activityMatrixBundleWidthPx(bundleMembers.length, bundleOptions);
-    return {
+    const halfWidthPx = bundleWidthPx / 2;
+    const xPx = trackWidth > bundleWidthPx
+      ? Math.min(Math.max(rawXPx, halfWidthPx), trackWidth - halfWidthPx)
+      : trackWidth / 2;
+    const x = (xPx / trackWidth) * 100;
+    const bundle: ActivityMatrixBundle = {
       key: eventIds.join('|'),
       x,
       xPx,
@@ -557,7 +561,13 @@ export function buildActivityMatrixBundles(
       timeZone: bundleMembers[0].timeZone,
       timeResolution: bundleMembers[0].timeResolution,
     };
-  }).sort((left, right) => left.xPx - right.xPx || left.key.localeCompare(right.key, 'en'));
+    return { rawXPx, bundle };
+  }).sort((left, right) => (
+    left.rawXPx - right.rawXPx
+    || left.bundle.key.localeCompare(right.bundle.key, 'en')
+  ));
+
+  const bundles = bundlesWithRawX.map(({ bundle }) => bundle);
 
   const placements = packActivityMatrixBundleRows(bundles);
   bundles.forEach((bundle, index) => {
