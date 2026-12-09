@@ -7,6 +7,10 @@ scope:
 access: "MIT; tester-specific compilation and execution require separately available tools and compatible ATE."
 addedAt: "2026-11-25"
 reviewedAt: "2026-11-25"
+relations:
+  - company: nxp
+    kind: organization-named-in-source
+    source: company-license
 sources:
   - id: code
     title: "Canonical public implementation"
@@ -24,6 +28,9 @@ sources:
   - id: retained-flow
     title: "Retained conditional-flow transformation implementation"
     url: "https://github.com/Origen-SDK/o2/blob/f4c6b5b91f30b9805aa1044c566e474a646327d1/rust/origen_metal/src/prog_gen/processors/adjacent_if_combiner.rs"
+  - id: company-license
+    title: "Origen 2 project copyright and license"
+    url: "https://github.com/Origen-SDK/o2/blob/master/LICENSE"
 ---
 
 ### Scope and limits
@@ -35,3 +42,7 @@ The entry records the Python/Rust O2 repository only, not the older Ruby Origen 
 ### Maintenance evidence
 
 August 2026 corrects multiline rendering in SMT7 and SMT8 flow generators and adds tests. November revises conditional-flow combination to account for the variables, flags and test results that the first branch can change. The reviewed revision retains this transformation. These are separate substantive corrections to existing test-program generation, not release-number changes. [Flow rendering](#source-rendering) · [Conditional correction](#source-activity) · [Retained transformation](#source-retained-flow).
+
+### Selection boundary
+
+The Company relation records the project's 2019 copyright notice naming NXP Semiconductors and individual contributors. It does not assign sole authorship or a current maintenance role to NXP. [Project copyright and license](#source-company-license).

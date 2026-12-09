@@ -8,6 +8,10 @@ scope:
 access: "MIT-licensed Python library with compiled extensions; operates on simulation traces produced by external RTL simulators."
 addedAt: "2026-12-05"
 reviewedAt: "2026-12-05"
+relations:
+  - company: microsoft
+    kind: organization-named-in-source
+    source: company-license
 sources:
   - id: code
     title: "Canonical wavekit repository"
@@ -23,6 +27,9 @@ sources:
   - id: waveform
     title: "Core waveform abstraction and integer decoding"
     url: "https://github.com/cxzzzz/wavekit/blob/7ed9d8116278b06e012e916a6a12179a53fa062d/src/wavekit/waveform.py"
+  - id: "company-license"
+    title: "wavekit project copyright and license"
+    url: "https://github.com/cxzzzz/wavekit/blob/main/LICENSE"
 ---
 
 ### Scope and limits
@@ -34,5 +41,7 @@ Waveform loading, clock-domain sampling, expression evaluation, pattern matching
 Maintained since July 2024 on `main`, recent releases in October and November 2026 added clock-domain reset handling, aggregation methods, unified `wavekit.open` readers and signed/reflected integer decoding fixes on November 29, 2026. [Integer decoding fix](#source-activity).
 
 ### Selection boundary
+
+The [project license](#source-company-license) carries a Microsoft Corporation copyright notice, supporting license attribution without establishing development or maintenance.
 
 Unlike domain-specific languages such as WAL or interactive GUI viewers, wavekit exposes idiomatic Python waveform objects, clock-domain sampling and vectorized post-processing for latency, FIFO occupancy and regression diff scripts. Source inspection only; no traces or tests were executed.

@@ -13,6 +13,10 @@ developmentEvidence:
 access: "MIT; real instruments require a compatible vendor VISA library or PyVISA-py, with the latter's optional transport dependencies installed as needed."
 addedAt: "2026-11-24"
 reviewedAt: "2026-11-24"
+relations:
+  - company: keysight
+    kind: organization-named-in-source
+    source: code
 sources:
   - id: website
     title: "Official project website or documentation"
@@ -54,3 +58,7 @@ The reviewed main-branch change handles an HP block length that includes its ter
 PyVISA provides the portable session and instrument-I/O API and can use different backends. Installing PyVISA-py and selecting `ResourceManager('@py')` chooses its Python transport implementation through that same API. The backend still needs the relevant host support, such as PyUSB for USB or a GPIB library for GPIB; it is not a guarantee of every VISA operation on every host. [Backend selection](#source-backend-selection) · [Python backend](#source-python-backend) · [Session dispatch](#source-python-backend-implementation) · [Transport dependencies](#source-python-backend-requirements).
 
 The Code link, Scope, development provenance and activity refer to PyVISA. The separately maintained backend is linked as an implementation choice; its credits and repository history are not included here. PyVISA-sim remains a different workflow for virtual instruments and driver regression.
+
+### Selection boundary
+
+The repository README acknowledges Keysight-assisted testing. The Company relation records that named testing support; it does not establish Keysight development or maintenance of PyVISA. [Repository acknowledgment](#source-code).

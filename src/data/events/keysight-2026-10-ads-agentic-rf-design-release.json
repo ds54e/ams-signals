@@ -1,0 +1,25 @@
+{
+  "id": "keysight-2026-10-ads-agentic-rf-design-release",
+  "when": {
+    "start": "2026-10-06",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "keysight"
+  ],
+  "people": [],
+  "headline": "Keysight announces ADS 2027 agentic AI capabilities for RF circuit generation and simulation",
+  "fact": "Keysight announced ADS 2027 capabilities connecting engineers' AI agents to radio-frequency circuit-design tools for circuit generation, verification and optimization. The release describes Model Context Protocol servers, recorded macros and Python code representations of graphical designs, with Keysight simulation checking agent outputs. Keysight states that the MCP servers, macro recording and Python generation are available in ADS 2027 and RF Circuit Simulation Professional. This records a vendor product announcement rather than independently validated design results or customer deployment.",
+  "sources": [
+    {
+      "title": "Keysight Advances its Design Software with Agentic AI",
+      "url": "https://www.keysight.com/zz/en/about/newsroom/catalog/news-release.2026.1006_pr26-095-keysight-advances-its-design-software-with-agentic-ai.html",
+      "kind": "press-release",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-09",
+      "summary": "Official Keysight news release dated October 6, 2026 describes ADS 2027 MCP servers, macro recording and Python code representations connecting AI agents to RF circuit generation, verification and optimization."
+    }
+  ],
+  "addedAt": "2026-12-09"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "celera-semiconductor-2025-03-chiphub-buck-behavioral-model",
+  "when": {
+    "start": "2025-03-18",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "celera-semiconductor"
+  ],
+  "people": [],
+  "headline": "Celera announces ChipHUB-designed buck-converter sampling with an auto-generated behavioral model",
+  "fact": "Celera Semiconductor announced customer sampling of a high-voltage buck converter designed through its ChipHUB software platform. The release describes a software-driven analog IC flow spanning specification through manufacturing release and states that ChipHUB produces an auto-generated front-end behavioral model tuned to silicon behavior, alongside using digital IP to train analog-design agent models. These are vendor-reported capabilities in a press release and do not independently establish priority, silicon correlation or productivity claims.",
+  "sources": [
+    {
+      "title": "Celera Samples the First Ever Analog IC Completely Designed by Software",
+      "url": "https://www.prnewswire.com/news-releases/celera-samples-the-first-ever-analog-ic-completely-designed-by-software-302399142.html",
+      "kind": "press-release",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-09",
+      "summary": "PR Newswire release issued by Celera Incorporated on March 18, 2025 describes ChipHUB-designed buck-converter sampling and an auto-generated front-end behavioral model tuned to silicon behavior."
+    }
+  ],
+  "addedAt": "2026-12-09"
+}

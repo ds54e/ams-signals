@@ -15,6 +15,13 @@ developmentEvidence:
 access: "Public source implementation; tool and environment requirements are documented by the project."
 addedAt: "2026-09-05"
 reviewedAt: "2026-12-05"
+relations:
+  - company: intel
+    kind: organization-named-in-source
+    source: company-sponsors
+  - company: marvell
+    kind: organization-named-in-source
+    source: company-sponsors
 sources:
   - id: "code"
     title: "Canonical Verilator repository"
@@ -93,6 +100,9 @@ sources:
   - id: spicebind-host
     title: "SpiceBind HDL-hosted ngspice integration and qualified hosts"
     url: "https://github.com/themperek/spicebind/blob/668b9a6a1b474f7b5181b5caed915e8d0a1505bd/README.md"
+  - id: "company-sponsors"
+    title: "Verilator contributors and origins"
+    url: "https://verilator.org/guide/latest/contributors.html"
 ---
 
 ### Implementation
@@ -124,3 +134,7 @@ The coverage visitor saves and restores its state around each assertion/cover no
 The reviewed master head is `81c7a56e16bbd937bfd9dbedb9e40f3fd4a12308`; its later commentary-only change is ordering history, while the November 15 repair is the meaningful checkpoint on that first-parent chain. Default-branch integration is not a stable-release claim. Source and regression inspection did not include an upstream test run.
 
 On November 27 the SVA NFA builder was corrected to propagate Boolean-leaf context into nested disjunction operands, with regressions for three-term disjunctions after delayed antecedents. The November 28 VPI driver regression adds executable C++ and SystemVerilog cases for read/write access across driver shapes. The reviewed meaningful checkpoint is the test integration; the later bit-builtin wrapper commit remains the raw head. These changes support existing Verification rather than a new Scope or runtime AI classification. Tests were inspected, not executed; master integration is not a stable-release claim. [SVA repair](#source-review-20261128-sva) · [VPI integration](#source-review-20261128-activity) · [Retained regression](#source-review-20261128-vpi-test).
+
+### Selection boundary
+
+The [contributors documentation](#source-company-sponsors) lists Intel and Marvell as previous major corporate sponsors.

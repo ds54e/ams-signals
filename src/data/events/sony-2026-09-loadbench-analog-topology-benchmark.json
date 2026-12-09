@@ -26,11 +26,10 @@
     },
     {
       "title": "LOADBench manuscript and artifact description",
-      "url": "https://arxiv.org/html/2610.21591",
+      "url": "https://arxiv.org/abs/2610.21591",
       "kind": "paper",
-      "dateBasis": "published",
-      "checkedAt": "2026-10-19",
-      "summary": "The October 15, 2026 manuscript describes topology data, ngspice testbenches and six benchmark tasks; generation and topology selection qualify beyond sizing-only optimization."
+      "checkedAt": "2026-12-09",
+      "summary": "The arXiv record dates the initial upload to October 15, 2026 and a revised version to October 21, 2026, linking MLCAD 2026 proceedings DOI 10.1145/3831599.3840321. The manuscript describes topology data, ngspice testbenches and six benchmark tasks; generation and topology selection qualify beyond sizing-only optimization."
     }
   ],
   "addedAt": "2026-10-19"

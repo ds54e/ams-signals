@@ -17,6 +17,13 @@ developmentEvidence:
 access: "Public source implementation; tool and environment requirements are documented by the project."
 addedAt: "2026-09-05"
 reviewedAt: "2026-11-15"
+relations:
+  - company: amd
+    kind: organization-named-in-source
+    source: company-incubation
+  - company: microsoft
+    kind: organization-named-in-source
+    source: company-incubation
 sources:
   - id: "code"
     title: "Canonical CIRCT repository"
@@ -59,6 +66,9 @@ sources:
   - id: review-20261115-declaration
     title: "Public C verification-flavor enum and setter declaration"
     url: https://github.com/llvm/circt/blob/a992b81c553304bf2b190102d41856942de334a3/include/circt-c/Firtool/Firtool.h
+  - id: "company-incubation"
+    title: "Proposal for CIRCT incubator project"
+    url: "https://lists.llvm.org/pipermail/llvm-dev/2020-July/143063.html"
 ---
 
 ### Implementation
@@ -86,3 +96,7 @@ The reviewed IR transformations, synthesis lowering and verification operations 
 ### Development provenance
 
 Reviewed 2026-10-01: **AI-ASSISTED**. Explicit Assisted-by attribution accompanies a new scheduler implementation, FIFO/arbiter integration and tests. It adds a meaningful optional arbitration architecture for high fan-in, within the much larger compiler infrastructure. [Attributed scheduler implementation](#source-development-1); [Current scheduler integration](#source-development-2).
+
+### Selection boundary
+
+The [original incubation proposal](#source-company-incubation) names Xilinx and Microsoft participants in formation discussions, with Xilinx recorded under AMD's existing alias.

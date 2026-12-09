@@ -1,0 +1,32 @@
+{
+  "id": "maieutic-2026-10-analog-agent-self-distillation-talk",
+  "when": {
+    "start": "2026-10-30",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "maieutic-semiconductors"
+  ],
+  "people": [],
+  "headline": "Maieutic advertises a technical session on continual learning for analog circuit-design agents",
+  "fact": "Maieutic Semiconductors and Lossfunk advertised an October 30 technical session by Maieutic CTO Krishna Sankar M on applying on-policy self-distillation to semiconductor circuit design. The organizer description covers student-generated trajectories, teacher feedback, implementation challenges and information leakage, while identifying Krishna Sankar M's work as building self-improving agentic AI solutions for analog circuit design. This records the advertised technical session and topic; no recording, implementation or measured circuit-design outcome was inspected.",
+  "sources": [
+    {
+      "title": "Maieutic Semiconductors company update: October 30 technical session",
+      "url": "https://www.linkedin.com/company/maieutic-semiconductors",
+      "kind": "company-page",
+      "dateBasis": "presented",
+      "checkedAt": "2026-12-09",
+      "summary": "The company announcement explicitly gives October 30, 2026 as the session date and names Maieutic CTO Krishna Sankar M and the continual-learning circuit-design topic."
+    },
+    {
+      "title": "On Continual Learning without forgetting via on-policy self-distillation for Semiconductor Circuit design",
+      "url": "https://luma.com/anwdy1mx",
+      "kind": "proceedings",
+      "checkedAt": "2026-12-09",
+      "summary": "The organizer event page describes on-policy self-distillation for semiconductor circuit design and identifies Krishna Sankar M's work on self-improving agentic AI solutions for analog circuit design."
+    }
+  ],
+  "addedAt": "2026-12-09"
+}

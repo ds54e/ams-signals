@@ -13,6 +13,16 @@ developmentEvidence:
 access: "BSD-3-Clause Python/C++ source and versioned releases; requires a supported external HDL simulator and compatible Python/native build setup. The 2.1 pytest plugin is opt-in and its API is experimental."
 addedAt: "2026-09-05"
 reviewedAt: "2026-12-05"
+relations:
+  - company: cadence
+    kind: organization-named-in-source
+    source: company-sponsors
+  - company: siemens-eda
+    kind: organization-named-in-source
+    source: company-sponsors
+  - company: synopsys
+    kind: organization-named-in-source
+    source: company-sponsors
 sources:
   - id: "code"
     title: "Canonical cocotb repository"
@@ -88,6 +98,9 @@ sources:
   - id: python-afe-model
     title: "Python analog front-end model with PGA, ADC and digital control"
     url: "https://github.com/cocotb/cocotb/blob/master/docs/source/analog_model.rst"
+  - id: "company-sponsors"
+    title: "cocotb project sponsors"
+    url: "https://www.cocotb.org/"
 ---
 
 ### Implementation
@@ -123,5 +136,7 @@ cocotb provides the coroutine test interface; cocotbext-axi separately implement
 A Claude-credited correction changes the executable nox release backport tool to find consumed newsfragments from the release branch fork point. The correction remains in current code. This supports AI-assisted development. [AI-credited executable implementation](#source-development-implementation-20261018) · [Retained executable code at the reviewed canonical head](#source-development-retained-20261018).
 
 ### Selection boundary
+
+The [project sponsor statements](#source-company-sponsors) name Cadence, Siemens EDA and Synopsys as providers of simulator licenses for project testing.
 
 Small companion extensions such as [cocotbext-i2c](#source-related-i2c-extension) (single-protocol I2C BFM) and [cocotbext-interface](#source-related-interface-extension) (Python handle-grouping wrapper) are referenced here rather than listed separately; their separate capabilities, provenance and repository activity are not attributed to cocotb.

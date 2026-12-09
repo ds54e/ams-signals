@@ -17,6 +17,10 @@ developmentEvidence:
 access: "BSD-3-Clause flow scripts; tools, designs and PDKs retain separate terms. Requires compatible Yosys, OpenROAD, KLayout and platform data; optional equivalence checks require Kepler Formal, and AutoTuner has additional Python/Ray dependencies."
 addedAt: "2026-12-06"
 reviewedAt: "2026-12-06"
+relations:
+  - company: qualcomm
+    kind: organization-named-in-source
+    source: company-paper
 sources:
   - id: "code"
     title: "Canonical OpenROAD-flow-scripts repository"
@@ -47,6 +51,10 @@ sources:
   - id: "maintenance-earlier"
     title: "Reject missing SYNTH_KEEP_MODULES selections"
     url: "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/commit/5123e4d427027b268638c6c036a45d9ce17f4b3d"
+  - id: "company-paper"
+    title: "Toward an Open-Source Digital Flow: First Learnings from the OpenROAD Project"
+    url: "https://vlsicad.ucsd.edu/Publications/Conferences/371/c371.pdf#page=4"
+    purpose: "paper"
 ---
 
 ### Scope and limits
@@ -66,5 +74,7 @@ October 29, 2026 maintenance rejects synthesis keep-module names absent from the
 The attributed commit carries a Claude co-author trailer using Anthropic's address and adds executable design-change tracking around parasitic estimation. It is an ancestor of the reviewed master head and is integrated by PR #4936; the pinned routing script retains the conditional logic. This supports AI-assisted development for that change independently of AutoTuner's runtime classification. [Credited diff](#source-dev-parasitics) · [Integration](#source-activity) · [Retained script](#source-routing-script).
 
 ### Selection boundary
+
+The [ORFS README](#source-overview) cites a [project paper](#source-company-paper) whose acknowledgments name project participants at Qualcomm.
 
 The reusable contribution is the maintained flow, platform integration, formal-check orchestration and optional PPA search surrounding the separately cataloged OpenROAD engine. Source and history inspection support this entry; flow execution and physical signoff were not reproduced. [Flow contract](#source-overview) · [Search implementation](#source-autotuner).

@@ -9,6 +9,10 @@ scope:
 access: "Apache-2.0; physical measurements require supported instruments and DUT interfaces."
 addedAt: "2026-11-25"
 reviewedAt: "2026-11-25"
+relations:
+  - company: analog-devices
+    kind: organization-named-in-source
+    source: company-notice
 sources:
   - id: website
     title: "Project documentation"
@@ -27,6 +31,9 @@ sources:
   - id: compatibility
     title: "Python 3.9 test runner compatibility"
     url: "https://github.com/PyICe-ADI/PyICe/commit/c5a8f230d4a05b5c8c364901aca9a576dac275a4"
+  - id: company-notice
+    title: "PyICe project copyright notice"
+    url: "https://github.com/PyICe-ADI/PyICe/blob/main/NOTICE"
 ---
 
 ### Scope and limits
@@ -36,3 +43,7 @@ The channel abstraction covers bench equipment and physical IC register access i
 ### Maintenance evidence
 
 The October 16, 2026 integration implements signed preset encoding and range checks for integer channels, including regression cases and register-map import handling. October 20 integrates test-result summary changes. November 20 repairs the Python 3.9 CI runner configuration rather than dropping that tested version. [Register presets](#source-register-presets) · [Test-result integration](#source-activity) · [Compatibility maintenance](#source-compatibility).
+
+### Selection boundary
+
+The Company relation records Analog Devices in the top-level 2023 product copyright notice, before the separate third-party inventory. This project-level notice supports organization attribution without asserting a stronger development or current maintenance role. [Project notice](#source-company-notice).

@@ -9,6 +9,10 @@ scope:
 access: "MPL-2.0 for the core; plugins can have separate terms."
 addedAt: "2026-11-24"
 reviewedAt: "2026-11-28"
+relations:
+  - company: keysight
+    kind: organization-named-in-source
+    source: scpi-step
 sources:
   - id: website
     title: "Project documentation"
@@ -55,3 +59,5 @@ The selected meaningful checkpoint in the saved capture is 2026-11-11 UTC. Sourc
 ### Selection boundary
 
 OpenTAP's built-in SCPI step exposes configurable command/query actions, response matching, verdict rules and result publication within its plugin-oriented test plans. OpenHTF instead defines Python test phases and plug interfaces; its parallel phase example is not a replacement for the OpenTAP step and plugin contracts. Retain both without treating a shared test-sequencing goal as equivalent instrument coverage. [SCPI step](#source-scpi-step) · [OpenHTF example](#source-related-openhtf-phases).
+
+The Company relation records Keysight Technologies in the SCPI step's 2012-2019 copyright notice. This attribution is limited to the named source and does not establish a project-wide development or current maintenance role. [Copyright notice](#source-scpi-step).

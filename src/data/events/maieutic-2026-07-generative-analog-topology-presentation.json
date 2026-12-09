@@ -23,6 +23,14 @@
       "summary": "The company post explicitly gives July 27, 2026, room 104C, noon, the presenter and the GenAI circuit-design topic."
     },
     {
+      "title": "Si2 DAC 2026 flyer: GenAI Powered Circuits abstract",
+      "url": "https://si2.org/wp-content/uploads/Documents/Si2-DAC-Flyer.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
+      "checkedAt": "2026-12-09",
+      "summary": "Official Si2 DAC flyer (page 3) identifies Rakesh Kumar's July 27 session and describes a generative AI framework that modifies circuit topologies during optimization with PDK awareness, simulation-based evaluation and OpenAccess integration."
+    },
+    {
       "title": "UTEC: Maieutic founders and analog-design scope",
       "url": "https://www.ut-ec.co.jp/english/our_companies/maieutic-semiconductors-pvt-ltd/",
       "kind": "company-page",

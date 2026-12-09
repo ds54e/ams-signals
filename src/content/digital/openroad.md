@@ -13,6 +13,13 @@ developmentEvidence:
 access: "Public source under BSD-3-Clause; build dependencies and process-stack inputs remain project- and technology-specific."
 addedAt: "2026-09-05"
 reviewedAt: '2026-11-24'
+relations:
+  - company: google
+    kind: organization-named-in-source
+    source: company-governance
+  - company: qualcomm
+    kind: organization-named-in-source
+    source: company-contributors
 sources:
   - id: "code"
     title: "Canonical OpenROAD repository"
@@ -97,6 +104,12 @@ sources:
   - id: "companion-mcp-flow"
     title: "OpenROAD-MCP tracked ORFS targets and run-specific metrics"
     url: "https://github.com/The-OpenROAD-Project/OpenROAD-MCP/blob/0f76198bbf3955deb7b77a0c0d58dcaf750adc47/typescript/src/tools/flow_run.ts"
+  - id: "company-governance"
+    title: "Google Joins the OpenROAD Initiative as Principal Member to Accelerate Open Source Silicon Innovation"
+    url: "https://openroadinitiative.org/google-joins-ori/"
+  - id: "company-contributors"
+    title: "The OpenROAD Team — Partners & Alumni"
+    url: "https://openroad.org/about/people"
 ---
 
 ### Implementation
@@ -110,6 +123,8 @@ The following integration adds three routed SKY130HD GCD net regressions, coveri
 Design geometry is Manhattan-only. The reviewed ITF reader supports conformal dielectric shells with `THICKNESS = 0` and no `BW_T`; leakage is diagnostic, not signoff qualification. Upstream timing measurements depend on their specific routed designs, tolerances and thread count and are not generalized here. These are reviewed development commits; tagged-release inclusion and independent solver/EDA execution were not verified. Conventional Layout and the existing development-provenance label remain unchanged. [Limits](#source-review-20261024-fsv-readme) · [BSD-3-Clause](#source-review-20261024-license).
 
 ### Selection boundary
+
+The [initiative announcement](#source-company-governance) records Google as a Principal Member, while the [project team page](#source-company-contributors) lists Sorin Dobre of Qualcomm among acknowledged partners and alumni.
 
 OpenROAD-MCP connects external assistants to persistent OpenROAD sessions and tracked OpenROAD-flow-scripts jobs, with target/override validation and current-run metric collection. It is retained as an installation and integration reference for this toolchain, rather than a separate engine choice. Its ORFS synthesis orchestration, agent clients, development attribution and repository activity are not inherited by the OpenROAD entry. [Companion setup](#source-companion-mcp) · [ORFS execution adapter](#source-companion-mcp-flow).
 

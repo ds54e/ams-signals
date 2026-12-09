@@ -15,6 +15,10 @@ developmentEvidence:
 access: "BSD-2-Clause project source, with separate GHC-derived notices. Reviewed development packages are version 1.11.0 and require compatible GHC >=9.6 and <9.15, matching Clash libraries and Haskell dependencies. Generated-HDL simulation and FPGA/ASIC implementation require separately supplied tools."
 addedAt: "2026-11-15"
 reviewedAt: "2026-11-15"
+relations:
+  - company: google
+    kind: organization-named-in-source
+    source: license
 sources:
   - id: "official"
     title: "Official Clash website"
@@ -95,3 +99,7 @@ The actual default is master; current Cabal packages identify development versio
 Project terms are BSD-2-Clause; GHC-derived files carry a separate three-clause notice. Development metadata requires GHC >=9.6 and <9.15 and matching 1.11.0 clash-lib/clash-prelude packages, alongside declared Haskell libraries; compatible compiler/package combinations matter. Generated-HDL simulation, synthesis and FPGA/ASIC implementation rely on separate tools with their own requirements. [Project license](#source-license) · [GHC notice](#source-ghc-license) · [Frontend dependencies](#source-dependencies) · [Library dependencies](#source-library-dependencies)
 
 The record pins repository identity, actual master head 920973d and capture time. Its complete 3,326-commit first-parent chain was reconstructed to the root from public commit metadata; merge integrations count once, without their side-branch commits. UTC committer buckets preserve imported/history-date limitations and do not verify push times. The latest commit date is November 12; the manually reviewed meaningful SHA is 94fd741, October 27. November is partial. No Haskell/HDL compilation or upstream regression suite was run. [Canonical repository](#source-code) · [Meaningful implementation](#source-activity)
+
+### Selection boundary
+
+The [project license](#source-license) names Google Inc. in its copyright notice.

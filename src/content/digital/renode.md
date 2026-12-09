@@ -7,6 +7,19 @@ scope:
 access: "MIT; bundled components and external models can have separate terms."
 addedAt: "2026-11-24"
 reviewedAt: "2026-11-24"
+relations:
+  - company: silicon-labs
+    kind: organization-named-in-source
+    source: website
+  - company: microchip
+    kind: organization-named-in-source
+    source: website
+  - company: analog-devices
+    kind: organization-named-in-source
+    source: website
+  - company: google
+    kind: organization-named-in-source
+    source: website
 sources:
   - id: website
     title: "Official project website or documentation"
@@ -33,3 +46,7 @@ The reviewed v1.17.1 external-control code can opt into selected host-clock over
 Additional context: [Public v1.17.1](#source-release).
 
 Digital Verification follows the virtual target, firmware execution and HDL co-simulation. Integration with external test orchestration is useful but is not physical board measurement or a second catalog listing.
+
+### Selection boundary
+
+The [project website](#source-website) describes collaborations with Silicon Labs, Microchip, Analog Devices and the Google ChromeOS team.

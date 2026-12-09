@@ -8,6 +8,10 @@ scope:
 access: "Apache-2.0 verification suite; requires a SystemVerilog/UVM simulator, RISC-V toolchain and reference instruction-set simulator."
 addedAt: "2026-11-29"
 reviewedAt: "2026-11-29"
+relations:
+  - company: google
+    kind: organization-named-in-source
+    source: company-copyright
 sources:
   - id: code
     title: "Canonical RISCV-DV repository"
@@ -22,6 +26,9 @@ sources:
   - id: earlier
     title: "Fix Zcb instruction format and register constraints"
     url: "https://github.com/chipsalliance/riscv-dv/commit/79253f6b4122f2f643c20fb0de117492338ab8fb"
+  - id: "company-copyright"
+    title: "RISCV-DV regression script copyright"
+    url: "https://github.com/chipsalliance/riscv-dv/blob/master/run.py"
 ---
 
 ### Scope and limits
@@ -33,5 +40,7 @@ RISCV-DV covers conventional Verification through reusable SystemVerilog/UVM and
 March 27, 2026 fixed Zcb compressed-instruction formats and register constraints, and October 28, 2026 merged PR #1052 on `master`, replacing the removed Python `imp` module with `importlib` in `pygen` for Python 3.12 compatibility alongside Verilator CI updates. [Zcb fix](#source-earlier) · [pygen importlib fix](#source-pygen-fix) · [PR #1052 merge](#source-activity).
 
 ### Selection boundary
+
+The [regression script](#source-company-copyright) names Google LLC in its copyright notice.
 
 Alongside general UVM and PyVSC testbench libraries, RISCV-DV contributes a processor-specific constrained-random RISC-V instruction generator and ISS comparison harness. Source inspection only; no RTL simulation was independently executed, and development provenance was not assigned without credited retained-code evidence.

@@ -8,6 +8,10 @@ scope:
 access: "BSD-3-Clause C++/Python source with PyTorch and native dependencies; GPU acceleration requires compatible CUDA hardware and software. CPU execution is supported; external design data and timing dependencies have separate requirements."
 addedAt: "2026-12-06"
 reviewedAt: "2026-12-06"
+relations:
+  - company: nvidia
+    kind: organization-named-in-source
+    source: company-paper
 sources:
   - id: "code"
     title: "Canonical DREAMPlace repository"
@@ -28,6 +32,10 @@ sources:
   - id: "maintenance-earlier"
     title: "Automatically enable macro placement for movable macros"
     url: "https://github.com/limbo018/DREAMPlace/commit/6627f3327e6cc17db7782c0b90073a498531ca3c"
+  - id: "company-paper"
+    title: "DREAMPlace: Deep Learning Toolkit-Enabled GPU Acceleration for Modern VLSI Placement"
+    url: "https://research.nvidia.com/publication/2019-06_dreamplace-deep-learning-toolkit-enabled-gpu-acceleration-modern-vlsi-placement"
+    purpose: "paper"
 ---
 
 ### Scope and limits
@@ -47,5 +55,7 @@ July 18, 2026 integration enables macro-placement settings automatically when mo
 Recent default-branch commits and trailers, the cited technical changes, and AI-attribution commit/merged-PR searches did not establish a credited retained AI code contribution. No development badge is assigned; the project's deep-learning-toolkit terminology concerns implementation infrastructure and does not prove development provenance. [Reviewed history](#source-history) · [Implementation context](#source-overview).
 
 ### Selection boundary
+
+The [DREAMPlace publication page](#source-company-paper) identifies Mark Haoxing Ren as affiliated with NVIDIA.
 
 The independently usable contribution is a placement research engine with accelerated numerical kernels and configurable objectives. Source and history inspection support the entry; published speedups, placement quality and timing results were not independently reproduced. [Placement implementation](#source-placement) · [Project documentation](#source-overview).

@@ -1,8 +1,8 @@
 {
   "id": "solidvue-2023-11-spad-tof-systemverilog-modeling",
   "when": {
-    "start": "2023-11",
-    "precision": "month"
+    "start": "2023-11-15",
+    "precision": "day"
   },
   "kind": "technical",
   "companies": [
@@ -11,7 +11,7 @@
   ],
   "people": [],
   "headline": "SolidVue and Scientific Analog authors model a SPAD-to-histogram sensor in SystemVerilog",
-  "fact": "A DVCon Europe 2023 paper by SolidVue and Sungkyunkwan University authors with Scientific Analog coauthor Jaemin Park reports a SystemVerilog/XMODEL simulation platform for a SPAD-based time-of-flight sensor. Poisson-based photon and dark-count models include detection probability and dead time, and connect 64 SPADs and analog front ends to a TDC, histogram counter and timing controller. The paper shows histogram responses under varied sensor and illumination parameters and reports approximately 4.6 minutes for a 1.5-m proximity-sensor simulation. The testbench uses a 600-MHz eight-phase PLL clock with 6-ps RMS jitter. These are system-model results; measured-silicon correlation was not demonstrated.",
+  "fact": "A DVCon Europe 2023 paper scheduled for presentation on November 15 by SolidVue and Sungkyunkwan University authors with Scientific Analog coauthor Jaemin Park reports a SystemVerilog/XMODEL simulation platform for a SPAD-based time-of-flight sensor. Poisson-based photon and dark-count models include detection probability and dead time, and connect 64 SPADs and analog front ends to a TDC, histogram counter and timing controller. The paper shows histogram responses under varied sensor and illumination parameters and reports approximately 4.6 minutes for a 1.5-m proximity-sensor simulation. The testbench uses a 600-MHz eight-phase PLL clock with 6-ps RMS jitter. These are system-model results; measured-silicon correlation was not demonstrated.",
   "sources": [
     {
       "title": "System-Level Simulation of a SPAD-Based Time-of-Flight Sensor in SystemVerilog — paper",
@@ -22,12 +22,20 @@
       "summary": "The eight-page paper explicitly affiliates Jaemin Park with Scientific Analog, rather than inferring company authorship from tool use. Sections IV–V specify clock/jitter conditions and 4,095 TOF measurements, not histogram bins."
     },
     {
+      "title": "DVCon Europe 2023 official conference program: P2.2",
+      "url": "https://archive.dvcon-europe.org/wp-content/uploads/sites/14/2023/11/DVCon_Europe_2023_Conference_Program_v7.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
+      "checkedAt": "2026-12-09",
+      "summary": "Official DVCon Europe 2023 program PDF (page 22) schedules the paper in session P2.2 on November 15, 2023 (13:00–14:30) and identifies SolidVue and Scientific Analog author affiliations. This records the scheduled presentation date rather than an inferred first-publication day."
+    },
+    {
       "title": "DVCon Europe 2023 official program: P2.2",
       "url": "https://archive.dvcon-europe.org/2023-program-grid/",
       "kind": "proceedings",
       "dateBasis": "presented",
       "checkedAt": "2026-10-25",
-      "summary": "Official November 2023 conference program includes the paper in P2.2. The Event retains month precision rather than asserting an unverified first-publication day."
+      "summary": "Official November 2023 conference program grid includes the paper in session P2.2."
     }
   ],
   "addedAt": "2026-10-09"

@@ -13,6 +13,10 @@ developmentEvidence:
 access: "Open-source Python package installable with pip; cocotb supplies simulator interaction and scheduling."
 addedAt: "2026-09-14"
 reviewedAt: '2026-10-23'
+relations:
+  - company: siemens-eda
+    kind: organization-named-in-source
+    source: readme
 sources:
   - id: "code"
     title: "Canonical pyuvm repository"
@@ -51,3 +55,7 @@ The August 31 packaging change moves the implementation into a src layout and ad
 ### Development provenance
 
 Claude is credited for implementing the executable SimpleMem UVM-agent example and simulator build integration. The canonical project retains the example and build targets. This supports AI-assisted development. [AI-credited executable implementation](#source-development-implementation-20261018) · [Retained executable code at the reviewed canonical head](#source-development-retained-20261018).
+
+### Selection boundary
+
+The [reviewed README](#source-readme) names Siemens EDA in its copyright statement and acknowledges the company's support.

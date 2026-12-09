@@ -10,6 +10,10 @@ scope:
 access: "Open-source Java/Python framework; device checkpoints and downstream bitstream flows require compatible AMD/Xilinx Vivado tools."
 addedAt: "2026-11-29"
 reviewedAt: "2026-11-29"
+relations:
+  - company: amd
+    kind: organization-named-in-source
+    source: code
 sources:
   - id: code
     title: "Canonical RapidWright repository"
@@ -39,5 +43,7 @@ RapidWright covers conventional Design (programmatic EDIF/logical netlist editin
 June 30, 2026 shipped v2026.1.0-beta with Vivado compatibility and clock-routing fixes, November 11, 2026 shipped v2026.1.2-beta improving RWRoute congestion/timing handling and multi-DCP merging, and November 23, 2026 landed thread-safety and netlist-parallelism updates on `master`. [v2026.1.0-beta](#source-earlier) · [v2026.1.2-beta](#source-release) · [Thread-safety fix](#source-activity).
 
 ### Selection boundary
+
+The [repository README](#source-code) identifies RapidWright as a project from AMD Research and Advanced Development, formerly Xilinx Research Labs.
 
 Alongside open FPGA place-and-route tools such as nextpnr, RapidWright provides programmatic access to pre-implemented Vivado DCP blocks and partial routing on commercial AMD devices. Source inspection only; no Vivado checkpoint or RWRoute run was independently executed, and development provenance was not assigned without credited retained-code evidence.

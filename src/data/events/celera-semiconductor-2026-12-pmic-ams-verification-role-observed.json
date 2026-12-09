@@ -1,0 +1,25 @@
+{
+  "id": "celera-semiconductor-2026-12-pmic-ams-verification-role-observed",
+  "when": {
+    "start": "2026-12-09",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "celera-semiconductor"
+  ],
+  "people": [],
+  "headline": "Celera listing assigns Verilog-AMS and RNM mixed-signal verification for PMIC integration",
+  "fact": "A public Celera Semiconductor job listing observed on December 9 assigns Digital IC Design Lead responsibilities for PMIC architecture, power sequencing, fault handling and analog/digital integration. The role explicitly requires driving mixed-signal simulations using Verilog-AMS or real-number modeling to verify hardware/software interactions. The listing exposes only a relative posting age, so December 9 records the observation date rather than the original publication date. This is hiring evidence, not proof of completed deployment or an active vacancy.",
+  "sources": [
+    {
+      "title": "Celera Semiconductor: Digital IC Design Lead (PMIC & Mixed-Signal)",
+      "url": "https://www.linkedin.com/jobs/view/digital-ic-design-lead-pmic-mixed-signal-at-celera-semiconductor-4390740706",
+      "kind": "job-posting",
+      "dateBasis": "observed",
+      "checkedAt": "2026-12-09",
+      "summary": "Employer-attributed listing inspected on December 9, 2026 explicitly assigns driving mixed-signal simulations using Verilog-AMS or Real Number Modeling for PMIC integration; original posting date was not exposed."
+    }
+  ],
+  "addedAt": "2026-12-09"
+}

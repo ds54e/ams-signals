@@ -12,6 +12,13 @@ scope:
 access: "Public Rust compiler, interpreter and debugger; external RTL simulation and implementation tools are configured separately."
 addedAt: "2026-09-22"
 reviewedAt: "2026-11-25"
+relations:
+  - company: intel
+    kind: organization-named-in-source
+    source: company-paper
+  - company: amd
+    kind: organization-named-in-source
+    source: company-paper
 sources:
   - id: "official"
     title: "Official Calyx website"
@@ -48,6 +55,10 @@ sources:
   - id: auxin-repl
     title: "Retained fixed-point number CLI"
     url: "https://github.com/calyxir/calyx/blob/e1bca4bf6779ccc98b5099f9a2284ca3b0bef637/tools/fixed_cli/src/main.rs"
+  - id: "company-paper"
+    title: "A Compiler Infrastructure for Accelerator Generators"
+    url: "https://www.cs.cornell.edu/~asampson/media/papers/calyx-asplos2021.pdf#page=13"
+    purpose: "paper"
 ---
 
 ### Implementation
@@ -67,3 +78,7 @@ The selected meaningful checkpoint in the existing capture is 2026-11-17 UTC. So
 Design covers the explicit hardware IR and compiler construction surface. Synthesis covers optimization and lowering from accelerator descriptions to RTL, without gate-level technology mapping or Layout. Verification covers Cider execution and its interactive debugger: users can step clock ticks, break on control groups and inspect ports, registers and memories. This is a documented design-debugging surface, not merely internal regression machinery. [Interpreter](#source-interpreter); [debugger](#source-debugger).
 
 The reviewed compiler and interpreter are conventional; all runtime AI flags remain false. The reviewed primary sources do not establish qualifying AI implementation provenance.
+
+### Selection boundary
+
+The [paper acknowledgments](#source-company-paper) name Intel research support and Xilinx software donations, with Xilinx recorded under AMD's existing alias.

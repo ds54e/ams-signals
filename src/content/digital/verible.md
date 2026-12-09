@@ -15,6 +15,10 @@ developmentEvidence:
 access: "Public source implementation; tool and environment requirements are documented by the project."
 addedAt: "2026-09-05"
 reviewedAt: "2026-10-18"
+relations:
+  - company: google
+    kind: organization-named-in-source
+    source: company-authors
 sources:
   - id: "code"
     title: "Canonical Verible repository"
@@ -51,6 +55,9 @@ sources:
   - id: "related-asfigo-svalint"
     title: "Related Verible-based SVA assertion linter (AsFigo svalint)"
     url: "https://github.com/AsFigo/svalint"
+  - id: "company-authors"
+    title: "Verible copyright authors"
+    url: "https://github.com/chipsalliance/verible/blob/master/AUTHORS"
 ---
 
 ### Implementation
@@ -66,5 +73,7 @@ The September 23 merge corrects spacing for nested member selects inside explici
 The maintainer credits Gemini-generated changes in executable C++ container tests, then human review and refinement. The canonical project retains the corrected allocation-capacity assertions. This supports AI-assisted development. [AI-credited executable implementation](#source-development-implementation-20261018) · [Retained executable code at the reviewed canonical head](#source-development-retained-20261018).
 
 ### Selection boundary
+
+The [AUTHORS file](#source-company-authors) lists Google LLC among the project's copyright authors.
 
 AsFigo's narrow single-topic Python wrappers over Verible syntax trees — [cnstlint](#source-related-asfigo-cnstlint), [fcovlint](#source-related-asfigo-fcovlint) and [svalint](#source-related-asfigo-svalint) — are consolidated here as related references rather than separate catalog listings; their separate rules, provenance and activity are not attributed to Verible.

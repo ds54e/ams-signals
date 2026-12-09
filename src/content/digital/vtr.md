@@ -10,6 +10,16 @@ scope:
 access: "Open-source C++/Python CAD flow with bundled academic architectures; commercial bitstream generation is out of scope."
 addedAt: "2026-11-29"
 reviewedAt: "2026-11-29"
+relations:
+  - company: intel
+    kind: organization-named-in-source
+    source: code
+  - company: texas-instruments
+    kind: organization-named-in-source
+    source: code
+  - company: google
+    kind: organization-named-in-source
+    source: code
 sources:
   - id: code
     title: "Canonical Verilog-to-Routing repository"
@@ -39,5 +49,7 @@ VTR covers conventional Synthesis (Verilog elaboration and logic mapping via Odi
 June 30, 2026 cached pre-clustering delay computation, and November 28, 2026 merged per-connection routing updates on `master` alongside routing-netlist and timing-analysis memory reductions. [Delay caching](#source-earlier) · [PR #3990 merge](#source-activity).
 
 ### Selection boundary
+
+The [repository README](#source-code) lists Intel, Texas Instruments and Google among contributing companies.
 
 Alongside Yosys, ABC and nextpnr targeting fixed commercial or open FPGAs, VTR adds parameterized FPGA fabric exploration from architecture XML through placement, routing and area/timing evaluation. Source inspection only; no VTR benchmark was independently run, and development provenance was not assigned without credited retained-code evidence.
