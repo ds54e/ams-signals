@@ -5,6 +5,11 @@ description: "Rust analog/mixed-signal circuit solver with DC, AC, transient, no
 scope:
   design: { ai: false }
   simulation: { ai: false }
+  aiDevelopment: assisted
+developmentEvidence:
+  summary: "The project maintainer (ds54e) directly discloses AI-assisted development of zams's Rust solver implementation. The public repository and commit history do not separately carry per-commit AI attribution trailers."
+  sources: ["code", "overview"]
+  reviewedAt: '2026-12-12'
 access: "Apache-2.0 original source; external models, PDK inputs and toolchains retain their own terms. OSDI compilation uses OpenVAF, co-simulation needs a supported SystemVerilog host, and specialized sizing expects a separately available KT5-shaped deck."
 addedAt: '2026-12-12'
 reviewedAt: '2026-12-12'
@@ -51,7 +56,7 @@ The available public main first-parent chronology begins with the release-candid
 
 ### Development provenance
 
-No qualifying credited executable-code contribution paired with retained implementation was established, so the entry carries no assisted-development label. This is a limit of verified public evidence, not a claim of exclusively human authorship. Numerical sizing, finite search and conventional solver/co-simulation execution leave the Design and Simulation AI flags false. [Public implementation](#source-code) · [Sizing operation](#source-sizing) · [Controller search](#source-rescue).
+The project maintainer (`ds54e`) directly discloses AI-assisted development of zams's Rust solver implementation. The public repository README and commit history do not separately record per-commit AI attribution trailers, so this label relies on direct maintainer disclosure paired with the canonical public implementation. Numerical sizing, finite search and conventional solver/co-simulation execution leave the Design and Simulation AI flags false. [Public implementation](#source-code) · [Release scope](#source-overview) · [Sizing operation](#source-sizing) · [Controller search](#source-rescue).
 
 ### Selection boundary
 

@@ -6,6 +6,11 @@ scope:
   design: { ai: false }
   simulation: { ai: false }
   layout: { ai: false }
+  aiDevelopment: assisted
+developmentEvidence:
+  summary: "The project maintainer (ds54e) discloses AI-assisted development of ZPDK45's implementation, alongside the README's explicit disclosure that AI agents authored and fitted the shipped BSIM4 compact models. Public commit history does not break out per-commit AI attribution."
+  sources: ["code"]
+  reviewedAt: '2026-12-12'
 access: "Apache-2.0 project source with external EDA tools and their own terms. Predictive research kit only: no manufacturing process, shuttle or signoff qualification."
 addedAt: '2026-12-12'
 reviewedAt: '2026-12-12'
@@ -54,7 +59,7 @@ The reviewed main first-parent checkpoint on December 1, 2026 at 05:31:48 UTC ad
 
 ### Development provenance
 
-The README explicitly discloses that AI agents authored the compact models and fitted them to 45 nm-generation targets from BSIM4 defaults. That disclosure is preserved without assigning an assisted-development label: the reviewed model cards are parameter data, public fit history redacts predecessor revision identifiers, and no directly attributed executable-code commit paired with retained fitting or other project implementation was established. Omission does not assert exclusively human development. The simulation, optimization, extraction and checking workflows do not establish runtime model-driven AI, so all three functional flags remain false. [README disclosure and public implementation](#source-code).
+The project maintainer (`ds54e`) discloses AI-assisted development of ZPDK45's implementation, and the public README explicitly states that AI agents authored the compact models and fitted them to 45 nm-generation targets starting from BSIM4 defaults. Public commit history does not break out per-commit AI attribution or predecessor revision identifiers, so this label rests on direct maintainer disclosure paired with the public README and repository. The simulation, optimization, extraction and checking workflows do not establish runtime model-driven AI, so all three functional flags remain false. [README disclosure and public implementation](#source-code).
 
 ### Selection boundary
 
