@@ -1,6 +1,6 @@
 {
   "reviewedAt": "2026-12-12",
-  "capturedAt": "2026-12-12T01:23:53.356Z",
+  "capturedAt": "2026-12-12T10:29:52.824Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -296,9 +296,9 @@
       "kind": "github",
       "repository": "MikePopoloski/slang",
       "repositoryId": 80874333,
-      "capturedAt": "2026-12-05T02:14:48.695Z",
+      "capturedAt": "2026-12-12T09:34:07.702Z",
       "defaultBranch": "master",
-      "headSha": "d74a41d5e4fb3aa6c532ec1041b260288c8dae62",
+      "headSha": "4250187010e571ffee81fa72bd68b09450dbf447",
       "commits": [
         24,
         80,
@@ -311,11 +311,11 @@
         43,
         98,
         290,
-        43
+        143
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-11-27",
-      "lastMeaningfulCommitSha": "8970e0b1e3a9a142817e62079ea3c3b22ac3def0"
+      "lastCommitAt": "2026-12-11",
+      "lastMeaningfulCommitAt": "2026-12-11",
+      "lastMeaningfulCommitSha": "4250187010e571ffee81fa72bd68b09450dbf447"
     },
     "surelog-uhdm": {
       "kind": "github",
@@ -2791,9 +2791,9 @@
       "kind": "github",
       "repository": "kurochan001/kirimasim",
       "repositoryId": 1419000061,
-      "capturedAt": "2026-12-05T02:14:48.695Z",
+      "capturedAt": "2026-12-12T09:34:07.702Z",
       "defaultBranch": "main",
-      "headSha": "81e6e9f21cc4fdb9d38b002caf77dd7bef47d37d",
+      "headSha": "883908cef85fbeb9065801af0ed43c9451f37913",
       "commits": [
         0,
         0,
@@ -2806,11 +2806,11 @@
         0,
         1062,
         742,
-        365
+        637
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-11-28",
-      "lastMeaningfulCommitSha": "70785f19b018e4c105f31d549970bbf981d834b5"
+      "lastCommitAt": "2026-12-12",
+      "lastMeaningfulCommitAt": "2026-12-12",
+      "lastMeaningfulCommitSha": "883908cef85fbeb9065801af0ed43c9451f37913"
     },
     "vyges-syn": {
       "kind": "github",
@@ -3836,6 +3836,131 @@
       "lastCommitAt": "2026-07-08",
       "lastMeaningfulCommitAt": "2026-07-08",
       "lastMeaningfulCommitSha": "49cf66bc75ba9908f145bb6686f03cde692367cf"
+    },
+    "cpphdl": {
+      "kind": "github",
+      "repository": "mirekez/cpphdl",
+      "repositoryId": 1079967642,
+      "capturedAt": "2026-12-12T09:45:31.569Z",
+      "defaultBranch": "main",
+      "headSha": "62d32a82326557019f27095f5640bbe6f54f3169",
+      "commits": [
+        32,
+        29,
+        7,
+        14,
+        178,
+        53,
+        18,
+        5,
+        10,
+        35,
+        73,
+        15
+      ],
+      "lastCommitAt": "2026-12-11",
+      "lastMeaningfulCommitAt": "2026-12-11",
+      "lastMeaningfulCommitSha": "62d32a82326557019f27095f5640bbe6f54f3169"
+    },
+    "sv-rnm-formal-verification": {
+      "kind": "github",
+      "repository": "augustomafra/sv_rnm_formal_verification",
+      "repositoryId": 1033466140,
+      "capturedAt": "2026-12-12T09:45:31.569Z",
+      "defaultBranch": "master",
+      "headSha": "4ad96fce913114d595e1b6533bda8f9ee294e449",
+      "commits": [
+        1,
+        0,
+        6,
+        12,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lastCommitAt": "2026-05-18",
+      "lastMeaningfulCommitAt": "2026-05-18",
+      "lastMeaningfulCommitSha": "d26aa5de585d8aa62cc686d745036815f06f2496"
+    },
+    "gf180mcu-as-sc-mcu7t3v3": {
+      "kind": "github",
+      "repository": "AvalonSemiconductors/gf180mcu_as_sc_mcu7t3v3",
+      "repositoryId": 1011201916,
+      "capturedAt": "2026-12-12T10:29:52.824Z",
+      "defaultBranch": "main",
+      "headSha": "4f50a39230d8ccbfa518db092690688b48240a5d",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        56,
+        13,
+        9,
+        0,
+        3,
+        1,
+        4,
+        1
+      ],
+      "lastCommitAt": "2026-12-09",
+      "lastMeaningfulCommitAt": "2026-12-09",
+      "lastMeaningfulCommitSha": "4f50a39230d8ccbfa518db092690688b48240a5d"
+    },
+    "gt2n": {
+      "kind": "github",
+      "repository": "azadnaeemi/GT2N",
+      "repositoryId": 1086699265,
+      "capturedAt": "2026-12-12T10:29:52.824Z",
+      "defaultBranch": "main",
+      "headSha": "6d28c1ec62142af6b84e3b5c2dd1b9c30f8b433a",
+      "commits": [
+        37,
+        124,
+        53,
+        25,
+        13,
+        35,
+        3,
+        0,
+        12,
+        1,
+        0,
+        1
+      ],
+      "lastCommitAt": "2026-12-10",
+      "lastMeaningfulCommitAt": "2026-12-10",
+      "lastMeaningfulCommitSha": "6d28c1ec62142af6b84e3b5c2dd1b9c30f8b433a"
+    },
+    "gt3": {
+      "kind": "github",
+      "repository": "azadnaeemi/GT3",
+      "repositoryId": 880597016,
+      "capturedAt": "2026-12-12T10:29:52.824Z",
+      "defaultBranch": "main",
+      "headSha": "d41727494bdd7808c3e0adedcb3d11e525d2dedd",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "lastCommitAt": "2026-12-09",
+      "lastMeaningfulCommitAt": "2026-12-09",
+      "lastMeaningfulCommitSha": "8a65aa3fb47d1bf4a0ec87f32e56e89e9b954ac1"
     }
   }
 }

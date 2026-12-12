@@ -14,7 +14,7 @@ developmentEvidence:
   reviewedAt: '2026-10-18'
 access: "Public source implementation; tool and environment requirements are documented by the project."
 addedAt: "2026-09-05"
-reviewedAt: "2026-11-28"
+reviewedAt: '2026-12-12'
 sources:
   - id: "code"
     title: "Canonical slang repository"
@@ -27,8 +27,8 @@ sources:
     title: "Reviewed implementation: source/ast/expressions/OperatorExpressions.cpp"
     url: "https://github.com/MikePopoloski/slang/blob/2f93a7a12fed6f4903cd342f44f2da4216b5ce79/source/ast/expressions/OperatorExpressions.cpp"
   - id: "activity"
-    title: "Fix instance cache key ignoring arrayed interface port connections (#1949)"
-    url: "https://github.com/MikePopoloski/slang/commit/bb629fee263d8ed82b330098e4e29296bdb6bcf6"
+    title: "December 11 malformed include-name handling and regression test"
+    url: "https://github.com/MikePopoloski/slang/commit/4250187010e571ffee81fa72bd68b09450dbf447"
   - id: "website"
     title: "Official project documentation"
     url: "https://sv-lang.com"
@@ -75,11 +75,25 @@ sources:
   - id: review-20261128-timescale-tests
     title: "Simulation time-unit semantic regressions"
     url: "https://github.com/MikePopoloski/slang/blob/8970e0b1e3a9a142817e62079ea3c3b22ac3def0/tests/unittests/ast/SystemFuncTests.cpp"
+  - id: release-12-2
+    title: "Published slang v12.2 language compatibility and correctness release"
+    url: "https://github.com/MikePopoloski/slang/releases/tag/v12.2"
+  - id: slang-ams-derivative
+    title: "Independently maintained ChunzhengLab slang-ams derivative"
+    url: "https://github.com/ChunzhengLab/slang-ams/blob/1454b807f791ac79df07be7eb9d2cd16dbf9b3c5/README.md"
 ---
+
+### Scope and limits
+
+Upstream slang supplies SystemVerilog design representations and static verification diagnostics. Parsing assertions does not prove their properties, and the frontend is not an event-driven or electrical simulator. Design and Verification remain conventional stages. [Canonical project](#source-code) · [Official documentation](#source-website).
+
+Related derivative: `ChunzhengLab/slang-ams` is independently maintained and explicitly derived from slang. Its Verilog-A/AMS parsing, elaboration and static checking belong to that derivative; they do not mean upstream slang gained Verilog-AMS support or numerical simulation. The derivative's own frontend processing also does not establish an electrical solver, and its AMS-specific development provenance is not attributed upstream. [Independent AMS derivative and limits](#source-slang-ams-derivative).
 
 ### Implementation
 
 Round-trippable syntax, reusable elaborated design models and C++/Python APIs support conventional Design representation, source inspection and refactoring. The standalone executable also provides static analysis and diagnostics for Verification. Downstream simulator/synthesis consumers are separate tools; slang is not itself a simulator or logic-synthesis engine. [Documented uses](#source-readme).
+
+The reviewed published release is v12.2, dated November 20, 2026. Its language-compatibility and correctness improvements are separate from later master-branch maintenance; the December 11 include-name correction below is not claimed as part of that release. [Published v12.2](#source-release-12-2).
 
 ### Development provenance
 
@@ -93,7 +107,7 @@ Reviewed 2026-10-05. Python bindings add checked conversion from scope-bearing s
 
 Reviewed October 22, 2026. slang-tidy supplies configurable static checks in addition to the frontend. Assertion parsing and elaboration are distinct from lowering to an executable property model or proving that model. Existing Design/Verification stages are retained without inferring a formal solver. [Static-analysis tool](#source-review-20261022-tidy).
 
-This was a static source and documentation review. External EDA, numerical-accuracy and model/API experiments were not rerun. Existing activity freshness checkpoints and development-provenance labels are preserved.
+These earlier checkpoints came from static source and documentation review. External EDA, numerical-accuracy and model/API experiments were not rerun; their existing development-provenance evidence is preserved.
 
 Reviewed November 12, 2026. The November 11 correction binds case expressions before marking known unselected bodies as unevaluated and shares constant matching with known-branch selection. Positive and negative tests cover grouped cases, casez, inside ranges, type cases and unknown preceding items while retaining selected-branch diagnostics. This is frontend semantic and diagnostic correctness, not a simulator or new synthesis capability. Existing scope and provenance remain unchanged; upstream tests were inspected, not rerun. [Integrated activity](#source-review-20261112-activity). [Known-branch matching and unevaluated case bodies](#source-review-20261112-implementation) · [Positive and negative constant-case semantic regressions](#source-review-20261112-tests).
 
@@ -104,3 +118,9 @@ The compilation regression expects 13 MisplacedNew diagnostics across return exp
 The repair and regressions remain at master head `2664c559c78c150e8b144c8be2cfc1871a66304f` and the reviewed commit is on its first-parent chain. This is frontend syntax/diagnostic correctness, not new simulation, synthesis or runtime-AI coverage, and it supplies no new AI implementation attribution. Existing Design/Verification and the separately evidenced AI-ASSISTED label remain unchanged. Tests were inspected, not executed; integration does not establish a released version or comprehensive LRM conformance.
 
 Reviewed November 28, 2026. The November 27 implementation makes the global simulation time unit consider compilation units and packages only when they declare or use a time scale, with regressions for time-unit queries and scopes that do not participate. This is frontend semantic correctness, not an added event-driven simulator capability. The reviewed master integration and executable tests do not establish a tagged release or comprehensive LRM compliance; upstream tests were inspected, not run. Existing Scope and development provenance are unchanged. [Integration](#source-review-20261128-activity) · [Regressions](#source-review-20261128-timescale-tests).
+
+The December 11, 2026 master-branch correction preserves the final character of a malformed include name when its closing quote is absent, avoiding truncated filenames and split UTF-8 diagnostics. It adds an executable preprocessor regression checking the missing-quote and file-open diagnostics. This is continued frontend correctness work; it does not add simulation, synthesis or runtime-AI coverage. The already paired Claude parseGuess evidence continues to support the existing AI-ASSISTED label. [Include-name correction and test](#source-activity).
+
+### Selection boundary
+
+The reusable frontend, elaborated design APIs and standalone static-analysis tools provide an independent Digital Design/Verification workflow. Keep downstream numerical simulators, synthesis consumers and the separately maintained AMS derivative distinct from upstream capabilities. Public sources and diffs were reviewed; upstream builds, tests and external tool experiments were not executed for this update. [Canonical implementation](#source-code) · [Static-analysis checks](#source-review-20261022-tidy) · [Derivative boundary](#source-slang-ams-derivative).
