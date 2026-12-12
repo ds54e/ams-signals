@@ -1,0 +1,25 @@
+{
+  "id": "lumilens-2026-12-chiplet-ams-cosimulation-hiring-observed",
+  "when": {
+    "start": "2026-12-12",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "lumilens"
+  ],
+  "people": [],
+  "headline": "Lumilens advertises chiplet verification with mixed-signal co-simulation against behavioral models",
+  "fact": "An employer-authored Lumilens IC Design Verification Engineer job listing, observed December 12, assigns mixed-signal co-simulation verifying digital blocks against behavioral and real-number models of analog/mixed-signal blocks alongside UVM testbench and coverage development for chiplet subsystems. Verilog-AMS is listed under preferred experience. Because the original posting date is not established, December 12 records the observation date; this hiring listing establishes advertised responsibilities rather than confirmed deployment.",
+  "sources": [
+    {
+      "title": "Lumilens: IC Design Verification Engineer",
+      "url": "https://www.linkedin.com/jobs/view/ic-design-verification-engineer-at-lumilens-4436273307",
+      "kind": "job-posting",
+      "dateBasis": "observed",
+      "checkedAt": "2026-12-12",
+      "summary": "Employer-authored LinkedIn job listing inspected December 12, 2026 assigns verifying digital blocks against behavioral and real-number models of analog/mixed-signal blocks; Verilog-AMS appears under preferred experience."
+    }
+  ],
+  "addedAt": "2026-12-12"
+}

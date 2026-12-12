@@ -1,0 +1,25 @@
+{
+  "id": "atrisa-2026-12-analog-agent-launch-observed",
+  "when": {
+    "start": "2026-12-12",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "atrisa"
+  ],
+  "people": [],
+  "headline": "Atrisa founder announcement describes topology selection and debugging by an analog-design agent",
+  "fact": "A founder-authored Atrisa announcement on Launch YC, observed December 12, describes an AI agent that reasons hierarchically about analog circuits, selects topologies against specifications, and supports debugging and experimentation using existing design documentation, PDKs and tools. These are company-described capabilities without independently verified circuit performance or customer deployment. Because the announcement exposes only a relative posting age, December 12 records the observation date rather than the original launch date.",
+  "sources": [
+    {
+      "title": "Atrisa: Agents for Analog Circuit Design",
+      "url": "https://www.ycombinator.com/launches/QdM-atrisa-agents-for-analog-circuit-design",
+      "kind": "company-page",
+      "dateBasis": "observed",
+      "checkedAt": "2026-12-12",
+      "summary": "Founder-authored Launch YC announcement observed December 12, 2026 describes Atrisa's analog circuit-design agent selecting topologies to match specifications and assisting debugging with existing PDKs and tools."
+    }
+  ],
+  "addedAt": "2026-12-12"
+}

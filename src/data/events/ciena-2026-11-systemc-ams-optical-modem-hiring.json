@@ -19,6 +19,13 @@
       "dateBasis": "observed",
       "checkedAt": "2026-11-29",
       "summary": "Ciena Workday job posting observed November 29, 2026 describing assigned SystemC-AMS and C++ modeling and verification responsibilities for coherent optical modem circuits."
+    },
+    {
+      "title": "Ciena: Senior Analog & Mixed-Signal Modelling Architect",
+      "url": "https://de.linkedin.com/jobs/view/senior-analog-mixed-signal-modelling-architect-at-ciena-4418216358",
+      "kind": "job-posting",
+      "checkedAt": "2026-12-12",
+      "summary": "Companion employer LinkedIn listing inspected December 12, 2026 assigns C++/SystemC-AMS continuous-time and mixed-signal modeling, firmware register-map interfaces, C++ MEX system-simulation integration and silicon/lab correlation."
     }
   ],
   "addedAt": "2026-11-29"

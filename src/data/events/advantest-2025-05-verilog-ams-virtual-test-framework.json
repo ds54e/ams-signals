@@ -1,0 +1,32 @@
+{
+  "id": "advantest-2025-05-verilog-ams-virtual-test-framework",
+  "when": {
+    "start": "2025-05-30",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "advantest"
+  ],
+  "people": [],
+  "headline": "Advantest and University of Stuttgart authors describe parameterized Verilog-AMS models for virtual test validation",
+  "fact": "The IMTR 2025 workshop program lists a May 30 presentation by University of Stuttgart and Advantest Europe authors describing a virtual-test framework with configurable, architecture-independent Verilog-AMS circuit models, test-equipment models and signal paths. The paper demonstrates ADC error behavior, standardized wrappers and testbench generation in simulation. This records a workshop paper and simulation examples rather than confirmed production deployment.",
+  "sources": [
+    {
+      "title": "Parameterized Virtual Testing and Simulation of Verilog-AMS Behavioral Models",
+      "url": "https://www.gs-imtr.uni-stuttgart.de/documents/imtr_25_papers/Parameterized_Virtual_Testing_and_Simulation_of_Verilog-AMS_Behavioral_Models.pdf",
+      "kind": "proceedings",
+      "checkedAt": "2026-12-12",
+      "summary": "Full IMTR 2025 paper explicitly affiliates coauthor Khaled Karoonlatifi with Advantest Europe GmbH and describes configurable Verilog-AMS AMS circuit models, test-equipment models and virtual testbench generation."
+    },
+    {
+      "title": "IMTR 2025 Technical Program",
+      "url": "https://www.gs-imtr.uni-stuttgart.de/documents/imtr25-program3.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
+      "checkedAt": "2026-12-12",
+      "summary": "Official IMTR 2025 technical program schedules the paper in Session 4 on Friday, May 30, 2025."
+    }
+  ],
+  "addedAt": "2026-12-12"
+}

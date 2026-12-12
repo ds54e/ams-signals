@@ -1,0 +1,32 @@
+{
+  "id": "shandong-yunhai-guochuang-2026-12-agentic-analog-testbench-generation",
+  "when": {
+    "start": "2026-12-09",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "shandong-yunhai-guochuang"
+  ],
+  "people": [],
+  "headline": "Corporate-affiliated researchers publish a graph-grounded LLM agent for self-evolving analog testbench generation",
+  "fact": "A December 9 preprint with coauthor Guoqing Li affiliated with Shandong Yunhai Guochuang Innovative Technology Co., Ltd. describes a graph-grounded LLM agent that constructs and revises analog testbenches using circuit structure, verification requirements and simulator feedback. The workflow preserves verified KPI coverage across revisions and reuses prior verification experience. This records published research rather than deployed corporate tooling or topology generation.",
+  "sources": [
+    {
+      "title": "Graph-grounded LLM Agent for Self-evolving Analog Testbench Generation — publication record",
+      "url": "https://arxiv.org/abs/2612.14480",
+      "kind": "paper",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-12",
+      "summary": "arXiv record dates the v1 submission to December 9, 2026 for the graph-grounded analog testbench generation agent."
+    },
+    {
+      "title": "Graph-grounded LLM Agent for Self-evolving Analog Testbench Generation — manuscript",
+      "url": "https://arxiv.org/pdf/2612.14480",
+      "kind": "paper",
+      "checkedAt": "2026-12-12",
+      "summary": "Page 1 explicitly affiliates coauthor Guoqing Li with Shandong Yunhai Guochuang Innovative Technology Co., Ltd. and details simulator-feedback analog testbench generation and revision."
+    }
+  ],
+  "addedAt": "2026-12-12"
+}

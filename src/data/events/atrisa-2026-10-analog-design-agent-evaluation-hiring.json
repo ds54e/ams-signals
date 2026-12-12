@@ -10,7 +10,7 @@
   ],
   "people": [],
   "headline": "Atrisa advertises founding analog-design work to build circuit tools and AI-agent evaluations",
-  "fact": "Atrisa posted a Founding Analog Design Engineer role in Bengaluru on its Y Combinator recruiting page. The company describes building AI agents for analog circuit design. The role designs, simulates and verifies analog/mixed-signal blocks and works with software and AI engineers to turn circuit-design problems into tools and evaluations. It includes specification tradeoffs, schematic design, SPICE simulation, layout review and silicon validation. This is an advertised circuit-design and evaluation mandate, not evidence that agents autonomously complete specification-to-layout designs or have achieved silicon results.",
+  "fact": "Atrisa posted a Founding Analog Design Engineer role in Bengaluru on its Y Combinator recruiting page alongside a companion Founding AI / ML Engineer listing. The company describes building AI agents for analog circuit design. The analog role designs, simulates and verifies analog/mixed-signal blocks and works with software and AI engineers to turn circuit-design problems into tools and evaluations, while the companion AI/ML role assigns model training, RL environments, simulator-interacting agents and agent harnesses. This is an advertised circuit-design and agent-engineering mandate, not evidence that agents autonomously complete specification-to-layout designs or have achieved silicon results.",
   "sources": [
     {
       "title": "Atrisa employer listing: Founding Analog Design Engineer",
@@ -19,6 +19,13 @@
       "dateBasis": "posted",
       "checkedAt": "2026-10-25",
       "summary": "Employer-authored YC posting and JobPosting datePosted identify October 10, 2026 at 10:47 UTC. The full role explicitly connects analog circuit work with software/AI tools and evaluations; no particular HDL model language or achieved agent performance is specified."
+    },
+    {
+      "title": "Atrisa employer listing: Founding AI / ML Engineer",
+      "url": "https://www.ycombinator.com/companies/atrisa/jobs/we9oeZy-founding-ai-ml-engineer",
+      "kind": "job-posting",
+      "checkedAt": "2026-12-12",
+      "summary": "Companion YC listing inspected December 12, 2026 assigns training and fine-tuning models for analog circuit design, building RL environments and simulator-interacting agent harnesses; original posting date was not exposed."
     }
   ],
   "addedAt": "2026-10-26"

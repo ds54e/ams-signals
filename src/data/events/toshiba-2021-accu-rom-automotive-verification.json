@@ -26,6 +26,13 @@
       "kind": "paper",
       "checkedAt": "2026-08-30",
       "summary": "Toshiba's technical review documents the VHDL-AMS reduced-order model, electric-power-steering case, timing comparison, and correlated behaviors."
+    },
+    {
+      "title": "Automotive Discrete Semiconductor MBD Introductory Application Note",
+      "url": "https://toshiba.semicon-storage.com/info/XPH3R206NC_application_note_en_20240325_AKX01285.pdf?did=157608&prodName=XPH3R206NC",
+      "kind": "company-page",
+      "checkedAt": "2026-12-12",
+      "summary": "Toshiba application note dated March 25, 2024 (page 11) documents tabulating device characteristics to create a VHDL-AMS reduced-order model connecting load torque, switching loss and conducted EMI in automotive system verification."
     }
   ],
   "addedAt": "2026-10-01"
