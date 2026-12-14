@@ -1,0 +1,26 @@
+{
+  "id": "te-connectivity-2026-12-sensor-asic-ams-verification-hiring",
+  "when": {
+    "start": "2026-12-09",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "te-connectivity"
+  ],
+  "people": [],
+  "headline": "TE Connectivity posts sensor-ASIC verification role assigning SV-RN and Verilog-AMS models",
+  "fact": "On December 9, TE Connectivity posted requisition 163873 for an ASIC AMS Verification Engineer in its Sensors Business Unit. Assigned work includes creating and using SystemVerilog real-number and Verilog-AMS behavioral models, reusable UVM mixed-signal environments, assertions, analog/digital interaction checks and coverage closure for sensor ASICs. The official listing remained publicly accessible when checked December 14. This establishes an advertised hiring mandate, not completed verification or deployed methodology.",
+  "sources": [
+    {
+      "title": "ASIC AMS Verification Engineer (m/f/d) - Remote Europe Job Details | TE Connectivity",
+      "url": "https://careers.te.com/job/ASIC-AMS-Verification-Engineer-%28mfd%29-Remote-Europe/163873-en_US/",
+      "kind": "job-posting",
+      "dateBasis": "posted",
+      "checkedAt": "2026-12-14",
+      "status": "available",
+      "summary": "Official listing gives posting date 12/9/26 and requisition 163873 for a remote-Europe Sensors Business Unit role, assigning behavioral-model development and mixed-signal verification responsibilities."
+    }
+  ],
+  "addedAt": "2026-12-14"
+}

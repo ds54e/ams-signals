@@ -1,0 +1,42 @@
+{
+  "id": "mach42-2026-12-verilog-a-block-surrogate-modeling-update",
+  "when": {
+    "start": "2026-12-04",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "mach42"
+  ],
+  "people": [],
+  "headline": "Mach42 describes circuit-block neural surrogate models exportable to Verilog-A",
+  "fact": "In a December 4 technical update following DVCon Europe, Mach42 describes physics-aware neural surrogate models that represent entire circuit blocks and can be exported into Verilog-A for integration with SPICE workflows. Its semiconductor product page also describes automatic Verilog-A generation and names power-management circuits, SerDes, oscillators and ADCs among modeled designs. These are company-reported capabilities; December 4 dates the technical update, not an independently established product launch.",
+  "sources": [
+    {
+      "title": "Insights from DVCon 2026 in Munich",
+      "url": "https://mach42.ai/resource-InsightsfromDVCon2026inMunich.html",
+      "kind": "company-page",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-14",
+      "status": "available",
+      "summary": "December 4, 2026 technical update describes entire-block neural surrogate models and Verilog-A export, separately from its discussion of device-model research."
+    },
+    {
+      "title": "Semiconductor Spotlight",
+      "url": "https://mach42.ai/semiconductors.html",
+      "kind": "company-page",
+      "checkedAt": "2026-12-14",
+      "status": "available",
+      "summary": "Undated product page describes automatic Verilog-A generation from neural surrogates and names power-management circuits, SerDes, oscillators and ADCs as applications."
+    },
+    {
+      "title": "Introducing Mach42",
+      "url": "https://mach42.ai/resource-IntroducingMach42.html",
+      "kind": "company-page",
+      "checkedAt": "2026-12-14",
+      "status": "available",
+      "summary": "September 16, 2024 announcement identifies Machine Discovery as the former name of Mach42 and states that its corporate structure remains unchanged."
+    }
+  ],
+  "addedAt": "2026-12-14"
+}

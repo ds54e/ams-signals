@@ -11,8 +11,17 @@ scope:
   aiDevelopment: assisted
 access: "Public MIT Python source using KLayout; ngspice, xschem, PDKs and selected EDA tools are separate requirements. Capabilities and optional native extensions vary by release; inspect the selected version."
 addedAt: '2026-11-03'
-reviewedAt: "2026-11-07"
+reviewedAt: '2026-12-14'
 sources:
+- id: layout-stream
+  title: "Retained signoff layout-stream consistency implementation"
+  url: https://github.com/2AMLogic/klayout-tools/blob/c10ca4b5f898b7099cb84bd788d2a25292dce632/src/klayout_tools/signoff_layout_stream.py
+- id: activity-20261213
+  title: "Layout stream and cited signoff report consistency (PR 9889)"
+  url: https://github.com/2AMLogic/klayout-tools/commit/c10ca4b5f898b7099cb84bd788d2a25292dce632
+- id: release-20261205
+  title: "KLayout Tools v0.10.0 release"
+  url: https://github.com/2AMLogic/klayout-tools/releases/tag/v0.10.0
 - id: code
   title: Canonical public implementation
   url: https://github.com/2AMLogic/klayout-tools
@@ -65,11 +74,13 @@ Inspected Python simulation/sizing code, executable tests and integrated HBT-gen
 
 The shipped-in-source topology skill explicitly makes the model select a topology against the block specification; the layout skill requires physical parameter/placement choices tied to implemented generation and checking operations. Those substantive model-hosted operations support AI Design and AI Layout. The sizing numerical search and ngspice runner themselves are conventional; sizing feedback alone does not add AI Simulation. Generic MCP access and bot-authored merge counts supply neither stage AI nor software-development attribution. Those facts alone do not establish development provenance; separately reviewed credited implementation is recorded below. [Topology decisions](#source-topology) · [Physical layout procedure](#source-layout-skill).
 
-The November 3 source review must not be read as a feature list for v0.5.0. Some pipeline artifact schemas and a purpose-built circuit reasoning module remain proposed, and native yield/MoM features have packaging requirements. No cloud compute, EDA campaign or author-reported accuracy/signoff result was independently reproduced. [Access/release boundaries](#source-readme).
+The latest reviewed release is v0.10.0, published December 5; later main-branch changes must be assessed separately. Optional native features retain their packaging and platform requirements. [Release](#source-release-20261205). No cloud compute, EDA campaign or author-reported accuracy/signoff result was independently reproduced. [Access/release boundaries](#source-readme).
 
 ### Maintenance evidence
 
 Reviewed in November. Claude Sonnet 5.5 is explicitly credited on executable changes implementing and testing citation, recorded-hash and metric checks in attestation report rendering. The refactored canonical module retains those handlers. This establishes AI-ASSISTED for these code contributions, not an additional runtime-AI stage. Source version bumps alone do not establish a published release or independently verified signoff result. [Credited implementation and tests](#source-development-20261107-implementation) · [Refactoring](#source-development-20261107-refactor) · [Retained handlers](#source-development-20261107-retained).
+
+The December 13 first-parent checkpoint (PR #9889) withholds layout-item credit when the attested layout stream differs from the stream used by cited DRC/LVS/ERC reports. The implementation in `signoff_layout_stream.py` and dedicated regressions check artifact/evidence consistency; they do not establish foundry-qualified signoff or independently verified circuit performance. [Checkpoint](#source-activity-20261213) · [Retained consistency check](#source-layout-stream).
 
 ### Selection boundary
 

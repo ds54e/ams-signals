@@ -1,7 +1,7 @@
 ---
 name: "Kepler-Formal"
 aliases: ["kepler-formal"]
-description: "Equivalence checker for gate-level combinational LEC and gate/RTL sequential equivalence, with SystemVerilog file lists, RTL-to-gate comparisons, Naja interchange and Python design inputs. Experimental VHDL SEC and BTOR2 export extend the checking paths; proved, partial, inconclusive and counterexample outcomes remain distinct."
+description: "Formal checker for gate/RTL equivalence and single-design SystemVerilog assertion, assumption and cover property checking. CLI and Python APIs expose checking workflows; supported property forms, two-valued semantics and clock/reset assumptions constrain proof and counterexample interpretation."
 scope:
   verification:
     ai: false
@@ -12,7 +12,7 @@ developmentEvidence:
   reviewedAt: '2026-10-18'
 access: "Apache-2.0 public source; Nix binary distribution and CMake/Bazel source-build paths are documented."
 addedAt: "2026-09-18"
-reviewedAt: "2026-10-18"
+reviewedAt: '2026-12-14'
 sources:
   - id: "code"
     title: "Canonical Kepler-Formal repository"
@@ -45,11 +45,22 @@ sources:
   - id: "development-retained-20261018"
     title: "Retained executable code at the reviewed canonical head"
     url: "https://github.com/keplertech/kepler-formal/blob/8170b6a4fc01b6793c3d6efeb70775704fca797e/src/sec/proof/InternalRelations.cpp"
+  - id: "activity-20261214"
+    title: "Single-design property-checking integration"
+    url: "https://github.com/keplertech/kepler-formal/commit/1ea819747a1618a87f0da4d8a13fa83203f66834"
+  - id: "property-checking"
+    title: "Pinned single-design property-checking contract"
+    url: "https://github.com/keplertech/kepler-formal/blob/1ea819747a1618a87f0da4d8a13fa83203f66834/docs/property-checking.md"
+  - id: "property-pr"
+    title: "Property-checking Python APIs and regression integration"
+    url: "https://github.com/keplertech/kepler-formal/pull/350"
 ---
 
 ### Implementation
 
 The public CLI separates gate-level LEC from SEC and supports sequential comparison at both gate and RTL levels, including SystemVerilog file lists and SystemVerilog-to-Verilog RTL/gate comparisons. Naja interchange inputs provide a path for incremental modifications that preserve stable design indices. [Reviewed source](#source-readme)
+
+The December integration adds single-design SystemVerilog assertion, assumption and cover property checking, with Python APIs, run-folder/report handling, CNF export and executable tests. This complements the equivalence workflows. [Property contract](#source-property-checking) · [PR #350](#source-property-pr).
 
 ### Scope and limits
 
@@ -57,13 +68,11 @@ SEC reports proved, partially proved, inconclusive and counterexample outcomes s
 
 Equivalence and sequential-equivalence checking are direct Verification tasks. Parsing, netlist preparation and solver backends support those checks rather than becoming separate Design or Synthesis stages, and no model-driven decision path is established. [Reviewed source](#source-readme)
 
+Property checking is limited to the documented supported property forms under two-valued semantics. Clock and reset assumptions must match the design and property contract; unsupported constructs must not be treated as covered by an accepted run. Assertions, assumptions and covers have distinct roles, and CNF export alone is not a proof result. [Pinned property contract](#source-property-checking).
+
 ### Maintenance evidence
 
-Reviewed 2026-10-01. Current documentation retains separate LEC, gate/RTL SEC and RTL-to-gate modes. Optional certified internal-relation learning is a formal relation-discovery/checking mechanism, not evidence of a learned model or hosted AI decision path. Keep conventional Verification and the distinction between proof, partial/inconclusive results and BTOR2 export. [README](#source-readme); [SEC methods](#source-sec-methods).
-
-The reviewed counter-SEC regressions define truth tables and sequential-cell behavior through the Python input path without a Liberty dependency. Naja compatibility maintenance is separate. These are implemented test/setup paths, not a new general proof engine. [Reviewed implementation integration](#source-review-20261011-1)
-
-The implementation review preserves functional Scope. Source and regression evidence was inspected; external EDA/model/conformance experiments were not rerun.
+The December 13, 2026 first-parent checkpoint integrates property-checking APIs and regressions through PR #350. Source version 1.2.0 does not establish a published GitHub release; none was returned in the supplied review. The functional classification remains conventional Verification. [Checkpoint](#source-activity-20261214) · [PR #350](#source-property-pr).
 
 ### Development provenance
 

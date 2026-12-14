@@ -1,6 +1,6 @@
 ---
 name: RSpice
-description: "Rust SPICE and mixed-signal simulator with schematic editing, Verilog-AMS/wreal, circuit assertions, autonomous PSS phase-noise and eye/jitter analysis. SystemVerilog lacks custom real-net resolution functions; dual-Dirac BER estimates are extrapolated, and its personal-use license restricts commercial evaluation, prototyping and redistribution."
+description: "Rust SPICE and mixed-signal simulator with schematic editing, Verilog-AMS/wreal, circuit assertions, autonomous PSS phase-noise and eye/jitter analysis. RSpice License 2.0 permits commercial use of standard features; advanced analyses have organization-size, educational and evaluation terms. Real-net resolution and extrapolated BER remain bounded."
 scope:
   design:
     ai: false
@@ -13,10 +13,22 @@ developmentEvidence:
   - development-solver-implementation
   - development-solver-retained
   reviewedAt: '2026-10-18'
-access: "Public source under RSpice Personal Use License v1.1. Commercial evaluation, prototyping and redistribution are prohibited without express written permission; Rust builds and device/model support remain interface- and platform-specific."
+access: "Public source under RSpice License 2.0. Standard features permit commercial use; advanced features have personal, small-organization, educational and 60-day large-organization evaluation provisions. Free sharing of unmodified copies with terms is allowed; modified redistribution, embedding and external hosted access require a separate agreement. Rust builds and model support remain platform-specific."
 addedAt: '2026-10-18'
-reviewedAt: '2026-11-28'
+reviewedAt: '2026-12-14'
 sources:
+- id: license-v2
+  title: "RSpice License 2.0 at the December checkpoint"
+  url: https://github.com/JaimeHW/RSpice/blob/ed90e9dca171d3a3c9cda3033141fdfd88932244/LICENSE
+- id: license-change
+  title: "December 13 license revision"
+  url: https://github.com/JaimeHW/RSpice/commit/55eff1d0948648189df018de6c5e2a9883d38308
+- id: notice
+  title: "Pinned third-party model notices"
+  url: https://github.com/JaimeHW/RSpice/blob/ed90e9dca171d3a3c9cda3033141fdfd88932244/NOTICE
+- id: activity-20261214
+  title: "December 14 model and parts-table interaction maintenance"
+  url: https://github.com/JaimeHW/RSpice/commit/ed90e9dca171d3a3c9cda3033141fdfd88932244
 - id: "official"
   title: "Official project website"
   url: "https://rspice.app/"
@@ -130,6 +142,8 @@ sources:
 - id: review-20261128-license
   title: "Retained Personal Use License v1.1"
   url: "https://github.com/JaimeHW/RSpice/blob/e6af33b1312b44df70ff7807509a5b509497aba3/LICENSE"
+relations:
+  - { company: analog-devices, kind: organization-named-in-source, source: notice }
 ---
 
 ### Implementation
@@ -140,15 +154,15 @@ The CLI reports `.ASSERT` checks for operating-point, DC and transient runs. An 
 
 `.ESAVE` can select internal HDL registers, real variables and vectors by instance path, rejects unknown names, and integrates trace state with transient rollback/checkpoint handling. This extends observable mixed-signal waveforms rather than adding an AI runtime. [Tracing implementation and regression cases](#source-review-20261024-hdl-traces).
 
-These are reviewed default-branch development commits, not independently reproduced simulator results or verified tagged-release coverage. The Personal Use License v1.1 prohibits commercial evaluation/prototyping and redistribution without express written permission; source availability is not an unrestricted open-source grant. Design, Simulation and the existing AI-assisted development classification remain unchanged. [License terms](#source-review-20261024-license).
+These are reviewed default-branch development commits, not independently reproduced simulator results or verified tagged-release coverage. Design, Simulation and the existing AI-assisted development classification remain unchanged.
 
 Package/import binding and real-nettype handling extend beyond syntax parsing into the digital execution plan. A retained mixed-signal regression runs the SystemVerilog real-nettype biquad and compares accepted times, node/branch traces, event traces and prints with its wreal counterpart. This is upstream executable evidence, not a test independently run for the catalog. [Package implementation](#source-review-20261031-packages) · [Execution integration](#source-review-20261031-runtime) · [Regression](#source-review-20261031-regression).
 
-Real-nettype nets accept one driver; custom resolution functions and `interconnect` are rejected. Automatic connect modules apply at deck-node boundaries, while discrete-to-analog boundaries wholly inside HDL hierarchy require exposure at a deck node or an ordinary converter instance. Direct instantiation of a `connectmodule` is refused. These restrictions do not establish full SystemVerilog or Verilog-AMS conformance. The Personal Use License v1.1 restrictions remain unchanged. [Current language boundaries](#source-review-20261031-boundaries) · [License](#source-review-20261024-license).
+Real-nettype nets accept one driver; custom resolution functions and `interconnect` are rejected. Automatic connect modules apply at deck-node boundaries, while discrete-to-analog boundaries wholly inside HDL hierarchy require exposure at a deck node or an ordinary converter instance. Direct instantiation of a `connectmodule` is refused. These restrictions do not establish full SystemVerilog or Verilog-AMS conformance. [Current language boundaries](#source-review-20261031-boundaries).
 
 Current main extends `.PSTB` Floquet stability analysis to retained driven orbits solved by event shooting, using an inductor loop probe and reducing algebraic or dependent coordinates before reading the multipliers. The switched-RL regression checks one multiplier against `exp(-0.75)` and full probe participation. This is upstream executable evidence, not an independently reproduced stability result. [Event-orbit implementation](#source-review-20261115-event-orbit) · [Retained analysis](#source-review-20261115-implementation) · [Regressions](#source-review-20261115-tests).
 
-PSTB explicitly refuses an event orbit crossing an ideal switch controlled by circuit state when the discrete map lacks the required switching-time sensitivity correction (saltation), and names the switch. PSS can still report that orbit. Harmonic-balance carriers remain unsupported by this PSTB entry point. These are default-branch development changes, with no tagged-release inclusion or general accuracy/conformance result established. The existing Design/Simulation scope, separately sourced AI-development provenance and personal-use restrictions remain unchanged. [Integrated refusal and test](#source-review-20261115-activity) · [Carrier boundary](#source-review-20261115-implementation).
+PSTB explicitly refuses an event orbit crossing an ideal switch controlled by circuit state when the discrete map lacks the required switching-time sensitivity correction (saltation), and names the switch. PSS can still report that orbit. Harmonic-balance carriers remain unsupported by this PSTB entry point. These are default-branch development changes, with no tagged-release inclusion or general accuracy/conformance result established. The existing Design/Simulation scope, separately sourced AI-development provenance remain unchanged. [Integrated refusal and test](#source-review-20261115-activity) · [Carrier boundary](#source-review-20261115-implementation).
 
 ### Maintenance evidence
 
@@ -156,15 +170,23 @@ The earlier reviewed checkpoint was `b7a089985ebd82199950ff35ee1b4086fabfdc9a` (
 
 Reviewed in November. The new LTspice special-function path implements PHASEDET, SAMPLEHOLD, MODULATOR and VARISTOR through analog behavioral hosts, with parameter checks and transient regression probes. Tests include upstream-recorded LTspice reference values, which were not independently reproduced. The implementation explicitly accepts Td without applying a delay for these four devices, and requires exactly one SAMPLEHOLD control mode. This does not establish complete LTspice compatibility. The later corpus-status update marks a PSpice deck accepted/ready without establishing electrical equivalence. [Implementation and regressions](#source-review-20261107-implementation) · [Retained device code](#source-review-20261107-retained).
 
-The November 12 correction preserves located converter crossings across rollback and schedules converter events at the crossing plus delay instead of a rounded landing sample. XSPICE bridges, the event ledger and participating coupled HDL paths are covered by regressions for repeated converter edges, delayed register transitions and unknown-band crossings on long timesteps. These are source-inspected tests, not independently reproduced measurements or general SystemVerilog conformance. Existing scope, provenance and commercial-access restrictions remain unchanged. [Integrated activity](#source-review-20261112-activity). [Coupled mixed-signal crossing and event ledger](#source-review-20261112-implementation) · [Converter edge, delayed transition and unknown-band regressions](#source-review-20261112-tests).
+The November 12 correction preserves located converter crossings across rollback and schedules converter events at the crossing plus delay instead of a rounded landing sample. XSPICE bridges, the event ledger and participating coupled HDL paths are covered by regressions for repeated converter edges, delayed register transitions and unknown-band crossings on long timesteps. These are source-inspected tests, not independently reproduced measurements or general SystemVerilog conformance. Existing functional scope and development provenance remain unchanged. [Integrated activity](#source-review-20261112-activity). [Coupled mixed-signal crossing and event ledger](#source-review-20261112-implementation) · [Converter edge, delayed transition and unknown-band regressions](#source-review-20261112-tests).
 
 Reviewed November 23. The deck editor now pulls supported model and instance parameter completions from the simulator tables. Completion is limited by those tables; the update is not evidence of wider SPICE or Verilog-A compatibility. [Reviewed implementation](#source-review-20261123).
 
-Reviewed November 25. The current source distinguishes driven conversion noise from phase noise computed on an autonomous shooting PSS orbit. The oscillator regression invokes the autonomous PSS and noise engine, compares the negative-resistance LC tank with the analytical Demir phase-diffusion result, checks the phase-noise result variant from an authored autonomous deck, and includes sampled-noise cases. This is materially different from a driven periodic-noise analysis or a waveform FFT. These upstream regression sources were inspected, not executed; they do not establish general transistor-model coverage, silicon correlation or tagged-release availability. The Personal Use License v1.1 still restricts commercial evaluation, development, redistribution and derivative works for distribution. This is a capability review, not an activity recapture or a license recommendation. [Analysis contract](#source-review-20261125-oscillator-api) · [Oscillator regressions](#source-review-20261125-oscillator-tests) · [License](#source-review-20261125-license).
+Reviewed November 25. The current source distinguishes driven conversion noise from phase noise computed on an autonomous shooting PSS orbit. The oscillator regression invokes the autonomous PSS and noise engine, compares the negative-resistance LC tank with the analytical Demir phase-diffusion result, checks the phase-noise result variant from an authored autonomous deck, and includes sampled-noise cases. This is materially different from a driven periodic-noise analysis or a waveform FFT. These upstream regression sources were inspected, not executed; they do not establish general transistor-model coverage, silicon correlation or tagged-release availability. This is a capability review, not an activity recapture or a license recommendation. [Analysis contract](#source-review-20261125-oscillator-api) · [Oscillator regressions](#source-review-20261125-oscillator-tests).
 
 The November 24 signal-integrity implementation separates random and deterministic jitter by fitting the crossing histogram's tails on a Q scale, with a shared Gaussian tail weight. It derives total jitter at a chosen BER and separates counted bathtub points from extrapolated curves; fewer than 400 crossings do not establish a tail fit. The retained seeded regressions cover Gaussian, sinusoidal and mixed jitter, including insufficient samples. Clock-triggered acquisitions and two- to four-level eye measurements extend the simulated-waveform workflow. The eye logic declines to report a noise-derived BER when level spread does not support the random-noise assumption. These are modeled-waveform statistics and extrapolations, not measured BER or independently established compliance. [Eye implementation](#source-review-20261128-eye) · [Fit and regressions](#source-review-20261128-jitter) · [Measurement logic](#source-review-20261128-eye-measurements).
 
-November 28 corrects the results path to integrate retained output and input-referred spectral densities over the analysis band when run summaries lack those figures, distinguish absent data from numeric zero, and admit HBNOISE to the existing spectrum viewer. These changes are result handling, not evidence of a newly implemented noise solver. The same day's source removes the now-unused Model Hub client and associated storage/transport code; this is not evidence that separately configured local device models have been removed. The Personal Use License v1.1 continues to restrict commercial evaluation, prototyping and redistribution. Existing conventional Design/Simulation and separately evidenced AI-ASSISTED development classifications remain unchanged. Upstream code and regression cases were inspected but not executed. [Noise integration](#source-review-20261128-activity) · [HBNOISE routing](#source-review-20261128-hbnoise) · [Client removal](#source-review-20261128-model-hub) · [Current license](#source-review-20261128-license).
+November 28 corrects the results path to integrate retained output and input-referred spectral densities over the analysis band when run summaries lack those figures, distinguish absent data from numeric zero, and admit HBNOISE to the existing spectrum viewer. These changes are result handling, not evidence of a newly implemented noise solver. The same day's source removes the now-unused Model Hub client and associated storage/transport code; this is not evidence that separately configured local device models have been removed. Existing conventional Design/Simulation and separately evidenced AI-ASSISTED development classifications remain unchanged. Upstream code and regression cases were inspected but not executed. [Noise integration](#source-review-20261128-activity) · [HBNOISE routing](#source-review-20261128-hbnoise) · [Client removal](#source-review-20261128-model-hub).
+
+### Scope and limits
+
+The December 13 change introduces RSpice License 2.0. Standard features permit commercial use at any organization size. Advanced features include periodic and quasi-periodic steady-state analyses and analyses about those states; free use covers personal purposes, organizations with fewer than 250 employees and less than US$10 million annual revenue, and eligible educational teaching and academic research. Large-organization evaluation lasts 60 days per person from first advanced-feature use; continued use requires a commercial license. Organization and contracted-research definitions also apply. [License change](#source-license-change) · [Current terms](#source-license-v2).
+
+Unmodified copies may be shared without charge with the terms included. Modified redistribution, product embedding and functionality offered to outsiders through hosted services, APIs or automated agents require a separate written agreement. These are source-available terms, not an unrestricted open-source grant. The pinned NOTICE names Analog Devices only in the terms for redistributed BSIM-SOI model packages; the relation does not attribute RSpice development or maintenance to Analog Devices. [License](#source-license-v2) · [Model notices](#source-notice).
+
+The December 14 first-parent checkpoint updates model/parts-table sizing and interaction, including regression changes in `crates/rspice-app/src/feature_tests/models/parts_lists.rs`. It establishes workbench maintenance, not a solver-accuracy improvement or a numbered release. [Latest meaningful checkpoint](#source-activity-20261214).
 
 ### Development provenance
 

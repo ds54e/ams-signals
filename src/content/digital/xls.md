@@ -16,7 +16,7 @@ developmentEvidence:
   reviewedAt: '2026-10-18'
 access: "Public source implementation and rolling binary releases; the project documents experimental interfaces and build requirements."
 addedAt: "2026-09-06"
-reviewedAt: "2026-10-18"
+reviewedAt: '2026-12-14'
 relations:
   - company: google
     kind: organization-named-in-source
@@ -72,6 +72,12 @@ sources:
   - id: "development-retained-20261018"
     title: "Retained executable code at the reviewed canonical head"
     url: "https://github.com/google/xls/blob/50dffc8867c1f2d22786784825f5ca5eef7a4159/xls/contrib/mlir/IR/xls_ops.cc"
+  - id: "activity-20261214"
+    title: "Boolean simplification zero-width tautology correction"
+    url: "https://github.com/google/xls/commit/df7a73daf7385d270a239602442b903d0893caf8"
+  - id: "release-20261214"
+    title: "December rolling binary release"
+    url: "https://github.com/google/xls/releases/tag/v0.0.0-11443-g938f98bd2"
 ---
 
 ### Implementation
@@ -84,11 +90,9 @@ Verification is exposed to users: `prove_quickcheck_main` accepts a DSLX module 
 
 ### Maintenance evidence
 
-Reviewed October 1, 2026 at `1f1e152a856d223eaa474f01d67abd8e5ec727c7`. The September 30 reviewed implementation propagates module-scoped configured values through DSLX library build rules, parsing and compilation, with conflict/precedence tests. Later helper removal and dependency integration are not used as the meaningful feature evidence. [Current project source](#source-readme); [meaningful activity](#source-activity-refresh).
+The December 12, 2026 first-parent checkpoint repairs zero-width tautology handling in `xls/passes/boolean_simplification_pass.cc` and adds a regression. This is compiler correctness maintenance, not an expansion into Layout or runtime AI. [Implementation repair](#source-activity-20261214).
 
-XLS describes itself as experimental infrastructure and warns that DSLX interfaces may change. The retained September binary release is historical context, not a claim to be the latest build. [Project boundary](#source-readme); [earlier release](#source-release).
-
-Reviewed 2026-10-05. CloneModule preserves references to type definitions owned by other modules instead of cloning them into the current module, with a frontend regression. This is DSLX compiler correctness. [Reviewed change](#source-activity-current).
+The reviewed December rolling binary release is `v0.0.0-11443-g938f98bd2`, with inspected head `938f98bd2df5ed89661d7a74f9d8cd4d6f792b4b`. Rolling binary availability remains separate from the meaningful repair checkpoint; experimental DSLX interfaces and build requirements still apply. [December release](#source-release-20261214) · [Project boundary](#source-readme).
 
 ### Scope and limits
 

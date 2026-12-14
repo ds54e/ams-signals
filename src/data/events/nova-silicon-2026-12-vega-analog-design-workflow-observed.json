@@ -1,0 +1,34 @@
+{
+  "id": "nova-silicon-2026-12-vega-analog-design-workflow-observed",
+  "when": {
+    "start": "2026-12-14",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "nova-silicon"
+  ],
+  "people": [],
+  "headline": "NovaSilicon describes Vega agents for analog topology selection and schematic generation",
+  "fact": "NovaSilicon's official product page, observed December 14, describes its Vega analog Circuit Design Kit as an agent-assisted workflow spanning topology selection, schematic generation, transistor sizing, SPICE simulation and layout synthesis. The company identifies OTA and LDO automation and PLL design as applications. This records the company's published description, without independently establishing performance, customer adoption or the original availability date of these capabilities.",
+  "sources": [
+    {
+      "title": "NovaSilicon | AI-Native Chip Design & Circuit Design Kits (CDK)",
+      "url": "https://www.nova-silicon.com/en/",
+      "kind": "company-page",
+      "dateBasis": "observed",
+      "checkedAt": "2026-12-14",
+      "status": "available",
+      "summary": "Official product page observed December 14, 2026 describes the Vega analog design workflow and named circuit applications. The page does not establish the original availability date of these capabilities."
+    },
+    {
+      "title": "芯星元完成数亿元 Pre-A+ 轮融资｜NovaSilicon 芯星元",
+      "url": "https://www.nova-silicon.com/news/pre-a-plus/index.html",
+      "kind": "press-release",
+      "checkedAt": "2026-12-14",
+      "status": "available",
+      "summary": "November 17, 2026 company announcement describes CDK engineering activities and Vega-based UCIe PHY development; it does not date the detailed feature set on the current product page."
+    }
+  ],
+  "addedAt": "2026-12-14"
+}

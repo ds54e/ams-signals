@@ -1,0 +1,43 @@
+{
+  "id": "unipat-ai-2026-11-ic-atlas-analog-design-benchmark",
+  "when": {
+    "start": "2026-11-25",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "unipat-ai"
+  ],
+  "people": [],
+  "headline": "UniPat AI and HKU authors publish IC-Atlas with analog specification-to-layout design tasks",
+  "fact": "A November 25 arXiv preprint with UniPat AI and University of Hong Kong affiliations introduces IC-Atlas, including nine analog specification-to-layout tasks. Agents can choose circuit topology, devices and dimensions, then iterate through simulation and physical implementation. Independent evaluation checks extracted circuits against electrical and behavioral requirements. The authors report that 35.2% of analog final submissions qualify across their evaluated runs. This records published benchmark research, not production deployment or silicon validation.",
+  "sources": [
+    {
+      "title": "IC-Atlas: Benchmarking AI Agents for Chip Design from Specifications to Physical Layout — abstract record",
+      "url": "https://arxiv.org/abs/2612.04375",
+      "kind": "paper",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-14",
+      "status": "available",
+      "summary": "The arXiv submission history dates v1 to November 25, 2026 at 13:49:47 UTC. This is the preprint submission date, not a conference date."
+    },
+    {
+      "title": "IC-Atlas: Benchmarking AI Agents for Chip Design from Specifications to Physical Layout — full text",
+      "url": "https://arxiv.org/html/2612.04375v1",
+      "kind": "paper",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-14",
+      "status": "available",
+      "summary": "November 25, 2026 manuscript identifies UniPat AI author affiliations and nine analog tasks. Section III-C permits topology decisions and describes extracted-circuit evaluation; the authors report 35.2% qualifying analog final submissions."
+    },
+    {
+      "title": "UniPat AI",
+      "url": "https://unipat.ai/",
+      "kind": "company-page",
+      "checkedAt": "2026-12-14",
+      "status": "available",
+      "summary": "Official organizational site identifies UniPat AI and its research activities."
+    }
+  ],
+  "addedAt": "2026-12-14"
+}

@@ -9,16 +9,26 @@
     "coseda-technologies"
   ],
   "people": [],
-  "headline": "SystemC Evolution Day 2026 program lists a COSEDA SystemC-AMS standardization update",
-  "fact": "The official SystemC Evolution Day 2026 workshop program in Munich lists a November 19, 2026 session titled \"SystemC-AMS Standardization update\" presented by Karsten Einwich of COSEDA Technologies. This records COSEDA's listed participation in the SystemC-AMS standardization forum on that date; the program entry alone does not document revised specification text or an issued standard.",
+  "headline": "COSEDA presents SystemC-AMS revision proposals for solver interfaces and PLL threshold detection",
+  "fact": "The SystemC Evolution Day program identifies COSEDA's Karsten Einwich as presenter of the November 19 SystemC-AMS update. The linked presentation describes draft solver and application-solver interfaces, piecewise-linear modeling, ELN–LSF coupling and multirate synchronization. It illustrates proposed threshold detection with a PLL combining SystemC control, an ELN charge pump and TDF loop-filter/VCO models. These are revision proposals and proof-of-concept updates, not an issued IEEE standard.",
   "sources": [
     {
       "title": "SystemC Evolution Day 2026 Official Program",
       "url": "https://systemc.org/events/sced2026/",
       "kind": "proceedings",
       "dateBasis": "presented",
-      "checkedAt": "2026-11-29",
-      "summary": "Official Accellera SystemC Evolution Day 2026 agenda listing the November 19, 2026 SystemC-AMS Standardization update by Karsten Einwich of COSEDA Technologies."
+      "checkedAt": "2026-12-14",
+      "status": "available",
+      "summary": "Official Accellera SystemC Evolution Day 2026 agenda identifies the November 19, 2026 SystemC-AMS update by Karsten Einwich of COSEDA Technologies and links the presentation."
+    },
+    {
+      "title": "IEEE P1666.1 SystemC AMS Standard and PoC Update",
+      "url": "https://workspace.accellera.org/document/dl/14751",
+      "kind": "proceedings",
+      "dateBasis": "presented",
+      "checkedAt": "2026-12-14",
+      "status": "available",
+      "summary": "Twenty-page presentation describes draft solver interfaces, piecewise-linear modeling, ELN–LSF coupling and multirate synchronization. Slides 5, 10 and 14 mark draft proposals; slide 14 illustrates PLL threshold detection with SystemC, ELN and TDF models."
     }
   ],
   "addedAt": "2026-11-29"

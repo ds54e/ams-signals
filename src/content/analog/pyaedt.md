@@ -9,12 +9,23 @@ scope:
     ai: false
   layout:
     ai: false
+  aiDevelopment: assisted
+developmentEvidence:
+  summary: "GitHub Copilot CLI is co-credited on the first-parent integration fixing IBIS buffer_mode import in PR #8228. The executable correction remains in src/ansys/aedt/core/generic/configurations.py."
+  sources: [development-code, development-retained]
+  reviewedAt: '2026-12-14'
 access: "MIT Python client implementation; requires a compatible Python environment and a licensed proprietary Ansys Electronics Desktop installation for the selected circuit, electromagnetic, extraction or layout workflow. Remote workflows also require the documented AEDT gRPC connection configuration."
 addedAt: '2026-12-12'
 reviewedAt: '2026-12-12'
 relations:
   - { company: synopsys, kind: organization-named-in-source, source: license }
 sources:
+  - id: development-retained
+    title: "Retained credited implementation"
+    url: https://github.com/ansys/pyaedt/blob/48df2f8153cd121857e19cfc116a11368bce7add/src/ansys/aedt/core/generic/configurations.py
+  - id: development-code
+    title: "Credited executable code contribution"
+    url: https://github.com/ansys/pyaedt/commit/5a0c9792c69e39a170d4626a6f157669120bdd17
   - id: code
     title: "Canonical PyAEDT repository"
     url: "https://github.com/ansys/pyaedt"
@@ -48,7 +59,7 @@ The December 3, 2026 checkpoint fixes remote gRPC connection validation and port
 
 ### Development provenance
 
-The license copyright statement names Synopsys and ANSYS. The Synopsys relation records that explicit mention without assigning a broader development or maintenance role. The reviewed evidence does not establish a credited AI contribution to retained executable code, so no development-provenance classification is assigned. [Copyright evidence](#source-license) · [Implementation](#source-code).
+The license copyright statement names Synopsys and ANSYS. The Synopsys relation records that explicit mention without assigning a broader development or maintenance role. GitHub Copilot CLI is co-credited on the October 30 first-parent commit `5a0c9792c69e39a170d4626a6f157669120bdd17` (PR #8228), which applies IBIS `buffer_mode` during circuit configuration import. The correction remains in `src/ansys/aedt/core/generic/configurations.py`, supporting AI-ASSISTED for that code contribution. The separate provenance review is dated December 14; the article activity checkpoint and December 12 review remain unchanged. [Credited correction](#source-development-code) · [Retained implementation](#source-development-retained). [Copyright evidence](#source-license) · [Implementation](#source-code).
 
 ### Selection boundary
 

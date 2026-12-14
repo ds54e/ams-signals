@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-12",
-  "capturedAt": "2026-12-12T10:29:52.824Z",
+  "reviewedAt": "2026-12-14",
+  "capturedAt": "2026-12-14T02:41:43.945Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -697,9 +697,9 @@
       "kind": "github",
       "repository": "google/xls",
       "repositoryId": 262163993,
-      "capturedAt": "2026-12-05T02:14:48.695Z",
+      "capturedAt": "2026-12-14T02:33:17.580Z",
       "defaultBranch": "main",
-      "headSha": "984abb780f677ff5c4a705790e56c02222aa6e89",
+      "headSha": "938f98bd2df5ed89661d7a74f9d8cd4d6f792b4b",
       "commits": [
         136,
         138,
@@ -712,11 +712,11 @@
         143,
         155,
         286,
-        44
+        148
       ],
-      "lastCommitAt": "2026-12-05",
-      "lastMeaningfulCommitAt": "2026-10-02",
-      "lastMeaningfulCommitSha": "17f5c7a22148462b26c294eb61106689d2f5e548"
+      "lastCommitAt": "2026-12-12",
+      "lastMeaningfulCommitAt": "2026-12-12",
+      "lastMeaningfulCommitSha": "df7a73daf7385d270a239602442b903d0893caf8"
     },
     "spade": {
       "kind": "repository",
@@ -935,9 +935,9 @@
       "kind": "github",
       "repository": "keplertech/kepler-formal",
       "repositoryId": 1014846239,
-      "capturedAt": "2026-12-05T02:14:48.695Z",
+      "capturedAt": "2026-12-14T02:33:17.580Z",
       "defaultBranch": "main",
-      "headSha": "817916b9da38699d6f383727f2e32345781b3ba0",
+      "headSha": "1ea819747a1618a87f0da4d8a13fa83203f66834",
       "commits": [
         17,
         10,
@@ -950,11 +950,11 @@
         26,
         19,
         15,
-        2
+        14
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-10-06",
-      "lastMeaningfulCommitSha": "ea09c2a7917496e5c1db596c79f3fef308a827b5"
+      "lastCommitAt": "2026-12-13",
+      "lastMeaningfulCommitAt": "2026-12-13",
+      "lastMeaningfulCommitSha": "1ea819747a1618a87f0da4d8a13fa83203f66834"
     },
     "lace": {
       "kind": "github",
@@ -1310,9 +1310,9 @@
       "kind": "github",
       "repository": "chipweaver/veripower",
       "repositoryId": 1265949784,
-      "capturedAt": "2026-12-05T02:14:48.695Z",
+      "capturedAt": "2026-12-14T02:33:17.580Z",
       "defaultBranch": "main",
-      "headSha": "2557804940e659f7313c7553dd63fcd7798d1fd7",
+      "headSha": "956740970578be25fc61fe5d8e5b310433af6e7b",
       "commits": [
         0,
         0,
@@ -1325,11 +1325,11 @@
         104,
         14,
         3,
-        8
+        13
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-10-12",
-      "lastMeaningfulCommitSha": "6f764c1295e4eb0e1e05daaaea5637c424172054"
+      "lastCommitAt": "2026-12-13",
+      "lastMeaningfulCommitAt": "2026-12-07",
+      "lastMeaningfulCommitSha": "af5723f141102d8d8d86de1deff94b8a0ddb0736"
     },
     "traceweave": {
       "kind": "github",
@@ -1535,9 +1535,9 @@
       "kind": "github",
       "repository": "diffblue/hw-cbmc",
       "repositoryId": 89927379,
-      "capturedAt": "2026-12-05T02:14:48.695Z",
+      "capturedAt": "2026-12-14T02:33:17.580Z",
       "defaultBranch": "main",
-      "headSha": "f797e2240339739e7c16087f4f7467dd9311a558",
+      "headSha": "cb44d5e2fb3d0fcecf459a5d097f98dad77266fb",
       "commits": [
         52,
         67,
@@ -1550,11 +1550,11 @@
         74,
         115,
         131,
-        20
+        66
       ],
-      "lastCommitAt": "2026-12-05",
-      "lastMeaningfulCommitAt": "2026-10-21",
-      "lastMeaningfulCommitSha": "f8a2deeec151e7e11daabdad6e71547b2412cde0"
+      "lastCommitAt": "2026-12-13",
+      "lastMeaningfulCommitAt": "2026-12-13",
+      "lastMeaningfulCommitSha": "162c44de6fc1abe0ed7b4d763baf8d32f55622d9"
     },
     "faultflow": {
       "kind": "github",
@@ -3961,6 +3961,156 @@
       "lastCommitAt": "2026-12-09",
       "lastMeaningfulCommitAt": "2026-12-09",
       "lastMeaningfulCommitSha": "8a65aa3fb47d1bf4a0ec87f32e56e89e9b954ac1"
+    },
+    "af-ovl": {
+      "kind": "github",
+      "repository": "AsFigo/af_ovl",
+      "repositoryId": 1441292284,
+      "capturedAt": "2026-12-14T02:41:43.945Z",
+      "defaultBranch": "main",
+      "headSha": "4998fa97a8c4a9e8a080cd81bfa83397e7f93f19",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        8,
+        0
+      ],
+      "lastCommitAt": "2026-11-08",
+      "lastMeaningfulCommitAt": "2026-11-08",
+      "lastMeaningfulCommitSha": "4998fa97a8c4a9e8a080cd81bfa83397e7f93f19"
+    },
+    "kvips": {
+      "kind": "github",
+      "repository": "kiranreddi/kvips",
+      "repositoryId": 1145189346,
+      "capturedAt": "2026-12-14T02:41:43.945Z",
+      "defaultBranch": "main",
+      "headSha": "fdae04b0f0e55b925ab25acc1ca7e80cae62084b",
+      "commits": [
+        19,
+        41,
+        0,
+        0,
+        2,
+        6,
+        7,
+        19,
+        0,
+        0,
+        0,
+        11
+      ],
+      "lastCommitAt": "2026-12-10",
+      "lastMeaningfulCommitAt": "2026-12-10",
+      "lastMeaningfulCommitSha": "fdae04b0f0e55b925ab25acc1ca7e80cae62084b"
+    },
+    "rtlcopilot": {
+      "kind": "github",
+      "repository": "rtlcopilot/RTLCopilot",
+      "repositoryId": 1281122559,
+      "capturedAt": "2026-12-14T02:41:43.945Z",
+      "defaultBranch": "main",
+      "headSha": "3e43be6bb677dab885d5b066f2583ca98eacb67b",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        4,
+        8,
+        0,
+        0,
+        1,
+        0
+      ],
+      "lastCommitAt": "2026-11-07",
+      "lastMeaningfulCommitAt": "2026-11-07",
+      "lastMeaningfulCommitSha": "3e43be6bb677dab885d5b066f2583ca98eacb67b"
+    },
+    "rustsys": {
+      "kind": "github",
+      "repository": "lab-emi/RustSys",
+      "repositoryId": 1421379055,
+      "capturedAt": "2026-12-14T02:41:43.945Z",
+      "defaultBranch": "main",
+      "headSha": "b8694ba3698def78d56691313f6fedc2e73f2464",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        14,
+        49,
+        11
+      ],
+      "lastCommitAt": "2026-12-12",
+      "lastMeaningfulCommitAt": "2026-12-12",
+      "lastMeaningfulCommitSha": "b8694ba3698def78d56691313f6fedc2e73f2464"
+    },
+    "silicon-arena": {
+      "kind": "github",
+      "repository": "rtl-ai/silicon-arena",
+      "repositoryId": 1471843988,
+      "capturedAt": "2026-12-14T02:41:43.945Z",
+      "defaultBranch": "main",
+      "headSha": "e85728d094403b9fabe4521c3c735b6cb2540727",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        23,
+        30
+      ],
+      "lastCommitAt": "2026-12-13",
+      "lastMeaningfulCommitAt": "2026-12-12",
+      "lastMeaningfulCommitSha": "883be2802c67238f082a958a30c97c2a42e6b7b2"
+    },
+    "vyges-formal": {
+      "kind": "github",
+      "repository": "vyges-tools/formal",
+      "repositoryId": 1436512783,
+      "capturedAt": "2026-12-14T02:41:43.945Z",
+      "defaultBranch": "main",
+      "headSha": "9e81af68404e16806fd2ef42e2b989ef542ed1e9",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16,
+        19,
+        2
+      ],
+      "lastCommitAt": "2026-12-10",
+      "lastMeaningfulCommitAt": "2026-12-04",
+      "lastMeaningfulCommitSha": "1bdff6c96ca4aa5c4e488b8b88cf3aa34677503e"
     }
   }
 }

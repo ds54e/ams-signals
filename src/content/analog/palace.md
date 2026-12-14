@@ -1,16 +1,28 @@
 ---
 name: "Palace"
 aliases: []
-description: "Parallel finite-element electromagnetic solver for eigenmode, driven-frequency, transient, electrostatic and magnetostatic analyses. Configured meshes, materials and boundary conditions yield field responses and capacitance or inductance matrices, with explicit geometry preparation and numerical convergence requirements separating it from automatic layout signoff."
+description: "Parallel finite-element electromagnetic solver for eigenmode, driven-frequency, transient, electrostatic and magnetostatic analyses. Prepared meshes and material models yield field responses and capacitance or inductance matrices. Version 0.20.0 changes frequency-domain energy/power normalization and port scaling, requiring care when comparing earlier results."
 scope:
   simulation:
     ai: false
 access: "Public C++ implementation; its MPI/MFEM/libCEED-based build or supported packaged environment and prepared meshes are required."
 addedAt: "2026-10-22"
-reviewedAt: "2026-12-05"
+reviewedAt: '2026-12-14'
 relations:
   - { company: "amazon", kind: "developed-by", source: "readme" }
 sources:
+  - id: activity-20261211
+    title: "Process-count-sensitive unit-test corrections (PR 1369)"
+    url: https://github.com/awslabs/palace/commit/913745acd575bc7af72f2883e52e8fe3b3a5c057
+  - id: solver-20261211
+    title: "One-sided V-cycle solver work and tests (PR 1233)"
+    url: https://github.com/awslabs/palace/commit/65ba9add9ebe19901049494ba1297a2870accc59
+  - id: normalization
+    title: "Energy and power normalization migration (PR 937)"
+    url: https://github.com/awslabs/palace/pull/937
+  - id: release-20261123
+    title: "Palace v0.20.0 release"
+    url: https://github.com/awslabs/palace/releases/tag/v0.20.0
   - id: "code"
     title: "Canonical public implementation"
     url: "https://github.com/awslabs/palace"
@@ -78,6 +90,10 @@ Review was static: public implementation and published tests/documentation were 
 
 The November 13 main revision matches saved and PROM frequencies to the nearest sampled frequency before exact index scans. This prevents driven sweeps from aborting when overlapping sample ranges differ only by floating-point rounding. The regression uses adjacent representable values and checks both saved and PROM indices. This is conventional Simulation maintenance. [Repair](#source-activity-20261115); [implementation](#source-config-20261115); [regression](#source-tests-20261115).
 
-The latest verified stable release is v0.19.0, published November 3; the reviewed repair follows that tag. Current source requires CMake 3.27 or newer, a C++20 compiler, MPI and BLAS/LAPACK; GPU execution additionally requires CUDA or ROCm. The finite-element dependencies and prepared-mesh/convergence requirements remain. This static review did not build Palace, acquire its dependencies or run its numerical tests. [Stable release](#source-release-20261115); [requirements](#source-requirements-20261115).
+The latest reviewed stable release is v0.20.0, published November 23. Current source requires CMake 3.27 or newer, a C++20 compiler, MPI and BLAS/LAPACK; GPU execution additionally requires CUDA or ROCm. The finite-element dependencies and prepared-mesh/convergence requirements remain. This static review did not build Palace, acquire its dependencies or run its numerical tests. [Stable release](#source-release-20261123); [requirements](#source-requirements-20261115).
 
-The adaptive driven sweep uses a projection-based reduced-order model (PROM) solution as the initial guess of a full-order solve. Certification requires convergence and a sufficiently small correction; failed certification falls back to a solve from zero. Tests distinguish the solver tolerance, correction limit and basis dependence. The same day integrates parallel I/O for supported adapted nonconforming meshes, avoiding a full mesh gather at the root rank on that path; unsupported meshes retain a gather fallback. November 19 supersedes the November 13 checkpoint in the saved capture. These are development-source changes; no solver run, numerical accuracy or memory benchmark was independently reproduced. [Adaptive integration](#source-adaptive-certification) · [Driver](#source-adaptive-driver) · [Tests](#source-adaptive-tests) · [Mesh integration](#source-parallel-mesh).
+The adaptive driven sweep uses a projection-based reduced-order model (PROM) solution as the initial guess of a full-order solve. Certification requires convergence and a sufficiently small correction; failed certification falls back to a solve from zero. Tests distinguish the solver tolerance, correction limit and basis dependence. The same day integrates parallel I/O for supported adapted nonconforming meshes, avoiding a full mesh gather at the root rank on that path; unsupported meshes retain a gather fallback. These are development-source changes; no solver run, numerical accuracy or memory benchmark was independently reproduced. [Adaptive integration](#source-adaptive-certification) · [Driver](#source-adaptive-driver) · [Tests](#source-adaptive-tests) · [Mesh integration](#source-parallel-mesh).
+
+Version 0.20.0 changes frequency-domain energy/power normalization and port excitation scaling, adds frequency-dependent permittivity and extends superconducting/magnetostatic handling. Use the upstream migration table when comparing earlier outputs or restarting workflows; the changes do not apply one common factor to every reported quantity. [Release](#source-release-20261123) · [Normalization migration](#source-normalization).
+
+Two December 11 first-parent checkpoints follow the release: `65ba9add9ebe19901049494ba1297a2870accc59` integrates one-sided V-cycle solver work and tests in PR #1233, and `913745acd575bc7af72f2883e52e8fe3b3a5c057` corrects process-count-sensitive unit tests in PR #1369. These are separate development changes, not v0.20.0 release contents or independently reproduced numerical results. [Solver change](#source-solver-20261211) · [Latest meaningful checkpoint](#source-activity-20261211).

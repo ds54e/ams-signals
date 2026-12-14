@@ -8,10 +8,24 @@ scope:
     ai: false
   layout:
     ai: false
-access: Public Apache-2.0 Rust source with separate cellkit/LUT resources. Examples require compatible PDK tables; the demonstrated physical flow additionally needs Python layout tooling, Magic, ngspice and configured PDK paths.
+  aiDevelopment: assisted
+developmentEvidence:
+  summary: "Claude Opus 5.5 is credited for implementing native polynomial expressions and numeric MNA while making Symbolica optional. The executable expression implementation remains in shapeic-mna/src/expr.rs."
+  sources: [development-code, development-retained]
+  reviewedAt: '2026-12-14'
+access: "Public Apache-2.0 Rust source with separate cellkit/LUT resources. Numeric MNA no longer requires Symbolica; optional closed-form symbolic solving retains Symbolica requirements and restrictions. Examples need compatible PDK tables, and the physical flow needs Python layout tools, Magic, ngspice and configured PDK paths."
 addedAt: '2026-10-31'
-reviewedAt: '2026-10-31'
+reviewedAt: '2026-12-14'
 sources:
+- id: activity-20261211
+  title: "Per-PDK offline environments and physical-verification paths"
+  url: https://github.com/ShapeIC/shapeic/commit/ec50ee88ae497cf208703901a758bf57366e2365
+- id: development-retained
+  title: "Retained credited implementation"
+  url: https://github.com/ShapeIC/shapeic/blob/174b7cc142007b01a0146b9a20fef8e3c1a4ebbe/shapeic-mna/src/expr.rs
+- id: development-code
+  title: "Credited executable code contribution"
+  url: https://github.com/ShapeIC/shapeic/commit/c7c86ce43241ecb99d8a1c958bc66b5f6cbe3b3f
 - id: "official"
   title: "Official project website"
   url: "https://shapeic.readthedocs.io/en/latest/"
@@ -49,3 +63,9 @@ The separate OTA physical-verification example takes selected dimensions, writes
 ### Maintenance evidence
 
 The October 8 first-parent change adds geometry restrictions in primitive construction and sizing. The latest cellkit pointer update is captured separately, not used alone to infer sustained development. Dependencies, PDK availability and numerical accuracy were reviewed from source; no LUT generation, layout extraction or external EDA run was reproduced. [Implementation change](#source-activity) · [Source](#source-code).
+
+The December 11 first-parent checkpoint adds per-PDK offline environment scripts and updates executable physical-verification paths. These improve environment setup without removing PDK, LUT or external-tool requirements. [Latest meaningful checkpoint](#source-activity-20261211).
+
+### Development provenance
+
+The December 3 first-parent contribution explicitly credits Claude Opus 5.5 for native polynomial expressions and numeric MNA, with retained implementation in `shapeic-mna/src/expr.rs`. Symbolica is now optional: numeric stamping and evaluation use the native expressions, while closed-form solving remains behind the `symbolic` feature and its separate dependency restrictions. This supports AI-ASSISTED development; Design, Simulation and Layout remain conventional. [Credited implementation](#source-development-code) · [Retained expressions](#source-development-retained).

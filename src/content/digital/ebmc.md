@@ -12,7 +12,7 @@ developmentEvidence:
   reviewedAt: '2026-10-22'
 access: "Public C++ implementation; selected SAT/SMT or automata backend dependencies are required."
 addedAt: "2026-10-22"
-reviewedAt: '2026-10-23'
+reviewedAt: '2026-12-14'
 sources:
   - id: "code"
     title: "Canonical public implementation"
@@ -55,6 +55,15 @@ sources:
     title: Official project website and documentation
     url: https://www.cprover.org/ebmc/
     purpose: official
+  - id: "activity-20261214"
+    title: "IC3 lifting transition-constraint correction"
+    url: "https://github.com/diffblue/hw-cbmc/commit/162c44de6fc1abe0ed7b4d763baf8d32f55622d9"
+  - id: "ic3-knownbug"
+    title: "KNOWNBUG regression for IC3 property auxiliary variables"
+    url: "https://github.com/diffblue/hw-cbmc/commit/cb44d5e2fb3d0fcecf459a5d097f98dad77266fb"
+  - id: "release"
+    title: "Release ebmc-6.3"
+    url: "https://github.com/diffblue/hw-cbmc/releases/tag/ebmc-6.3"
 ---
 
 ### Implementation
@@ -67,9 +76,13 @@ SVA support is encoding-specific. The September 28 Buechi fixes change ranged al
 
 The exposed operations support Verification. The reviewed operations are conventional; a CLI, API, MCP interface or software-development assistance alone does not add a runtime AI prefix.
 
-The meaningful checkpoint is 2026-10-21T20:10:15Z (`f8a2deeec151e7e11daabdad6e71547b2412cde0`), reviewed independently from later cosmetic or version-only changes. [Implementation activity](#source-activity).
+The December 13 IC3 lifting correction changes treatment of transition constraints to prevent spurious counterexamples. The following same-day head adds a KNOWNBUG regression for property auxiliary variables in IC3; it records an unresolved limitation, not a fix. Proof interpretation remains engine- and revision-specific. [Lifting correction](#source-activity-20261214) · [Known limitation](#source-ic3-knownbug).
 
 Review was static: public implementation and published tests/documentation were inspected. No external EDA, model/API benchmark, foundry qualification or numerical-accuracy experiment was independently rerun.
+
+### Maintenance evidence
+
+EBMC 6.3 was released December 9, 2026. The December 13 executable lifting repair and same-day KNOWNBUG regression are post-release changes and must not be attributed to 6.3. The executable repair is the reviewed meaningful first-parent checkpoint. [Release](#source-release) · [Repair](#source-activity-20261214) · [Regression](#source-ic3-knownbug).
 
 ### Development provenance
 
