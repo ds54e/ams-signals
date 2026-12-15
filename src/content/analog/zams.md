@@ -45,7 +45,6 @@ sources:
   - id: ci
     title: "Upstream public CI at the v0.2.0 implementation"
     url: "https://github.com/ds54e/zams/actions/runs/48959900309"
-    purpose: results
   - id: ci-v043
     title: "Upstream public CI passing at the reviewed v0.4.3 head"
     url: "https://github.com/ds54e/zams/actions/runs/49528525322"
