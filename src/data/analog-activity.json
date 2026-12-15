@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-14",
-  "capturedAt": "2026-12-14T02:41:38.454Z",
+  "reviewedAt": "2026-12-15",
+  "capturedAt": "2026-12-15T11:39:07.493Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -4365,9 +4365,9 @@
       "kind": "github",
       "repository": "ds54e/zams",
       "repositoryId": 1492004501,
-      "capturedAt": "2026-12-12T10:29:48.053Z",
+      "capturedAt": "2026-12-15T11:39:07.493Z",
       "defaultBranch": "main",
-      "headSha": "33c3ec7b8997f28349b838d805af37b39a8b4d8f",
+      "headSha": "2090239bb6ebd5767d2e4da52e073b8226930f77",
       "commits": [
         0,
         0,
@@ -4380,19 +4380,19 @@
         0,
         0,
         0,
-        2
+        9
       ],
-      "lastCommitAt": "2026-12-12",
-      "lastMeaningfulCommitAt": "2026-12-12",
-      "lastMeaningfulCommitSha": "33c3ec7b8997f28349b838d805af37b39a8b4d8f"
+      "lastCommitAt": "2026-12-15",
+      "lastMeaningfulCommitAt": "2026-12-15",
+      "lastMeaningfulCommitSha": "6d5f4d8ad12240ad13b635e1fb0ae067d737e8bf"
     },
     "zpdk45": {
       "kind": "github",
       "repository": "ds54e/zpdk45",
       "repositoryId": 1467538289,
-      "capturedAt": "2026-12-12T10:29:48.053Z",
+      "capturedAt": "2026-12-15T11:39:07.493Z",
       "defaultBranch": "main",
-      "headSha": "ac198af933b40ffb2328a09fcc7ca1faf7028efd",
+      "headSha": "e0d868d2411f823d71ebdefe63bfa64e5bb88db6",
       "commits": [
         0,
         0,
@@ -4405,11 +4405,11 @@
         0,
         0,
         3,
-        11
+        13
       ],
-      "lastCommitAt": "2026-12-09",
-      "lastMeaningfulCommitAt": "2026-12-09",
-      "lastMeaningfulCommitSha": "ac198af933b40ffb2328a09fcc7ca1faf7028efd"
+      "lastCommitAt": "2026-12-14",
+      "lastMeaningfulCommitAt": "2026-12-14",
+      "lastMeaningfulCommitSha": "e0d868d2411f823d71ebdefe63bfa64e5bb88db6"
     },
     "ainalog": {
       "kind": "github",
