@@ -1,0 +1,27 @@
+{
+  "id": "synopsys-nvidia-2026-12-ams-agent-evaluation-test-improvement",
+  "when": {
+    "start": "2026-12-01",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "synopsys",
+    "nvidia"
+  ],
+  "people": [],
+  "headline": "Synopsys reports NVIDIA-assisted evaluation improvements for its AMS design agent.",
+  "fact": "In its December 1 announcement, Synopsys reported that NVIDIA NeMo Eval Author identified missing coverage in an analog circuit-design test suite and helped improve its AMS AgentEngineer completion rate by 25%. This is a company-reported agent-evaluation result; the release does not disclose sufficient circuit or benchmark detail to establish general performance or customer deployment.",
+  "sources": [
+    {
+      "title": "Synopsys Showcases Engineering and Design Achievements on Anniversary of Strategic Partnership with NVIDIA",
+      "url": "https://news.synopsys.com/2026-12-01-Synopsys-Showcases-Engineering-and-Design-Achievements-on-Anniversary-of-Strategic-Partnership-with-NVIDIA",
+      "kind": "press-release",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-18",
+      "status": "available",
+      "summary": "Synopsys announcement reports that NVIDIA NeMo Eval Author identified missing analog circuit-design test coverage and helped improve AMS AgentEngineer completion rate by 25%."
+    }
+  ],
+  "addedAt": "2026-12-18"
+}

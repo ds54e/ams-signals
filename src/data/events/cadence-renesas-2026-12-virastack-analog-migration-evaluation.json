@@ -1,0 +1,27 @@
+{
+  "id": "cadence-renesas-2026-12-virastack-analog-migration-evaluation",
+  "when": {
+    "start": "2026-12-17",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "cadence",
+    "renesas"
+  ],
+  "people": [],
+  "headline": "Cadence reports Renesas evaluation of ViraStack for analog process migration.",
+  "fact": "Cadence announced a Renesas evaluation covering several AI agents, including ViraStack for analog process migration and design optimization. The release says Renesas confirmed potential to streamline those analog tasks and planned expanded use. It provides no quantified analog-specific improvement: the prominently reported 94% reduction and up-to-10× improvements concern other engineering and RTL workflows.",
+  "sources": [
+    {
+      "title": "Cadence Agentic AI Delivers Major Engineering Productivity Gains for Renesas Automotive Designs",
+      "url": "https://wgem.marketminute.com/article/bizwire-2026-12-17-cadence-agentic-ai-delivers-major-engineering-productivity-gains-for-renesas-automotive-designs",
+      "kind": "press-release",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-18",
+      "status": "available",
+      "summary": "Complete Cadence-authored Business Wire release syndicated by MarketMinute, dated December 17, describes Renesas evaluation of ViraStack for analog process migration and design optimization."
+    }
+  ],
+  "addedAt": "2026-12-18"
+}

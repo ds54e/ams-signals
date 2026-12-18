@@ -1,0 +1,34 @@
+{
+  "id": "volantis-semiconductor-2026-12-die-to-die-rnm-verification-hiring",
+  "when": {
+    "start": "2026-12-14",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "volantis-semiconductor"
+  ],
+  "people": [],
+  "headline": "Volantis lists verification work developing RNM models for die-to-die and SerDes interfaces.",
+  "fact": "A December 14 recruiting-board listing links to Volantis Semiconductor’s employer requisition 4438960009. The employer description assigns development and validation of SystemVerilog real-number models for analog/mixed-signal circuits, particularly die-to-die and SerDes interfaces, plus verification of initialization, training, calibration and recovery interactions. December 14 is the dated board listing, not an established original employer posting date. AI/ML experience is preferred, rather than an assigned AI workflow.",
+  "sources": [
+    {
+      "title": "Job Application for Design Verification Engineer - Mixed-Signal / Die-to-Die at Volantis Semiconductor, Inc.",
+      "url": "https://job-boards.greenhouse.io/volantissemiconductorinc/jobs/4438960009",
+      "kind": "job-posting",
+      "checkedAt": "2026-12-18",
+      "status": "available",
+      "summary": "Undated employer requisition 4438960009 assigns SystemVerilog real-number modeling and verification for die-to-die and SerDes interfaces."
+    },
+    {
+      "title": "Design Verification Engineer - Mixed-Signal at Volantis",
+      "url": "https://www.earlystagestartups.com/jobs/engineering-volantis-fb1c8562",
+      "kind": "job-posting",
+      "dateBasis": "posted",
+      "checkedAt": "2026-12-18",
+      "status": "available",
+      "summary": "Recruiting-board listing dated December 14 links to employer requisition 4438960009; this establishes the board listing date, not the original employer posting date."
+    }
+  ],
+  "addedAt": "2026-12-18"
+}

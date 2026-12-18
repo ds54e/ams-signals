@@ -14,7 +14,7 @@ developmentEvidence:
   reviewedAt: '2026-10-18'
 access: "Public source implementation; tool and environment requirements are documented by the project."
 addedAt: "2026-09-05"
-reviewedAt: "2026-10-18"
+reviewedAt: "2026-12-18"
 relations:
   - company: google
     kind: organization-named-in-source
@@ -58,6 +58,18 @@ sources:
   - id: "company-authors"
     title: "Verible copyright authors"
     url: "https://github.com/chipsalliance/verible/blob/master/AUTHORS"
+  - id: ranged-enum-compatibility-checkpoint
+    title: "December 10 ranged-enum compatibility extension"
+    url: https://github.com/chipsalliance/verible/commit/18044dc8bb8f2cdfdabc10f288a39b3ffd11bd01
+  - id: ranged-enum-compatibility-implementation
+    title: "Parser support for ranged enums without a datatype"
+    url: https://github.com/chipsalliance/verible/blob/18044dc8bb8f2cdfdabc10f288a39b3ffd11bd01/verible/verilog/parser/verilog.y
+  - id: ranged-enum-compatibility-review
+    title: "Ranged-enum parser and formatter regression coverage"
+    url: https://github.com/chipsalliance/verible/pull/2624
+  - id: ranged-enum-compatibility-release
+    title: "Release v0.0-4318-g18044dc8"
+    url: https://github.com/chipsalliance/verible/releases/tag/v0.0-4318-g18044dc8
 ---
 
 ### Implementation
@@ -65,6 +77,8 @@ sources:
 Formatting, source transformations and language services support conventional HDL Design authoring, while standalone style lint supplies Verification. The parser supports unpreprocessed source and reusable syntax components; none of these operations performs logic synthesis or simulation. [Reviewed tool suite](#source-readme).
 
 ### Maintenance evidence
+
+The December 10, 2026 integration supports enums with ranges but no datatype, with parser and formatter tests, and is included in release v0.0-4318-g18044dc8. This is a non-IEEE compatibility extension accepted by several simulators; it does not expand standards conformance. The primary license still includes Apache-2.0. [Implementation checkpoint](#source-ranged-enum-compatibility-checkpoint) · [Implementation](#source-ranged-enum-compatibility-implementation) · [Integration and review](#source-ranged-enum-compatibility-review) · [Release v0.0-4318-g18044dc8](#source-ranged-enum-compatibility-release).
 
 The September 23 merge corrects spacing for nested member selects inside explicit modport connections. Formatter and token-annotation regressions distinguish the leading port-name separator from dots inside expressions, so this is functional formatter correctness rather than cosmetic repository churn. [Reviewed merge](#source-activity-refresh); [spacing implementation](#source-implementation).
 

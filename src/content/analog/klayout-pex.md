@@ -12,7 +12,7 @@ developmentEvidence:
   reviewedAt: "2026-10-12"
 access: "Public Python implementation under GPL-3.0-or-later, classified Beta by the project since version 0.9.0. Extraction backends, KLayout and process-specific technology/LVS data are required; the internal 2.5D engine remains under development."
 addedAt: "2026-09-07"
-reviewedAt: "2026-11-25"
+reviewedAt: '2026-12-18'
 sources:
   - id: "site"
     title: "Official KPEX overview and backend status"
@@ -148,6 +148,15 @@ sources:
   - id: renamed-readme
     title: "Renamed package installation, import compatibility and calibration solver requirements"
     url: https://github.com/iic-jku/kpex/blob/d48653b8cf465a2e33a40bd6f4e1da316bcae05b/README.md
+  - id: pex-input-integration
+    title: "December 18 self-contained extraction-input preparation and replay"
+    url: "https://github.com/iic-jku/kpex/commit/6ced8dc5ac041216cc2d1196c4151a8821187ce3"
+  - id: release-0150
+    title: "KPEX v0.15.0 release"
+    url: "https://github.com/iic-jku/kpex/releases/tag/v0.15.0"
+  - id: pex-input-format
+    title: "Self-contained PEXInput representation"
+    url: "https://github.com/iic-jku/kpex/blob/6ced8dc5ac041216cc2d1196c4151a8821187ce3/kpex/common/pex_input.py"
 ---
 
 ### Implementation
@@ -167,6 +176,10 @@ The November 18 and 19 first-parent integrations add `kpex calibrate prepare`, `
 The November 24 project rename is separate from the saved activity capture. The canonical repository remains `iic-jku/kpex` with the same repository identity; the README identifies version 0.12.0 as the transition to the `kpex` distribution and Python imports, replacing `klayout-pex`, and requires FasterCap 6.4.0 or later for new calibration runs. Preserve the existing catalog ID and legacy name as an alias. Tagged-release installation and subsequent activity recapture are not claimed by this source review. [Rename integration](#source-rename) · [Migration and solver requirements](#source-renamed-readme).
 
 ### Maintenance evidence
+
+The December 18, 2026 first-parent integration of PR #850 adds self-contained `PEXInput` preparation and replay through `--out-pex-input`, `--prepare-only` and `--from-pex-input`. It also supports result-based re-emission with input-byte verification. [Input preparation and replay](#source-pex-input-integration) · [PEXInput implementation](#source-pex-input-format).
+
+Version 0.15.0, published on December 10, 2026, separately adds DSPF network reduction, ring and diagonal-via resistance fixes, and revised field-solver calibration boundaries. The later input-replay functionality is not part of that release. KPEX retains its KLayout-PEX alias and dedicated parasitic PEX scope. [Version 0.15.0](#source-release-0150).
 
 Stable v0.5.3 was published September 30, 2026, including SKY130 fixes, device-to-SPICE mapping and RC-netlist correctness work. The substantive implementation reconnects device terminals to extracted resistor-network nodes, preserves multi-label ports and checks the emitted netlist against LVS connectivity. Its following version bump remains release metadata rather than that implementation checkpoint. [Earlier release](#source-release) · [RC corrections](#source-activity-refresh).
 

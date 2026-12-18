@@ -1,0 +1,26 @@
+{
+  "id": "synopsys-2026-12-serdes-ibis-ami-modeling-hiring",
+  "when": {
+    "start": "2026-12-02",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "synopsys"
+  ],
+  "people": [],
+  "headline": "Synopsys posts a SerDes role owning IBIS-AMI behavioral-model development and qualification.",
+  "fact": "Synopsys posted a role under requisition 19990, dated December 2, assigns development, validation, correlation, qualification and release of IBIS/IBIS-AMI models for SerDes PHYs. Duties include correlating circuit and system behavior, modeling complete links and automating model verification. It also assigns development of agentic-AI SI modeling methods. These are advertised responsibilities, not evidence of completed deployment. The fetched page identifies Burnaby, Canada, despite “sunnyvale” in its URL.",
+  "sources": [
+    {
+      "title": "Analog Design, Architect – SI Modeling Engineer",
+      "url": "https://careers.synopsys.com/job/sunnyvale/analog-design-architect-si-modeling-engineer/44408/104204432928",
+      "kind": "job-posting",
+      "dateBasis": "posted",
+      "checkedAt": "2026-12-18",
+      "status": "available",
+      "summary": "Employer requisition 19990, dated December 2, assigns SerDes IBIS/IBIS-AMI model development, validation, correlation, qualification and release, plus agentic-AI SI modeling methods. The page identifies Burnaby, Canada."
+    }
+  ],
+  "addedAt": "2026-12-18"
+}

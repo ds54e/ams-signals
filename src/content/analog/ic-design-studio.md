@@ -15,7 +15,7 @@ developmentEvidence:
   reviewedAt: "2026-10-12"
 access: "GPL-3.0-or-later Python/PySide6 source and Windows/Linux desktop packages. Process work requires matching models and physical decks; engine and runtime requirements vary by workflow. Windows digital implementation uses an app-owned WSL 2 runtime, while the SAR bridge requires native local ngspice/Icarus executables."
 addedAt: "2026-10-12"
-reviewedAt: "2026-10-18"
+reviewedAt: '2026-12-18'
 sources:
   - id: "code"
     title: "Canonical IC Design Studio repository"
@@ -66,6 +66,15 @@ sources:
   - id: "development-audit-retained"
     title: "Retained implementation at the reviewed repository head"
     url: "https://github.com/jonahsaunders/IC-Design-Studio/blob/49c79957b4d6f4978127da612e167e5c75cda6b3/icstudio/digital_flow.py"
+  - id: windows-release-repair
+    title: "November 19 Windows release-evidence download and extraction repair"
+    url: "https://github.com/jonahsaunders/IC-Design-Studio/commit/aa077d31239b3dd9c7fa91f1065aea180d265924"
+  - id: release-0231
+    title: "IC Design Studio v0.23.1 engineering preview"
+    url: "https://github.com/jonahsaunders/IC-Design-Studio/releases/tag/v0.23.1"
+  - id: desktop-build-workflow
+    title: "Desktop build workflow with verified release-evidence handling"
+    url: "https://github.com/jonahsaunders/IC-Design-Studio/blob/aa077d31239b3dd9c7fa91f1065aea180d265924/.github/workflows/build-desktop.yml"
 ---
 
 ### Implementation
@@ -77,6 +86,10 @@ Design includes hierarchical circuit editing, sizing and optimization. The optio
 Simulation is conventional electrical execution and result inspection. Layout includes editable IC geometry and external physical-engine orchestration. The reviewed paths do not establish model-driven simulation planning or physical-layout decisions, so neither receives an AI prefix. Runtime surrogate optimization and software-development provenance are separate classifications. [Physical implementation](#source-physical-flow) · [Capabilities](#source-readme)
 
 ### Maintenance evidence
+
+The November 19, 2026 first-parent checkpoint integrates PR #86, repairing Windows release-evidence handling through verified ZIP download and selective extraction. Regression coverage is in `tests/test_ci_feedback.py`. This checkpoint already lies within the saved activity capture, so its counts are unchanged. [Packaging repair](#source-windows-release-repair) · [Build workflow](#source-desktop-build-workflow).
+
+Version 0.23.1 adds PDK switching, project and collaboration workflows, and solver/text-handling repairs. It remains an engineering preview with process-specific qualification limits; these changes do not establish foundry signoff. [Engineering preview release](#source-release-0231).
 
 Version 0.23.0 is a desktop engineering preview, published from commit 6c9cf950737c5d0e793d47ef8e9ddcb7caa72b83. Reported package and source tests apply to their recorded artifacts and environments, not arbitrary edited circuits. Source and retained evidence were inspected; this catalog review did not execute EDA engines or independently qualify the installers. [Public release](#source-release) · [Source and package identity](#source-release-status)
 

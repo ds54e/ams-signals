@@ -14,7 +14,7 @@ developmentEvidence:
   reviewedAt: '2026-10-18'
 access: "Public source implementation; tool and environment requirements are documented by the project."
 addedAt: "2026-09-05"
-reviewedAt: "2026-11-15"
+reviewedAt: "2026-12-18"
 sources:
   - id: "code"
     title: "Canonical Yosys repository"
@@ -63,7 +63,25 @@ sources:
   - id: review-20261115-release
     title: Yosys 0.71 release containing the reviewed SVA integration
     url: https://github.com/YosysHQ/yosys/releases/tag/v0.71
+  - id: dsp-preadder-wrap-checkpoint
+    title: "December 17 Xilinx DSP pre-adder wrap correction"
+    url: https://github.com/YosysHQ/yosys/commit/dd2fec0f2e74809bdc226985056185060eef277f
+  - id: dsp-preadder-wrap-implementation
+    title: "Xilinx DSP pre-adder mapping implementation"
+    url: https://github.com/YosysHQ/yosys/blob/dd2fec0f2e74809bdc226985056185060eef277f/techlibs/xilinx/xilinx_dsp.h
+  - id: dsp-preadder-wrap-review
+    title: "Pre-adder wrap repair and remaining coverage gaps"
+    url: https://github.com/YosysHQ/yosys/pull/6683
+  - id: dsp-preadder-wrap-release
+    title: "Release v0.72"
+    url: https://github.com/YosysHQ/yosys/releases/tag/v0.72
 ---
+
+### Scope and limits
+
+RTL optimization and technology mapping are synthesis operations. Formal transformations and solver-facing primitives support verification; full proof flows are usually orchestrated by separate drivers. [Reviewed source](#source-readme).
+
+RTL optimization/mapping and formal primitives execute conventionally. Their use inside an agent loop does not make upstream Yosys AI Synthesis. [AI/stage evidence](#source-readme).
 
 ### Implementation
 
@@ -75,15 +93,11 @@ The reviewed merge is an ancestor of the canonical v0.71 release commit, so this
 
 ### Maintenance evidence
 
+Yosys v0.72 includes `prep -formal` and `pmux2bmux` changes. The December 17, 2026 integration is a post-release synthesis repair: Xilinx DSP pre-adder mapping now preserves the wrap of narrow addition or subtraction before multiplication. Pipelined coverage and the analogous Microchip case remain incompletely checked. [Implementation checkpoint](#source-dsp-preadder-wrap-checkpoint) · [Implementation](#source-dsp-preadder-wrap-implementation) · [Integration and review](#source-dsp-preadder-wrap-review) · [Release v0.72](#source-dsp-preadder-wrap-release).
+
 Reviewed October 1, 2026 at `53f1cdd34cbcd4784209827dc6c6183705eca126`. The September 30 first-parent merge repairs shift-add peephole matching so shift-operand signedness agrees with the add/subtract operation. The current README documents integrated sv-elab/slang support for a synthesizable SystemVerilog subset, rather than complete language compatibility. [Current project source](#source-readme); [meaningful activity](#source-activity-refresh).
 
-Reviewed 2026-10-05. Python-wheel builds resolve missing or incompatible Bison/Flex toolchains and pkg-config handling across supported platforms, with a local build harness. This is substantive installation/build support rather than a new synthesis algorithm. [Reviewed change](#source-activity-current).
-
-### Scope and limits
-
-RTL optimization and technology mapping are synthesis operations. Formal transformations and solver-facing primitives support verification; full proof flows are usually orchestrated by separate drivers. [Reviewed source](#source-readme).
-
-RTL optimization/mapping and formal primitives execute conventionally. Their use inside an agent loop does not make upstream Yosys AI Synthesis. [AI/stage evidence](#source-readme).
+Reviewed October 5, 2026. Python-wheel builds resolve missing or incompatible Bison/Flex toolchains and pkg-config handling across supported platforms, with a local build harness. This is substantive installation/build support rather than a new synthesis algorithm. [Reviewed change](#source-activity-current).
 
 ### Development provenance
 

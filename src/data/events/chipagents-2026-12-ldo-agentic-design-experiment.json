@@ -1,0 +1,43 @@
+{
+  "id": "chipagents-2026-12-ldo-agentic-design-experiment",
+  "when": {
+    "start": "2026-12-02",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "chipagents"
+  ],
+  "people": [],
+  "headline": "ChipAgents reports an agent-driven LDO design and verification experiment.",
+  "fact": "In a December 2 technical article, ChipAgents’ research head reported an internal 1.2-V LDO experiment. The agent constructed a testbench, configured analyses and PVT corners, evaluated circuit measurements, then modified the error amplifier after a power-supply-rejection failure and reran verification. The article reports approximately 515 minutes against a 7,200-minute manual-workflow budget, explicitly limiting the comparison to this internal experiment. Engineers retained architecture and signoff responsibility.",
+  "sources": [
+    {
+      "title": "Can AI Master the Art of Analog Design? — EE Times",
+      "url": "https://www.eetimes.com/can-ai-master-the-art-of-analog-design/",
+      "kind": "news",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-18",
+      "status": "available",
+      "summary": "Company-authored guest article dated December 2 reports the internal LDO experiment, agent verification loop and limited manual-budget comparison."
+    },
+    {
+      "title": "Can AI Master the Art of Analog Design? — Semi IP Hub",
+      "url": "https://semiiphub.com/pulse/expert-perspectives/can-ai-master-the-art-of-analog-design",
+      "kind": "news",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-18",
+      "status": "available",
+      "summary": "Syndicated company-authored account of the same internal LDO experiment."
+    },
+    {
+      "title": "Newsroom | ChipAgents",
+      "url": "https://chipagents.ai/newsroom",
+      "kind": "company-page",
+      "checkedAt": "2026-12-18",
+      "status": "available",
+      "summary": "Company newsroom links to the EE Times article."
+    }
+  ],
+  "addedAt": "2026-12-18"
+}

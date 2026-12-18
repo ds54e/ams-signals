@@ -14,7 +14,7 @@ developmentEvidence:
   reviewedAt: "2026-11-24"
 access: "MIT; some drivers require vendor libraries or instruments."
 addedAt: "2026-11-24"
-reviewedAt: "2026-11-28"
+reviewedAt: "2026-12-18"
 relations:
   - company: microsoft
     kind: organization-named-in-source
@@ -61,6 +61,18 @@ sources:
   - id: related-pymeasure-window
     title: "PyMeasure managed procedure and saved experiment interface"
     url: "https://github.com/pymeasure/pymeasure/blob/02da8edb7d7a22d3662911f842dfe4c433631b4c/pymeasure/display/windows/managed_window.py"
+  - id: nested-sweep-fix
+    title: "December 18 outer-sweep readback and typing correction"
+    url: "https://github.com/microsoft/Qcodes/commit/1ae1c848ce53a035dfdee2362490e21733dab195"
+  - id: release-0-63
+    title: "Version 0.63.0 release preceding the sweep correction"
+    url: "https://github.com/microsoft/Qcodes/releases/tag/v0.63.0"
+  - id: nested-sweep-pr
+    title: "PR 8885 outer-sweep readback preservation"
+    url: "https://github.com/microsoft/Qcodes/pull/8885"
+  - id: nested-sweep-implementation
+    title: "Retained doNd nested-sweep implementation"
+    url: "https://github.com/microsoft/Qcodes/blob/1ae1c848ce53a035dfdee2362490e21733dab195/src/qcodes/dataset/dond/do_nd.py"
 ---
 
 ### Scope and limits
@@ -74,6 +86,8 @@ The measurement context can record an exception and still mark a dataset complet
 Test follows the reusable doNd procedure: it coordinates multiple parameter sweeps, settling delays, measurements, dataset writes, entry/exit actions and interruption handling. Analysis follows `plot_by_id`, which reloads a saved run and supports real/imaginary or magnitude/phase inspection. These are distinct implemented operations, beyond a scriptable driver or an internal read loop. [Sweep procedure](#source-sweep-procedure) · [Saved-run analysis](#source-saved-run-analysis).
 
 ### Maintenance evidence
+
+On December 18, 2026, PR #8885 corrects `get_after_set=True` on outer sweeps: all inner points retain the actual readback value, where previously only the first did and subsequent points recorded nominal setpoints. The change also improves public sweep and result typing. This correction follows v0.63.0 and is not part of that release. [Readback correction](#source-nested-sweep-fix) · [Version 0.63.0](#source-release-0-63) · [Integration PR](#source-nested-sweep-pr) · [Retained sweep implementation](#source-nested-sweep-implementation).
 
 Reviewed November 28, 2026. The November 27 integration adds specific diagnostic notes for a VISA interface number not configured on the host and an instrument resource not found, preserving the underlying error code. Mocked tests check both notes. This is Control reliability/diagnostics, not an additional acquisition or measurement capability, and does not imply real instrument validation. The upstream tests were inspected, not executed; functional Scope and development attribution remain unchanged. [Integration](#source-review-20261128-activity) · [Implementation](#source-review-20261128-visa) · [Tests](#source-review-20261128-visa-tests).
 

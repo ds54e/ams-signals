@@ -12,7 +12,7 @@ developmentEvidence:
   reviewedAt: "2026-09-07"
 access: "Public source implementation; tool and environment requirements are documented by the project."
 addedAt: "2026-09-05"
-reviewedAt: "2026-10-18"
+reviewedAt: "2026-12-18"
 sources:
   - id: "code"
     title: "Canonical vitamin repository"
@@ -54,21 +54,16 @@ sources:
   - id: "activity-current"
     title: "Time-zero scheduling for continuous assignments with effectful calls"
     url: "https://github.com/tjddnr0912/vitamin-rtl-simulator/commit/9f8a970bdaa0f965f3cab7dd3ff4badee04ad4bc"
+  - id: clocking-skew-checkpoint
+    title: "December 17 clocking-skew parsing correction"
+    url: https://github.com/tjddnr0912/vitamin-rtl-simulator/commit/3fda037d938f472d643fc1d15f3f326b01222ce5
+  - id: clocking-skew-implementation
+    title: "Clocking-skew assertion parser"
+    url: https://github.com/tjddnr0912/vitamin-rtl-simulator/blob/3fda037d938f472d643fc1d15f3f326b01222ce5/crates/hdl-parser/src/assertions.rs
+  - id: clocking-skew-release
+    title: "Release v0.2.1"
+    url: https://github.com/tjddnr0912/vitamin-rtl-simulator/releases/tag/v0.2.1
 ---
-
-### Implementation
-
-Sustained Claude co-authorship appears on parser, constant-folding, elaboration and runtime commits. The development history also records the bytecode VM and subsequent language work. The AI-ASSISTED decision rests on the specific retained package-support campaign described below. [Parser contribution](#source-ai-development); [development history](#source-development-history); [current elaborator/runtime contribution](#source-development-sample).
-
-### Maintenance evidence
-
-Public conformance tests establish their tested subset; they do not establish unrestricted SystemVerilog support or universal speedups. [Public update](#source-activity).
-
-[Implementation inspected](#source-implementation).
-
-Reviewed 2026-10-01. The current README documents a compiled native executor alongside interpreter/VM comparison paths, staged IR artifacts and explicit unsupported language/ecosystem boundaries. These compiler stages only prepare simulation and do not add a user-facing synthesis or design-transformation stage. No runtime model decision path was found; AI-assisted development remains a separate historical classification. [Current behavior and limits](#source-readme); [CLI pipeline](#source-implementation).
-
-Reviewed 2026-10-05. Continuous assignments reaching effectful calls are held until the first time-zero process batch writes their inputs, then released in dependency order. The implementation and tests address simulator scheduling semantics, without claiming complete SystemVerilog coverage. [Reviewed change](#source-activity-current).
 
 ### Scope and limits
 
@@ -76,6 +71,22 @@ Four-state RTL execution and differential conformance testing serve simulation/v
 
 Four-state execution and differential checks are conventional Verification. Development assistance does not introduce AI into the simulator's execution, and the package-support AI-ASSISTED classification does not alter that runtime behavior. [Development evidence](#source-development-history).
 
+### Implementation
+
+Sustained Claude co-authorship appears on parser, constant-folding, elaboration and runtime commits. The development history also records the bytecode VM and subsequent language work. The AI-ASSISTED decision rests on the specific retained package-support campaign described below. [Parser contribution](#source-ai-development); [development history](#source-development-history); [current elaborator/runtime contribution](#source-development-sample).
+
+### Maintenance evidence
+
+The December 17, 2026 checkpoint changes clocking-skew parsing and regressions following escaped-identifier work. Source spelling distinguishes escaped `\step`, while spaced `#1 step` handling remains a tracked issue. These changes postdate v0.2.1, released October 5, 2026. The waveform simulator retains its supported-subset boundary without unrestricted SystemVerilog, UVM or SDF claims. [Implementation checkpoint](#source-clocking-skew-checkpoint) · [Implementation](#source-clocking-skew-implementation) · [Release v0.2.1](#source-clocking-skew-release).
+
+Public conformance tests establish their tested subset; they do not establish unrestricted SystemVerilog support or universal speedups. [Public update](#source-activity).
+
+[Implementation inspected](#source-implementation).
+
+Reviewed October 1, 2026. The current README documents a compiled native executor alongside interpreter/VM comparison paths, staged IR artifacts and explicit unsupported language/ecosystem boundaries. These compiler stages only prepare simulation and do not add a user-facing synthesis or design-transformation stage. No runtime model decision path was found; AI-assisted development remains a separate historical classification. [Current behavior and limits](#source-readme); [CLI pipeline](#source-implementation).
+
+Reviewed October 5, 2026. Continuous assignments reaching effectful calls are held until the first time-zero process batch writes their inputs, then released in dependency order. The implementation and tests address simulator scheduling semantics, without claiming complete SystemVerilog coverage. [Reviewed change](#source-activity-current).
+
 ### Development provenance
 
-Reviewed 2026-09-07: **AI-ASSISTED**. The credited package-support campaign implements shared package storage, import aliases and initialization across elaboration/runtime paths, with differential regressions; current storage fields/tests remain. These retained package-support implementations support AI-assisted development. [Package-storage implementation](#source-development-1); [Package-initialization implementation](#source-development-2); [Current package storage](#source-development-3).
+Reviewed September 7, 2026: **AI-ASSISTED**. The credited package-support campaign implements shared package storage, import aliases and initialization across elaboration/runtime paths, with differential regressions; current storage fields/tests remain. These retained package-support implementations support AI-assisted development. [Package-storage implementation](#source-development-1); [Package-initialization implementation](#source-development-2); [Current package storage](#source-development-3).

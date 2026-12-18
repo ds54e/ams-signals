@@ -1,6 +1,6 @@
 ---
 name: Spire HDL
-description: Python-embedded RTL language with an explicit circuit IR, arithmetic construction and optimization, plus Verilog generation and Yosys-backed processing. Registered pipeline primitives and simulation/testbench utilities support hardware exploration; synthesis outcomes depend on the selected backend, constraints and target library.
+description: "Python-embedded RTL language with circuit IR, Verilog generation and Yosys-backed optimization. Design-database contracts support simulation checks, Lean proof replay and cost-based selection; synthesis outcomes depend on backend, constraints and target library."
 scope:
   design:
     ai: false
@@ -13,9 +13,9 @@ developmentEvidence:
   summary: "Claude is credited for implementing the ABC optimization decorator and executable regression. The canonical Spire project retains the optimization logic after its package rename."
   sources: ["development-implementation-20261018", "development-retained-20261018"]
   reviewedAt: '2026-10-18'
-access: Public Python implementation; synthesis/simulation paths require their configured external tools.
+access: "Public Python implementation under BSD-3-Clause-Clear, with no patent grant; synthesis, simulation and Lean proof replay require configured external tools."
 addedAt: '2026-10-18'
-reviewedAt: '2026-10-18'
+reviewedAt: "2026-12-18"
 sources:
 - id: code
   title: Canonical public implementation
@@ -39,6 +39,15 @@ sources:
 - id: "development-retained-20261018"
   title: "Retained executable code at the reviewed canonical head"
   url: "https://github.com/huawei-csl/spire-hdl/blob/9e0cd85a24632edf588805410ef8d272d419d5a1/src/spire/optimize/optimize.py"
+- id: design-db-contracts-checkpoint
+  title: "December 17 design-database contracts and verification integration"
+  url: https://github.com/huawei-csl/spire-hdl/commit/7aca2e04ef2df328f6234124cc8882e60fe728ac
+- id: design-db-contracts-implementation
+  title: "Design-database verification and cost-selection contract"
+  url: https://github.com/huawei-csl/spire-hdl/blob/7aca2e04ef2df328f6234124cc8882e60fe728ac/docs/README_design_db.md
+- id: design-db-contracts-review
+  title: "Design-database proof replay and certificate-check integration"
+  url: https://github.com/huawei-csl/spire-hdl/pull/16
 ---
 
 ### Implementation
@@ -47,7 +56,9 @@ The IR and authoring APIs implement Design; actual Yosys processing and optimiza
 
 ### Maintenance evidence
 
-The meaningful checkpoint is `514b289d9648c3185bb544b9e73ffb3fd8e2bf8d` (2026-09-09 UTC), verified in the captured canonical default branch's first-parent history. Latest activity and twelve UTC monthly buckets are recorded separately; the current month is partial. [Meaningful change](#source-activity).
+The December 17, 2026 integration adds frozen design-database contract slots, simulation and Lean contracts, proof replay and certificate checks. The `spire db verify` and `spire db cost` commands select designs by stored ID or `--golden`. Lean tests require `lake` and are excluded from ordinary CI's default selection. No published GitHub release was identified. [Implementation checkpoint](#source-design-db-contracts-checkpoint) · [Implementation](#source-design-db-contracts-implementation) · [Integration and review](#source-design-db-contracts-review).
+
+The earlier meaningful checkpoint is `514b289d9648c3185bb544b9e73ffb3fd8e2bf8d` (September 9, 2026 UTC), verified in the captured canonical default branch's first-parent history. Latest activity and twelve UTC monthly buckets are recorded separately; the current month is partial. [Meaningful change](#source-activity).
 
 ### Development provenance
 

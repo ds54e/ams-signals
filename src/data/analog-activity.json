@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-15",
-  "capturedAt": "2026-12-15T11:39:07.493Z",
+  "reviewedAt": "2026-12-18",
+  "capturedAt": "2026-12-18T10:22:56.703Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -502,9 +502,9 @@
       "kind": "github",
       "repository": "iic-jku/kpex",
       "repositoryId": 897408519,
-      "capturedAt": "2026-12-05T02:20:01.586Z",
+      "capturedAt": "2026-12-18T10:12:06.703Z",
       "defaultBranch": "main",
-      "headSha": "d1fa926332fde928b762303a44f32a8302f51fa5",
+      "headSha": "6ced8dc5ac041216cc2d1196c4151a8821187ce3",
       "commits": [
         4,
         5,
@@ -517,11 +517,11 @@
         42,
         123,
         168,
-        38
+        103
       ],
-      "lastCommitAt": "2026-12-05",
-      "lastMeaningfulCommitAt": "2026-11-19",
-      "lastMeaningfulCommitSha": "2a7c8ed75d0c7c2a0a51212cb0300dbe805a62f8"
+      "lastCommitAt": "2026-12-18",
+      "lastMeaningfulCommitAt": "2026-12-18",
+      "lastMeaningfulCommitSha": "6ced8dc5ac041216cc2d1196c4151a8821187ce3"
     },
     "pyopus": {
       "kind": "repository",
@@ -848,8 +848,8 @@
         0
       ],
       "lastCommitAt": "2026-11-20",
-      "lastMeaningfulCommitAt": "2026-10-02",
-      "lastMeaningfulCommitSha": "f954c3c1c837c5ff88733a292a163cd2982b504f"
+      "lastMeaningfulCommitAt": "2026-11-19",
+      "lastMeaningfulCommitSha": "aa077d31239b3dd9c7fa91f1065aea180d265924"
     },
     "rspice": {
       "kind": "github",
@@ -1381,9 +1381,9 @@
       "kind": "github",
       "repository": "vyges-tools/lvs",
       "repositoryId": 1264707409,
-      "capturedAt": "2026-12-05T02:20:01.586Z",
+      "capturedAt": "2026-12-18T10:12:06.703Z",
       "defaultBranch": "main",
-      "headSha": "be4777f395ba422cd0950e89f2a879ea6e677497",
+      "headSha": "462247dc837133fb7f74b6948cc0c325c9334b4b",
       "commits": [
         0,
         0,
@@ -1396,11 +1396,11 @@
         4,
         25,
         13,
-        1
+        5
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-10-16",
-      "lastMeaningfulCommitSha": "e5c882dd541a600fce48fc48d0aa721535a16bb7"
+      "lastCommitAt": "2026-12-10",
+      "lastMeaningfulCommitAt": "2026-12-10",
+      "lastMeaningfulCommitSha": "7cbce1a35f9f7d01941ce61f89cda1e835470f9d"
     },
     "xictools": {
       "kind": "github",
@@ -3036,31 +3036,6 @@
       "lastMeaningfulCommitAt": "2026-09-26",
       "lastMeaningfulCommitSha": "e234d1ee5e6686721777ad6118303b633e08cf1c"
     },
-    "freecad-chip-packaging-workbench": {
-      "kind": "github",
-      "repository": "Haggi84/FreeCAD-Chip-Packaging-Workbench-",
-      "repositoryId": 1003066262,
-      "capturedAt": "2026-12-05T02:20:01.586Z",
-      "defaultBranch": "main",
-      "headSha": "5f6c9d98be4d2deedc1bea373c51c9c354625ace",
-      "commits": [
-        0,
-        0,
-        27,
-        19,
-        16,
-        13,
-        7,
-        9,
-        34,
-        0,
-        0,
-        0
-      ],
-      "lastCommitAt": "2026-09-23",
-      "lastMeaningfulCommitAt": "2026-09-23",
-      "lastMeaningfulCommitSha": "65cb17b2403a692f99757b8fa6f11da031b61bad"
-    },
     "ams-skills": {
       "kind": "github",
       "repository": "Arcadia-1/ams-skills",
@@ -3465,9 +3440,9 @@
       "kind": "github",
       "repository": "spicets/spice-ts",
       "repositoryId": 1205265112,
-      "capturedAt": "2026-12-05T02:20:01.586Z",
+      "capturedAt": "2026-12-18T10:12:06.703Z",
       "defaultBranch": "main",
-      "headSha": "a3c782eb2d2b133709a947dc45a3a082ef9ff3ab",
+      "headSha": "419df21847eda85ad4b6a4ca913462657fde959c",
       "commits": [
         0,
         0,
@@ -3480,11 +3455,11 @@
         0,
         997,
         183,
-        59
+        243
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-12-04",
-      "lastMeaningfulCommitSha": "a3c782eb2d2b133709a947dc45a3a082ef9ff3ab"
+      "lastCommitAt": "2026-12-18",
+      "lastMeaningfulCommitAt": "2026-12-18",
+      "lastMeaningfulCommitSha": "419df21847eda85ad4b6a4ca913462657fde959c"
     },
     "ams-util": {
       "kind": "github",
@@ -4535,6 +4510,131 @@
       "lastCommitAt": "2026-12-11",
       "lastMeaningfulCommitAt": "2026-12-11",
       "lastMeaningfulCommitSha": "ea8988f3048c582f5b79766de2a3e49ef622502a"
+    },
+    "agentpic": {
+      "kind": "github",
+      "repository": "xiaoyuy2906/AgentPIC",
+      "repositoryId": 1414085185,
+      "capturedAt": "2026-12-18T10:22:56.703Z",
+      "defaultBranch": "main",
+      "headSha": "dfdf3a42bcc811ed6fd6da7751e246b38b3ceadb",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16,
+        0,
+        2
+      ],
+      "lastCommitAt": "2026-12-17",
+      "lastMeaningfulCommitAt": "2026-12-17",
+      "lastMeaningfulCommitSha": "dfdf3a42bcc811ed6fd6da7751e246b38b3ceadb"
+    },
+    "aispice": {
+      "kind": "github",
+      "repository": "danieltyukov/aispice",
+      "repositoryId": 1182616369,
+      "capturedAt": "2026-12-18T10:22:56.703Z",
+      "defaultBranch": "master",
+      "headSha": "498225dcad2c7754691740ffb227886741b94e9d",
+      "commits": [
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        56,
+        20,
+        6
+      ],
+      "lastCommitAt": "2026-12-13",
+      "lastMeaningfulCommitAt": "2026-11-21",
+      "lastMeaningfulCommitSha": "b4ad275a0a508d5c3d00a29061c9420b259eaa8b"
+    },
+    "klayout-photonic-workbench": {
+      "kind": "github",
+      "repository": "keikawa/klayout-photonic-workbench",
+      "repositoryId": 1478632205,
+      "capturedAt": "2026-12-18T10:22:56.703Z",
+      "defaultBranch": "main",
+      "headSha": "a4ae18d6e33b60e67df68913e5038969b9835661",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        56
+      ],
+      "lastCommitAt": "2026-12-17",
+      "lastMeaningfulCommitAt": "2026-12-17",
+      "lastMeaningfulCommitSha": "470c3f1e05594aa1511392316ef23921ce406cbf"
+    },
+    "lunima": {
+      "kind": "github",
+      "repository": "aignermax/Lunima",
+      "repositoryId": 1138506650,
+      "capturedAt": "2026-12-18T10:22:56.703Z",
+      "defaultBranch": "main",
+      "headSha": "4120ee719fcfe152842a5a72c802b04d8e2f61a1",
+      "commits": [
+        18,
+        48,
+        276,
+        61,
+        2,
+        42,
+        123,
+        25,
+        0,
+        16,
+        2,
+        4
+      ],
+      "lastCommitAt": "2026-12-16",
+      "lastMeaningfulCommitAt": "2026-12-15",
+      "lastMeaningfulCommitSha": "212e0d5aa150e166f07d169ce9f88f5cf74a32c2"
+    },
+    "open-fido-analog-sizing": {
+      "kind": "github",
+      "repository": "bricd-org/open-fido-analog-sizing",
+      "repositoryId": 1356828610,
+      "capturedAt": "2026-12-18T10:22:56.703Z",
+      "defaultBranch": "main",
+      "headSha": "6f8e48fca51bfb9ce2dcf1723f1332fd57238bd4",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        23,
+        14,
+        49,
+        14
+      ],
+      "lastCommitAt": "2026-12-15",
+      "lastMeaningfulCommitAt": "2026-12-15",
+      "lastMeaningfulCommitSha": "6f8e48fca51bfb9ce2dcf1723f1332fd57238bd4"
     }
   }
 }

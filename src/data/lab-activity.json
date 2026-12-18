@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-14",
-  "capturedAt": "2026-12-14T02:41:50.107Z",
+  "reviewedAt": "2026-12-18",
+  "capturedAt": "2026-12-18T10:23:09.494Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -21,9 +21,9 @@
       "kind": "github",
       "repository": "microsoft/Qcodes",
       "repositoryId": 37137879,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2026-12-18T10:12:24.327Z",
       "defaultBranch": "main",
-      "headSha": "e4b6800c8ef7c5f45ae2a34065a2fefa3a9f3185",
+      "headSha": "1ae1c848ce53a035dfdee2362490e21733dab195",
       "commits": [
         70,
         62,
@@ -36,11 +36,11 @@
         83,
         118,
         131,
-        11
+        55
       ],
-      "lastCommitAt": "2026-12-03",
-      "lastMeaningfulCommitAt": "2026-11-27",
-      "lastMeaningfulCommitSha": "073585beeb2b4031a75491cee0bad79f8fcdd8d1"
+      "lastCommitAt": "2026-12-18",
+      "lastMeaningfulCommitAt": "2026-12-18",
+      "lastMeaningfulCommitSha": "1ae1c848ce53a035dfdee2362490e21733dab195"
     },
     "openhtf": {
       "kind": "github",
@@ -1246,9 +1246,9 @@
       "kind": "github",
       "repository": "diodeinc/pcb",
       "repositoryId": 921766884,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2026-12-18T10:12:24.327Z",
       "defaultBranch": "main",
-      "headSha": "0425747d2baafb6d6eced2a8546367ccdb4151bc",
+      "headSha": "a08280f8395c2ec1bbe4870d0db6831bee646b8a",
       "commits": [
         117,
         125,
@@ -1261,11 +1261,11 @@
         254,
         255,
         112,
-        33
+        83
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-11-24",
-      "lastMeaningfulCommitSha": "b42f83af58e8674385fe7da35960e20b8b526b33"
+      "lastCommitAt": "2026-12-18",
+      "lastMeaningfulCommitAt": "2026-12-18",
+      "lastMeaningfulCommitSha": "e1318235f1e245375ecc3d7c93bc45a58bb032eb"
     },
     "hsync": {
       "kind": "github",
@@ -2471,9 +2471,9 @@
       "kind": "github",
       "repository": "CalibraFacil/calibrafacil",
       "repositoryId": 1400859503,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2026-12-18T10:12:24.327Z",
       "defaultBranch": "main",
-      "headSha": "3b30bab3d9e4dcd57b9eb7ade693e4d44892c500",
+      "headSha": "323112926c2a15e5c308c13c90c60ad2e10a6586",
       "commits": [
         38,
         33,
@@ -2486,11 +2486,11 @@
         33,
         166,
         221,
-        0
+        955
       ],
-      "lastCommitAt": "2026-11-30",
-      "lastMeaningfulCommitAt": "2026-11-12",
-      "lastMeaningfulCommitSha": "e451727b87efb024a5dfe217ec782d2f843a2e98"
+      "lastCommitAt": "2026-12-18",
+      "lastMeaningfulCommitAt": "2026-12-18",
+      "lastMeaningfulCommitSha": "cef72023e5c51e0ad991b3d42cfc1516249de7bf"
     },
     "curepy": {
       "kind": "github",
@@ -3841,6 +3841,156 @@
       "lastCommitAt": "2026-07-03",
       "lastMeaningfulCommitAt": "2026-07-03",
       "lastMeaningfulCommitSha": "cc92937cab31aedaaa41295704a70ff1c9443e78"
+    },
+    "hwaas": {
+      "kind": "github",
+      "repository": "secunet-AG/hwaas",
+      "repositoryId": 1299106197,
+      "capturedAt": "2026-12-18T10:23:09.494Z",
+      "defaultBranch": "main",
+      "headSha": "59dd347005ff6a0761f3ddf30dcea4c7f736b9bd",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20,
+        18,
+        5,
+        50,
+        29,
+        25
+      ],
+      "lastCommitAt": "2026-12-17",
+      "lastMeaningfulCommitAt": "2026-12-17",
+      "lastMeaningfulCommitSha": "2e164be20a69fe794066e03a5cdfa29a85f973ec"
+    },
+    "jumpstarter": {
+      "kind": "github",
+      "repository": "jumpstarter-dev/jumpstarter",
+      "repositoryId": 1138269866,
+      "capturedAt": "2026-12-18T10:23:09.494Z",
+      "defaultBranch": "main",
+      "headSha": "96520c967cf1c19f06080ba4bc610cc1fe835603",
+      "commits": [
+        28,
+        38,
+        42,
+        86,
+        46,
+        74,
+        53,
+        69,
+        83,
+        65,
+        120,
+        38
+      ],
+      "lastCommitAt": "2026-12-17",
+      "lastMeaningfulCommitAt": "2026-12-17",
+      "lastMeaningfulCommitSha": "96520c967cf1c19f06080ba4bc610cc1fe835603"
+    },
+    "piec": {
+      "kind": "github",
+      "repository": "TransluSci/piec",
+      "repositoryId": 872167976,
+      "capturedAt": "2026-12-18T10:23:09.494Z",
+      "defaultBranch": "master",
+      "headSha": "f66f8d7ab0a723d357f27cc398cb8ea610e6966b",
+      "commits": [
+        24,
+        29,
+        8,
+        28,
+        26,
+        0,
+        4,
+        3,
+        2,
+        9,
+        5,
+        3
+      ],
+      "lastCommitAt": "2026-12-16",
+      "lastMeaningfulCommitAt": "2026-11-30",
+      "lastMeaningfulCommitSha": "5fb5681b04d64575ef82a7b09dc89a47727ae765"
+    },
+    "qkit": {
+      "kind": "github",
+      "repository": "qkitgroup/qkit",
+      "repositoryId": 42204653,
+      "capturedAt": "2026-12-18T10:23:09.494Z",
+      "defaultBranch": "master",
+      "headSha": "f7b4db025380e6558a527bf5671d3a972fa9a570",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        11,
+        0,
+        15,
+        7,
+        1,
+        0,
+        0
+      ],
+      "lastCommitAt": "2026-10-02",
+      "lastMeaningfulCommitAt": "2026-10-02",
+      "lastMeaningfulCommitSha": "f7b4db025380e6558a527bf5671d3a972fa9a570"
+    },
+    "tinyhci": {
+      "kind": "github",
+      "repository": "tinygo-org/tinyhci",
+      "repositoryId": 257104356,
+      "capturedAt": "2026-12-18T10:23:09.494Z",
+      "defaultBranch": "main",
+      "headSha": "f40f5e0a58a9a8d8aac7e3bb14a06c9ec9d67f43",
+      "commits": [
+        0,
+        21,
+        6,
+        3,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        4,
+        6
+      ],
+      "lastCommitAt": "2026-12-17",
+      "lastMeaningfulCommitAt": "2026-12-17",
+      "lastMeaningfulCommitSha": "f40f5e0a58a9a8d8aac7e3bb14a06c9ec9d67f43"
+    },
+    "tofupilot-framework": {
+      "kind": "github",
+      "repository": "tofupilot/framework",
+      "repositoryId": 1095725247,
+      "capturedAt": "2026-12-18T10:23:09.494Z",
+      "defaultBranch": "main",
+      "headSha": "95ce7e49801731d3d853cd14f2f223714f405f1a",
+      "commits": [
+        2,
+        4,
+        4,
+        2,
+        2,
+        1,
+        4,
+        1,
+        2,
+        6,
+        12,
+        7
+      ],
+      "lastCommitAt": "2026-12-16",
+      "lastMeaningfulCommitAt": "2026-12-16",
+      "lastMeaningfulCommitSha": "95ce7e49801731d3d853cd14f2f223714f405f1a"
     }
   }
 }

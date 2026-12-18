@@ -11,7 +11,7 @@ developmentEvidence:
   reviewedAt: "2026-11-24"
 access: "MIT-licensed Diode-authored code and documentation, with separate third-party notices. Layouts use KiCad 10.x and a Python bridge; native Windows support is experimental. Optional skills require an external model-hosted agent; Diode service integrations have separate authentication."
 addedAt: "2026-11-24"
-reviewedAt: "2026-11-24"
+reviewedAt: "2026-12-18"
 sources:
   - id: official
     title: "Diode PCB setup and toolchain documentation"
@@ -54,7 +54,23 @@ sources:
   - id: development-actor
     title: "Amp documentation identifying its agent coauthor trailer"
     url: "https://ampcode.com/docs/cli/settings"
+  - id: bom-export-fix
+    title: "December 18 preservation of authored BOM constraints in IPC-2581"
+    url: "https://github.com/diodeinc/pcb/commit/e1318235f1e245375ecc3d7c93bc45a58bb032eb"
+  - id: release-0-4-117
+    title: "Version 0.4.117 release following BOM export integration"
+    url: "https://github.com/diodeinc/pcb/releases/tag/v0.4.117"
+  - id: bom-export-pr
+    title: "PR 1756 manufacturing BOM constraints and approved alternatives"
+    url: "https://github.com/diodeinc/pcb/pull/1756"
+  - id: bom-export-implementation
+    title: "Retained design BOM construction for manufacturing export"
+    url: "https://github.com/diodeinc/pcb/blob/e1318235f1e245375ecc3d7c93bc45a58bb032eb/crates/pcbc/src/release/design_bom.rs"
 ---
+
+### Scope and limits
+
+The shipped agent skills specify board-level decisions: typed power and protocol connections, stable population variants, datasheet-based component calculations, reference-circuit boundaries and footprint validation. They connect those decisions to Zener packages and the implemented compiler/layout tools, supporting an optional AI-backed Design path. The CLI and synchronization algorithms also work without a model. These skill instructions establish a runtime authoring path, not AI development provenance for the Rust implementation. [Zener authoring](#source-authoring-skill); [Package authoring](#source-librarian-skill); [Layout implementation](#source-implementation).
 
 ### Implementation
 
@@ -62,14 +78,12 @@ sources:
 
 The Rust CLI includes a Python KiCad bridge. KiCad is required for the layout workflow, not for Zener build alone. Package/unit tests and manufacturing preflight do not establish a separate Lab Test workflow or measured signal-integrity, jitter or electrical-compliance results. No board was fabricated or measured for this review. [Setup](#source-official); [Manufacturing tests](#source-manufacturing-tests).
 
-### Scope and limits
+### Maintenance evidence
 
-The shipped agent skills specify board-level decisions: typed power and protocol connections, stable population variants, datasheet-based component calculations, reference-circuit boundaries and footprint validation. They connect those decisions to Zener packages and the implemented compiler/layout tools, supporting an optional AI-backed Design path. The CLI and synchronization algorithms also work without a model. These skill instructions establish a runtime authoring path, not AI development provenance for the Rust implementation. [Zener authoring](#source-authoring-skill); [Package authoring](#source-librarian-skill); [Layout implementation](#source-implementation).
+On December 18, 2026, PR #1756 preserves authored bill-of-materials constraints and approved alternatives in manufacturing IPC-2581 output that previously lost them through KiCad export. The v0.4.117 release head follows this integration. This extends Design export coverage; it does not add a Lab Test stage or establish electrical performance. [BOM correction](#source-bom-export-fix) · [Following release](#source-release-0-4-117) · [Integration PR](#source-bom-export-pr) · [Retained BOM implementation](#source-bom-export-implementation).
+
+The reviewed history contains implementation and regression work on layout synchronization and fabrication outputs beyond release tagging. The selected November checkpoint adds rail artwork to automatic IPC-2581 board arrays, with placement and manufacturing-output tests; its role is fabrication support rather than electrical validation. [Integrated change](#source-activity); [Retained tests](#source-manufacturing-tests).
 
 ### Development provenance
 
 A separate integrated change explicitly credits Amp for executable Gerber-region quantization and regression logic. The reviewed tree retains the 1 micrometre region grid, decomposition path and signed-coordinate tests. Amp's official documentation identifies the matching agent coauthor trailer. This establishes AI-ASSISTED for that retained contribution independently of the optional authoring skills; it does not attribute the whole implementation to AI. [Credited change](#source-development-commit); [Retained code and tests](#source-development-code); [Actor identity](#source-development-actor).
-
-### Maintenance evidence
-
-The reviewed history contains implementation and regression work on layout synchronization and fabrication outputs beyond release tagging. The selected November checkpoint adds rail artwork to automatic IPC-2581 board arrays, with placement and manufacturing-output tests; its role is fabrication support rather than electrical validation. [Integrated change](#source-activity); [Retained tests](#source-manufacturing-tests).

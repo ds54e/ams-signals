@@ -1,0 +1,51 @@
+{
+  "id": "luceda-photonics-2026-12-rubyx-verilog-a-electro-optic-modeling",
+  "when": {
+    "start": "2026-12-11",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "luceda-photonics"
+  ],
+  "people": [],
+  "headline": "Luceda releases Rubyx with Verilog-A conversion for electro-optic circuit modeling.",
+  "fact": "Luceda announced Rubyx in its December 11 platform release. The documented workflow converts Verilog-A models into Rubyx’s CMOD representation and connects electrical and electro-optic models in circuit simulations. Its illustrated circuit combines a heater-driven optical interferometer with a photodetector and transimpedance-amplifier readout. This records released circuit-modeling functionality, without asserting customer adoption or an AI-design result.",
+  "sources": [
+    {
+      "title": "Luceda 2026.12 is now available",
+      "url": "https://www.lucedaphotonics.com/blog/news-6/luceda-2026-12-is-now-available-142",
+      "kind": "press-release",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-18",
+      "status": "available",
+      "summary": "Company announcement dated December 11 introduces Rubyx in the Luceda 2026.12 platform release."
+    },
+    {
+      "title": "Luceda 2026.12 is now available — Chinese-locale URL",
+      "url": "https://www.lucedaphotonics.com/zh_CN/blog/xin-wen-6/luceda-2026-12-is-now-available-142",
+      "kind": "press-release",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-18",
+      "status": "available",
+      "summary": "Chinese-locale copy of the December 11 release announcement."
+    },
+    {
+      "title": "Release notes Luceda Photonics Design Platform 2026.12.0 — Luceda Academy 2026.12 documentation",
+      "url": "https://academy.lucedaphotonics.com/history/relnotes2026120",
+      "kind": "company-page",
+      "checkedAt": "2026-12-18",
+      "status": "available",
+      "summary": "Release notes document Verilog-A conversion and Rubyx electro-optic circuit modeling."
+    },
+    {
+      "title": "Rubyx",
+      "url": "https://www.lucedaphotonics.com/products/rubyx",
+      "kind": "company-page",
+      "checkedAt": "2026-12-18",
+      "status": "available",
+      "summary": "Product page describes Rubyx circuit simulation connecting electrical and electro-optic models."
+    }
+  ],
+  "addedAt": "2026-12-18"
+}

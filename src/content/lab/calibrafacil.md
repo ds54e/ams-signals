@@ -9,9 +9,9 @@ developmentEvidence:
   summary: "Claude Fable is co-credited for correcting the numerical sensitivity fallback to use input uncertainty with a relative-step floor and adding regression cases. The implementation and tests remain in the reviewed math engine."
   sources: [activity, measurement-model, regressions]
   reviewedAt: "2026-11-25"
-access: "MIT repository license; self-hosted application and reusable TypeScript math engine. The laboratory must independently validate its methods and results; the supplied frequency-indication template is explicitly draft."
+access: "Database deployment requires a connection-pooler configuration compatible with prepared statements. MIT repository license; self-hosted application and reusable TypeScript math engine. The laboratory must independently validate its methods and results; the supplied frequency-indication template is explicitly draft."
 addedAt: "2026-11-25"
-reviewedAt: "2026-11-25"
+reviewedAt: "2026-12-18"
 sources:
   - id: code
     title: "Canonical calibration application and numerical engine"
@@ -35,11 +35,27 @@ sources:
   - id: overview
     title: "Project workflow and validation limitations"
     url: "https://github.com/CalibraFacil/calibrafacil/blob/e17bc56b2ea090498658cf7c4ea14c587a39b477/README.md"
+  - id: portal-fixture-fix
+    title: "December 18 portal fixture correction for instrument-type slugs"
+    url: "https://github.com/CalibraFacil/calibrafacil/commit/cef72023e5c51e0ad991b3d42cfc1516249de7bf"
+  - id: release-1-0
+    title: "Version 1.0.0 laboratory workflow release"
+    url: "https://github.com/CalibraFacil/calibrafacil/releases/tag/v1.0.0"
+  - id: portal-fixture-pr
+    title: "PR 523 portal fixture compatibility repair"
+    url: "https://github.com/CalibraFacil/calibrafacil/pull/523"
+  - id: portal-fixture-tests
+    title: "Retained asset-detail tests using instrument-type slugs"
+    url: "https://github.com/CalibraFacil/calibrafacil/blob/cef72023e5c51e0ad991b3d42cfc1516249de7bf/apps/portal/src/features/assets/asset-detail-page.test.tsx"
 ---
 
 ### Scope and limits
 
 The measurement-model engine evaluates formulas with specified standard uncertainties and pairwise correlation or covariance information. It produces combined and expanded uncertainty and budget entries; the application connects numerical results to calibration records and review workflows. This is an independently inspectable analysis and record workflow distinct from a general uncertain-number arithmetic library or a standalone GUM calculator. It does not implement a frequency counter or an RF reference calibration procedure. The frequency-indication template is specifically for tachometer rotational-speed indication and is marked draft pending metrologist review, not a validated electronic frequency-standard method. [Measurement model](#source-measurement-model) · [Draft method](#source-frequency-template) · [Application overview](#source-overview).
+
+### Maintenance evidence
+
+Version 1.0.0 adds signing-profile validation, accreditation and authorization records, and customer-access workflows. On December 18, 2026, the checkpoint in PR #523 updates portal test fixtures to match the API contract for instrument-type slugs. These workflow additions and regression repairs do not establish independently validated metrological performance. [Workflow release](#source-release-1-0) · [Fixture correction](#source-portal-fixture-fix) · [Repair PR](#source-portal-fixture-pr) · [Retained portal tests](#source-portal-fixture-tests).
 
 ### Development provenance
 

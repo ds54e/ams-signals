@@ -1,7 +1,7 @@
 ---
 name: "Vyges LVS"
 aliases: []
-description: "Experimental layout-versus-schematic netlist comparator with structural refinement, explicit device/net bijection and divergence diagnostics. It checks supported SPICE primitives and shared device parameters, while extraction coverage, parameter availability and matching assumptions limit its use as an independent development-time comparison path."
+description: "Experimental layout-versus-schematic comparator with rule-deck reading, device extraction, ERC and traced property tolerances. Structural refinement and explicit device/net bijection support development-time comparison; supported primitives, extraction coverage and deck interpretation limit compatibility and do not establish foundry qualification."
 scope:
   layout:
     ai: false
@@ -12,7 +12,7 @@ developmentEvidence:
   reviewedAt: '2026-10-22'
 access: "Public Rust implementation; supported SPICE inputs or separately prepared extraction artifacts are required."
 addedAt: "2026-10-22"
-reviewedAt: '2026-10-23'
+reviewedAt: '2026-12-18'
 sources:
   - id: "code"
     title: "Canonical public implementation"
@@ -40,13 +40,16 @@ sources:
     title: Official project website and documentation
     url: https://vyges.com/products/loom/lvs/
     purpose: official
+  - id: rule-deck-integration
+    title: "December 10 rule-deck extraction, ERC and tolerance integration"
+    url: "https://github.com/vyges-tools/lvs/commit/7cbce1a35f9f7d01941ce61f89cda1e835470f9d"
+  - id: release-0157
+    title: "Vyges LVS v0.1.57 release"
+    url: "https://github.com/vyges-tools/lvs/releases/tag/v0.1.57"
+  - id: rule-deck-reader
+    title: "Rule-deck reading and interpretation implementation"
+    url: "https://github.com/vyges-tools/lvs/blob/7cbce1a35f9f7d01941ce61f89cda1e835470f9d/src/lvs_deck.rs"
 ---
-
-### Implementation
-
-The comparator confirms structural refinement with an explicit bijection. Device parameters are compared only when present on both sides, with supported primitive/engineering-suffix handling and stated tolerance; omitted values are not proven equivalent. Layout extraction is a separate or limited front-end operation.
-
-[Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2).
 
 ### Scope and limits
 
@@ -55,6 +58,18 @@ The exposed operations support Layout. The reviewed operations are conventional;
 The meaningful checkpoint is 2026-10-16T18:48:09Z (`e5c882dd541a600fce48fc48d0aa721535a16bb7`), reviewed independently from later cosmetic or version-only changes. [Implementation activity](#source-activity).
 
 Review was static: public implementation and published tests/documentation were inspected. No external EDA, model/API benchmark, foundry qualification or numerical-accuracy experiment was independently rerun.
+
+### Implementation
+
+The comparator confirms structural refinement with an explicit bijection. Device parameters are compared only when present on both sides, with supported primitive/engineering-suffix handling and stated tolerance; omitted values are not proven equivalent. The December checkpoint extends the limited extraction front end with rule-deck-driven device extraction and ERC.
+
+[Project overview](#source-readme); [Source 1](#source-implementation-1); [Source 2](#source-implementation-2).
+
+### Maintenance evidence
+
+On December 10, 2026, the first-parent integration adds rule-deck reading, device extraction, ERC and traced property tolerances. Relative `TRACE PROPERTY` values are interpreted as percentages. These operations extend the extraction front end, while supported primitives and deck interpretation continue to limit compatibility. [Rule-deck integration](#source-rule-deck-integration) · [Reader implementation](#source-rule-deck-reader).
+
+Version 0.1.57 is documented separately. Neither this release nor the reviewed implementation establishes universal commercial-deck compatibility or foundry qualification. [Release](#source-release-0157).
 
 ### Development provenance
 
