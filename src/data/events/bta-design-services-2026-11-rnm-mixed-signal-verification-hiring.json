@@ -1,0 +1,42 @@
+{
+  "id": "bta-design-services-2026-11-rnm-mixed-signal-verification-hiring",
+  "when": {
+    "start": "2026-11-18",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "bta-design-services"
+  ],
+  "people": [],
+  "headline": "BTA Design Services posts mixed-signal verification work integrating behavioral models into UVM.",
+  "fact": "BTA Design Services posted a remote Mixed Signal Verification Engineer role assigning integration of behavioral or real-number models and reusable checkers into SystemVerilog/UVM environments. Responsibilities include analog/digital interface verification, initialization, reset, calibration and recovery checks, model-versus-design debugging, regressions, coverage closure and support for model correlation. Model-development duties depend on the assigned scope. This records recruitment for engineering services, not completed customer deployment.",
+  "sources": [
+    {
+      "title": "Mixed Signal Verification Engineer - BTA Design Services - Career Page",
+      "url": "https://btadesignservices.applytojob.com/apply/OOo1O5OBAx/Mixed-Signal-Verification-Engineer",
+      "kind": "job-posting",
+      "dateBasis": "posted",
+      "checkedAt": "2026-12-20",
+      "status": "available",
+      "summary": "Employer posting dated November 18 assigns behavioral or real-number model integration into SystemVerilog/UVM verification, checkers, regressions and model-correlation support."
+    },
+    {
+      "title": "Careers - BTA Design Services",
+      "url": "https://www.btadesignservices.com/careers/",
+      "kind": "company-page",
+      "checkedAt": "2026-12-20",
+      "status": "available",
+      "summary": "Employer careers page provides recruiting context for BTA Design Services."
+    },
+    {
+      "title": "Employer careers widget",
+      "url": "https://app.jazz.co/widgets/basic/create/btadesignservices",
+      "kind": "other",
+      "checkedAt": "2026-12-20",
+      "status": "available",
+      "summary": "Employer careers widget links the exact Mixed Signal Verification Engineer requisition."
+    }
+  ],
+  "addedAt": "2026-12-20"
+}

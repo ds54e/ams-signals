@@ -1,0 +1,26 @@
+{
+  "id": "quest-global-2026-12-ams-modeling-verification-hiring-observed",
+  "when": {
+    "start": "2026-12-20",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "quest-global"
+  ],
+  "people": [],
+  "headline": "Quest Global lists Verilog-AMS and wreal modeling with coverage-driven circuit verification.",
+  "fact": "Quest Global’s Bengaluru AMS Engineer requisition P-125482, observed December 20, lists responsibilities spanning LDO, PLL, DLL and SerDes/die-to-die PHY design, Verilog-AMS and wreal modeling, testcase execution and debugging, data checkers and coverage-driven verification using Cadence NC-SIM. This is an advertised engineering mandate. The original publication date is uncertain: embedded employer job data gives December 11, while JobPosting metadata gives December 19; the Event therefore uses the observation date.",
+  "sources": [
+    {
+      "title": "AMS Engineer in Bengaluru, Karnataka, India | Semiconductors at Quest Global",
+      "url": "https://careers.quest-global.com/global/en/job/P-125482",
+      "kind": "job-posting",
+      "dateBasis": "observed",
+      "checkedAt": "2026-12-20",
+      "status": "available",
+      "summary": "Employer requisition P-125482 assigns Verilog-AMS and wreal modeling and circuit verification. Observed December 20; embedded job data gives December 11 while JobPosting metadata gives December 19, so the original posting date is uncertain."
+    }
+  ],
+  "addedAt": "2026-12-20"
+}

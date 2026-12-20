@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-18",
-  "capturedAt": "2026-12-18T10:23:09.494Z",
+  "reviewedAt": "2026-12-20",
+  "capturedAt": "2026-12-20T10:39:43.331Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -396,9 +396,9 @@
       "kind": "github",
       "repository": "aewallin/allantools",
       "repositoryId": 16369189,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2026-12-20T10:34:02.708Z",
       "defaultBranch": "master",
-      "headSha": "32ad8fce6be9f51dda4ab407931f71503c50d101",
+      "headSha": "7ab918240d733716776c759076106edb0e156dbf",
       "commits": [
         0,
         0,
@@ -411,11 +411,11 @@
         0,
         2,
         1,
-        0
+        8
       ],
-      "lastCommitAt": "2026-11-15",
-      "lastMeaningfulCommitAt": "2026-10-12",
-      "lastMeaningfulCommitSha": "5cc6d4dbae3985d6cb452583ad25be9c434180b1"
+      "lastCommitAt": "2026-12-16",
+      "lastMeaningfulCommitAt": "2026-12-16",
+      "lastMeaningfulCommitSha": "7ab918240d733716776c759076106edb0e156dbf"
     },
     "ngscopeclient": {
       "kind": "github",
@@ -871,9 +871,9 @@
       "kind": "github",
       "repository": "labgrid-project/labgrid",
       "repositoryId": 82293105,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2026-12-20T10:34:02.708Z",
       "defaultBranch": "master",
-      "headSha": "991408a7ea3f38f658ab75bc525675753123292e",
+      "headSha": "4f658d1a72514d4a4d6fd6de16be950e5e08f080",
       "commits": [
         8,
         13,
@@ -886,11 +886,11 @@
         6,
         47,
         43,
-        1
+        43
       ],
-      "lastCommitAt": "2026-12-01",
-      "lastMeaningfulCommitAt": "2026-11-23",
-      "lastMeaningfulCommitSha": "a556a0d016bd5eb8728e26d8bdb41cf952c151aa"
+      "lastCommitAt": "2026-12-17",
+      "lastMeaningfulCommitAt": "2026-12-16",
+      "lastMeaningfulCommitSha": "35f2fd36652d933d255b33be835bcb8ececaa509"
     },
     "adctoolbox": {
       "kind": "github",
@@ -1796,9 +1796,9 @@
       "kind": "github",
       "repository": "nominal-io/instro",
       "repositoryId": 1237168785,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2026-12-20T10:34:02.708Z",
       "defaultBranch": "main",
-      "headSha": "6dcce2d0d4ae13ed83356185ebc3e6a72ac64c65",
+      "headSha": "3b798411e419b527398d6e3894059805679301af",
       "commits": [
         0,
         0,
@@ -1811,11 +1811,11 @@
         53,
         35,
         30,
-        23
+        33
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-11-18",
-      "lastMeaningfulCommitSha": "4aaaf15118c52b53fc1eb0f4d3010422d4821909"
+      "lastCommitAt": "2026-12-19",
+      "lastMeaningfulCommitAt": "2026-12-16",
+      "lastMeaningfulCommitSha": "959ec421cf70e5c69c01bc774432ac47105a6e2c"
     },
     "zhinst-toolkit": {
       "kind": "github",
@@ -2221,9 +2221,9 @@
       "kind": "github",
       "repository": "j4ggr/DaSPi",
       "repositoryId": 739054227,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2026-12-20T10:34:02.708Z",
       "defaultBranch": "main",
-      "headSha": "23a7a07482bf6f4a6c4f841e653b2bd309e47afa",
+      "headSha": "687b6d4df71e9801137e34811e70120f18e6462a",
       "commits": [
         9,
         4,
@@ -2236,11 +2236,11 @@
         4,
         30,
         4,
-        11
+        13
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-11-06",
-      "lastMeaningfulCommitSha": "15dee3991a5d7fe4cdf3ea29028e4aa9a981ee04"
+      "lastCommitAt": "2026-12-15",
+      "lastMeaningfulCommitAt": "2026-12-15",
+      "lastMeaningfulCommitSha": "687b6d4df71e9801137e34811e70120f18e6462a"
     },
     "process-capability-analyzer": {
       "kind": "github",
@@ -3991,6 +3991,156 @@
       "lastCommitAt": "2026-12-16",
       "lastMeaningfulCommitAt": "2026-12-16",
       "lastMeaningfulCommitSha": "95ce7e49801731d3d853cd14f2f223714f405f1a"
+    },
+    "dsomod": {
+      "kind": "github",
+      "repository": "smhgzll/hantek_dso2000_custom_firmware",
+      "repositoryId": 1486254266,
+      "capturedAt": "2026-12-20T10:39:43.331Z",
+      "defaultBranch": "slop_firmware",
+      "headSha": "69c6f174946c2d1eb16b98cb8acde9c930fd9f7f",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        300
+      ],
+      "lastCommitAt": "2026-12-19",
+      "lastMeaningfulCommitAt": "2026-12-19",
+      "lastMeaningfulCommitSha": "89c3e2f63f8e6ff5e4672f55c729a90378e7197e"
+    },
+    "foxsinad": {
+      "kind": "github",
+      "repository": "km6am/foxsinad",
+      "repositoryId": 1442536804,
+      "capturedAt": "2026-12-20T10:39:43.331Z",
+      "defaultBranch": "main",
+      "headSha": "3f0ca085c5ea07d728665a85abed562027b3846e",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        58,
+        31,
+        0
+      ],
+      "lastCommitAt": "2026-11-03",
+      "lastMeaningfulCommitAt": "2026-11-03",
+      "lastMeaningfulCommitSha": "3f0ca085c5ea07d728665a85abed562027b3846e"
+    },
+    "instrument-components": {
+      "kind": "github",
+      "repository": "josh-hemphill/instrument-components",
+      "repositoryId": 1262634038,
+      "capturedAt": "2026-12-20T10:39:43.331Z",
+      "defaultBranch": "latest",
+      "headSha": "2d042fdd76e6d933ffe61fe6b90e6abc38381d00",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        10,
+        0,
+        4,
+        21,
+        5,
+        9,
+        38
+      ],
+      "lastCommitAt": "2026-12-20",
+      "lastMeaningfulCommitAt": "2026-12-20",
+      "lastMeaningfulCommitSha": "2d042fdd76e6d933ffe61fe6b90e6abc38381d00"
+    },
+    "labgrid-plugins": {
+      "kind": "github",
+      "repository": "tfcollins/labgrid-plugins",
+      "repositoryId": 1113786507,
+      "capturedAt": "2026-12-20T10:39:43.331Z",
+      "defaultBranch": "main",
+      "headSha": "fcede426033aaebbdf45a0fd04d8a4a0aa062e89",
+      "commits": [
+        26,
+        16,
+        3,
+        20,
+        51,
+        96,
+        16,
+        46,
+        11,
+        43,
+        27,
+        44
+      ],
+      "lastCommitAt": "2026-12-18",
+      "lastMeaningfulCommitAt": "2026-12-18",
+      "lastMeaningfulCommitSha": "fcede426033aaebbdf45a0fd04d8a4a0aa062e89"
+    },
+    "laborchestra": {
+      "kind": "github",
+      "repository": "stephtr/LabOrchestra",
+      "repositoryId": 782187300,
+      "capturedAt": "2026-12-20T10:39:43.331Z",
+      "defaultBranch": "main",
+      "headSha": "28322b436d78957427cbb9b7d062acb9f65a92d5",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        123,
+        374
+      ],
+      "lastCommitAt": "2026-12-16",
+      "lastMeaningfulCommitAt": "2026-12-16",
+      "lastMeaningfulCommitSha": "c82870355f4bee7d72eac96405dbf9b2b6b4c7a3"
+    },
+    "testerkit": {
+      "kind": "github",
+      "repository": "pragmatest-dev/testerkit",
+      "repositoryId": 1211189396,
+      "capturedAt": "2026-12-20T10:39:43.331Z",
+      "defaultBranch": "main",
+      "headSha": "77e52671783a59d33c8695e3378037efd948dc42",
+      "commits": [
+        55,
+        120,
+        82,
+        38,
+        130,
+        99,
+        60,
+        0,
+        35,
+        19,
+        227,
+        241
+      ],
+      "lastCommitAt": "2026-12-20",
+      "lastMeaningfulCommitAt": "2026-12-20",
+      "lastMeaningfulCommitSha": "77e52671783a59d33c8695e3378037efd948dc42"
     }
   }
 }

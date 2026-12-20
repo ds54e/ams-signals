@@ -1,0 +1,34 @@
+{
+  "id": "chipagents-2026-12-analog-agent-application-engineering-hiring",
+  "when": {
+    "start": "2026-12-18",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "chipagents"
+  ],
+  "people": [],
+  "headline": "ChipAgents recruits application engineers to evaluate AI agents in analog schematic, simulation and verification flows.",
+  "fact": "ChipAgents posted an Analog/AMS Application Engineer role assigning customer evaluations and proofs of concept, evaluation plans and success metrics, and integration of its agents with schematic capture, SPICE simulation, PDKs and verification environments. Demonstration circuits include amplifiers, converters, PLLs, LDOs, bandgaps and SerDes front ends. This is an advertised analog-agent evaluation and integration mandate. Verilog-A/AMS experience is preferred, rather than an explicitly assigned modeling responsibility; the posting’s customer-production claims are not independently verified.",
+  "sources": [
+    {
+      "title": "Application Engineer, Analog/AMS @ ChipAgents",
+      "url": "https://jobs.ashbyhq.com/alpha-design-ai-inc/53f41e6e-7d9c-4796-991c-864ec2a8eb80",
+      "kind": "job-posting",
+      "dateBasis": "posted",
+      "checkedAt": "2026-12-20",
+      "status": "available",
+      "summary": "Employer posting dated December 18 assigns analog-agent customer evaluations, proofs of concept and integration with schematic, SPICE, PDK and verification environments. Verilog-A/AMS is preferred experience."
+    },
+    {
+      "title": "Careers | ChipAgents",
+      "url": "https://chipagents.ai/careers",
+      "kind": "company-page",
+      "checkedAt": "2026-12-20",
+      "status": "available",
+      "summary": "Employer careers index links the Analog/AMS Application Engineer requisition."
+    }
+  ],
+  "addedAt": "2026-12-20"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "empyrean-2026-11-verilog-a-electro-optical-cosimulation",
+  "when": {
+    "start": "2026-11-30",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "empyrean"
+  ],
+  "people": [],
+  "headline": "Empyrean-affiliated authors publish Verilog-A waveguide models for complete electro-optical circuit simulations.",
+  "fact": "A November 30 arXiv preprint with Shenzhen and Shanghai Empyrean affiliations describes a causal Verilog-A waveguide model integrated into SPICE transient analysis. The authors evaluate complete electro-optical links containing a modulator, photodiode, transimpedance amplifier and sampler, including a 10-GS/s photonic sampling front end with electrical-bias feedback. They report comparisons against numerical and commercial simulation references. This is published modeling research, not measured-silicon validation or production adoption.",
+  "sources": [
+    {
+      "title": "Time-Domain GNLSE Compact Modeling in SPICE for Electro-Optical Co-Simulation",
+      "url": "https://arxiv.org/abs/2611.40881",
+      "kind": "paper",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-20",
+      "status": "available",
+      "summary": "Preprint submission history establishes November 30 publication of the Verilog-A waveguide modeling and electro-optical co-simulation research."
+    },
+    {
+      "title": "Time-Domain GNLSE Compact Modeling in SPICE for Electro-Optical Co-Simulation",
+      "url": "https://arxiv.org/html/2611.40881v1",
+      "kind": "paper",
+      "checkedAt": "2026-12-20",
+      "status": "available",
+      "summary": "Manuscript identifies Shenzhen and Shanghai Empyrean affiliations and evaluates complete electro-optical circuits against simulation references."
+    },
+    {
+      "title": "三星宣布华大九天成为其晶圆代工生态系统EDA合作伙伴",
+      "url": "https://www.empyrean.com.cn/article/item-169.html",
+      "kind": "press-release",
+      "checkedAt": "2026-12-20",
+      "status": "available",
+      "summary": "Official company announcement corroborates wholly owned Shanghai and Shenzhen subsidiaries; it does not establish the research date."
+    }
+  ],
+  "addedAt": "2026-12-20"
+}

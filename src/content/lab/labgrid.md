@@ -12,7 +12,7 @@ developmentEvidence:
   reviewedAt: "2026-11-24"
 access: "LGPL-2.1-or-later; requires drivers and access to configured fixtures."
 addedAt: "2026-11-24"
-reviewedAt: "2026-11-25"
+reviewedAt: '2026-12-20'
 sources:
   - id: website
     title: "Official project website or documentation"
@@ -49,20 +49,40 @@ sources:
   - id: imx-usb-retained
     title: "Retained USB device matching table"
     url: "https://github.com/labgrid-project/labgrid/blob/a556a0d016bd5eb8728e26d8bdb41cf952c151aa/labgrid/resource/udev.py"
+  - id: release-v26-1
+    title: "Labgrid v26.1 release and supported resource updates"
+    url: "https://github.com/labgrid-project/labgrid/releases/tag/v26.1"
+  - id: december-test-integration
+    title: "December first-parent test integration"
+    url: "https://github.com/labgrid-project/labgrid/commit/35f2fd36652d933d255b33be835bcb8ececaa509"
+  - id: december-test-review
+    title: "Integrated December test maintenance review"
+    url: "https://github.com/labgrid-project/labgrid/pull/2161"
+  - id: adb-routing-fix
+    title: "ADB argument and scrcpy proxy-routing repair"
+    url: "https://github.com/labgrid-project/labgrid/commit/0fd7413263ee160d61481240a5c1b64c20956a57"
+  - id: adb-routing-review
+    title: "Integrated ADB and scrcpy routing review"
+    url: "https://github.com/labgrid-project/labgrid/pull/2156"
+  - id: remote-client
+    title: "Retained remote-client argument and proxy handling"
+    url: "https://github.com/labgrid-project/labgrid/blob/35f2fd36652d933d255b33be835bcb8ececaa509/labgrid/remote/client.py"
 ---
 
 ### Scope and limits
 
-The reviewed stale-setting rejection follows v26.0.1. Fixture coordination is distinct from test verdicts, while resource ownership alone is not verification of physical state.
+The earlier stale-setting rejection followed v26.0.1; the current review includes v26.1 and subsequent test maintenance. Fixture coordination is distinct from test verdicts, while resource ownership alone is not verification of physical state.
 
 [Reviewed upstream implementation](#source-implementation).
-
-### Selection boundary
-
-The related [Lager](#source-lager) maps named electrical test points to instrument channels and provides bench-host script execution. labgrid retains its embedded board resource, driver and reservation workflow. The two implementations have different interfaces and independent activity; neither substitutes for the other's fixture setup or physical test evidence.
 
 ### Maintenance evidence
 
 Reviewed November 25, 2026. November 21 changes supplier matching to a set, so the same resource satisfying multiple inherited type requirements is not reported as conflicting suppliers. The retained regression binds a single derived resource to a driver accepting either the base or derived class. November 23 adds USB vendor/product IDs for five additional i.MX bootloader device families, improving resource discovery for compatible loader workflows. This latest device matching change advances the saved checkpoint. Correct discovery and binding do not establish successful programming or the electrical state of the fixture. [Binding fix](#source-supplier-dedup) · [Regression](#source-supplier-regression) · [Identity integration](#source-imx-usb-identities) · [Retained table](#source-imx-usb-retained).
 
 Source inspection only; no physical measurement, programming, service migration or upstream regression was independently executed.
+
+Version v26.1 was published December 16, 2026 with ADB resources and a driver, remote-place configuration, FTDI GPIO, digital input and additional USB loaders. PR #2156 repairs ADB argument handling and scrcpy/proxy routing in the remote client; the later PR #2161 test integration is the latest meaningful first-parent checkpoint that day. The December 17 head changes documentation only. These UTC checkpoints retain Control and Test scope: resource reservation, ownership or command success alone does not prove physical fixture state. [Release](#source-release-v26-1) · [Routing correction](#source-adb-routing-fix) · [PR #2156](#source-adb-routing-review) · [Remote client](#source-remote-client) · [Test integration](#source-december-test-integration) · [PR #2161](#source-december-test-review).
+
+### Selection boundary
+
+The related [Lager](#source-lager) maps named electrical test points to instrument channels and provides bench-host script execution. labgrid retains its embedded board resource, driver and reservation workflow. The two implementations have different interfaces and independent activity; neither substitutes for the other's fixture setup or physical test evidence.

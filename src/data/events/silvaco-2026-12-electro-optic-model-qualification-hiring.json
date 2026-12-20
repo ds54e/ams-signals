@@ -1,0 +1,26 @@
+{
+  "id": "silvaco-2026-12-electro-optic-model-qualification-hiring",
+  "when": {
+    "start": "2026-12-15",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "silvaco"
+  ],
+  "people": [],
+  "headline": "Silvaco advertises leadership for electro-optic model integration and design-kit regression.",
+  "fact": "Silvaco posted a Technical Program Lead role for a silicon-photonics and co-packaged-optics design flow. Assigned scope includes electronic/photonic circuit co-simulation with parasitics, electrothermal models and thermal corners for micro-ring modulators and WDM channels, model exchange between circuit and package analysis, accuracy gates and common release regressions. This records planned engineering and qualification responsibilities, not completed model accuracy or released capability. Verilog-A and AI-surrogate familiarity appear only as preferred experience.",
+  "sources": [
+    {
+      "title": "Silvaco Senior Director, Technical Program Lead, Photonic Design Kits | SmartRecruiters",
+      "url": "https://jobs.smartrecruiters.com/Silvaco1/744000167321049-senior-director-technical-program-lead-photonic-design-kits-",
+      "kind": "job-posting",
+      "dateBasis": "posted",
+      "checkedAt": "2026-12-20",
+      "status": "available",
+      "summary": "Employer posting dated December 15 assigns electro-optic model integration, circuit co-simulation, accuracy gates and design-kit regressions; Verilog-A and AI-surrogate familiarity are preferred experience."
+    }
+  ],
+  "addedAt": "2026-12-20"
+}

@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-18",
-  "capturedAt": "2026-12-18T10:23:03.234Z",
+  "reviewedAt": "2026-12-20",
+  "capturedAt": "2026-12-20T10:39:39.612Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -422,9 +422,9 @@
       "kind": "github",
       "repository": "XS-MLVP/UCAgent",
       "repositoryId": 991007916,
-      "capturedAt": "2026-12-05T02:14:48.695Z",
+      "capturedAt": "2026-12-20T10:33:53.663Z",
       "defaultBranch": "main",
-      "headSha": "9a57f4fec0ebc9d3d67506341570041d04b5f7a1",
+      "headSha": "f7cebe4836f1fbe290f36ab1595239c2a2ea2d31",
       "commits": [
         130,
         53,
@@ -437,11 +437,11 @@
         37,
         43,
         42,
-        69
+        147
       ],
-      "lastCommitAt": "2026-12-03",
-      "lastMeaningfulCommitAt": "2026-11-18",
-      "lastMeaningfulCommitSha": "2309f0dc8ded6073ce880f92886dc37086c69151"
+      "lastCommitAt": "2026-12-18",
+      "lastMeaningfulCommitAt": "2026-12-18",
+      "lastMeaningfulCommitSha": "7d60f2113ff16b216d417a26e42e5d53fb7500e8"
     },
     "uhdm2rtlil": {
       "kind": "github",
@@ -748,7 +748,7 @@
       "kind": "github",
       "repository": "microsoft/kanagawa",
       "repositoryId": 1054333720,
-      "capturedAt": "2026-12-05T02:14:48.695Z",
+      "capturedAt": "2026-12-20T10:33:53.663Z",
       "defaultBranch": "main",
       "headSha": "f9cdc53c2a46a4621dcd85cc1fbc8cc2f334374f",
       "commits": [
@@ -766,8 +766,8 @@
         0
       ],
       "lastCommitAt": "2026-11-29",
-      "lastMeaningfulCommitAt": "2026-09-19",
-      "lastMeaningfulCommitSha": "a092594c061122572fc895ac8a98d61e356ca52b"
+      "lastMeaningfulCommitAt": "2026-11-03",
+      "lastMeaningfulCommitSha": "4a2b1f2f0b00a6e1a4134cc6d2bbf3cc91334ec2"
     },
     "siliconcompiler": {
       "kind": "github",
@@ -885,9 +885,9 @@
       "kind": "github",
       "repository": "pyuvm/pyuvm",
       "repositoryId": 334507633,
-      "capturedAt": "2026-12-05T02:14:48.695Z",
+      "capturedAt": "2026-12-20T10:33:53.663Z",
       "defaultBranch": "master",
-      "headSha": "e8a3fe215a067d6546598dcae227160dd66f11d4",
+      "headSha": "90177fff90bcb6432d522a8f51171c7c8b727107",
       "commits": [
         3,
         12,
@@ -900,11 +900,11 @@
         12,
         10,
         11,
-        1
+        8
       ],
-      "lastCommitAt": "2026-12-01",
-      "lastMeaningfulCommitAt": "2026-08-31",
-      "lastMeaningfulCommitSha": "f8355f3590142c26309eedc141fd7856552feaf7"
+      "lastCommitAt": "2026-12-18",
+      "lastMeaningfulCommitAt": "2026-12-18",
+      "lastMeaningfulCommitSha": "90177fff90bcb6432d522a8f51171c7c8b727107"
     },
     "rtlscout": {
       "kind": "github",
@@ -1760,9 +1760,9 @@
       "kind": "github",
       "repository": "PSSTools/pssc",
       "repositoryId": 575021060,
-      "capturedAt": "2026-12-05T02:14:48.695Z",
+      "capturedAt": "2026-12-20T10:33:53.663Z",
       "defaultBranch": "main",
-      "headSha": "1c46eff5b7c1536d1c25dfc24a0944a07edd175c",
+      "headSha": "d7428dcd8b500c33ac56364649d60ac66d50e760",
       "commits": [
         0,
         0,
@@ -1775,11 +1775,11 @@
         21,
         105,
         55,
-        13
+        51
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-11-01",
-      "lastMeaningfulCommitSha": "f37708c43250ee229e39ab1798a5d72cea04a249"
+      "lastCommitAt": "2026-12-18",
+      "lastMeaningfulCommitAt": "2026-12-16",
+      "lastMeaningfulCommitSha": "1324a330d3eb4c0049521d0a7f4570ffa6a29e50"
     },
     "pssparser": {
       "kind": "github",
@@ -1810,9 +1810,9 @@
       "kind": "github",
       "repository": "librelane/librelane",
       "repositoryId": 968608922,
-      "capturedAt": "2026-12-05T02:14:48.695Z",
+      "capturedAt": "2026-12-20T10:33:53.663Z",
       "defaultBranch": "main",
-      "headSha": "8494d4fea0ddd9bee12ea5e42a38b59438c2b128",
+      "headSha": "2ff4595bd57f4135ae3065e9e1618f717a1894b5",
       "commits": [
         1,
         5,
@@ -1825,11 +1825,11 @@
         3,
         5,
         1,
-        0
+        3
       ],
-      "lastCommitAt": "2026-11-03",
-      "lastMeaningfulCommitAt": "2026-10-26",
-      "lastMeaningfulCommitSha": "64ef80802d3d189b476636d2a6b17888c03304ee"
+      "lastCommitAt": "2026-12-18",
+      "lastMeaningfulCommitAt": "2026-12-18",
+      "lastMeaningfulCommitSha": "2ff4595bd57f4135ae3065e9e1618f717a1894b5"
     },
     "slang-server": {
       "kind": "github",
@@ -3016,9 +3016,9 @@
       "kind": "github",
       "repository": "Xilinx/RapidWright",
       "repositoryId": 101807844,
-      "capturedAt": "2026-12-05T02:14:48.695Z",
+      "capturedAt": "2026-12-20T10:33:53.663Z",
       "defaultBranch": "master",
-      "headSha": "4e9d6769fd8149d35f14ec276dd76b0108dfec83",
+      "headSha": "71d7eb00adb232d57e91702d658614564615bca3",
       "commits": [
         2,
         6,
@@ -3031,11 +3031,11 @@
         17,
         25,
         56,
-        9
+        11
       ],
-      "lastCommitAt": "2026-12-05",
-      "lastMeaningfulCommitAt": "2026-11-23",
-      "lastMeaningfulCommitSha": "a3650688f691ec0ae1a418b6b2d0f8eedac59d54"
+      "lastCommitAt": "2026-12-09",
+      "lastMeaningfulCommitAt": "2026-12-09",
+      "lastMeaningfulCommitSha": "71d7eb00adb232d57e91702d658614564615bca3"
     },
     "riscv-dv": {
       "kind": "github",
@@ -4211,6 +4211,131 @@
       "lastCommitAt": "2026-12-16",
       "lastMeaningfulCommitAt": "2026-12-16",
       "lastMeaningfulCommitSha": "b337bc5a72f271e4471de6c1f43b9e842baf0d94"
+    },
+    "agentic-sta-constraint-closure": {
+      "kind": "github",
+      "repository": "arivuu-ai/agentic-sta-constraint-closure",
+      "repositoryId": 1492475751,
+      "capturedAt": "2026-12-20T10:39:39.612Z",
+      "defaultBranch": "main",
+      "headSha": "dd3462320552ee8e1e017539337120682920b360",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        28
+      ],
+      "lastCommitAt": "2026-12-18",
+      "lastMeaningfulCommitAt": "2026-12-18",
+      "lastMeaningfulCommitSha": "f2c6758ef5c6c255df8a408eb4caf6a9800b4580"
+    },
+    "aigverse": {
+      "kind": "github",
+      "repository": "marcelwa/aigverse",
+      "repositoryId": 852386601,
+      "capturedAt": "2026-12-20T10:39:39.612Z",
+      "defaultBranch": "main",
+      "headSha": "13b6535f84a51db2b8e7970e436fde72ab3cb3a6",
+      "commits": [
+        8,
+        21,
+        36,
+        15,
+        11,
+        15,
+        25,
+        69,
+        37,
+        41,
+        48,
+        30
+      ],
+      "lastCommitAt": "2026-12-20",
+      "lastMeaningfulCommitAt": "2026-12-11",
+      "lastMeaningfulCommitSha": "368e869a144b68d1623143023f14d4dd4e0584b6"
+    },
+    "hw-loop": {
+      "kind": "github",
+      "repository": "extremeblank/hw-loop",
+      "repositoryId": 1487343860,
+      "capturedAt": "2026-12-20T10:39:39.612Z",
+      "defaultBranch": "main",
+      "headSha": "3b0daacb40d87742b30a9f9af79bea26c7fa343f",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        13
+      ],
+      "lastCommitAt": "2026-12-19",
+      "lastMeaningfulCommitAt": "2026-12-19",
+      "lastMeaningfulCommitSha": "3b0daacb40d87742b30a9f9af79bea26c7fa343f"
+    },
+    "vaporview": {
+      "kind": "github",
+      "repository": "Lramseyer/vaporview",
+      "repositoryId": 720606887,
+      "capturedAt": "2026-12-20T10:39:39.612Z",
+      "defaultBranch": "main",
+      "headSha": "1c7cc339293a943055ce991f620f3bbaa88692b7",
+      "commits": [
+        15,
+        41,
+        34,
+        29,
+        30,
+        16,
+        6,
+        4,
+        23,
+        24,
+        13,
+        19
+      ],
+      "lastCommitAt": "2026-12-06",
+      "lastMeaningfulCommitAt": "2026-12-06",
+      "lastMeaningfulCommitSha": "e5701c35a7a2d326ea6f0a18506e243b026b16c8"
+    },
+    "wellen": {
+      "kind": "github",
+      "repository": "ekiwi/wellen",
+      "repositoryId": 707242016,
+      "capturedAt": "2026-12-20T10:39:39.612Z",
+      "defaultBranch": "main",
+      "headSha": "bf7ac6c9c1d61980719d48355b98f72eeac3964b",
+      "commits": [
+        6,
+        1,
+        4,
+        2,
+        7,
+        13,
+        1,
+        0,
+        0,
+        2,
+        1,
+        0
+      ],
+      "lastCommitAt": "2026-11-30",
+      "lastMeaningfulCommitAt": "2026-11-30",
+      "lastMeaningfulCommitSha": "bf7ac6c9c1d61980719d48355b98f72eeac3964b"
     }
   }
 }
