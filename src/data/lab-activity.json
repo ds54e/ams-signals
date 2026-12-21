@@ -517,31 +517,6 @@
       "lastMeaningfulCommitAt": "2026-11-20",
       "lastMeaningfulCommitSha": "d960763a10645c5117aacd791424f67d68b5f544"
     },
-    "jumperlos": {
-      "kind": "github",
-      "repository": "Architeuthis-Flux/JumperlOS",
-      "repositoryId": 1070919178,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
-      "defaultBranch": "main",
-      "headSha": "948b9635494a9b0c6eb526173421b69901167149",
-      "commits": [
-        9,
-        19,
-        5,
-        4,
-        2,
-        29,
-        11,
-        163,
-        37,
-        0,
-        1,
-        10
-      ],
-      "lastCommitAt": "2026-12-03",
-      "lastMeaningfulCommitAt": "2026-09-25",
-      "lastMeaningfulCommitSha": "a0736901096e0440e7a05cb7ceafc77e49d07b2c"
-    },
     "red-pitaya-software": {
       "kind": "github",
       "repository": "RedPitaya/RedPitaya",
@@ -2492,31 +2467,6 @@
       "lastMeaningfulCommitAt": "2026-12-18",
       "lastMeaningfulCommitSha": "cef72023e5c51e0ad991b3d42cfc1516249de7bf"
     },
-    "curepy": {
-      "kind": "github",
-      "repository": "comet-toolkit/curepy",
-      "repositoryId": 1197034551,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
-      "defaultBranch": "main",
-      "headSha": "0dcf00d208fbadec5b0dd3b9726597ea25137ae1",
-      "commits": [
-        0,
-        0,
-        9,
-        5,
-        4,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "lastCommitAt": "2026-05-15",
-      "lastMeaningfulCommitAt": "2026-05-15",
-      "lastMeaningfulCommitSha": "0dcf00d208fbadec5b0dd3b9726597ea25137ae1"
-    },
     "statime": {
       "kind": "github",
       "repository": "pendulum-project/statime",
@@ -2942,56 +2892,6 @@
       "lastMeaningfulCommitAt": "2026-11-08",
       "lastMeaningfulCommitSha": "ca1cd78dca433387e9ba63192a596a5c65e64113"
     },
-    "deareis": {
-      "kind": "github",
-      "repository": "vyrjana/DearEIS",
-      "repositoryId": 473320071,
-      "capturedAt": "2026-12-06T06:01:28.188Z",
-      "defaultBranch": "main",
-      "headSha": "d7c92403fac296e52e6c7f393ce0533eb1ae5674",
-      "commits": [
-        0,
-        0,
-        0,
-        23,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        0
-      ],
-      "lastCommitAt": "2026-11-02",
-      "lastMeaningfulCommitAt": "2026-11-02",
-      "lastMeaningfulCommitSha": "d7c92403fac296e52e6c7f393ce0533eb1ae5674"
-    },
-    "eisap": {
-      "kind": "github",
-      "repository": "hangyu-yu/EISAP",
-      "repositoryId": 931601650,
-      "capturedAt": "2026-12-06T06:01:28.188Z",
-      "defaultBranch": "master",
-      "headSha": "72ccde0a3542426c1d00f7a29f21fe3dc7f5fb68",
-      "commits": [
-        14,
-        22,
-        57,
-        11,
-        9,
-        25,
-        4,
-        2,
-        13,
-        2,
-        0,
-        0
-      ],
-      "lastCommitAt": "2026-10-15",
-      "lastMeaningfulCommitAt": "2026-09-29",
-      "lastMeaningfulCommitSha": "c0fbfe1308ed6b6547cd936642bfd28335a0a286"
-    },
     "genalyzer": {
       "kind": "github",
       "repository": "analogdevicesinc/genalyzer",
@@ -3041,31 +2941,6 @@
       "lastCommitAt": "2026-10-04",
       "lastMeaningfulCommitAt": "2026-09-05",
       "lastMeaningfulCommitSha": "0fb73ba62c6e57e4dd00144e50d6340268ca3da9"
-    },
-    "hybrid-drt": {
-      "kind": "github",
-      "repository": "jdhuang-csm/hybrid-drt",
-      "repositoryId": 540943315,
-      "capturedAt": "2026-12-06T06:01:28.188Z",
-      "defaultBranch": "main",
-      "headSha": "e01dba1bf5f02fa6b63c82169c0652a5a695344d",
-      "commits": [
-        6,
-        0,
-        0,
-        0,
-        4,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "lastCommitAt": "2026-05-29",
-      "lastMeaningfulCommitAt": "2026-05-14",
-      "lastMeaningfulCommitSha": "79c8cdc61de18c93c78590263358af728a8063f1"
     },
     "labrador": {
       "kind": "github",
@@ -3192,56 +3067,6 @@
       "lastMeaningfulCommitAt": "2026-09-26",
       "lastMeaningfulCommitSha": "427d46a550280831947d6d0d872df471e48bdd9e"
     },
-    "ares-os": {
-      "kind": "github",
-      "repository": "AFRL-ARES/ARES",
-      "repositoryId": 822737849,
-      "capturedAt": "2026-12-09T12:15:17.949Z",
-      "defaultBranch": "main",
-      "headSha": "510d8964c0a6e84a3cbda653e805d5a94105e838",
-      "commits": [
-        12,
-        18,
-        15,
-        16,
-        9,
-        16,
-        15,
-        3,
-        20,
-        2,
-        0,
-        0
-      ],
-      "lastCommitAt": "2026-10-25",
-      "lastMeaningfulCommitAt": "2026-10-25",
-      "lastMeaningfulCommitSha": "3c82f67a0fba76ec653b7859e9a834b5e9e351f7"
-    },
-    "badger": {
-      "kind": "github",
-      "repository": "xopt-org/Badger",
-      "repositoryId": 426365650,
-      "capturedAt": "2026-12-09T12:15:17.949Z",
-      "defaultBranch": "main",
-      "headSha": "df54337a9733315197104f1ef83bdf1d48e91b17",
-      "commits": [
-        5,
-        7,
-        6,
-        1,
-        4,
-        10,
-        2,
-        0,
-        8,
-        3,
-        17,
-        6
-      ],
-      "lastCommitAt": "2026-12-05",
-      "lastMeaningfulCommitAt": "2026-12-01",
-      "lastMeaningfulCommitSha": "0b1e662e47001e1435adfca0dafaca67db2e51cf"
-    },
     "eem-fmc-carrier": {
       "kind": "github",
       "repository": "sinara-hw/EEM_FMC_Carrier",
@@ -3367,31 +3192,6 @@
       "lastMeaningfulCommitAt": "2026-12-02",
       "lastMeaningfulCommitSha": "908da4aad47234bcf8f3ee1a7c1583f82828910c"
     },
-    "quantum-calibration-agent-blueprint": {
-      "kind": "github",
-      "repository": "NVIDIA/Quantum-Calibration-Agent-Blueprint",
-      "repositoryId": 1197581194,
-      "capturedAt": "2026-12-09T12:15:17.949Z",
-      "defaultBranch": "main",
-      "headSha": "d8d37bc4de28d2347d8e21405903b29a2891f793",
-      "commits": [
-        0,
-        0,
-        3,
-        24,
-        0,
-        0,
-        5,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "lastCommitAt": "2026-07-30",
-      "lastMeaningfulCommitAt": "2026-07-30",
-      "lastMeaningfulCommitSha": "f40ceaf4a3c5aea8dcb336941c7ba2276675159f"
-    },
     "rf-passive-differential-probe": {
       "kind": "github",
       "repository": "CGrassin/rf_differential_probe",
@@ -3416,106 +3216,6 @@
       "lastCommitAt": "2026-05-15",
       "lastMeaningfulCommitAt": "2026-05-14",
       "lastMeaningfulCommitSha": "99fc3739cf9f90bd46e2f03b0bb56db6a05e694c"
-    },
-    "xopt": {
-      "kind": "github",
-      "repository": "xopt-org/Xopt",
-      "repositoryId": 178991927,
-      "capturedAt": "2026-12-09T12:15:17.949Z",
-      "defaultBranch": "main",
-      "headSha": "f13d21cd68545e66fe106c3b3af3f6da2599767b",
-      "commits": [
-        6,
-        14,
-        1,
-        2,
-        8,
-        12,
-        7,
-        4,
-        3,
-        7,
-        2,
-        0
-      ],
-      "lastCommitAt": "2026-11-09",
-      "lastMeaningfulCommitAt": "2026-10-27",
-      "lastMeaningfulCommitSha": "248a907c218b8dfd11d985925c59d5b8762dffc3"
-    },
-    "afl-agent": {
-      "kind": "github",
-      "repository": "usnistgov/AFL-agent",
-      "repositoryId": 504895098,
-      "capturedAt": "2026-12-12T01:24:01.449Z",
-      "defaultBranch": "main",
-      "headSha": "a1cc6e53438f6b0135c2e73d71fc260b9191029d",
-      "commits": [
-        0,
-        4,
-        7,
-        0,
-        1,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "lastCommitAt": "2026-05-06",
-      "lastMeaningfulCommitAt": "2026-05-06",
-      "lastMeaningfulCommitSha": "a1cc6e53438f6b0135c2e73d71fc260b9191029d"
-    },
-    "autoeis": {
-      "kind": "github",
-      "repository": "AUTODIAL/AutoEIS",
-      "repositoryId": 481744960,
-      "capturedAt": "2026-12-12T01:24:01.449Z",
-      "defaultBranch": "main",
-      "headSha": "6bcf87b387eb460c27daf2b497722a043801f94a",
-      "commits": [
-        0,
-        0,
-        8,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "lastCommitAt": "2026-03-24",
-      "lastMeaningfulCommitAt": "2026-03-24",
-      "lastMeaningfulCommitSha": "f6fed6c546d920c3477f4293522bdd095b5abd86"
-    },
-    "fossdaq": {
-      "kind": "github",
-      "repository": "prfpeste/FOSSDAQ",
-      "repositoryId": 1287952593,
-      "capturedAt": "2026-12-12T01:24:01.449Z",
-      "defaultBranch": "main",
-      "headSha": "8f9c1491bc1da9e3cdc5a1d24e3669b5d80d2579",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        54,
-        12,
-        2,
-        7,
-        1,
-        0
-      ],
-      "lastCommitAt": "2026-11-19",
-      "lastMeaningfulCommitAt": "2026-10-14",
-      "lastMeaningfulCommitSha": "8ceda57174fe69e353566f802cf8633b6a717bec"
     },
     "kasli-diot": {
       "kind": "github",
@@ -3591,31 +3291,6 @@
       "lastCommitAt": "2026-12-07",
       "lastMeaningfulCommitAt": "2026-12-01",
       "lastMeaningfulCommitSha": "ec46a90cb6b9329cb00735454051e0562d6855c0"
-    },
-    "open-vibration-node": {
-      "kind": "github",
-      "repository": "ammygo/open-vibration-node",
-      "repositoryId": 1347471194,
-      "capturedAt": "2026-12-12T01:24:01.449Z",
-      "defaultBranch": "main",
-      "headSha": "fb3fc4b098a4562f8d66826b5828fc2b460836cf",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        16,
-        1,
-        0,
-        0,
-        0
-      ],
-      "lastCommitAt": "2026-09-04",
-      "lastMeaningfulCommitAt": "2026-09-04",
-      "lastMeaningfulCommitSha": "fb3fc4b098a4562f8d66826b5828fc2b460836cf"
     },
     "ti-agentic-skills": {
       "kind": "github",
@@ -3817,31 +3492,6 @@
       "lastMeaningfulCommitAt": "2026-11-03",
       "lastMeaningfulCommitSha": "3bec899751b0ec01f1af61fe96e03ffecadd069e"
     },
-    "scopebench-mcp": {
-      "kind": "github",
-      "repository": "davehe929/scopebench-mcp",
-      "repositoryId": 1288708674,
-      "capturedAt": "2026-12-14T02:41:50.107Z",
-      "defaultBranch": "main",
-      "headSha": "3f0abc87a2839e816744a7d867c1ef06ed721f7a",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        46,
-        8,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "lastCommitAt": "2026-07-03",
-      "lastMeaningfulCommitAt": "2026-07-03",
-      "lastMeaningfulCommitSha": "cc92937cab31aedaaa41295704a70ff1c9443e78"
-    },
     "hwaas": {
       "kind": "github",
       "repository": "secunet-AG/hwaas",
@@ -3992,31 +3642,6 @@
       "lastMeaningfulCommitAt": "2026-12-16",
       "lastMeaningfulCommitSha": "95ce7e49801731d3d853cd14f2f223714f405f1a"
     },
-    "dsomod": {
-      "kind": "github",
-      "repository": "smhgzll/hantek_dso2000_custom_firmware",
-      "repositoryId": 1486254266,
-      "capturedAt": "2026-12-20T10:39:43.331Z",
-      "defaultBranch": "slop_firmware",
-      "headSha": "69c6f174946c2d1eb16b98cb8acde9c930fd9f7f",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        300
-      ],
-      "lastCommitAt": "2026-12-19",
-      "lastMeaningfulCommitAt": "2026-12-19",
-      "lastMeaningfulCommitSha": "89c3e2f63f8e6ff5e4672f55c729a90378e7197e"
-    },
     "foxsinad": {
       "kind": "github",
       "repository": "km6am/foxsinad",
@@ -4041,31 +3666,6 @@
       "lastCommitAt": "2026-11-03",
       "lastMeaningfulCommitAt": "2026-11-03",
       "lastMeaningfulCommitSha": "3f0ca085c5ea07d728665a85abed562027b3846e"
-    },
-    "instrument-components": {
-      "kind": "github",
-      "repository": "josh-hemphill/instrument-components",
-      "repositoryId": 1262634038,
-      "capturedAt": "2026-12-20T10:39:43.331Z",
-      "defaultBranch": "latest",
-      "headSha": "2d042fdd76e6d933ffe61fe6b90e6abc38381d00",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        10,
-        0,
-        4,
-        21,
-        5,
-        9,
-        38
-      ],
-      "lastCommitAt": "2026-12-20",
-      "lastMeaningfulCommitAt": "2026-12-20",
-      "lastMeaningfulCommitSha": "2d042fdd76e6d933ffe61fe6b90e6abc38381d00"
     },
     "labgrid-plugins": {
       "kind": "github",
@@ -4166,56 +3766,6 @@
       "lastCommitAt": "2026-12-21",
       "lastMeaningfulCommitAt": "2026-12-21",
       "lastMeaningfulCommitSha": "2aeb0e83102f16725f70e32c76a83a64a33b3353"
-    },
-    "hantek2xx2-fw": {
-      "kind": "github",
-      "repository": "anarsoul/hantek2xx2-fw",
-      "repositoryId": 1495943738,
-      "capturedAt": "2026-12-21T14:55:29.351Z",
-      "defaultBranch": "main",
-      "headSha": "7cbb6c28443bcb9cc3589782112caef3fe53993b",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        284
-      ],
-      "lastCommitAt": "2026-12-20",
-      "lastMeaningfulCommitAt": "2026-12-20",
-      "lastMeaningfulCommitSha": "b4b0a70c75778f6d766b5c26e3410370b53aa5c2"
-    },
-    "siglent-sds-mcp": {
-      "kind": "github",
-      "repository": "MagnusJohansson/siglent-sds-mcp",
-      "repositoryId": 1152063655,
-      "capturedAt": "2026-12-21T14:55:29.351Z",
-      "defaultBranch": "master",
-      "headSha": "721c27c57d007fde693c06bb14d38040724f47af",
-      "commits": [
-        0,
-        9,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        14,
-        0
-      ],
-      "lastCommitAt": "2026-11-16",
-      "lastMeaningfulCommitAt": "2026-11-16",
-      "lastMeaningfulCommitSha": "d864cfab3c3dc5b3998889d8d5d59b00731fc552"
     }
   }
 }
