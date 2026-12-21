@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-20",
-  "capturedAt": "2026-12-20T10:39:43.331Z",
+  "reviewedAt": "2026-12-21",
+  "capturedAt": "2026-12-21T14:55:29.351Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -671,9 +671,9 @@
       "kind": "github",
       "repository": "Time-Appliances-Project/Time-Card",
       "repositoryId": 280271608,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2026-12-21T14:46:00.557Z",
       "defaultBranch": "master",
-      "headSha": "9a07846d71704971d05a3ffb37ce7bfade15d9c8",
+      "headSha": "a356fb0e0901768f732e0ac15dc33d3bd109bae5",
       "commits": [
         0,
         0,
@@ -686,11 +686,11 @@
         62,
         0,
         3,
-        1
+        29
       ],
-      "lastCommitAt": "2026-12-03",
-      "lastMeaningfulCommitAt": "2026-09-05",
-      "lastMeaningfulCommitSha": "b5f54a2323496d189119383948cc8cdfc493080c"
+      "lastCommitAt": "2026-12-21",
+      "lastMeaningfulCommitAt": "2026-12-21",
+      "lastMeaningfulCommitSha": "a356fb0e0901768f732e0ac15dc33d3bd109bae5"
     },
     "oscillatord": {
       "kind": "github",
@@ -2646,9 +2646,9 @@
       "kind": "github",
       "repository": "DavidClawson/OpenScope-2C53T",
       "repositoryId": 1187657478,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2026-12-21T14:45:54.064Z",
       "defaultBranch": "main",
-      "headSha": "e5fdee06679deaed0de69b648381786263055cce",
+      "headSha": "2b004c62732d395422349e02fef3227d2dd80e86",
       "commits": [
         0,
         0,
@@ -2661,11 +2661,11 @@
         80,
         26,
         18,
-        0
+        125
       ],
-      "lastCommitAt": "2026-11-27",
-      "lastMeaningfulCommitAt": "2026-11-27",
-      "lastMeaningfulCommitSha": "e5fdee06679deaed0de69b648381786263055cce"
+      "lastCommitAt": "2026-12-21",
+      "lastMeaningfulCommitAt": "2026-12-21",
+      "lastMeaningfulCommitSha": "990044231783657ff984eb74f76d0defc531f163"
     },
     "tinysa-ultra-phase-noise": {
       "kind": "github",
@@ -4141,6 +4141,81 @@
       "lastCommitAt": "2026-12-20",
       "lastMeaningfulCommitAt": "2026-12-20",
       "lastMeaningfulCommitSha": "77e52671783a59d33c8695e3378037efd948dc42"
+    },
+    "edgewise": {
+      "kind": "github",
+      "repository": "mtharrison/edgewise",
+      "repositoryId": 1385033472,
+      "capturedAt": "2026-12-21T14:55:29.351Z",
+      "defaultBranch": "main",
+      "headSha": "302b41e82377193ed676167d78d358747a1697aa",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        49,
+        0,
+        4,
+        28
+      ],
+      "lastCommitAt": "2026-12-21",
+      "lastMeaningfulCommitAt": "2026-12-21",
+      "lastMeaningfulCommitSha": "2aeb0e83102f16725f70e32c76a83a64a33b3353"
+    },
+    "hantek2xx2-fw": {
+      "kind": "github",
+      "repository": "anarsoul/hantek2xx2-fw",
+      "repositoryId": 1495943738,
+      "capturedAt": "2026-12-21T14:55:29.351Z",
+      "defaultBranch": "main",
+      "headSha": "7cbb6c28443bcb9cc3589782112caef3fe53993b",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        284
+      ],
+      "lastCommitAt": "2026-12-20",
+      "lastMeaningfulCommitAt": "2026-12-20",
+      "lastMeaningfulCommitSha": "b4b0a70c75778f6d766b5c26e3410370b53aa5c2"
+    },
+    "siglent-sds-mcp": {
+      "kind": "github",
+      "repository": "MagnusJohansson/siglent-sds-mcp",
+      "repositoryId": 1152063655,
+      "capturedAt": "2026-12-21T14:55:29.351Z",
+      "defaultBranch": "master",
+      "headSha": "721c27c57d007fde693c06bb14d38040724f47af",
+      "commits": [
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        14,
+        0
+      ],
+      "lastCommitAt": "2026-11-16",
+      "lastMeaningfulCommitAt": "2026-11-16",
+      "lastMeaningfulCommitSha": "d864cfab3c3dc5b3998889d8d5d59b00731fc552"
     }
   }
 }

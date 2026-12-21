@@ -1,0 +1,50 @@
+{
+  "id": "presilic-2026-12-neovams-mixed-signal-simulation-observed",
+  "when": {
+    "start": "2026-12-21",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "presilic"
+  ],
+  "people": [],
+  "headline": "Presilic documents neoVAMS Verilog-AMS simulation and resolved electrical-network modeling.",
+  "fact": "Presilic’s product documentation, observed December 21, 2026, describes neoVAMS as a Verilog-AMS extension for Verilog/SystemVerilog simulators, targeting module- and SoC-level functional verification, including switching-regulator models. Its documentation describes partitioned analog solvers, supply-sensitive connect modules with Xcelium/Spectre, and FMS-DE networks resolving voltage and current. Online-VAMS combines neoVAMS with Icarus Verilog and provides SMPS examples. These are vendor-described capabilities; no simulator execution or independent performance validation was performed. The observation date is used because an original publication date was not established.",
+  "sources": [
+    {
+      "title": "Presilic Verilog-AMS Help",
+      "url": "https://www.presilic.com/controls/help",
+      "kind": "company-page",
+      "dateBasis": "observed",
+      "checkedAt": "2026-12-21",
+      "status": "available",
+      "summary": "Product documentation observed December 21, 2026 describes neoVAMS architecture, connect modules, FMS-DE resolved electrical networks, and Online-VAMS with Icarus Verilog and SMPS examples. An original publication date was not established."
+    },
+    {
+      "title": "Presilic - Products/IP",
+      "url": "https://www.presilic.com/products.html",
+      "kind": "company-page",
+      "checkedAt": "2026-12-21",
+      "status": "available",
+      "summary": "Presilic’s product page identifies neoVAMS for module- and SoC-level verification and switching-regulator model reuse."
+    },
+    {
+      "title": "Presilic",
+      "url": "https://www.presilic.com/",
+      "kind": "company-page",
+      "checkedAt": "2026-12-21",
+      "status": "available",
+      "summary": "Presilic describes commercial modeling, simulation and verification services."
+    },
+    {
+      "title": "Presilic - About",
+      "url": "https://www.presilic.com/about.html",
+      "kind": "company-page",
+      "checkedAt": "2026-12-21",
+      "status": "available",
+      "summary": "Presilic’s company page establishes its business identity and analog/mixed-signal specialization."
+    }
+  ],
+  "addedAt": "2026-12-21"
+}

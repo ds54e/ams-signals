@@ -1,0 +1,26 @@
+{
+  "id": "cadence-2025-11-spectre-ams-designer-25-09-release",
+  "when": {
+    "start": "2025-11-07",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "cadence"
+  ],
+  "people": [],
+  "headline": "Cadence adds HDL-controlled analog simulation and negative-logic connect modules to Spectre AMS Designer.",
+  "fact": "Cadence announced Spectre AMS Designer functionality delivered through Xcelium 25.09. The article describes testbench system tasks for changing analog solver and transient-analysis settings from SystemVerilog, Verilog and Verilog-AMS; negative-logic conversion through Universal Connect Modules; and analog-block S-parameter analysis during mixed-signal time-domain simulation. It also announces distributed Spectre solving within AMS Designer. These are vendor-described release capabilities, not independently measured deployment results.",
+  "sources": [
+    {
+      "title": "New Spectre AMS Designer Features in XCELIUM 25.09",
+      "url": "https://community.cadence.com/cadence_blogs_8/b/cic/posts/new-spectre-ams-designer-features-in-xcelium-25-09",
+      "kind": "company-page",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-21",
+      "status": "available",
+      "summary": "Cadence’s article dated November 7, 2025 describes HDL control of analog simulation, negative-logic connect modules, S-parameter analysis and distributed Spectre solving in Xcelium 25.09."
+    }
+  ],
+  "addedAt": "2026-12-21"
+}

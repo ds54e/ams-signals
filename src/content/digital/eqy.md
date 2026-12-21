@@ -7,7 +7,7 @@ scope:
     ai: false
 access: "Public source implementation; tool and environment requirements are documented by the project."
 addedAt: "2026-09-05"
-reviewedAt: '2026-10-23'
+reviewedAt: '2026-12-21'
 sources:
   - id: "code"
     title: "Canonical EQY repository"
@@ -26,18 +26,33 @@ sources:
     title: "Official project documentation"
     url: "https://yosyshq.readthedocs.io/projects/eqy/en/latest/"
     purpose: "official"
+  - id: recode-fallback-fix
+    title: "Repair recoded consumers and add fallback state encodings"
+    url: "https://github.com/YosysHQ/eqy/commit/d35005d5a794d800484782baf840f8ccee88a649"
+  - id: retained-recode-pass
+    title: "Recoding implementation with reverse encoding and fallback validation"
+    url: "https://github.com/YosysHQ/eqy/blob/d35005d5a794d800484782baf840f8ccee88a649/src/eqy_recode.cc"
+  - id: recode-configuration
+    title: "Configuration rules for fallback state mappings"
+    url: "https://github.com/YosysHQ/eqy/blob/d35005d5a794d800484782baf840f8ccee88a649/docs/source/config.rst"
 ---
-
-### Implementation
-
-EQY prepares gold and gate designs with Yosys, matches their state and signals, partitions the comparison and schedules configured proof strategies. Per-partition logs and summaries preserve passed, failed, timed-out and unproven results rather than flattening them into one successful proof. [Driver implementation](#source-implementation); [project overview](#source-readme).
-
-### Maintenance evidence
-
-Reviewed October 1, 2026 at `7a92d8441aa442dd1b5543458d6f1060a8f85dd1`. The September 16 head loosens a timeout regression match to accommodate differing partition names. The retained September 3 meaningful change fixes Windows CRLF handling in generated summary targets; proof outcomes still distinguish success, timeout and failure. [Current project source](#source-readme); [meaningful activity](#source-activity).
 
 ### Scope and limits
 
-Partitioned equivalence proofs are the user-facing task. Yosys preparation and transformations serve that proof flow, not a separate synthesis deliverable. [Reviewed source](#source-readme).
+EQY provides conventional Verification through partitioned equivalence proofs. Yosys preparation and transformations serve the proof flow rather than a separate synthesis deliverable, and failed, timed-out or unproven partitions remain distinct from successful proofs. [Project overview](#source-readme) · [Proof driver](#source-implementation).
 
-Partitioned equivalence checking is conventional Verification. Synthesis preparation is an internal dependency, not another user-facing stage or AI operation. [AI/stage evidence](#source-readme).
+### Implementation
+
+The flow prepares gold and gate designs, matches state and signals, partitions comparisons and schedules configured proof strategies. Recoded state-register consumers now use a reverse encoding; an optional fallback maps unlisted gold values to a specified gate value when partition cuts expose those values. Invalid fallback-only mappings are rejected. [Driver](#source-implementation) · [Recoding implementation](#source-retained-recode-pass) · [Fallback configuration](#source-recode-configuration).
+
+### Maintenance evidence
+
+The September 3, 2026 correction repaired Windows CRLF handling in generated summary targets. The latest reviewed meaningful checkpoint is the November 20 PR #107 integration at 08:18:51 UTC, which repairs recoding and adds fallback handling associated with the Yosys change. Supporting changes include configuration guidance, an FSM example and the timeout-test setup. No new December default-branch activity is established by this review. [Earlier maintenance](#source-activity) · [Recoding and fallback integration](#source-recode-fallback-fix).
+
+### Development provenance
+
+The reviewed recoding integration does not establish qualifying AI-development attribution. Verification remains conventional; this absence of a label is not a claim about all private development practices. [Reviewed contribution](#source-recode-fallback-fix).
+
+### Selection boundary
+
+Configurable matching, partitioning and per-partition proof outcomes give EQY a reusable equivalence-checking role beyond invoking a single solver. The review inspected source changes without rerunning proofs. [Project documentation](#source-website) · [Proof driver](#source-implementation).

@@ -1,36 +1,39 @@
 ---
-name: "VACASK"
-aliases: ["Verilog-A Circuit Analysis Kernel"]
-description: "Analog simulator loading OSDI device models, with on-demand Verilog-A compilation, Python bindings and Latin-hypercube Monte Carlo alongside DC, AC, transient, noise and periodic analyses. Compiler and host interfaces must match; foreign SPICE/Spectre parsers remain experimental, and periodic noise does not provide oscillator phase-noise analysis."
+name: VACASK
+aliases:
+  - Verilog-A Circuit Analysis Kernel
+description: Analog simulator loading OSDI device models for DC, AC, transient, noise and periodic analyses, with Python bindings and on-demand Verilog-A compilation. Current development adds a cryogenic HEMT model and bypass corrections; device-specific fitting and compiler compatibility remain necessary, and periodic noise excludes oscillator phase noise.
 scope:
   simulation:
     ai: false
   aiDevelopment: assisted
 developmentEvidence:
-  summary: "Claude Code is credited with co-developing the ng2vc parameter-parser correction. The canonical converter retains comparison-aware assignment splitting after the code moved into the Python package."
-  sources: [development-code-20261022, development-retained-20261022]
+  summary: Claude Code is credited with co-developing the ng2vc parameter-parser correction. The canonical converter retains comparison-aware assignment splitting after the code moved into the Python package.
+  sources:
+    - development-code-20261022
+    - development-retained-20261022
   reviewedAt: '2026-10-22'
-access: "AGPL-3.0 C++ source, Python bindings and prebuilt packages. Binary distributions bundle OpenVAF-Reloaded; source builds require a compatible compiler and numerical/build dependencies. Process-specific models remain separate."
-addedAt: "2026-10-05"
-reviewedAt: "2026-12-05"
+access: AGPL-3.0 C++ source, Python bindings and prebuilt packages. Binary distributions bundle OpenVAF-Reloaded; source builds require a compatible compiler and numerical/build dependencies. Process-specific models remain separate.
+addedAt: '2026-10-05'
+reviewedAt: '2026-12-21'
 sources:
-  - id: "site"
-    title: "Official VACASK overview and distributions"
-    url: "https://fides.fe.uni-lj.si/vacask/"
-    purpose: "official"
-  - id: "code"
-    title: "Canonical Codeberg implementation"
-    url: "https://codeberg.org/arpadbuermen/VACASK"
-    purpose: "code"
-  - id: "readme"
-    title: "Reviewed analyses, model interface, build requirements and AI-use statement"
-    url: "https://codeberg.org/arpadbuermen/VACASK/src/commit/7eeb9d2ec0234139b96a53ab194f772c0b902dc9/README.md"
-  - id: "implementation"
-    title: "Simulator entry point and analysis execution"
-    url: "https://codeberg.org/arpadbuermen/VACASK/src/commit/7eeb9d2ec0234139b96a53ab194f772c0b902dc9/simulator/main.cpp"
-  - id: "activity"
-    title: "OSDI device bypass checks use cached node mappings"
-    url: "https://codeberg.org/arpadbuermen/VACASK/commit/29d99ad2df4d8262e64ba883849c2974b3f01cce"
+  - id: site
+    title: Official VACASK overview and distributions
+    url: https://fides.fe.uni-lj.si/vacask/
+    purpose: official
+  - id: code
+    title: Canonical Codeberg implementation
+    url: https://codeberg.org/arpadbuermen/VACASK
+    purpose: code
+  - id: readme
+    title: Reviewed analyses, model interface, build requirements and AI-use statement
+    url: https://codeberg.org/arpadbuermen/VACASK/src/commit/7eeb9d2ec0234139b96a53ab194f772c0b902dc9/README.md
+  - id: implementation
+    title: Simulator entry point and analysis execution
+    url: https://codeberg.org/arpadbuermen/VACASK/src/commit/7eeb9d2ec0234139b96a53ab194f772c0b902dc9/simulator/main.cpp
+  - id: activity
+    title: OSDI device bypass checks use cached node mappings
+    url: https://codeberg.org/arpadbuermen/VACASK/commit/29d99ad2df4d8262e64ba883849c2974b3f01cce
   - id: development-code-20261022
     title: Credited executable development contribution
     url: https://codeberg.org/arpadbuermen/VACASK/commit/25d93818cdc1a98048e9809ce432ae4aba2fdf47
@@ -41,20 +44,29 @@ sources:
     title: Skip unused Newton-Raphson point maxima
     url: https://codeberg.org/arpadbuermen/VACASK/commit/9ca4982a3d199005fbb40179d75a40de6ea00db0
   - id: review-20261031-pwl
-    title: "File-driven PWL stimulus implementation"
+    title: File-driven PWL stimulus implementation
     url: https://codeberg.org/arpadbuermen/VACASK/commit/d07c1f6f41e3072557e0ecd784451568ffe57c79
   - id: review-20261031-readfile
-    title: "Numeric-file loading through the RPN readfile function"
+    title: Numeric-file loading through the RPN readfile function
     url: https://codeberg.org/arpadbuermen/VACASK/commit/d7b4db43b4534cbe92de4c12e25d33019acd5b01
   - id: review-20261107-pnoise
-    title: "Explicit oscillator phase-noise limitation in PNOISE documentation and code"
+    title: Explicit oscillator phase-noise limitation in PNOISE documentation and code
     url: https://codeberg.org/arpadbuermen/VACASK/commit/0727a6061c719387f0e95e91fae27f8f2d375580
   - id: review-20261107-pss
-    title: "PSS accepted-point timestep bounds passed to transient stepping"
+    title: PSS accepted-point timestep bounds passed to transient stepping
     url: https://codeberg.org/arpadbuermen/VACASK/commit/7c38094790eb41852b6e52f9771237f194611717
   - id: package-capabilities
-    title: "VACASK package documentation, compiler compatibility and installation requirements"
-    url: "https://pypi.org/project/vacask/"
+    title: VACASK package documentation, compiler compatibility and installation requirements
+    url: https://pypi.org/project/vacask/
+  - id: maintenance-current
+    title: Generator restart and move regression tests
+    url: https://codeberg.org/arpadbuermen/VACASK/commit/8282746376ff7a9d99619015d77d121f1933c1b4
+  - id: bypass-correction
+    title: Linearized contributions in device bypass checks
+    url: https://codeberg.org/arpadbuermen/VACASK/commit/31c533a51554c8b28b47291b42b0f7a3251c9586
+  - id: cryogenic-hemt
+    title: Cryogenic HEMT implementation and model documentation
+    url: https://codeberg.org/arpadbuermen/VACASK/commit/8ce8c97335912da4ad614b227fc52c5933eb84f1
 ---
 
 ### Implementation
@@ -67,13 +79,9 @@ The public C++ simulator loads OpenVAF-Reloaded device libraries through OSDI. I
 
 Author-reported performance comparisons depend on the stated circuits, model libraries, tolerances and hardware. They were not reproduced for this review and are not generalized into a speed or signoff claim. [Reported experiments](#source-readme).
 
-### Development provenance
-
-Simulation covers electrical equation solving and analysis. Netlist/control scripting supports that operation rather than independently establishing circuit synthesis or layout. The numerical solver has no reviewed runtime model decision path. The general GenAI disclosure alone does not attribute implementation. Separately reviewed, integrated converter code explicitly credits Claude Code and supports the development label below. [Capabilities and development statement](#source-readme).
-
-Claude Code is credited with co-developing the ng2vc parameter-parser correction. The canonical converter retains comparison-aware assignment splitting after the code moved into the Python package. This supports AI-ASSISTED. [Credited change](#source-development-code-20261022) · [Retained implementation](#source-development-retained-20261022).
-
 ### Maintenance evidence
+
+Canonical Codeberg work on December 16 replaces frozen bypass residuals with linearized contributions and adds `nr_bypassconvcheck`; bypass remains opt-in and early acceptance has explicit exclusions. December 17 adds a cryogenic HEMT model, followed by generator restart/move regression tests at 13:30:16 UTC, the meaningful checkpoint. HEMT defaults are illustrative and need device-specific fitting; the model omits self-heating and dispersion. The existing oscillator phase-noise limitation remains. [Bypass correction](#source-bypass-correction) · [HEMT model](#source-cryogenic-hemt) · [Regression checkpoint](#source-maintenance-current).
 
 Canonical Codeberg identity, main branch and complete first-parent committer history were captured directly. The October 2 UTC implementation replaces repeated node-pointer lookups with cached index mappings in OSDI input/output bypass checks. The later demo reorganization advances the repository tip without replacing this reviewed implementation checkpoint. [Reviewed change](#source-activity).
 
@@ -82,3 +90,9 @@ The October 22 implementation skips residual and solution point-maximum loops wh
 Independent voltage/current PWL sources can load waveform values from a file, resolving relative paths from the defining input file before the working directory and reloading changed files during setup. The RPN `readfile(name)` function separately returns a real vector of numeric file contents on evaluation. This supports reusable external stimulus and control data without establishing complete foreign-netlist compatibility. Source and examples were inspected; simulator accuracy and author-reported performance were not rerun. [PWL source implementation](#source-review-20261031-pwl) · [RPN file reader](#source-review-20261031-readfile).
 
 The November 6 implementation warns that PNOISE with oscillator=1 uses driven-circuit linearization, not oscillator phase-noise analysis; another nonzero oscillator setting suppresses the warning without changing that algorithm. The November 4 correction separately passes timestep bounds from accepted PSS sampling points into transient stepping. Source review does not reproduce numerical accuracy or author-reported performance. [PNOISE limitation](#source-review-20261107-pnoise) · [PSS correction](#source-review-20261107-pss).
+
+### Development provenance
+
+Simulation covers electrical equation solving and analysis. Netlist/control scripting supports that operation rather than independently establishing circuit synthesis or layout. The numerical solver has no reviewed runtime model decision path. The general GenAI disclosure alone does not attribute implementation. Separately reviewed, integrated converter code explicitly credits Claude Code and supports the development label below. [Capabilities and development statement](#source-readme).
+
+Claude Code is credited with co-developing the ng2vc parameter-parser correction. The canonical converter retains comparison-aware assignment splitting after the code moved into the Python package. This supports AI-ASSISTED. [Credited change](#source-development-code-20261022) · [Retained implementation](#source-development-retained-20261022).

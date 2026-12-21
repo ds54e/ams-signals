@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-20",
-  "capturedAt": "2026-12-20T10:39:39.612Z",
+  "reviewedAt": "2026-12-21",
+  "capturedAt": "2026-12-21T14:55:24.645Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -114,8 +114,8 @@
         0
       ],
       "lastCommitAt": "2026-11-20",
-      "lastMeaningfulCommitAt": "2026-09-03",
-      "lastMeaningfulCommitSha": "4a72eb94fc253062464afee4d0018359017bb846"
+      "lastMeaningfulCommitAt": "2026-11-20",
+      "lastMeaningfulCommitSha": "d35005d5a794d800484782baf840f8ccee88a649"
     },
     "icarus-verilog": {
       "kind": "github",
@@ -597,9 +597,9 @@
       "kind": "github",
       "repository": "rain91508-cmd/what",
       "repositoryId": 1178921350,
-      "capturedAt": "2026-12-05T02:14:48.695Z",
+      "capturedAt": "2026-12-21T14:45:48.781Z",
       "defaultBranch": "master",
-      "headSha": "31c3a5947e7c8d45def5ad4231ce0a5779d601ed",
+      "headSha": "11b2fda699a2bf537ff6e9ab83bd747d4978ead4",
       "commits": [
         0,
         107,
@@ -612,11 +612,11 @@
         0,
         0,
         28,
-        22
+        133
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-11-29",
-      "lastMeaningfulCommitSha": "f0889cd107db6779de0bcaae4cff13f47c1ef04e"
+      "lastCommitAt": "2026-12-21",
+      "lastMeaningfulCommitAt": "2026-12-21",
+      "lastMeaningfulCommitSha": "11b2fda699a2bf537ff6e9ab83bd747d4978ead4"
     },
     "xezim": {
       "kind": "github",
@@ -4336,6 +4336,81 @@
       "lastCommitAt": "2026-11-30",
       "lastMeaningfulCommitAt": "2026-11-30",
       "lastMeaningfulCommitSha": "bf7ac6c9c1d61980719d48355b98f72eeac3964b"
+    },
+    "apheleia-verification-library": {
+      "kind": "github",
+      "repository": "projectapheleia/avl",
+      "repositoryId": 1002453967,
+      "capturedAt": "2026-12-21T14:55:24.645Z",
+      "defaultBranch": "main",
+      "headSha": "af1ea2a9a962f5a7b6b6c0b7c1aa54ac5ccd076c",
+      "commits": [
+        17,
+        9,
+        3,
+        1,
+        0,
+        7,
+        0,
+        4,
+        8,
+        0,
+        2,
+        9
+      ],
+      "lastCommitAt": "2026-12-15",
+      "lastMeaningfulCommitAt": "2026-12-15",
+      "lastMeaningfulCommitSha": "ea191eb5ee1b77c97aad5941e6c46028a3daac4e"
+    },
+    "wavecrux": {
+      "kind": "github",
+      "repository": "Ferrite-Engineering/wavecrux",
+      "repositoryId": 1397914479,
+      "capturedAt": "2026-12-21T14:55:24.645Z",
+      "defaultBranch": "main",
+      "headSha": "fa42e2eb509f58b1f5201befa653f59f2377c4f1",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        179,
+        91,
+        20
+      ],
+      "lastCommitAt": "2026-12-14",
+      "lastMeaningfulCommitAt": "2026-12-14",
+      "lastMeaningfulCommitSha": "fa42e2eb509f58b1f5201befa653f59f2377c4f1"
+    },
+    "weft": {
+      "kind": "github",
+      "repository": "lukad/weft",
+      "repositoryId": 1480513732,
+      "capturedAt": "2026-12-21T14:55:24.645Z",
+      "defaultBranch": "main",
+      "headSha": "c629ebfa00d93c4d8df369bbc6ef7267814e1084",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        185
+      ],
+      "lastCommitAt": "2026-12-14",
+      "lastMeaningfulCommitAt": "2026-12-14",
+      "lastMeaningfulCommitSha": "f4829e37a51cbf2cba7658c181cbe4e599ca397e"
     }
   }
 }

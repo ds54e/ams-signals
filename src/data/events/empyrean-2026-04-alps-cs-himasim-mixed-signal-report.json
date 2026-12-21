@@ -1,0 +1,26 @@
+{
+  "id": "empyrean-2026-04-alps-cs-himasim-mixed-signal-report",
+  "when": {
+    "start": "2026-04",
+    "precision": "month"
+  },
+  "kind": "technical",
+  "companies": [
+    "empyrean"
+  ],
+  "people": [],
+  "headline": "Empyrean reports ALPS and HimaSim integration for Verilog-AMS and UVM mixed-signal simulation.",
+  "fact": "In its annual report dated April 2026, Empyrean describes ALPS CS combining the ALPS analog engine with the HimaSim digital engine. The report states support for SPICE, Verilog-AMS, Verilog and SystemVerilog, integration with UVM verification environments, and mixed-signal simulations at tens-of-millions-of-transistors scale. This records the corporate technical disclosure. The report describes introduction during the 2025 reporting period; April 2026 is the report date, not an inferred product-launch date.",
+  "sources": [
+    {
+      "title": "北京华大九天科技股份有限公司 2025 年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225217315.PDF",
+      "kind": "other",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-21",
+      "status": "available",
+      "summary": "The corporate annual report cover establishes April 2026. Printed page 19 describes ALPS CS integration of ALPS and HimaSim, supported simulation languages and UVM verification environments during the 2025 reporting period."
+    }
+  ],
+  "addedAt": "2026-12-21"
+}

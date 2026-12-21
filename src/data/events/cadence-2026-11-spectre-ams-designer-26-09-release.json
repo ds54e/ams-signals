@@ -1,0 +1,26 @@
+{
+  "id": "cadence-2026-11-spectre-ams-designer-26-09-release",
+  "when": {
+    "start": "2026-11-18",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "cadence"
+  ],
+  "people": [],
+  "headline": "Cadence announces Spectre AMS Designer 26.09 compilation and mixed-signal debug updates.",
+  "fact": "Cadence’s November 18 announcement describes Spectre AMS Designer updates in Xcelium 26.09: compile-time checks for invalid Verilog-AMS analog-operator arguments and unsupported usage, environment variables in AMS interface-element hierarchical paths, and simplified SimVision MS postprocessing using saved simulation data. Cadence states that Xcelium 26.09 is available for download. These are vendor-announced capabilities, without independent performance or customer-adoption validation.",
+  "sources": [
+    {
+      "title": "New Spectre AMS Designer Features in Xcelium 26.09",
+      "url": "https://community.cadence.com/cadence_blogs_8/b/cic/posts/new-spectre-ams-designer-features-in-xcelium-26-09",
+      "kind": "company-page",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-21",
+      "status": "available",
+      "summary": "Cadence’s article dated November 18, 2026 announces Verilog-AMS compilation checks, environment variables in interface-element paths and SimVision MS postprocessing updates in Xcelium 26.09."
+    }
+  ],
+  "addedAt": "2026-12-21"
+}

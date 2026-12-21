@@ -15,6 +15,15 @@
   "sources": [
     {
       "title": "Cadence Agentic AI Delivers Major Engineering Productivity Gains for Renesas Automotive Designs",
+      "url": "https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2026/cadence-agentic-ai-delivers-major-engineering-productivity-gains.html",
+      "kind": "press-release",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-21",
+      "status": "available",
+      "summary": "Official Cadence release dated December 17, 2026 confirms Renesas evaluated ViraStack for analog process migration and design optimization and planned expanded use of Cadence’s agents. The 94% figure concerns InnoStack; reported RTL improvements concern ChipStack, not quantified analog-specific gains."
+    },
+    {
+      "title": "Cadence Agentic AI Delivers Major Engineering Productivity Gains for Renesas Automotive Designs",
       "url": "https://wgem.marketminute.com/article/bizwire-2026-12-17-cadence-agentic-ai-delivers-major-engineering-productivity-gains-for-renesas-automotive-designs",
       "kind": "press-release",
       "dateBasis": "published",

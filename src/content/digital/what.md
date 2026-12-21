@@ -1,7 +1,7 @@
 ---
 name: "WHAT"
 aliases: []
-description: "Browser HDL debugger linking a Surelog-derived SystemVerilog knowledge database with existing FST waveforms. It supports driver/load navigation, cursor-linked source values and saved sessions; users generate a matching KDB before inspection, while database extraction, waveform production and interactive viewing remain separate operations."
+description: "Browser HDL debugger combining source navigation, waveform inspection and Icarus-based simulation/debug paths. Generated knowledge databases connect hierarchy and driver/load diagrams to trace values, while the WebAssembly build kit supplies compiler, simulator and debug-VPI components with separate toolchain and licensing requirements."
 scope:
   verification:
     ai: false
@@ -10,9 +10,9 @@ developmentEvidence:
   summary: "The maintainer credits AI-assisted development of the HDL and waveform application, including its interface and functional logic."
   sources: ["readme"]
   reviewedAt: "2026-11-12"
-access: "Public browser frontend, Rust server and Surelog-based HDL extraction backend. Source navigation uses generated KDB data and waveform inspection uses existing FST artifacts."
+access: "MIT original project code with separately licensed bundled components, including GPL-2.0 Icarus/debug-VVP files. Rebuilding the WebAssembly kit requires the documented Icarus fork, Emscripten and native build tools; artifact inspection requires matching KDB and waveform data."
 addedAt: "2026-09-05"
-reviewedAt: "2026-11-29"
+reviewedAt: '2026-12-21'
 sources:
   - id: "code"
     title: "Canonical WHAT repository"
@@ -39,20 +39,48 @@ sources:
   - id: review-20261129-interpreter
     title: "Align instance signal records with definitions and fix phantom widths"
     url: "https://github.com/rain91508-cmd/what/commit/cf10ec6308edcfa6e5ade4ccf425e5bbd6e4453b"
+  - id: wasm-build-license-split
+    title: "Publish simulator build sources and separate component licenses"
+    url: "https://github.com/rain91508-cmd/what/commit/1bfe08506fa5b5b258a1c69855c9e7e7885e39a0"
+  - id: original-code-license
+    title: "MIT license for original WHAT code"
+    url: "https://github.com/rain91508-cmd/what/blob/1bfe08506fa5b5b258a1c69855c9e7e7885e39a0/LICENSE"
+  - id: gpl-debug-notice
+    title: "GPL notice for Icarus patches and debug-VPI components"
+    url: "https://github.com/rain91508-cmd/what/blob/1bfe08506fa5b5b258a1c69855c9e7e7885e39a0/wasm-build/GPL-2.0-NOTICE.txt"
+  - id: wasm-build-guide
+    title: "WebAssembly compiler, simulator and debug build requirements"
+    url: "https://github.com/rain91508-cmd/what/blob/1bfe08506fa5b5b258a1c69855c9e7e7885e39a0/wasm-build/README.md"
+  - id: verilator-phantom-connections
+    title: "Correct phantom diagram connections in Verilator-produced databases"
+    url: "https://github.com/rain91508-cmd/what/commit/61774ce5f586bfbcffd7ec33fd1b75a46a00e1dc"
+  - id: diagram-layout-correction
+    title: "Keep diagram pins within blocks and resolve ancestor-container overlaps"
+    url: "https://github.com/rain91508-cmd/what/commit/11b2fda699a2bf537ff6e9ab83bd747d4978ead4"
 ---
-
-### Implementation
-
-The user first generates a KDB from the design with the Surelog-based interpreter, then serves that database and matching FST artifacts to the browser. The interface links hierarchy, source-level driver/load navigation and values at the waveform cursor, with saved sessions. This integrated interactive workflow has independent discovery value alongside waveform-only viewers and query-oriented debug servers. [Setup and operation](#source-readme) · [Driver extraction](#source-driver-extraction) · [Waveform handlers](#source-implementation).
-
-Published packages provide interpreter/server entry points for the documented platforms. The v1.1.1 release includes source-navigation, KDB loading and waveform-UI fixes. Earlier March/April implementation and July maintenance were checked when reviewing retention; a quiet latest period alone is not evidence that the usable viewer is abandoned. [Packaged release and fixes](#source-release-entry) · [Reviewed correction](#source-activity).
 
 ### Scope and limits
 
-Source/database navigation and recorded-waveform inspection support conventional Verification. The extractor prepares read-only debug information rather than authoring the DUT or simulating it. The maintainer credits AI-assisted implementation of the application interface and functional logic; that provenance does not establish runtime AI or independently verified correctness. [Maintainer account](#source-readme) · [Reviewed implementation](#source-implementation).
+Source navigation, waveform inspection and simulation/debug paths support conventional Verification. Knowledge-database extraction prepares read-only debug information; the WebAssembly Icarus path supplies separate compiler and simulation operations, without establishing DUT authoring or synthesis. [Source navigation](#source-driver-extraction) · [Simulation build path](#source-wasm-build-guide).
 
-This review inspected the public code, release entry points and canonical branch history; it did not rerun the viewer or simulate a design.
+Original WHAT code is MIT-licensed, while the bundled Icarus patches and statically linked debug-VPI components listed in the notice are GPL-2.0; zstd has separate BSD terms. The repository-wide MIT claim explicitly excludes those GPL files. [Original code license](#source-original-code-license) · [Component notice](#source-gpl-debug-notice).
+
+### Implementation
+
+The browser links hierarchy, driver/load navigation and waveform-cursor values using matching KDB and FST artifacts, with saved sessions. Surelog-based extraction and packaged interpreter/server entry points remain separate from the Icarus build workflow. [Driver extraction](#source-driver-extraction) · [Waveform handlers](#source-implementation) · [Packaged entry points](#source-release-entry).
+
+The WebAssembly kit builds Icarus compiler stages, the KDB target and a debug VVP with pause/resume/abort support. Reproduction requires the documented Icarus fork, Emscripten and native prerequisites; executable smoke fixtures exercise generated database and waveform outputs. The debug binary is not claimed byte-identical to the earlier batch-only binary. [Build kit and boundaries](#source-wasm-build-guide) · [Source publication](#source-wasm-build-license-split).
 
 ### Maintenance evidence
 
-Reviewed November 29, 2026. November 29 commits on `master` aligned interpreter instance signal records with definitions to remove phantom widths and fixed web-client Drivers-tab const jumps, dead source traces after the first jump and repeat line jumps. [Interpreter width fix](#source-review-20261129-interpreter) · [Web-client trace fixes](#source-review-20261129-activity).
+November 29 corrections aligned interpreter signal records and repaired repeated source jumps. December 10 published build orchestration, debug sources and explicit component-license boundaries. [Interpreter correction](#source-review-20261129-interpreter) · [Navigation correction](#source-review-20261129-activity) · [Build and license publication](#source-wasm-build-license-split).
+
+On December 21, 2026 at 07:31:24 UTC, the Verilator KDB fix checks a counterpart's parent module before merging connections, preventing unrelated instance signals from appearing as phantom links. The later meaningful checkpoint at 09:21:25 UTC keeps default pins on left/right edges, sizes positions to the final block and rechecks ancestor containers to prevent overlaps. Both include executable regression checks; reported upstream results were not independently rerun. [Phantom-connection fix](#source-verilator-phantom-connections) · [Latest diagram correction](#source-diagram-layout-correction).
+
+### Development provenance
+
+The retained maintainer disclosure credits AI-assisted implementation of the interface and functional logic. This existing attribution is independent of the conventional Verification stage and does not establish independently verified correctness. [Maintainer disclosure](#source-readme).
+
+### Selection boundary
+
+Integrated source, hierarchy, waveform and simulation/debug navigation provides a distinct workflow alongside waveform-only viewers. Build prerequisites and license boundaries remain explicit; this review inspected sources without rebuilding the simulator or rerunning the browser. [Project overview](#source-readme) · [Build requirements](#source-wasm-build-guide).
