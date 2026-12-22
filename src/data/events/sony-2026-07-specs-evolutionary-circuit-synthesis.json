@@ -1,0 +1,37 @@
+{
+  "id": "sony-2026-07-specs-evolutionary-circuit-synthesis",
+  "when": {
+    "start": "2026-07-15",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "sony-group"
+  ],
+  "people": [
+    "stefan-uhlich",
+    "lorenzo-servadei"
+  ],
+  "headline": "Sony Group authors publish SPECS for joint analog circuit topology and sizing synthesis",
+  "fact": "Yağız Gençer, Stefan Uhlich, Lorenzo Servadei and coauthors publish SPECS, a genetic algorithm that jointly evolves analog circuit topology and component parameters. It adapts NEAT-style speciation and circuit-specific genetic operators, with Ngspice evaluation on square, cube, square-root and cube-root computational circuits. The manuscript names Sony Group Corporation, Switzerland as a shared author affiliation. July 15 is the first arXiv submission date.",
+  "sources": [
+    {
+      "title": "[2607.14027] SPECS: Speciated Evolutionary Circuit Synthesis",
+      "url": "https://arxiv.org/abs/2607.14027",
+      "kind": "paper",
+      "checkedAt": "2026-12-22",
+      "status": "available",
+      "summary": "The arXiv record gives July 15, 2026 as the initial submission date.",
+      "dateBasis": "published"
+    },
+    {
+      "title": "SPECS: Speciated Evolutionary Circuit Synthesis",
+      "url": "https://arxiv.org/html/2607.14027v1",
+      "kind": "paper",
+      "checkedAt": "2026-12-22",
+      "status": "available",
+      "summary": "The manuscript states the Sony Group Corporation affiliation and describes topology-changing genetic operations, speciation and simulation-based evaluation."
+    }
+  ],
+  "addedAt": "2026-12-22"
+}

@@ -14,7 +14,7 @@ developmentEvidence:
   reviewedAt: "2026-11-15"
 access: "Public source implementation; tool and environment requirements are documented by the project."
 addedAt: "2026-09-05"
-reviewedAt: "2026-12-05"
+reviewedAt: '2026-12-22'
 relations:
   - company: intel
     kind: organization-named-in-source
@@ -103,11 +103,25 @@ sources:
   - id: "company-sponsors"
     title: "Verilator contributors and origins"
     url: "https://verilator.org/guide/latest/contributors.html"
+  - id: random-array-name-collisions
+    title: "Separate randomized-array element keys to prevent name collisions"
+    url: https://github.com/verilator/verilator/commit/d0b4a4a45a24e2d8ddf62d6c0a7b77ecb8604134
+  - id: parameter-binding-order
+    title: "Correct out-of-order parameter attachment"
+    url: https://github.com/verilator/verilator/commit/068ef1f536b204ab04d7192459977bed8406d212
+  - id: force-assignment-semantics
+    title: "Preserve force and procedural assign during optimization"
+    url: https://github.com/verilator/verilator/commit/37ba4842b1d586231c74e80f4c7cf9e67ffc23c1
+  - id: nested-virtual-interfaces
+    title: "Repair nested interface access through virtual interfaces"
+    url: https://github.com/verilator/verilator/commit/ac6f365fd526544c40bf00b01cc9406e9b8eba38
+  - id: partial-clocking-drives
+    title: "Preserve undriven bits in partial clocking output drives"
+    url: https://github.com/verilator/verilator/commit/d2bde06ef567958c51da8e6705ce996e481737ee
+  - id: version-tag-v5054
+    title: "Verilator v5.054 tagged source"
+    url: https://github.com/verilator/verilator/tree/v5.054
 ---
-
-### Implementation
-
-Compiled simulation, lint, assertions, coverage and waveform output support conventional Verification. Separately, the documented JSON-only mode exports parsed/elaborated AST and metadata for downstream tools, disables selected aggressive transformations and ships a Python hierarchy-graph consumer. This exposed reusable design representation supports conventional Design; it is distinct from an internal parser or debug-only tree dump. C++/SystemC model generation is not logic synthesis. [Project overview](#source-readme); [JSON frontend contract](#source-json-frontend); [working consumer](#source-json-example).
 
 ### Scope and limits
 
@@ -115,11 +129,15 @@ The language guide documents only a small Verilog AMS subset, including `wreal` 
 
 The JSON format is evolving, and performance/language compatibility depend on the design and enabled features. No catalog benchmark was run. The October 1 UTC change makes the last branch unconditional only for cases proven exhaustive beyond enum-only coverage, with regression tests. Later same-day commentary and test-label edits remain ordering history rather than the meaningful checkpoint. [Reviewed optimization](#source-activity-refresh); [case lowering](#source-implementation).
 
-### Development provenance
+### Implementation
 
-The November 15 assertion-action-block repair and executable regressions explicitly credit Claude Opus 5.5 as coauthor using an Anthropic address. Both remain in the canonical default-branch head, supporting AI-ASSISTED for this bounded contribution. The compiler/simulator operations remain conventional; software-development attribution does not establish runtime AI. [Attributed implementation and tests](#source-review-20261115-activity); [retained coverage visitor](#source-review-20261115-retained); [retained regression](#source-review-20261115-tests).
+Compiled simulation, lint, assertions, coverage and waveform output support conventional Verification. Separately, the documented JSON-only mode exports parsed/elaborated AST and metadata for downstream tools, disables selected aggressive transformations and ships a Python hierarchy-graph consumer. This exposed reusable design representation supports conventional Design; it is distinct from an internal parser or debug-only tree dump. C++/SystemC model generation is not logic synthesis. [Project overview](#source-readme); [JSON frontend contract](#source-json-frontend); [working consumer](#source-json-example).
 
 ### Maintenance evidence
+
+The December 22 master checkpoint at 02:23:35 UTC prevents randomized-array element-name collisions by separating array names from element indices, with regression coverage for digit-suffixed names. Other December fixes preserve out-of-order parameter bindings, force/procedural-assign semantics, nested virtual-interface access and undriven bits in partial clocking-output drives. These are targeted correctness changes; they do not establish complete SystemVerilog or UVM conformance. [Array-key repair and tests](#source-random-array-name-collisions) · [Parameter binding](#source-parameter-binding-order) · [Assignment semantics](#source-force-assignment-semantics) · [Interface access](#source-nested-virtual-interfaces) · [Clocking drives](#source-partial-clocking-drives).
+
+The latest reviewed version tag remains v5.054. December changes are development-branch evidence beyond that release; upstream simulator regressions were inspected, not executed for this catalog review. [Version boundary](#source-version-tag-v5054).
 
 Verilator 5.054, dated November 1, 2026, includes VPI interface references and their iteration, plus packed-struct/union member access. These capabilities have a published release boundary; later November SVA repairs and VPI driver regressions remain development evidence beyond 5.054. A VPI-capable build still needs the bridge's supported timing and interface configuration. [Release changes](#source-release-vpi-boundary).
 
@@ -131,9 +149,13 @@ Reviewed November 12, 2026. The November 11 implementation extracts constant FSM
 
 The coverage visitor saves and restores its state around each assertion/cover node, so a terminating task in an assertion action block no longer disables coverage of subsequent statements outside that assertion. Executable regressions exercise $error followed by if/else and $stop/$fatal in case items followed by assignments; updated expected outputs cover line, branch, LCOV and trace output. This corrects coverage instrumentation, not the execution semantics of failed assertions or all coverage defects. [Integrated repair and expected outputs](#source-review-20261115-activity); [retained implementation](#source-review-20261115-retained); [executable cases](#source-review-20261115-tests).
 
-The reviewed master head is `81c7a56e16bbd937bfd9dbedb9e40f3fd4a12308`; its later commentary-only change is ordering history, while the November 15 repair is the meaningful checkpoint on that first-parent chain. Default-branch integration is not a stable-release claim. Source and regression inspection did not include an upstream test run.
+The November reviewed master head was `81c7a56e16bbd937bfd9dbedb9e40f3fd4a12308`; its later commentary-only change is ordering history, while the November 15 repair is the meaningful checkpoint on that first-parent chain. Default-branch integration is not a stable-release claim. Source and regression inspection did not include an upstream test run.
 
-On November 27 the SVA NFA builder was corrected to propagate Boolean-leaf context into nested disjunction operands, with regressions for three-term disjunctions after delayed antecedents. The November 28 VPI driver regression adds executable C++ and SystemVerilog cases for read/write access across driver shapes. The reviewed meaningful checkpoint is the test integration; the later bit-builtin wrapper commit remains the raw head. These changes support existing Verification rather than a new Scope or runtime AI classification. Tests were inspected, not executed; master integration is not a stable-release claim. [SVA repair](#source-review-20261128-sva) · [VPI integration](#source-review-20261128-activity) · [Retained regression](#source-review-20261128-vpi-test).
+On November 27 the SVA NFA builder was corrected to propagate Boolean-leaf context into nested disjunction operands, with regressions for three-term disjunctions after delayed antecedents. The November 28 VPI driver regression adds executable C++ and SystemVerilog cases for read/write access across driver shapes. The November meaningful checkpoint was the test integration; the later bit-builtin wrapper commit remains the raw head. These changes support existing Verification rather than a new Scope or runtime AI classification. Tests were inspected, not executed; master integration is not a stable-release claim. [SVA repair](#source-review-20261128-sva) · [VPI integration](#source-review-20261128-activity) · [Retained regression](#source-review-20261128-vpi-test).
+
+### Development provenance
+
+The November 15 assertion-action-block repair and executable regressions explicitly credit Claude Opus 5.5 as coauthor using an Anthropic address. Both remain in the canonical default-branch head, supporting AI-ASSISTED for this bounded contribution. The compiler/simulator operations remain conventional; software-development attribution does not establish runtime AI. [Attributed implementation and tests](#source-review-20261115-activity); [retained coverage visitor](#source-review-20261115-retained); [retained regression](#source-review-20261115-tests).
 
 ### Selection boundary
 

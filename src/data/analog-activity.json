@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-21",
-  "capturedAt": "2026-12-21T14:55:18.712Z",
+  "reviewedAt": "2026-12-22",
+  "capturedAt": "2026-12-22T11:05:28.384Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -446,9 +446,9 @@
       "kind": "github",
       "repository": "RTimothyEdwards/magic",
       "repositoryId": 177686465,
-      "capturedAt": "2026-12-05T02:20:01.586Z",
+      "capturedAt": "2026-12-22T10:58:13.379Z",
       "defaultBranch": "master",
-      "headSha": "52118ab723b9cf509012610d4c58d07a348740ea",
+      "headSha": "053bb638b299ae7f7c254b6696940c1704573349",
       "commits": [
         33,
         28,
@@ -461,11 +461,11 @@
         4,
         22,
         51,
-        1
+        12
       ],
-      "lastCommitAt": "2026-12-03",
-      "lastMeaningfulCommitAt": "2026-11-20",
-      "lastMeaningfulCommitSha": "1d42dfcdf6cd91df7a59198477324c2ca78ba439"
+      "lastCommitAt": "2026-12-20",
+      "lastMeaningfulCommitAt": "2026-12-20",
+      "lastMeaningfulCommitSha": "4a1e389449877a0123bf4cf95f3461a2e6117955"
     },
     "align": {
       "kind": "github",
@@ -502,9 +502,9 @@
       "kind": "github",
       "repository": "iic-jku/kpex",
       "repositoryId": 897408519,
-      "capturedAt": "2026-12-18T10:12:06.703Z",
+      "capturedAt": "2026-12-22T10:58:13.379Z",
       "defaultBranch": "main",
-      "headSha": "6ced8dc5ac041216cc2d1196c4151a8821187ce3",
+      "headSha": "60e10933b6a5c10775e0f0b31e7505a149d2e16e",
       "commits": [
         4,
         5,
@@ -517,11 +517,11 @@
         42,
         123,
         168,
-        103
+        199
       ],
-      "lastCommitAt": "2026-12-18",
-      "lastMeaningfulCommitAt": "2026-12-18",
-      "lastMeaningfulCommitSha": "6ced8dc5ac041216cc2d1196c4151a8821187ce3"
+      "lastCommitAt": "2026-12-22",
+      "lastMeaningfulCommitAt": "2026-12-22",
+      "lastMeaningfulCommitSha": "60e10933b6a5c10775e0f0b31e7505a149d2e16e"
     },
     "pyopus": {
       "kind": "repository",
@@ -553,9 +553,9 @@
       "kind": "github",
       "repository": "scikit-rf/scikit-rf",
       "repositoryId": 3218028,
-      "capturedAt": "2026-12-05T02:20:01.586Z",
+      "capturedAt": "2026-12-22T10:58:13.379Z",
       "defaultBranch": "master",
-      "headSha": "6905f71971bddc4a28978b273cbdae44ebc6fbdb",
+      "headSha": "0200e87baabc37491b88e2b3dd106e34b29329d4",
       "commits": [
         3,
         8,
@@ -568,11 +568,11 @@
         7,
         12,
         21,
-        7
+        30
       ],
-      "lastCommitAt": "2026-12-02",
-      "lastMeaningfulCommitAt": "2026-11-22",
-      "lastMeaningfulCommitSha": "df7a414090da14bca7fbf99fc0a5398f9bf9ea69"
+      "lastCommitAt": "2026-12-20",
+      "lastMeaningfulCommitAt": "2026-12-20",
+      "lastMeaningfulCommitSha": "0200e87baabc37491b88e2b3dd106e34b29329d4"
     },
     "qucs-s": {
       "kind": "github",
@@ -678,9 +678,9 @@
       "kind": "github",
       "repository": "cascode-ai/analog-canvas",
       "repositoryId": 1325418450,
-      "capturedAt": "2026-12-05T02:20:01.586Z",
+      "capturedAt": "2026-12-22T10:58:13.379Z",
       "defaultBranch": "main",
-      "headSha": "660e36cb2d6877b1c8afc0c8877fe413c0907a03",
+      "headSha": "bfa818c72d09efabf1a84390463935841523dbc2",
       "commits": [
         0,
         0,
@@ -693,11 +693,11 @@
         642,
         364,
         492,
-        11
+        279
       ],
-      "lastCommitAt": "2026-12-03",
-      "lastMeaningfulCommitAt": "2026-11-28",
-      "lastMeaningfulCommitSha": "214540fe612c1e67807af6d05e09c28c00454343"
+      "lastCommitAt": "2026-12-22",
+      "lastMeaningfulCommitAt": "2026-12-22",
+      "lastMeaningfulCommitSha": "bfa818c72d09efabf1a84390463935841523dbc2"
     },
     "vibe-ic": {
       "kind": "github",
@@ -855,9 +855,9 @@
       "kind": "github",
       "repository": "JaimeHW/RSpice",
       "repositoryId": 1136014493,
-      "capturedAt": "2026-12-14T02:33:07.812Z",
+      "capturedAt": "2026-12-22T10:58:13.379Z",
       "defaultBranch": "main",
-      "headSha": "ed90e9dca171d3a3c9cda3033141fdfd88932244",
+      "headSha": "dd6a8fe2912261d0a6cca9174ea6da3a2f6b359e",
       "commits": [
         385,
         642,
@@ -870,11 +870,11 @@
         2942,
         3933,
         5972,
-        2284
+        3887
       ],
-      "lastCommitAt": "2026-12-14",
-      "lastMeaningfulCommitAt": "2026-12-14",
-      "lastMeaningfulCommitSha": "ed90e9dca171d3a3c9cda3033141fdfd88932244"
+      "lastCommitAt": "2026-12-22",
+      "lastMeaningfulCommitAt": "2026-12-22",
+      "lastMeaningfulCommitSha": "dd6a8fe2912261d0a6cca9174ea6da3a2f6b359e"
     },
     "revolution-eda": {
       "kind": "github",
@@ -3465,26 +3465,26 @@
       "kind": "github",
       "repository": "SpiceSharp/SpiceSharp",
       "repositoryId": 93537226,
-      "capturedAt": "2026-12-05T13:32:38.760Z",
+      "capturedAt": "2026-12-22T11:05:28.384Z",
       "defaultBranch": "master",
-      "headSha": "fcdb7294a20317518c8e9294901417859054fe2c",
+      "headSha": "bfce5c61b250793d8d1a76f3d57216c4ce0721e6",
       "commits": [
         0,
         0,
         0,
         0,
         0,
-        1,
         0,
         0,
+        8,
         0,
         0,
         0,
         0
       ],
-      "lastCommitAt": "2026-06-16",
-      "lastMeaningfulCommitAt": "2026-06-16",
-      "lastMeaningfulCommitSha": "fcdb7294a20317518c8e9294901417859054fe2c"
+      "lastCommitAt": "2026-08-09",
+      "lastMeaningfulCommitAt": "2026-08-09",
+      "lastMeaningfulCommitSha": "bfce5c61b250793d8d1a76f3d57216c4ce0721e6"
     },
     "vajax": {
       "kind": "github",
@@ -4215,9 +4215,9 @@
       "kind": "github",
       "repository": "ds54e/zams",
       "repositoryId": 1492004501,
-      "capturedAt": "2026-12-21T14:44:59.486Z",
+      "capturedAt": "2026-12-22T10:58:13.379Z",
       "defaultBranch": "main",
-      "headSha": "a412b5bbb98abf2be6eaf7861ae94bc2e11948e7",
+      "headSha": "815a659b10a1379bb855c0636b420edd5b2354f0",
       "commits": [
         0,
         0,
@@ -4230,11 +4230,11 @@
         0,
         0,
         0,
-        29
+        40
       ],
-      "lastCommitAt": "2026-12-21",
-      "lastMeaningfulCommitAt": "2026-12-21",
-      "lastMeaningfulCommitSha": "a412b5bbb98abf2be6eaf7861ae94bc2e11948e7"
+      "lastCommitAt": "2026-12-22",
+      "lastMeaningfulCommitAt": "2026-12-22",
+      "lastMeaningfulCommitSha": "f491c9544b23843cc605acfccf82b8f0c3c13628"
     },
     "zpdk45": {
       "kind": "github",
@@ -4610,6 +4610,106 @@
       "lastCommitAt": "2026-12-18",
       "lastMeaningfulCommitAt": "2026-12-18",
       "lastMeaningfulCommitSha": "c430b6120df7259760d2c10562f7db2202dd62dd"
+    },
+    "gdsfactory-ihp": {
+      "kind": "github",
+      "repository": "gdsfactory/IHP",
+      "repositoryId": 1056571975,
+      "capturedAt": "2026-12-22T11:05:28.384Z",
+      "defaultBranch": "main",
+      "headSha": "e30a78e740d623a0cd0279ffcd2735e5a9aa9cb9",
+      "commits": [
+        17,
+        36,
+        8,
+        23,
+        17,
+        16,
+        20,
+        0,
+        8,
+        20,
+        9,
+        13
+      ],
+      "lastCommitAt": "2026-12-20",
+      "lastMeaningfulCommitAt": "2026-12-17",
+      "lastMeaningfulCommitSha": "d50c6f12ff809c1aa1691a8d5ec0348567356bdb"
+    },
+    "openpdkcreator-toolkit": {
+      "kind": "github",
+      "repository": "FOSSEDAlab/openpdkcreator-toolkit",
+      "repositoryId": 1333515791,
+      "capturedAt": "2026-12-22T11:05:28.384Z",
+      "defaultBranch": "main",
+      "headSha": "7b21b8812c37ef32fd88f7a8a63fc23f81adca92",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        132,
+        0,
+        0,
+        8,
+        12
+      ],
+      "lastCommitAt": "2026-12-17",
+      "lastMeaningfulCommitAt": "2026-12-17",
+      "lastMeaningfulCommitSha": "f42a327e3e6ff900a9a8525977f8de07e53184a7"
+    },
+    "spicegentcl": {
+      "kind": "github",
+      "repository": "georgtree/SpiceGenTcl",
+      "repositoryId": 829123004,
+      "capturedAt": "2026-12-22T11:05:28.384Z",
+      "defaultBranch": "main",
+      "headSha": "352ea6099abb47f8ad413e26ceab07fb061b44fc",
+      "commits": [
+        0,
+        2,
+        2,
+        0,
+        1,
+        6,
+        1,
+        1,
+        6,
+        6,
+        6,
+        0
+      ],
+      "lastCommitAt": "2026-11-30",
+      "lastMeaningfulCommitAt": "2026-11-30",
+      "lastMeaningfulCommitSha": "352ea6099abb47f8ad413e26ceab07fb061b44fc"
+    },
+    "splice": {
+      "kind": "github",
+      "repository": "Voidheart88/splice",
+      "repositoryId": 807042043,
+      "capturedAt": "2026-12-22T11:05:28.384Z",
+      "defaultBranch": "main",
+      "headSha": "b20c6a5e49fac482367adaba5db9a2c0ee31eeb2",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        108,
+        327
+      ],
+      "lastCommitAt": "2026-12-19",
+      "lastMeaningfulCommitAt": "2026-12-19",
+      "lastMeaningfulCommitSha": "b20c6a5e49fac482367adaba5db9a2c0ee31eeb2"
     }
   }
 }

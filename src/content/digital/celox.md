@@ -12,7 +12,7 @@ developmentEvidence:
   reviewedAt: "2026-11-20"
 access: "Public Rust and TypeScript source under Apache-2.0 or MIT. The Veryl test workflow uses the Celox npm and Vite packages; the native CLI is available via Cargo, and the VPI workflow additionally needs cocotb."
 addedAt: "2026-11-20"
-reviewedAt: "2026-12-18"
+reviewedAt: '2026-12-22'
 sources:
   - id: "official"
     title: "Official project website"
@@ -64,13 +64,33 @@ sources:
   - id: native-known-bits-release
     title: "Release v0.16.0"
     url: https://github.com/celox-sim/celox/releases/tag/v0.16.0
+  - id: short-four-state-benchmarks
+    title: "Released-binary four-state benchmark harness and tests"
+    url: https://github.com/celox-sim/celox/commit/b8b026833b3cb9dea8fb4719cefb21bc41f0d1fa
+  - id: real-past-tick-folding
+    title: "Constant tick folding for real-valued past expressions"
+    url: https://github.com/celox-sim/celox/commit/ee6f69bd82f9c056e11175d81047bc39f9c90b8d
+  - id: disabled-block-callers
+    title: "Wake concurrent task callers after named-block disable"
+    url: https://github.com/celox-sim/celox/commit/c29ed6cf5ffef0808b0cf99ce8d8041d90816559
+  - id: simulator-release-v017
+    title: "Celox v0.17.0 simulator release"
+    url: https://github.com/celox-sim/celox/releases/tag/v0.17.0
 ---
+
+### Scope and limits
+
+Verification covers compiled RTL simulation through TypeScript/Vitest, native CLI and cocotb/VPI entry points. SystemVerilog support remains a selected subset; gate-level timing and analog electrical simulation are outside the reviewed workflow. [Project guide](#source-code).
 
 ### Implementation
 
 Celox is an independent simulator, not Veryl's built-in simulator. Its compiled kernels execute RTL for verification. The Vite/Vitest workflow exposes Veryl using typed TypeScript ports and hierarchy; the Rust API and CLI also run supported SystemVerilog designs and timed testbenches. The native executable can run cocotb testbenches via VPI. Internal elaboration, compiler IR and executable code generation do not provide separate RTL Design or logic Synthesis stages. The supported SystemVerilog subset is not full IEEE 1800 conformance; gate-level timing and AMS simulation are outside the reviewed workflow. [Project and implementation](#source-code)
 
 ### Maintenance evidence
+
+Celox v0.17.0 was published December 21, 2026, with scheduler/native execution work and selected SystemVerilog additions, including real procedural assign/force and delayed-antecedent until monitoring. This is the simulator release, distinct from aplite component versions. Later master fixes fold constant tick expressions for real-valued `$past` and wake concurrent callers when a named block is disabled; the latter carries a breaking-change marker. [Simulator release](#source-simulator-release-v017) · [Tick-expression repair](#source-real-past-tick-folding) · [Runtime repair](#source-disabled-block-callers).
+
+The latest reviewed meaningful commit is December 21 at 23:03:40 UTC: an executable harness and tests reproduce short four-state benchmarks with released binaries. This supports technical maintenance, not a new HDL feature or an independently reproduced speedup. [Benchmark implementation and regressions](#source-short-four-state-benchmarks).
 
 Repository access is restored on `master`, without a namespace migration. After v0.16.0, the December 18, 2026 integration changes native x86 known-bit propagation and avoids unnecessary dependency-graph construction. Upstream reports reduced instruction counts but no consistent wall-time improvement, so the change does not establish a general speedup. The supported language subset remains the boundary. [Implementation checkpoint](#source-native-known-bits-checkpoint) · [Implementation](#source-native-known-bits-implementation) · [Integration and review](#source-native-known-bits-review) · [Release v0.16.0](#source-native-known-bits-release).
 

@@ -1,0 +1,36 @@
+{
+  "id": "ibm-2025-06-autocircuit-rl-topology-generation",
+  "when": {
+    "start": "2025-06-03",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "ibm"
+  ],
+  "people": [
+    "xin-zhang"
+  ],
+  "headline": "IBM authors publish AUTOCIRCUIT-RL for language-model-based analog topology generation",
+  "fact": "Prashanth Vijayaraghavan, Xin Zhang and coauthors publish AUTOCIRCUIT-RL. The method instruction-tunes a language model to generate analog circuit topologies from design constraints, then refines it with reinforcement learning using validity, efficiency and output-voltage objectives. IBM Research identifies publication-time IBM affiliation. June 3 is the first arXiv submission date; IBM lists the same paper for ICML 2025 with a July 13 conference date.",
+  "sources": [
+    {
+      "title": "[2506.03122] AUTOCIRCUIT-RL: Reinforcement Learning-Driven LLM for Automated Circuit Topology Generation",
+      "url": "https://arxiv.org/abs/2506.03122",
+      "kind": "paper",
+      "checkedAt": "2026-12-22",
+      "status": "available",
+      "summary": "The arXiv submission history gives v1 as June 3, 2025; the abstract describes instruction tuning followed by reinforcement-learning refinement of circuit topology generation.",
+      "dateBasis": "published"
+    },
+    {
+      "title": "AUTOCIRCUIT-RL: Reinforcement Learning-Driven LLM for Automated Circuit Topology Generation for ICML 2025 - IBM Research",
+      "url": "https://research.ibm.com/publications/autocircuit-rl-reinforcement-learning-driven-llm-for-automated-circuit-topology-generation",
+      "kind": "paper",
+      "checkedAt": "2026-12-22",
+      "status": "available",
+      "summary": "IBM lists the same title, authors including Xin Zhang, publication-time corporate affiliation and a July 13, 2025 conference date."
+    }
+  ],
+  "addedAt": "2026-12-22"
+}

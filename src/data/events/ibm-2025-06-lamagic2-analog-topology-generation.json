@@ -1,0 +1,36 @@
+{
+  "id": "ibm-2025-06-lamagic2-analog-topology-generation",
+  "when": {
+    "start": "2025-06-11",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "ibm"
+  ],
+  "people": [
+    "xin-zhang"
+  ],
+  "headline": "IBM-affiliated authors publish LaMAGIC2 circuit representations for analog topology generation",
+  "fact": "Chen-Chia Chang, Xin Zhang and coauthors publish LaMAGIC2, a language-model-based analog topology-generation method. Its succinct float-input canonical formulation with identifiers represents component types and numerical circuit requirements for generating circuit structures. IBM Research identifies publication-time IBM affiliation. June 11 is the initial arXiv submission date; the July revision and ICML listing concern the same work.",
+  "sources": [
+    {
+      "title": "[2506.10235] LaMAGIC2: Advanced Circuit Formulations for Language Model-Based Analog Topology Generation",
+      "url": "https://arxiv.org/abs/2506.10235",
+      "kind": "paper",
+      "checkedAt": "2026-12-22",
+      "status": "available",
+      "summary": "The submission history gives June 11, 2025 for v1 and July 26 for v2. The abstract describes the SFCI circuit representation for topology generation.",
+      "dateBasis": "published"
+    },
+    {
+      "title": "LaMAGIC2: Advanced Circuit Formulations for Language Model-Based Analog Topology Generation for ICML 2025 - IBM Research",
+      "url": "https://research.ibm.com/publications/lamagic2-advanced-circuit-formulations-for-language-model-based-analog-topology-generation",
+      "kind": "paper",
+      "checkedAt": "2026-12-22",
+      "status": "available",
+      "summary": "IBM lists the paper, authors including Xin Zhang, publication-time corporate affiliation and a July 13, 2025 conference date."
+    }
+  ],
+  "addedAt": "2026-12-22"
+}

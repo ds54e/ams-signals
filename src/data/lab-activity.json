@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-21",
-  "capturedAt": "2026-12-21T14:55:29.351Z",
+  "reviewedAt": "2026-12-22",
+  "capturedAt": "2026-12-22T11:05:40.765Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -421,9 +421,9 @@
       "kind": "github",
       "repository": "ngscopeclient/scopehal-apps",
       "repositoryId": 139762258,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2026-12-22T10:59:25.859Z",
       "defaultBranch": "master",
-      "headSha": "f47aa428937f2cf50b87a445e7f33e95be026bec",
+      "headSha": "08389ca315d6addf172f80674850eb02994777b9",
       "commits": [
         103,
         44,
@@ -436,19 +436,19 @@
         16,
         25,
         33,
-        1
+        8
       ],
-      "lastCommitAt": "2026-12-02",
-      "lastMeaningfulCommitAt": "2026-11-15",
-      "lastMeaningfulCommitSha": "40673ea2beef99ff2844845f804ed753cdb321cd"
+      "lastCommitAt": "2026-12-20",
+      "lastMeaningfulCommitAt": "2026-12-20",
+      "lastMeaningfulCommitSha": "08389ca315d6addf172f80674850eb02994777b9"
     },
     "pyvisa": {
       "kind": "github",
       "repository": "pyvisa/pyvisa",
       "repositoryId": 12338875,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2026-12-22T10:59:25.859Z",
       "defaultBranch": "main",
-      "headSha": "a2997728d484764fbd13c0157e4a98a74ceba103",
+      "headSha": "c9cfc1cccc6310fb0067c8bca0d432fa7b8c2df2",
       "commits": [
         6,
         1,
@@ -461,11 +461,11 @@
         1,
         5,
         1,
-        0
+        9
       ],
-      "lastCommitAt": "2026-11-24",
-      "lastMeaningfulCommitAt": "2026-10-26",
-      "lastMeaningfulCommitSha": "a5b56ab857115e44e59f240f99207b305f77c459"
+      "lastCommitAt": "2026-12-19",
+      "lastMeaningfulCommitAt": "2026-12-19",
+      "lastMeaningfulCommitSha": "c9cfc1cccc6310fb0067c8bca0d432fa7b8c2df2"
     },
     "pyvisa-sim": {
       "kind": "github",
@@ -2414,8 +2414,8 @@
         1
       ],
       "lastCommitAt": "2026-12-03",
-      "lastMeaningfulCommitAt": "2026-11-20",
-      "lastMeaningfulCommitSha": "289b184d24d183cc08c7c2127ab1a823c568981c"
+      "lastMeaningfulCommitAt": "2026-12-03",
+      "lastMeaningfulCommitSha": "197df898eecdcb6a6e64d1d53c94c416103d4b54"
     },
     "msl-equipment": {
       "kind": "github",
@@ -2671,26 +2671,26 @@
       "kind": "github",
       "repository": "DangerousPrototypes/BusPirate5-firmware",
       "repositoryId": 675342672,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2026-12-22T11:05:40.765Z",
       "defaultBranch": "main",
-      "headSha": "e348f3c4d16ad05f9a93218c9ca231bda19d9590",
+      "headSha": "2deb6a4c33b797372f892e9486844082c49746dc",
       "commits": [
-        10,
-        135,
-        21,
+        0,
+        0,
+        0,
         1,
-        3,
         0,
         0,
-        6,
-        3,
-        2,
-        29,
-        31
+        0,
+        0,
+        0,
+        0,
+        0,
+        39
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-11-20",
-      "lastMeaningfulCommitSha": "fa70d3b73799f5308bea868f57d2f5d60b65e0e9"
+      "lastCommitAt": "2026-12-16",
+      "lastMeaningfulCommitAt": "2026-12-16",
+      "lastMeaningfulCommitSha": "2deb6a4c33b797372f892e9486844082c49746dc"
     },
     "chipwhisperer": {
       "kind": "github",
@@ -3766,6 +3766,56 @@
       "lastCommitAt": "2026-12-21",
       "lastMeaningfulCommitAt": "2026-12-21",
       "lastMeaningfulCommitSha": "2aeb0e83102f16725f70e32c76a83a64a33b3353"
+    },
+    "chipscopy": {
+      "kind": "github",
+      "repository": "Xilinx/chipscopy",
+      "repositoryId": 292506210,
+      "capturedAt": "2026-12-22T11:05:40.765Z",
+      "defaultBranch": "master",
+      "headSha": "e2736817cf2fa64306f3ce7fc6bf9713e8af3689",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        8,
+        0
+      ],
+      "lastCommitAt": "2026-11-30",
+      "lastMeaningfulCommitAt": "2026-11-25",
+      "lastMeaningfulCommitSha": "c31a2bd2e6c5f4ce95fe63ffe4eb107c38d9a9ac"
+    },
+    "uhd": {
+      "kind": "github",
+      "repository": "EttusResearch/uhd",
+      "repositoryId": 9062266,
+      "capturedAt": "2026-12-22T11:05:40.765Z",
+      "defaultBranch": "master",
+      "headSha": "3b2706a3631a17e1548b7266c73f39cbe626b789",
+      "commits": [
+        50,
+        54,
+        78,
+        58,
+        29,
+        80,
+        74,
+        136,
+        86,
+        58,
+        76,
+        44
+      ],
+      "lastCommitAt": "2026-12-18",
+      "lastMeaningfulCommitAt": "2026-12-18",
+      "lastMeaningfulCommitSha": "3b2706a3631a17e1548b7266c73f39cbe626b789"
     }
   }
 }

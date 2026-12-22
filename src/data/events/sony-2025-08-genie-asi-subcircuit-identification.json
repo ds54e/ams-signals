@@ -1,0 +1,46 @@
+{
+  "id": "sony-2025-08-genie-asi-subcircuit-identification",
+  "when": {
+    "start": "2025-08-26",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "sony-ai",
+    "sony-semiconductor-solutions"
+  ],
+  "people": [
+    "stefan-uhlich",
+    "lorenzo-servadei"
+  ],
+  "headline": "Sony and university authors publish GENIE-ASI for analog subcircuit identification",
+  "fact": "Phuoc Pham, Stefan Uhlich, Lorenzo Servadei and coauthors publish GENIE-ASI. The method uses examples to derive natural-language subcircuit-identification instructions, then generates executable Python code to analyze unseen SPICE netlists. The manuscript identifies Sony AI and Sony Semiconductor Solutions affiliations and evaluates operational-amplifier subcircuits. August 26 is the first arXiv submission date; Sony AI later describes the work in its MLCAD 2025 report.",
+  "sources": [
+    {
+      "title": "[2508.19393] GENIE-ASI: Generative Instruction and Executable Code for Analog Subcircuit Identification",
+      "url": "https://arxiv.org/abs/2508.19393",
+      "kind": "paper",
+      "checkedAt": "2026-12-22",
+      "status": "available",
+      "summary": "The arXiv record gives August 26, 2025 as the first submission date.",
+      "dateBasis": "published"
+    },
+    {
+      "title": "GENIE-ASI: Generative Instruction and Executable Code for Analog Subcircuit Identification",
+      "url": "https://arxiv.org/html/2508.19393v1",
+      "kind": "paper",
+      "checkedAt": "2026-12-22",
+      "status": "available",
+      "summary": "The manuscript identifies Sony AI in Switzerland and Sony Semiconductor Solutions in Germany and Japan; it describes the instruction-to-code workflow and op-amp benchmark."
+    },
+    {
+      "title": "Advancing Analog Design with AI: Sony AI’s Contributions at MLCAD 2025 - Sony AI",
+      "url": "https://ai.sony/archive/advancing-analog-design-with-ai-sony-ais-contributions-at-mlcad-2025",
+      "kind": "company-page",
+      "checkedAt": "2026-12-22",
+      "status": "available",
+      "summary": "Sony AI’s September 9, 2025 report discusses GENIE-ASI and its analog subcircuit-identification task. This later report corroborates the earlier preprint."
+    }
+  ],
+  "addedAt": "2026-12-22"
+}

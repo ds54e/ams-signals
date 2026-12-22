@@ -14,7 +14,7 @@ developmentEvidence:
   reviewedAt: '2026-10-18'
 access: "Apache-2.0 public source and published Scala artifacts; SystemVerilog simulation uses documented external backends such as Verilator or VCS."
 addedAt: "2026-09-22"
-reviewedAt: "2026-11-15"
+reviewedAt: '2026-12-22'
 sources:
   - id: "official"
     title: "Official Chisel documentation"
@@ -63,7 +63,22 @@ sources:
   - id: "release-formal-20261115"
     title: "Bounded formal implementation in the v7.16.0 source tree"
     url: "https://github.com/chipsalliance/chisel/blob/8de081e1fa7d9c0d6131841e2409c8cfe0490183/src/main/scala/chiseltest/formal/package.scala"
+  - id: clock-domain-crossing-utilities
+    title: "Implement LevelSynchronizer and DirectCrossing with regressions"
+    url: https://github.com/chipsalliance/chisel/commit/922b77ac7599b814d552f6b00badcae9316fe756
+  - id: clock-domain-extra-fields
+    title: "Add ClockDomain extra metadata with tests"
+    url: https://github.com/chipsalliance/chisel/commit/bfeee7ee876de84bc8b4f7a6b8b2691331007206
+  - id: stable-release-v717
+    title: "Chisel v7.17.0 stable release"
+    url: https://github.com/chipsalliance/chisel/releases/tag/v7.17.0
 ---
+
+### Scope and limits
+
+Design covers hardware construction, elaboration and RTL emission. Verification covers svsim simulation control and the current bounded-checking implementation, which emits BTOR2 through CIRCT and invokes btormc at a selected depth. A bounded result is not an unbounded proof; other compatibility API methods remain placeholders. Synthesis and Layout are omitted because downstream tools supply those operations. [Simulation library](#source-svsim); [formal implementation](#source-formal).
+
+Both runtime flags remain false. The Bool diagnostic repair explicitly credits Claude Code; its bounded scope does not exclude it from AI-assisted development. [Reviewed repair](#source-activity-refresh).
 
 ### Implementation
 
@@ -73,20 +88,22 @@ The repository's svsim library compiles and controls generated SystemVerilog wit
 
 ### Maintenance evidence
 
+The latest reviewed stable release is v7.17.0, published November 18, 2026. It adds carry-save-adder generation, property operations and FST controls, and obtains newer firtool artifacts from GitHub; automatic artifact retrieval therefore needs network access. [Stable release](#source-stable-release-v717).
+
+December 18 main-branch work adds `LevelSynchronizer` for stable levels, using two or three destination-clock registers, and `DirectCrossing` for synchronous domains sharing an immediate source. The latter adds no registers and requires appropriate firtool domain inference/retention options for checking. These utilities and the new `ClockDomain` extra field are source-branch changes, not v7.17.0 claims. The utility integration at 17:26:13 UTC is the latest reviewed meaningful commit; the later CIRCT version bump does not establish another capability. [Utilities and regressions](#source-clock-domain-crossing-utilities) · [Domain metadata](#source-clock-domain-extra-fields).
+
 Reviewed October 1, 2026 at `8de081e1fa7d9c0d6131841e2409c8cfe0490183`. The October 1 head improves the Bool-resizing error and adds a regression test. A separate October 1 change implements bounded formal checking through CIRCT BTOR2 emission and the external btormc backend; this is current-branch functionality, not a claim about every released artifact. [Current project source](#source-readme); [meaningful activity](#source-activity-refresh).
 
 Reviewed November 15. The canonical `main` head is `2a75ff9465fd5bcc258f9e90fff5b80dfae3218d` (November 13 UTC). Three first-parent commits reconnect to the saved November 5 head. The latest repair checks a wire's direct binding, rejecting subfield associations that previously disappeared during emission; its regressions cover rejection and successful whole-aggregate association. The suffix also adds Verilator FST waveform control and Scala 3.10.1 plugin publication. These are substantive Design/Verification maintenance, with no new Scope stage or runtime AI involvement. [Repair](#source-activity-20261115); [implementation](#source-domain-20261115); [regressions](#source-tests-20261115); [FST control](#source-fst-20261115).
 
-The latest verified stable release is v7.16.0, whose tag resolves to the earlier October 1 reviewed head. Its source already implements BTOR2 emission and bounded btormc invocation, despite outdated introductory comments in that file; this does not establish unbounded proof or support for the remaining unsupported APIs. The November suffix follows that tag and is reviewed as development, without assigning it to a stable artifact. [Stable release](#source-release-20261115); [stable-tag formal implementation](#source-release-formal-20261115).
+The earlier v7.16.0 release tag resolves to the October 1 reviewed head. Its source already implements BTOR2 emission and bounded btormc invocation, despite outdated introductory comments in that file; this does not establish unbounded proof or support for the remaining unsupported APIs. The November suffix follows that tag and is reviewed as development, without assigning it to a stable artifact. [Stable release](#source-release-20261115); [stable-tag formal implementation](#source-release-formal-20261115).
 
 The earlier Claude Code credit for executable DomainSpec changes is integrated into the canonical history, and the new head retains the `-strip-domain=false` test options. The latest repair also credits Claude Code, but development attribution does not make the hardware workflow AI-driven. Existing AI-assisted provenance and both false runtime stage flags remain appropriate. [Credited test change](#source-development-implementation-20261018); [retained tests](#source-tests-20261115); [new repair credit](#source-activity-20261115).
-
-### Scope and limits
-
-Design covers hardware construction, elaboration and RTL emission. Verification covers svsim simulation control and the current bounded-checking implementation, which emits BTOR2 through CIRCT and invokes btormc at a selected depth. A bounded result is not an unbounded proof; other compatibility API methods remain placeholders. Synthesis and Layout are omitted because downstream tools supply those operations. [Simulation library](#source-svsim); [formal implementation](#source-formal).
-
-Both runtime flags remain false. The Bool diagnostic repair explicitly credits Claude Code; its bounded scope does not exclude it from AI-assisted development. [Reviewed repair](#source-activity-refresh).
 
 ### Development provenance
 
 Claude Code is credited for updating executable Scala domain tests to preserve domains with the new firtool option. The canonical commit and current tests retain the changes. This supports AI-assisted development. [AI-credited executable implementation](#source-development-implementation-20261018) · [Retained executable code at the reviewed canonical head](#source-development-retained-20261018).
+
+### Selection boundary
+
+Chisel combines reusable Scala hardware generators with simulation control and bounded formal checking. Downstream CIRCT, simulators and btormc retain their own setup and support boundaries; bounded checks do not establish unbounded proofs or support for unimplemented APIs. [Project overview](#source-readme) · [Simulation control](#source-svsim) · [Bounded checking](#source-formal).

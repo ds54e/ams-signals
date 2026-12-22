@@ -1,6 +1,6 @@
 ---
 name: RSpice
-description: "Rust SPICE and mixed-signal simulator with schematic editing, Verilog-AMS/wreal, circuit assertions, autonomous PSS phase-noise and eye/jitter analysis. RSpice License 2.0 permits commercial use of standard features; advanced analyses have organization-size, educational and evaluation terms. Real-net resolution and extrapolated BER remain bounded."
+description: Rust SPICE and mixed-signal simulator with schematic editing, Verilog-AMS/wreal, circuit assertions, autonomous PSS phase-noise and eye/jitter analysis. Hardened deck and XSPICE handling remain bounded by supported models and real-net semantics, while RSpice License 2.0 imposes distinct terms for standard and advanced features.
 scope:
   design:
     ai: false
@@ -13,26 +13,26 @@ developmentEvidence:
   - development-solver-implementation
   - development-solver-retained
   reviewedAt: '2026-10-18'
-access: "Public source under RSpice License 2.0. Standard features permit commercial use; advanced features have personal, small-organization, educational and 60-day large-organization evaluation provisions. Free sharing of unmodified copies with terms is allowed; modified redistribution, embedding and external hosted access require a separate agreement. Rust builds and model support remain platform-specific."
+access: Public source under RSpice License 2.0. Standard features permit commercial use; advanced features have personal, small-organization, educational and 60-day large-organization evaluation provisions. Free sharing of unmodified copies with terms is allowed; modified redistribution, embedding and external hosted access require a separate agreement. Rust builds and model support remain platform-specific.
 addedAt: '2026-10-18'
-reviewedAt: '2026-12-14'
+reviewedAt: '2026-12-22'
 sources:
 - id: license-v2
-  title: "RSpice License 2.0 at the December checkpoint"
+  title: RSpice License 2.0 at the December checkpoint
   url: https://github.com/JaimeHW/RSpice/blob/ed90e9dca171d3a3c9cda3033141fdfd88932244/LICENSE
 - id: license-change
-  title: "December 13 license revision"
+  title: December 13 license revision
   url: https://github.com/JaimeHW/RSpice/commit/55eff1d0948648189df018de6c5e2a9883d38308
 - id: notice
-  title: "Pinned third-party model notices"
+  title: Pinned third-party model notices
   url: https://github.com/JaimeHW/RSpice/blob/ed90e9dca171d3a3c9cda3033141fdfd88932244/NOTICE
 - id: activity-20261214
-  title: "December 14 model and parts-table interaction maintenance"
+  title: December 14 model and parts-table interaction maintenance
   url: https://github.com/JaimeHW/RSpice/commit/ed90e9dca171d3a3c9cda3033141fdfd88932244
-- id: "official"
-  title: "Official project website"
-  url: "https://rspice.app/"
-  purpose: "official"
+- id: official
+  title: Official project website
+  url: https://rspice.app/
+  purpose: official
 - id: code
   title: Canonical public implementation
   url: https://github.com/JaimeHW/RSpice
@@ -41,7 +41,7 @@ sources:
   title: Project workflow and operating boundaries at the captured revision
   url: https://github.com/JaimeHW/RSpice/blob/b2a4ae3e3d3631c6a1856108d804131fe49a900d/README.md
 - id: activity
-  title: 'Internal HDL variable tracing through .ESAVE'
+  title: Internal HDL variable tracing through .ESAVE
   url: https://github.com/JaimeHW/RSpice/commit/b7a089985ebd82199950ff35ee1b4086fabfdc9a
 - id: implementation-1
   title: 'Reviewed implementation: crates/rspice-core/src/lib.rs'
@@ -68,34 +68,34 @@ sources:
   title: RSpice Personal Use License v1.1
   url: https://github.com/JaimeHW/RSpice/blob/b7a089985ebd82199950ff35ee1b4086fabfdc9a/LICENSE
 - id: review-20261031-packages
-  title: "Implemented package imports and real nettypes"
+  title: Implemented package imports and real nettypes
   url: https://github.com/JaimeHW/RSpice/commit/a512951cc6b865d7b37fde7b0976d1cfcb4da59f
 - id: review-20261031-runtime
-  title: "Real-nettype execution plan integration"
+  title: Real-nettype execution plan integration
   url: https://github.com/JaimeHW/RSpice/commit/10186eb7a7d47b5e15e0ed2df28bf6775f4904f9
 - id: review-20261031-regression
-  title: "Mixed-signal real-nettype versus wreal regression"
+  title: Mixed-signal real-nettype versus wreal regression
   url: https://github.com/JaimeHW/RSpice/blob/e0c2b7e47980e5889b78f19938776eeadc33519a/crates/rspice-core/tests/veriloga_mixed_signal_hardening.rs
 - id: review-20261031-boundaries
-  title: "Current mixed-language and connect-module boundaries"
+  title: Current mixed-language and connect-module boundaries
   url: https://github.com/JaimeHW/RSpice/blob/e0c2b7e47980e5889b78f19938776eeadc33519a/README.md
 - id: review-20261103-timing
-  title: "Coupled XSPICE event rounding correction and regressions"
+  title: Coupled XSPICE event rounding correction and regressions
   url: https://github.com/JaimeHW/RSpice/commit/feab81ca22ad61d2de5d23c08cfb7753a300ce38
 - id: review-20261107-implementation
-  title: "LTspice special-function device implementation and transient regression probes"
+  title: LTspice special-function device implementation and transient regression probes
   url: https://github.com/JaimeHW/RSpice/commit/eea15a3ef0aa70ab043fa078c5e4807d8b526283
 - id: review-20261107-retained
-  title: "Retained analog behavioral hosts and device boundaries"
+  title: Retained analog behavioral hosts and device boundaries
   url: https://github.com/JaimeHW/RSpice/blob/d76b884bb5bde2db76831d9ff919689064ebd4fa/crates/rspice-core-devices/src/device/special_function/mixed.rs
 - id: review-20261112-activity
-  title: "Preserve mixed-signal converter crossing times across rollback"
+  title: Preserve mixed-signal converter crossing times across rollback
   url: https://github.com/JaimeHW/RSpice/commit/37014c3fd64b676750e2db5e782acfa53dd42d60
 - id: review-20261112-implementation
-  title: "Coupled mixed-signal crossing and event ledger"
+  title: Coupled mixed-signal crossing and event ledger
   url: https://github.com/JaimeHW/RSpice/blob/37014c3fd64b676750e2db5e782acfa53dd42d60/crates/rspice-core/src/xspice/verilog/mixed.rs
 - id: review-20261112-tests
-  title: "Converter edge, delayed transition and unknown-band regressions"
+  title: Converter edge, delayed transition and unknown-band regressions
   url: https://github.com/JaimeHW/RSpice/blob/37014c3fd64b676750e2db5e782acfa53dd42d60/crates/rspice-core/tests/tri_family_events.rs
 - id: review-20261115-event-orbit
   title: PSTB consumes a retained event-shooting orbit
@@ -110,41 +110,72 @@ sources:
   title: Switched-RL stability and unsupported-crossing regressions
   url: https://github.com/JaimeHW/RSpice/blob/1aeee91db676d6f34dc2315f19ab9068a3edd7c3/crates/rspice-core/tests/periodic/pss_shooting.rs
 - id: review-20261123
-  title: "SPICE deck editor parameter completion"
-  url: "https://github.com/JaimeHW/RSpice/commit/e2dd8f1102f2f87bd4056d8b80baf731000c685c"
+  title: SPICE deck editor parameter completion
+  url: https://github.com/JaimeHW/RSpice/commit/e2dd8f1102f2f87bd4056d8b80baf731000c685c
 - id: review-20261125-oscillator-api
-  title: "Driven versus autonomous periodic noise analysis contract"
-  url: "https://github.com/JaimeHW/RSpice/blob/86be28d360cae4d5df30dd7542f5f30984e7f218/crates/rspice-core/src/analysis/pnoise.rs"
+  title: Driven versus autonomous periodic noise analysis contract
+  url: https://github.com/JaimeHW/RSpice/blob/86be28d360cae4d5df30dd7542f5f30984e7f218/crates/rspice-core/src/analysis/pnoise.rs
 - id: review-20261125-oscillator-tests
-  title: "Autonomous PSS oscillator phase-noise and timing regressions"
-  url: "https://github.com/JaimeHW/RSpice/blob/86be28d360cae4d5df30dd7542f5f30984e7f218/crates/rspice-core/tests/periodic/pnoise_oscillator.rs"
+  title: Autonomous PSS oscillator phase-noise and timing regressions
+  url: https://github.com/JaimeHW/RSpice/blob/86be28d360cae4d5df30dd7542f5f30984e7f218/crates/rspice-core/tests/periodic/pnoise_oscillator.rs
 - id: review-20261125-license
-  title: "Personal Use License v1.1 at the reviewed revision"
-  url: "https://github.com/JaimeHW/RSpice/blob/86be28d360cae4d5df30dd7542f5f30984e7f218/LICENSE"
+  title: Personal Use License v1.1 at the reviewed revision
+  url: https://github.com/JaimeHW/RSpice/blob/86be28d360cae4d5df30dd7542f5f30984e7f218/LICENSE
 - id: review-20261128-eye
-  title: "November 24 dual-Dirac jitter and multi-level eye implementation"
-  url: "https://github.com/JaimeHW/RSpice/commit/75780f9b49d994386e2965454f649ab9a7648cdb"
+  title: November 24 dual-Dirac jitter and multi-level eye implementation
+  url: https://github.com/JaimeHW/RSpice/commit/75780f9b49d994386e2965454f649ab9a7648cdb
 - id: review-20261128-jitter
-  title: "Retained dual-Dirac tail fit and seeded jitter regressions"
-  url: "https://github.com/JaimeHW/RSpice/blob/e6af33b1312b44df70ff7807509a5b509497aba3/crates/rspice-core/src/analysis/signal_integrity/jitter_fit.rs"
+  title: Retained dual-Dirac tail fit and seeded jitter regressions
+  url: https://github.com/JaimeHW/RSpice/blob/e6af33b1312b44df70ff7807509a5b509497aba3/crates/rspice-core/src/analysis/signal_integrity/jitter_fit.rs
 - id: review-20261128-eye-measurements
-  title: "Retained eye measurement and BER applicability logic"
-  url: "https://github.com/JaimeHW/RSpice/blob/e6af33b1312b44df70ff7807509a5b509497aba3/crates/rspice-core/src/analysis/signal_integrity/eye_measurements.rs"
+  title: Retained eye measurement and BER applicability logic
+  url: https://github.com/JaimeHW/RSpice/blob/e6af33b1312b44df70ff7807509a5b509497aba3/crates/rspice-core/src/analysis/signal_integrity/eye_measurements.rs
 - id: review-20261128-activity
-  title: "November 28 integration of retained noise spectra and absent-result handling"
-  url: "https://github.com/JaimeHW/RSpice/commit/937adda8c1df82364d0c8b88221c4a4ffedd742e"
+  title: November 28 integration of retained noise spectra and absent-result handling
+  url: https://github.com/JaimeHW/RSpice/commit/937adda8c1df82364d0c8b88221c4a4ffedd742e
 - id: review-20261128-hbnoise
-  title: "November 28 HBNOISE viewer routing correction"
-  url: "https://github.com/JaimeHW/RSpice/commit/27098b296419addadd59112ef0f022607632b0f4"
+  title: November 28 HBNOISE viewer routing correction
+  url: https://github.com/JaimeHW/RSpice/commit/27098b296419addadd59112ef0f022607632b0f4
 - id: review-20261128-model-hub
-  title: "November 28 deletion of unused Model Hub client"
-  url: "https://github.com/JaimeHW/RSpice/commit/906e64c5cdebdc4f6c821a11f4c81afe0e88f8f9"
+  title: November 28 deletion of unused Model Hub client
+  url: https://github.com/JaimeHW/RSpice/commit/906e64c5cdebdc4f6c821a11f4c81afe0e88f8f9
 - id: review-20261128-license
-  title: "Retained Personal Use License v1.1"
-  url: "https://github.com/JaimeHW/RSpice/blob/e6af33b1312b44df70ff7807509a5b509497aba3/LICENSE"
+  title: Retained Personal Use License v1.1
+  url: https://github.com/JaimeHW/RSpice/blob/e6af33b1312b44df70ff7807509a5b509497aba3/LICENSE
+- id: maintenance-december
+  title: XSPICE bridge loading across prepared and manual deck routes
+  url: https://github.com/JaimeHW/RSpice/commit/dd6a8fe2912261d0a6cca9174ea6da3a2f6b359e
+- id: december-analysis-timing
+  title: 'Correction (control): honour set digital_delay_type and set xtrtol at each analysis'
+  url: https://github.com/JaimeHW/RSpice/commit/71609e4e3a7ca482d95ca77b992f6644ca39151e
+- id: december-model-parameters
+  title: 'Correction (netlist): take model parameters after the parenthesized list'
+  url: https://github.com/JaimeHW/RSpice/commit/3e93ea2a07f663694365f4ef4eb974251a10e468
+- id: december-continued-controls
+  title: 'Correction (netlist): read a continued control command as one command'
+  url: https://github.com/JaimeHW/RSpice/commit/2a29296708efa5d7ac23bfd2ed317478e0195416
+- id: december-event-net-publishing
+  title: 'Performance (transient): publish only the event nets that changed since the last point'
+  url: https://github.com/JaimeHW/RSpice/commit/147864f5ab5804defeea4edaf3fe76e58226a25b
+- id: december-bridge-selection
+  title: 'Correction (netlist): let pre_set choose a circuit''s bridges on every route'
+  url: https://github.com/JaimeHW/RSpice/commit/b053ce6a5fad911db86a465012ceac951fe6d45c
+- id: december-pss-charge-history
+  title: 'Correction (pss): start a Verilog-A charge''s history with its period'
+  url: https://github.com/JaimeHW/RSpice/commit/f773aefad9842fbaf1733a50f16812442be65d24
 relations:
-  - { company: analog-devices, kind: organization-named-in-source, source: notice }
+- company: analog-devices
+  kind: organization-named-in-source
+  source: notice
 ---
+
+### Scope and limits
+
+The December 13 change introduces RSpice License 2.0. Standard features permit commercial use at any organization size. Advanced features include periodic and quasi-periodic steady-state analyses and analyses about those states; free use covers personal purposes, organizations with fewer than 250 employees and less than US$10 million annual revenue, and eligible educational teaching and academic research. Large-organization evaluation lasts 60 days per person from first advanced-feature use; continued use requires a commercial license. Organization and contracted-research definitions also apply. [License change](#source-license-change) · [Current terms](#source-license-v2).
+
+Unmodified copies may be shared without charge with the terms included. Modified redistribution, product embedding and functionality offered to outsiders through hosted services, APIs or automated agents require a separate written agreement. These are source-available terms, not an unrestricted open-source grant. The pinned NOTICE names Analog Devices only in the terms for redistributed BSIM-SOI model packages; the relation does not attribute RSpice development or maintenance to Analog Devices. [License](#source-license-v2) · [Model notices](#source-notice).
+
+The December 14 first-parent checkpoint updates model/parts-table sizing and interaction, including regression changes in `crates/rspice-app/src/feature_tests/models/parts_lists.rs`. It establishes workbench maintenance, not a solver-accuracy improvement or a numbered release. [Latest meaningful checkpoint](#source-activity-20261214).
 
 ### Implementation
 
@@ -166,6 +197,10 @@ PSTB explicitly refuses an event orbit crossing an ideal switch controlled by ci
 
 ### Maintenance evidence
 
+The December 22 changes load XSPICE bridge files on every prepared/manual deck route, honor per-analysis `digital_delay_type` and `xtrtol`, parse continued control commands and accept model parameters after parenthesized lists. Earlier same-day repairs initialize Verilog-A PSS charge history and publish only changed event nets. These are compatibility and execution corrections, not universal SPICE conformance or independently validated electrical results. [Latest technical checkpoint](#source-maintenance-december) · [Related correction](#source-december-analysis-timing) · [Related correction](#source-december-model-parameters) · [Related correction](#source-december-continued-controls) · [Related correction](#source-december-event-net-publishing) · [Related correction](#source-december-bridge-selection) · [Related correction](#source-december-pss-charge-history).
+
+The reviewed meaningful first-parent commit is `dd6a8fe2912261d0a6cca9174ea6da3a2f6b359e`, with UTC committer timestamp 2026-12-22T09:38:28Z.
+
 The earlier reviewed checkpoint was `b7a089985ebd82199950ff35ee1b4086fabfdc9a` (October 24, 2026 UTC), verified on the captured canonical default branch's first-parent history. It implements internal HDL signal tracing; the preceding October 22 assertion-reporting change is also retained on that history. Latest raw activity and twelve UTC monthly buckets remain separate from the manually reviewed implementation checkpoint. [Meaningful tracing change](#source-activity) · [Assertion implementation](#source-review-20261024-assertions).
 
 Reviewed in November. The new LTspice special-function path implements PHASEDET, SAMPLEHOLD, MODULATOR and VARISTOR through analog behavioral hosts, with parameter checks and transient regression probes. Tests include upstream-recorded LTspice reference values, which were not independently reproduced. The implementation explicitly accepts Td without applying a delay for these four devices, and requires exactly one SAMPLEHOLD control mode. This does not establish complete LTspice compatibility. The later corpus-status update marks a PSpice deck accepted/ready without establishing electrical equivalence. [Implementation and regressions](#source-review-20261107-implementation) · [Retained device code](#source-review-20261107-retained).
@@ -179,14 +214,6 @@ Reviewed November 25. The current source distinguishes driven conversion noise f
 The November 24 signal-integrity implementation separates random and deterministic jitter by fitting the crossing histogram's tails on a Q scale, with a shared Gaussian tail weight. It derives total jitter at a chosen BER and separates counted bathtub points from extrapolated curves; fewer than 400 crossings do not establish a tail fit. The retained seeded regressions cover Gaussian, sinusoidal and mixed jitter, including insufficient samples. Clock-triggered acquisitions and two- to four-level eye measurements extend the simulated-waveform workflow. The eye logic declines to report a noise-derived BER when level spread does not support the random-noise assumption. These are modeled-waveform statistics and extrapolations, not measured BER or independently established compliance. [Eye implementation](#source-review-20261128-eye) · [Fit and regressions](#source-review-20261128-jitter) · [Measurement logic](#source-review-20261128-eye-measurements).
 
 November 28 corrects the results path to integrate retained output and input-referred spectral densities over the analysis band when run summaries lack those figures, distinguish absent data from numeric zero, and admit HBNOISE to the existing spectrum viewer. These changes are result handling, not evidence of a newly implemented noise solver. The same day's source removes the now-unused Model Hub client and associated storage/transport code; this is not evidence that separately configured local device models have been removed. Existing conventional Design/Simulation and separately evidenced AI-ASSISTED development classifications remain unchanged. Upstream code and regression cases were inspected but not executed. [Noise integration](#source-review-20261128-activity) · [HBNOISE routing](#source-review-20261128-hbnoise) · [Client removal](#source-review-20261128-model-hub).
-
-### Scope and limits
-
-The December 13 change introduces RSpice License 2.0. Standard features permit commercial use at any organization size. Advanced features include periodic and quasi-periodic steady-state analyses and analyses about those states; free use covers personal purposes, organizations with fewer than 250 employees and less than US$10 million annual revenue, and eligible educational teaching and academic research. Large-organization evaluation lasts 60 days per person from first advanced-feature use; continued use requires a commercial license. Organization and contracted-research definitions also apply. [License change](#source-license-change) · [Current terms](#source-license-v2).
-
-Unmodified copies may be shared without charge with the terms included. Modified redistribution, product embedding and functionality offered to outsiders through hosted services, APIs or automated agents require a separate written agreement. These are source-available terms, not an unrestricted open-source grant. The pinned NOTICE names Analog Devices only in the terms for redistributed BSIM-SOI model packages; the relation does not attribute RSpice development or maintenance to Analog Devices. [License](#source-license-v2) · [Model notices](#source-notice).
-
-The December 14 first-parent checkpoint updates model/parts-table sizing and interaction, including regression changes in `crates/rspice-app/src/feature_tests/models/parts_lists.rs`. It establishes workbench maintenance, not a solver-accuracy improvement or a numbered release. [Latest meaningful checkpoint](#source-activity-20261214).
 
 ### Development provenance
 

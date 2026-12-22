@@ -12,7 +12,7 @@ developmentEvidence:
   reviewedAt: '2026-10-18'
 access: "BSD-3-Clause Python/C++ source and versioned releases; requires a supported external HDL simulator and compatible Python/native build setup. The 2.1 pytest plugin is opt-in and its API is experimental."
 addedAt: "2026-09-05"
-reviewedAt: "2026-12-05"
+reviewedAt: '2026-12-22'
 relations:
   - company: cadence
     kind: organization-named-in-source
@@ -101,7 +101,29 @@ sources:
   - id: "company-sponsors"
     title: "cocotb project sponsors"
     url: "https://www.cocotb.org/"
+  - id: clang-coverage-aggregation
+    title: "Repair Clang coverage aggregation in the nox tool"
+    url: https://github.com/cocotb/cocotb/commit/055b54b94b0e33c9ca5851c77fee4a87dd04f974
+  - id: test-decorator-migration
+    title: "Deprecate legacy test arguments in favor of skipif and xfail"
+    url: https://github.com/cocotb/cocotb/commit/3b9d96a2269271a1ae368b2254db1e2571b37cf2
+  - id: development-cpp-standard
+    title: "Require C++20 for development builds"
+    url: https://github.com/cocotb/cocotb/commit/70f63c1bbebc314dc8b5bd5798475d1f4c7bf344
+  - id: lock-retry-order
+    title: "Preserve task queue position when retrying lock acquisition"
+    url: https://github.com/cocotb/cocotb/commit/77f02defbbd8c5bed4b43c6b254ce845fe42852a
+  - id: logic-bit-unpickling
+    title: "Repair Logic and Bit object unpickling"
+    url: https://github.com/cocotb/cocotb/commit/90235855ff4b4a0727b51549973319f880a8bf3f
+  - id: verilator-debug-switch
+    title: "Add the Verilator runtime debug switch"
+    url: https://github.com/cocotb/cocotb/commit/a6038ee0747e1a412fac499855477c2aa7bed724
 ---
+
+### Scope and limits
+
+Python testbenches drive and observe HDL through a supported external simulator. The 2.1 pytest plugin remains experimental; electrical solving needs an analog-capable external engine, and direct analog-domain access remains limited. Development builds require C++20, with the December decorator migration applying beyond 2.1.0. [Release and plugin boundary](#source-pytest-guide) · [AMS limitations](#source-mixed-signal-testbench) · [Development build requirement](#source-development-cpp-standard) · [Decorator migration](#source-test-decorator-migration).
 
 ### Implementation
 
@@ -111,9 +133,11 @@ Coroutine scheduling, triggers and simulator bindings drive and observe HDL thro
 
 ### Maintenance evidence
 
-The September 30 change propagates cancellation to a waiting bridge thread and re-raises it in the wrapper task, with tests for explicit cancellation and end-of-test cleanup. This is a runtime-correctness checkpoint, distinct from nearby automated dependency/workflow updates. [Reviewed change](#source-activity-refresh).
+The December development branch deprecates `cocotb.test` arguments `skip`, `expect_fail` and `expect_error` in favor of `skipif` and `xfail`, and raises the native build requirement to C++20. These changes are beyond the reviewed 2.1.0 release. Runtime repairs preserve queue position when retrying `Lock.acquire()` and correct `Logic`/`Bit` unpickling; the Verilator integration also gains a `--debug` runtime switch. [Decorator migration](#source-test-decorator-migration) · [Build requirement](#source-development-cpp-standard) · [Lock ordering](#source-lock-retry-order) · [Unpickling repair](#source-logic-bit-unpickling) · [Debug switch](#source-verilator-debug-switch).
 
-The October 15, 2026 release/source review did not recapture repository history. The November 15 review below uses a separate, later repository capture.
+The latest reviewed meaningful commit, December 21 at 15:02:55 UTC, repairs Clang coverage aggregation in executable nox tooling by separating function merges. It is build/test maintenance rather than a new testbench API. [Coverage repair](#source-clang-coverage-aggregation).
+
+The September 30 change propagates cancellation to a waiting bridge thread and re-raises it in the wrapper task, with tests for explicit cancellation and end-of-test cleanup. This is a runtime-correctness checkpoint, distinct from nearby automated dependency/workflow updates. [Reviewed change](#source-activity-refresh).
 
 Version 2.1.0 was published August 30, 2026. Its TaskManager runs child awaitables concurrently, waits for cleanup and propagates grouped errors; failure normally cancels sibling tasks unless continuation is configured. The opt-in pytest plugin provides HDL build/run fixtures, test collection and selection, and regression reporting. Its API is explicitly experimental and expected to change. These released operations support conventional Verification. [Release notes](#source-release-2-1) · [TaskManager implementation](#source-task-manager) · [Plugin implementation](#source-pytest-plugin) · [Setup and limits](#source-pytest-guide)
 

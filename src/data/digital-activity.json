@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-21",
-  "capturedAt": "2026-12-21T14:55:24.645Z",
+  "reviewedAt": "2026-12-22",
+  "capturedAt": "2026-12-22T11:05:32.183Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -46,9 +46,9 @@
       "kind": "github",
       "repository": "cocotb/cocotb",
       "repositoryId": 10651005,
-      "capturedAt": "2026-12-05T02:14:48.695Z",
+      "capturedAt": "2026-12-22T10:58:27.562Z",
       "defaultBranch": "master",
-      "headSha": "803dc090d3b7469f3b428afc7087e6720ad74f93",
+      "headSha": "9174f2ff4156477f6f092099a8c4e7386acf0b4e",
       "commits": [
         38,
         59,
@@ -61,11 +61,11 @@
         34,
         90,
         53,
-        4
+        31
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-11-19",
-      "lastMeaningfulCommitSha": "75c83c237377b9eaf4c817f8d6e0543322822b9b"
+      "lastCommitAt": "2026-12-22",
+      "lastMeaningfulCommitAt": "2026-12-21",
+      "lastMeaningfulCommitSha": "055b54b94b0e33c9ca5851c77fee4a87dd04f974"
     },
     "coresmith": {
       "kind": "github",
@@ -522,9 +522,9 @@
       "kind": "github",
       "repository": "verilator/verilator",
       "repositoryId": 191842184,
-      "capturedAt": "2026-12-05T02:14:48.695Z",
+      "capturedAt": "2026-12-22T10:58:27.562Z",
       "defaultBranch": "master",
-      "headSha": "b65c78bb9dbc6f4d436c67ad1dd06d56378516b0",
+      "headSha": "d0b4a4a45a24e2d8ddf62d6c0a7b77ecb8604134",
       "commits": [
         106,
         192,
@@ -537,11 +537,11 @@
         285,
         386,
         465,
-        73
+        219
       ],
-      "lastCommitAt": "2026-12-05",
-      "lastMeaningfulCommitAt": "2026-11-28",
-      "lastMeaningfulCommitSha": "d986a209210fccb4071f9f04694333eba7b6e8bf"
+      "lastCommitAt": "2026-12-22",
+      "lastMeaningfulCommitAt": "2026-12-22",
+      "lastMeaningfulCommitSha": "d0b4a4a45a24e2d8ddf62d6c0a7b77ecb8604134"
     },
     "vitamin": {
       "kind": "github",
@@ -1010,9 +1010,9 @@
       "kind": "github",
       "repository": "chipsalliance/chisel",
       "repositoryId": 34695562,
-      "capturedAt": "2026-12-05T02:14:48.695Z",
+      "capturedAt": "2026-12-22T10:58:27.562Z",
       "defaultBranch": "main",
-      "headSha": "3c131d18422d938236749f52b04169b4b1685c21",
+      "headSha": "329bb89863ddec5b6df25dc556132a7ab20fbf56",
       "commits": [
         50,
         24,
@@ -1025,11 +1025,11 @@
         16,
         27,
         24,
-        3
+        21
       ],
-      "lastCommitAt": "2026-12-03",
-      "lastMeaningfulCommitAt": "2026-11-13",
-      "lastMeaningfulCommitSha": "2a75ff9465fd5bcc258f9e90fff5b80dfae3218d"
+      "lastCommitAt": "2026-12-21",
+      "lastMeaningfulCommitAt": "2026-12-18",
+      "lastMeaningfulCommitSha": "922b77ac7599b814d552f6b00badcae9316fe756"
     },
     "calyx": {
       "kind": "github",
@@ -2191,9 +2191,9 @@
       "kind": "github",
       "repository": "celox-sim/celox",
       "repositoryId": 1169247221,
-      "capturedAt": "2026-12-18T10:12:16.486Z",
+      "capturedAt": "2026-12-22T10:58:27.562Z",
       "defaultBranch": "master",
-      "headSha": "fe3129ae45334e27f6aa70af4814877ae5ddcea3",
+      "headSha": "c34eb173d2bfdedaeecba62c6fec30f5b4f2bc72",
       "commits": [
         0,
         80,
@@ -2206,11 +2206,11 @@
         128,
         866,
         1082,
-        627
+        1020
       ],
-      "lastCommitAt": "2026-12-18",
-      "lastMeaningfulCommitAt": "2026-12-18",
-      "lastMeaningfulCommitSha": "0b6bfe9403317be24cd909a99acc7e9371490ae6"
+      "lastCommitAt": "2026-12-21",
+      "lastMeaningfulCommitAt": "2026-12-21",
+      "lastMeaningfulCommitSha": "b8b026833b3cb9dea8fb4719cefb21bc41f0d1fa"
     },
     "autombist": {
       "kind": "github",
@@ -4311,6 +4311,56 @@
       "lastCommitAt": "2026-12-14",
       "lastMeaningfulCommitAt": "2026-12-14",
       "lastMeaningfulCommitSha": "f4829e37a51cbf2cba7658c181cbe4e599ca397e"
+    },
+    "sv-parser": {
+      "kind": "github",
+      "repository": "dalance/sv-parser",
+      "repositoryId": 195226023,
+      "capturedAt": "2026-12-22T11:05:32.183Z",
+      "defaultBranch": "master",
+      "headSha": "48ac02e5976f867a94de84827a003e18d7e7cc15",
+      "commits": [
+        0,
+        0,
+        4,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lastCommitAt": "2026-06-10",
+      "lastMeaningfulCommitAt": "2026-06-10",
+      "lastMeaningfulCommitSha": "48ac02e5976f867a94de84827a003e18d7e7cc15"
+    },
+    "vunit": {
+      "kind": "github",
+      "repository": "VUnit/vunit",
+      "repositoryId": 26829379,
+      "capturedAt": "2026-12-22T11:05:32.183Z",
+      "defaultBranch": "master",
+      "headSha": "5d6ff35471fcd9e1441aadbc4717358c6b558984",
+      "commits": [
+        18,
+        13,
+        13,
+        9,
+        1,
+        0,
+        0,
+        2,
+        24,
+        46,
+        2,
+        0
+      ],
+      "lastCommitAt": "2026-11-16",
+      "lastMeaningfulCommitAt": "2026-10-29",
+      "lastMeaningfulCommitSha": "a8675dc620e39b54e5373d66fcff0d066a2b8a32"
     }
   }
 }
