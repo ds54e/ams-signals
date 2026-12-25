@@ -2,7 +2,7 @@
 name: KPEX
 aliases:
 - KLayout-PEX
-description: Layout parasitic extraction infrastructure combining KLayout connectivity and process stacks with Magic, FasterCap and an internal 2.5D engine. PEX25D exchange, RC partitioning and field-solver calibration patterns support extraction development; collecting raw capacitance matrices does not establish coefficient fitting or foundry-qualified accuracy.
+description: Layout parasitic extraction (PEX) infrastructure combining KLayout connectivity and process stacks with Magic, FasterCap and an internal 2.5D engine. Releases through v0.17.0 add PEX25D exchange, saved-result replay, LVS-matched port ordering and calibration patterns; collecting raw capacitance matrices does not establish coefficient fitting or foundry-qualified accuracy.
 scope:
   layout:
     ai: false
@@ -16,7 +16,7 @@ developmentEvidence:
   reviewedAt: '2026-10-12'
 access: Public Python implementation under GPL-3.0-or-later, classified Beta by the project since version 0.9.0. Extraction backends, KLayout and process-specific technology/LVS data are required; the internal 2.5D engine remains under development.
 addedAt: '2026-09-07'
-reviewedAt: '2026-12-22'
+reviewedAt: '2026-12-25'
 sources:
 - id: site
   title: Official KPEX overview and backend status
@@ -188,6 +188,15 @@ sources:
 - id: december-capacitance-order
   title: 'Merge pull request #1030 from iic-jku/order-independent-capacitance-results'
   url: https://github.com/iic-jku/kpex/commit/fe1c6955d91322d51c757b0c7dd5ad5705de7c59
+- id: release-0163
+  title: KPEX version 0.16.3 release
+  url: https://github.com/iic-jku/kpex/releases/tag/v0.16.3
+- id: release-0170
+  title: KPEX version 0.17.0 release
+  url: https://github.com/iic-jku/kpex/releases/tag/v0.17.0
+- id: maintenance-20261224
+  title: VACASK netlist writer real-number formatting fix
+  url: https://github.com/iic-jku/kpex/commit/5180f83e48cf36fec330e1067001fbc0ccbb32e6
 ---
 
 ### Scope and limits
@@ -212,13 +221,13 @@ The November 24 project rename is separate from the saved activity capture. The 
 
 ### Maintenance evidence
 
-December 21–22 corrections join terminals beyond either rectangle end symmetrically, handle contacts in end rectangles, bound replayed pins and check removed devices in saved results. Checked reports precede netlist output; resistance triangulation fallback, order-independent capacitance extraction and faster small-capacitance merging extend the December 18 PEXInput work. Source versions 0.16.x do not establish published releases: reviewed tags/releases still stop at v0.15.0. Regression coverage does not establish foundry-qualified accuracy. [Latest technical checkpoint](#source-maintenance-december) · [Related correction](#source-december-end-contacts) · [Related correction](#source-december-gerber-evidence) · [Related correction](#source-december-replay-pin-bounds) · [Related correction](#source-december-removed-devices) · [Related correction](#source-december-checked-reports) · [Related correction](#source-december-capacitance-merging) · [Related correction](#source-december-triangulation-fallback) · [Related correction](#source-december-capacitance-order).
+Versions 0.16.3 (December 22, 2026) and 0.17.0 (December 24, 2026) were published on GitHub. Release v0.16.3 ships saved extraction result replay (`kpex_result.json` format version 2), replaces `--gds` with `--layout` (including Gerber support in `kpex pex25d --layout`) and moves field-solver plugins to the `kpex.field_solvers.v1` entry point. Release v0.17.0 adds large-layout extraction speedups, resistance modeling between adjacent contacts, `.SUBCKT` port ordering matched to `--schematic` LVS pins, separate ports per pin label across 2.5D modes, embedded schematics in `--from-pex-input` bundles, IHP `digisub` p-well capacitances, GF180 isolated substrate and LVPWELL label ports, and explicit `--report-resistances`/`--report-caps` flags. Post-v0.17.0 first-parent merge `5180f83e48cf36fec330e1067001fbc0ccbb32e6` (2026-12-24T23:26:37Z, PR 1172) updates the VACASK netlist writer to emit large whole numbers and integer scales as reals, forming the latest reviewed meaningful checkpoint. [Version 0.16.3](#source-release-0163) · [Version 0.17.0](#source-release-0170) · [Latest checkpoint](#source-maintenance-20261224).
 
-The reviewed meaningful first-parent commit is `60e10933b6a5c10775e0f0b31e7505a149d2e16e`, with UTC committer timestamp 2026-12-22T04:05:38Z.
+Earlier December 21–22 corrections (`60e10933b6a5c10775e0f0b31e7505a149d2e16e`, 2026-12-22T04:05:38Z) joined terminals beyond either rectangle end symmetrically, handled contacts in end rectangles, bounded replayed pins and checked removed devices in saved results. Checked reports preceded netlist output; resistance triangulation fallback, order-independent capacitance extraction and faster small-capacitance merging extended the December 18 PEXInput work prior to the v0.16.3 and v0.17.0 releases. Regression coverage does not establish foundry-qualified accuracy. [Earlier December checkpoint](#source-maintenance-december) · [Related correction](#source-december-end-contacts) · [Related correction](#source-december-gerber-evidence) · [Related correction](#source-december-replay-pin-bounds) · [Related correction](#source-december-removed-devices) · [Related correction](#source-december-checked-reports) · [Related correction](#source-december-capacitance-merging) · [Related correction](#source-december-triangulation-fallback) · [Related correction](#source-december-capacitance-order).
 
-The December 18, 2026 first-parent integration of PR #850 adds self-contained `PEXInput` preparation and replay through `--out-pex-input`, `--prepare-only` and `--from-pex-input`. It also supports result-based re-emission with input-byte verification. [Input preparation and replay](#source-pex-input-integration) · [PEXInput implementation](#source-pex-input-format).
+The December 18, 2026 first-parent integration of PR #850 added self-contained `PEXInput` preparation and replay through `--out-pex-input`, `--prepare-only` and `--from-pex-input`, alongside result-based re-emission with input-byte verification, now released in v0.16.3 and updated in v0.17.0. [Input preparation and replay](#source-pex-input-integration) · [PEXInput implementation](#source-pex-input-format).
 
-Version 0.15.0, published on December 10, 2026, separately adds DSPF network reduction, ring and diagonal-via resistance fixes, and revised field-solver calibration boundaries. The later input-replay functionality is not part of that release. KPEX retains its KLayout-PEX alias and dedicated parasitic PEX scope. [Version 0.15.0](#source-release-0150).
+Version 0.15.0, published on December 10, 2026, separately added DSPF network reduction, ring and diagonal-via resistance fixes, and revised field-solver calibration boundaries (predating the later `PEXInput` replay functionality shipped in v0.16.3 and v0.17.0). KPEX retains its KLayout-PEX alias and dedicated parasitic PEX scope. [Version 0.15.0](#source-release-0150).
 
 Stable v0.5.3 was published September 30, 2026, including SKY130 fixes, device-to-SPICE mapping and RC-netlist correctness work. The substantive implementation reconnects device terminals to extracted resistor-network nodes, preserves multi-label ports and checks the emitted netlist against LVS connectivity. Its following version bump remains release metadata rather than that implementation checkpoint. [Earlier release](#source-release) · [RC corrections](#source-activity-refresh).
 
@@ -248,4 +257,4 @@ The contribution changes terminal/node identity propagation through extraction s
 
 ### Selection boundary
 
-The project provides a reusable domain workflow with continued technical maintenance. Reviewed source and regression evidence do not constitute independent electrical or process qualification. [Implementation](#source-code) · [Maintenance](#source-maintenance-december).
+The project provides a reusable domain workflow with continued technical maintenance. Reviewed source and regression evidence do not constitute independent electrical or process qualification. [Implementation](#source-code) · [Latest checkpoint](#source-maintenance-20261224).

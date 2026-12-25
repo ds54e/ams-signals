@@ -1,0 +1,34 @@
+{
+  "id": "hewlett-packard-enterprise-2026-09-microring-verilog-a-optical-io-codesign",
+  "when": {
+    "start": "2026-09-29",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "hewlett-packard-enterprise"
+  ],
+  "people": [],
+  "headline": "Hewlett Packard Labs authors publish Verilog-A co-design framework for 200+ Gb/s optical I/O",
+  "fact": "In a September 29, 2026 arXiv preprint, authors from Hewlett Packard Labs (Hewlett Packard Enterprise) and Texas A&M University present a physical and Verilog-A modeling framework for electronic-photonic co-design of 200+ Gb/s per lane silicon microring modulator optical interconnects. The paper translates coupled carrier-dispersion, cavity, and thermal dynamics into Verilog-A circuit models connected to driver loading, electrical package parasitics, and receiver equalization in a proposed Spectre testbench for end-to-end transceiver link evaluation. This record captures the preprint’s technical disclosure without independently executing its models.",
+  "sources": [
+    {
+      "title": "Co-design of Silicon Microring Modulator beyond 200 Gb/s per Lane: Device Physics, Operating Point, and Compact Models for Scale-Up and Scale-Out Optical I/O (arXiv abstract)",
+      "url": "https://arxiv.org/abs/2609.36690",
+      "kind": "paper",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-25",
+      "status": "available",
+      "summary": "arXiv record submitted September 29, 2026 describing an electronic-photonic physical and Verilog-A modeling framework for 200G/400G optical transceiver links."
+    },
+    {
+      "title": "Co-design of Silicon Microring Modulator beyond 200 Gb/s per Lane (PDF)",
+      "url": "https://arxiv.org/pdf/2609.36690",
+      "kind": "paper",
+      "checkedAt": "2026-12-25",
+      "status": "available",
+      "summary": "Full preprint text identifying five Hewlett Packard Labs, Hewlett Packard Enterprise authors (Milpitas, CA) and detailing Verilog-A cavity/thermal models and a Spectre co-simulation testbench."
+    }
+  ],
+  "addedAt": "2026-12-25"
+}

@@ -2,7 +2,7 @@
 name: Zams
 aliases:
 - zams
-description: Rust analog, RF and mixed-signal circuit solver with SPICE/Spectre input, OSDI models, Verilog-AMS elaboration and gm/Id sizing workflows. Version 0.15.2 builds on a redesigned CLI and Xezim-first co-simulation with solver corrections and portable model installation; platform, backend and experimental sensitivity limits remain.
+description: Rust analog, RF and mixed-signal circuit solver with SPICE/Spectre input, OSDI models, Verilog-AMS elaboration and gm/Id sizing workflows. Version 0.36.0 adds reduced-Newton RC solving, equivalence, SI, PMIC and power-FSM studies, flight recording and 64-port Touchstone step responses; pre-1.0 CLI, platform and solver limits remain.
 scope:
   design:
     ai: false
@@ -17,7 +17,7 @@ developmentEvidence:
   reviewedAt: '2026-12-12'
 access: Apache-2.0 original source with Linux x86_64/aarch64 and Windows x64 CLI binaries. External models, PDKs, OpenVAF and co-simulation toolchains retain their own terms; specialized dbeta sizing needs a KT5-shaped deck.
 addedAt: '2026-12-12'
-reviewedAt: '2026-12-22'
+reviewedAt: '2026-12-25'
 sources:
 - id: code
   title: Canonical Zams implementation
@@ -122,30 +122,45 @@ sources:
 - id: cosim-v0152
   title: Runner Protocol V2 and backend setup
   url: https://github.com/ds54e/zams/blob/f491c9544b23843cc605acfccf82b8f0c3c13628/docs/cosim.md
+- id: release-v0360
+  title: Zams version 0.36.0 release
+  url: https://github.com/ds54e/zams/releases/tag/v0.36.0
+- id: maintenance-v0360
+  title: OSDI BSIM4 and post-layout RC transient integration
+  url: https://github.com/ds54e/zams/commit/dd5dabfc27efb3dea0a6cbcff9091a987f05cab4
+- id: overview-v0360
+  title: Version 0.36.0 overview and pre-1.0 compatibility notice
+  url: https://github.com/ds54e/zams/blob/a2b674971ce90b9a8a11cda2e9e5275a49194e96/README.md
+- id: limits-v0360
+  title: Version 0.36.0 solver, sweep and power-domain limits
+  url: https://github.com/ds54e/zams/blob/dd5dabfc27efb3dea0a6cbcff9091a987f05cab4/docs/limits.md
+- id: changelog-v0360
+  title: Release progression through version 0.36.0
+  url: https://github.com/ds54e/zams/blob/a2b674971ce90b9a8a11cda2e9e5275a49194e96/CHANGELOG.md
 relations: []
 ---
 
 ### Scope and limits
 
-Design covers gm/Id sizing-table extraction and specialized numerical sizing or bounded controller-policy search; the dbeta workflow expects a KT5-shaped deck and is not general analog synthesis. Simulation covers analog/RF solving and mixed-signal execution. DSPF/SPEF consumption and RC reduction do not supply Layout extraction. [Sizing](#source-sizing) · [Controller search](#source-rescue) · [Current scope](#source-overview-v0152).
+Design covers gm/Id sizing-table extraction and specialized numerical sizing or bounded controller-policy search; the dbeta workflow expects a KT5-shaped deck and is not general analog synthesis. Simulation covers analog/RF solving and mixed-signal execution. DSPF/SPEF consumption and RC reduction do not supply Layout extraction. [Sizing](#source-sizing) · [Controller search](#source-rescue) · [Current overview](#source-overview-v0360) · [Earlier scope](#source-overview-v0152).
 
-Prebuilt Linux binaries require glibc 2.39. Foundry OSDI MOS transients using `.ic` or `uic` with ideal voltage supplies can fail startup constraints; the documented ring-oscillator workaround omits `.ic` and uses a short current pulse. Unsupported model behavior remains bounded by the documented solver contract. [Platform requirements](#source-overview-v0152) · [Startup limits](#source-limits-v0152).
+Zams v0.36.0 remains pre-1.0, so CLI options, JSON schemas and runner protocols may still change between releases. Prebuilt Linux binaries require glibc 2.39. Foundry OSDI MOS transients using `.ic` or `uic` with ideal voltage supplies can still hit startup constraints; Zams recovers mixed-unit charge clamps and documents removing `.ic`/`uic` in favor of a short current pulse when rings fail to start. Pre-allocation caps enforce 1,000,000 sweep points, 100,000,000 `.tran` points and bounded power-FSM domain/sample sizes; unsupported typed Verilog-AMS or model behaviors fail closed under the solver contract. [Current overview](#source-overview-v0360) · [Current limits](#source-limits-v0360) · [Earlier limits](#source-limits-v0152).
 
-Runner Protocol V2 supports four-state logic, real/wreal ports and Norton UDN contributions. Celox supports wide packed ports, while the standalone Veryl runner retains its 64-bit per-port limit. Legacy V1 remains two-state with 1–64-bit ports and rejects sampled X/Z. Raw bidirectional wires and VPI synchronization remain Xezim/Icarus features; availability is backend- and platform-specific. [Backend contract](#source-cosim-v0152) · [Current limits](#source-limits-v0152).
+Runner Protocol V2 supports four-state logic, real/wreal ports and Norton UDN contributions. Celox supports wide packed ports, while the standalone Veryl runner retains its 64-bit per-port limit. Legacy V1 remains two-state with 1–64-bit ports and rejects sampled X/Z. Raw bidirectional wires and VPI synchronization remain Xezim/Icarus features; availability is backend- and platform-specific. [Backend contract](#source-cosim-v0152) · [Current limits](#source-limits-v0360).
 
-MX disk checkpoints preserve limiter history and pending damping decisions from v0.15.0; regenerate older checkpoints. Coupled incremental execution reuses one prefix while the digital peer replays from zero, and `--verify-cold` provides a comparison path. Transient adjoints still use a fixed grid and terminal-voltage objectives, support cx/ax rather than mx, and reject adaptive stepping and specified startup modes. Opt-in chgtol/`--accuracy fast` can shift edge times and is unsuitable for timing signoff or nodes below 10 fF; changing charge tolerance invalidates reuse. [Checkpoint and accuracy limits](#source-limits-v0152).
+MX disk checkpoints preserve limiter history and pending damping decisions from v0.15.0; regenerate older checkpoints. Coupled incremental execution reuses one prefix while the digital peer replays from zero, and `--verify-cold` provides a comparison path. Checkpointed transient adjoints still reject `--preset mx` and require memoryless OSDI devices, supporting fixed-grid terminal-voltage objectives rather than arbitrary adaptive startup modes. Opt-in chgtol/`--accuracy fast` can shift edge times and is unsuitable for timing signoff or nodes below 10 fF; changing charge tolerance invalidates reuse. [Current limits](#source-limits-v0360).
 
 ### Implementation
 
-Six Rust crates provide circuit IR, deterministic math, OSDI loading, Verilog-AMS elaboration, numerical solving and the CLI. Implemented analyses span operating point, DC, AC, transient, noise, stability, sensitivity, S-parameters and specialized periodic workflows, with maturity and compact-model limits varying by operation. [Architecture](#source-overview) · [Current implementation](#source-overview-v0152).
+Six Rust crates provide circuit IR, deterministic math, OSDI loading, Verilog-AMS elaboration, numerical solving and the CLI. Implemented analyses span operating point, DC, AC, transient, noise, stability, sensitivity, S-parameters and specialized periodic workflows, with maturity and compact-model limits varying by operation. [Architecture](#source-overview) · [Current overview](#source-overview-v0360).
 
-Versions 0.12–0.15.2 introduce a redesigned 17-command CLI, Xezim-first co-simulation, Runner Protocol V2, portable OSDI archives and zero-Python PDK installation. Version 0.15.0 adds OSDI `$simparam`, DcopCache, nested homotopy, Celox 0.17.0 and coupled incremental sweeps. Version 0.15.2 adds block-local SCC DC solving, TICER MaxTau early exit, RF/RC timestep corrections and opt-in charge-tolerance acceleration. [Release changes](#source-changelog-v0152) · [Executable integration](#source-maintenance-v0152).
+Versions 0.12–0.15.2 established the redesigned CLI, Xezim-first co-simulation, Runner Protocol V2, portable OSDI archives, zero-Python PDK installation, DcopCache, nested homotopy, Celox 0.17.0, block-local SCC DC solving and TICER MaxTau early exit. Subsequent releases v0.31.1–v0.36.0 add PMIC studies (`zams study pmic`), stepped-sine FRA (`stb --fra`), waveform equivalence checking (`zams study equiv`), binary numerical flight recording (`--flight-record`), `--reduced-newton auto` passive reduction with PassiveSchur unlatch (`PBORDER4`), symmetric LDL^T factorization, `.meas tran` error-bar grading (`--error-bars`), simulation-free SI checks (`zams check si`), worst-case centering (`zams study center`), sampled rail replay (`zams study power-fsm`), 64-port Touchstone step/ramp/pulse export (`zams sp step`) and OSDI BSIM4/host/condense refinements for `ax`/`mx` post-layout RC transient performance. [Release changes through v0.36.0](#source-changelog-v0360) · [Earlier v0.15.2 changelog](#source-changelog-v0152) · [Latest executable integration](#source-maintenance-v0360).
 
 ### Maintenance evidence
 
-The latest reviewed meaningful main first-parent checkpoint is `f491c9544b23843cc605acfccf82b8f0c3c13628`, committed 2026-12-22T03:40:31Z. Version 0.15.2 was published at 2026-12-22T04:33:26Z; later documentation commits do not replace that executable checkpoint. This follows the December 11 release candidate, December 12 v0.2.0 and subsequent solver, model and co-simulation maintenance. [Current commit](#source-maintenance-v0152) · [Release](#source-release-v0152) · [Initial candidate](#source-initial-rc) · [Earlier implementation](#source-activity).
+The latest reviewed meaningful `main` first-parent checkpoint is `dd5dabfc27efb3dea0a6cbcff9091a987f05cab4`, committed 2026-12-25T10:47:35Z, integrating OSDI BSIM4 C/Rust and post-layout `ax`/`mx` RC transient code and tests. Version 0.36.0 was published at 2026-12-25T12:56:36Z from release-packaging commit `a2b674971ce90b9a8a11cda2e9e5275a49194e96`, which does not replace the executable checkpoint. This continues directly from the December 11 release candidate, December 12 v0.2.0 and December 22 v0.15.2 (`f491c9544b23843cc605acfccf82b8f0c3c13628`) checkpoints. [Current commit](#source-maintenance-v0360) · [Version 0.36.0 release](#source-release-v0360) · [Earlier v0.15.2 checkpoint](#source-maintenance-v0152) · [Version 0.15.2 release](#source-release-v0152) · [Initial candidate](#source-initial-rc) · [Earlier implementation](#source-activity).
 
-Historical benchmark snapshots and upstream CI remain evidence only for their identified versions and configurations. In particular, the status snapshot retained at v0.11.0 labels its measurements v0.6.0, captured December 17; it is not a fresh v0.15.2 accuracy or speed result. No simulation benchmark or silicon comparison was independently reproduced for this review. [Historical snapshot](#source-status-current) · [Earlier CI](#source-ci-v043).
+All README benchmark speedups (including v0.36.0 SKY130 SAR ADC `ax`/`mx` comparisons against ngspice-47) and historical v0.6.0 status snapshots remain author-reported, version- and configuration-specific measurements. No simulation benchmark or silicon comparison was independently reproduced for this review. [Current overview](#source-overview-v0360) · [Historical snapshot](#source-status-current) · [Earlier CI](#source-ci-v043).
 
 ### Development provenance
 
@@ -153,4 +168,4 @@ The maintainer directly discloses AI-assisted development of the Rust solver imp
 
 ### Selection boundary
 
-Zams provides an independent Rust analog/RF/mixed-signal solver with compact-model loading, co-simulation and sizing workflows. Successive executable releases establish technical follow-through, while the concentrated December launch period leaves longer-term maintenance to future review. Benchmarks remain project-published and version-specific; a co-simulation adapter alone does not establish a separate Digital listing. [Current release](#source-release-v0152) · [Release progression](#source-changelog-v0152).
+Zams provides an independent Rust analog/RF/mixed-signal solver with compact-model loading, co-simulation and sizing workflows. Successive executable releases through v0.36.0 establish technical follow-through, while the concentrated December launch period leaves longer-term maintenance to future review. Benchmarks remain project-published and version-specific; a co-simulation adapter alone does not establish a separate Digital listing. [Current release](#source-release-v0360) · [Release progression](#source-changelog-v0360).

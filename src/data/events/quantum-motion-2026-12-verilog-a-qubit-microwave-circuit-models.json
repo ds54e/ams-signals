@@ -1,0 +1,42 @@
+{
+  "id": "quantum-motion-2026-12-verilog-a-qubit-microwave-circuit-models",
+  "when": {
+    "start": "2026-12-01",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "quantum-motion"
+  ],
+  "people": [],
+  "headline": "Quantum Motion authors publish Verilog-A qubit models for hybrid microwave circuit simulation",
+  "fact": "In a December 1, 2026 arXiv preprint, Quantum Motion authors Lorenzo Peri, Alberto Gomez-Saiz, and M. Fernando Gonzalez-Zalba formulate charge and spin qubit dynamics as modified-nodal-analysis-compatible circuits and implement them in Verilog-A for Cadence Spectre simulation. The paper embeds the Verilog-A qubit models inside hybrid quantum-classical microwave readout and control circuits, introducing quantum-state-resolved small-signal analyses, comparing dispersive and resonant readout circuits, and simulating a charge-qubit frequency tripler. These are author-reported preprint simulation results.",
+  "sources": [
+    {
+      "title": "Compact Models of Charge and Spin Qubits for Quantum Computing and Hybrid Quantum-Classical Microwave Circuit Simulations (arXiv abstract)",
+      "url": "https://arxiv.org/abs/2612.01906",
+      "kind": "paper",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-25",
+      "status": "available",
+      "summary": "arXiv record submitted December 1, 2026 describing MNA-compatible Verilog-A charge and spin qubit models for hybrid quantum-classical microwave circuit simulation."
+    },
+    {
+      "title": "Compact Models of Charge and Spin Qubits for Quantum Computing and Hybrid Quantum-Classical Microwave Circuit Simulations (PDF)",
+      "url": "https://arxiv.org/pdf/2612.01906",
+      "kind": "paper",
+      "checkedAt": "2026-12-25",
+      "status": "available",
+      "summary": "Full preprint text identifying all three authors with Quantum Motion (London, UK) and detailing Cadence Spectre Verilog-A co-simulation of microwave readout circuits and a frequency tripler."
+    },
+    {
+      "title": "Quantum Motion",
+      "url": "https://quantummotion.com/",
+      "kind": "company-page",
+      "checkedAt": "2026-12-25",
+      "status": "available",
+      "summary": "Company homepage identifying Quantum Motion as a silicon CMOS quantum-computing company."
+    }
+  ],
+  "addedAt": "2026-12-25"
+}

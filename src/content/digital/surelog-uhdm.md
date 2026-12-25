@@ -1,18 +1,21 @@
 ---
 name: "Surelog + UHDM"
 aliases: []
-description: "SystemVerilog preprocessing, parsing and elaboration stack that exports UHDM design models. Serialized models and VPI access let downstream synthesis, simulation, lint and formal tools consume a shared representation without implementing their own complete SystemVerilog frontend."
+description: "SystemVerilog and VHDL-2008/2019 preprocessing, parsing and elaboration stack that exports UHDM design models. Its default recursive-descent SystemVerilog parser, VHDL frontend, serialized models and VPI access let downstream synthesis, simulation, lint and formal tools consume a shared representation without implementing their own complete frontends."
 scope:
   design:
     ai: false
   aiDevelopment: assisted
 developmentEvidence:
   summary: "Integrated September changes explicitly credit Claude Code across a frontend-correctness campaign: preprocessing, instance parameter resolution and multidimensional default-pattern expansion. The attribution concerns these improvements to the existing Surelog/UHDM stack."
-  sources: ["development-preprocessor", "development-parameters", "development-arrays"]
+  sources:
+    - development-preprocessor
+    - development-parameters
+    - development-arrays
   reviewedAt: "2026-10-01"
 access: "Public source implementation; tool and environment requirements are documented by the project."
 addedAt: "2026-09-05"
-reviewedAt: "2026-11-15"
+reviewedAt: '2026-12-25'
 sources:
   - id: "code"
     title: "Canonical Surelog + UHDM repository"
@@ -69,28 +72,54 @@ sources:
   - id: "release-review-20261115"
     title: "Published Surelog v1.87 release"
     url: "https://github.com/chipsalliance/Surelog/releases/tag/v1.87"
+  - id: release-1-95
+    title: "Published Surelog v1.95 SystemVerilog elaboration fixes release"
+    url: "https://github.com/chipsalliance/Surelog/releases/tag/v1.95"
+  - id: release-1-96
+    title: "Published Surelog v1.96 parameter and covergroup fixes release"
+    url: "https://github.com/chipsalliance/Surelog/releases/tag/v1.96"
+  - id: release-2-0
+    title: "Published Surelog v2.0 adding VHDL-2008 and VHDL-2019 UHDM elaboration"
+    url: "https://github.com/chipsalliance/Surelog/releases/tag/v2.0"
+  - id: release-2-1
+    title: "Published Surelog v2.1 adding VHDL libraries and separate compilation"
+    url: "https://github.com/chipsalliance/Surelog/releases/tag/v2.1"
+  - id: release-2-2
+    title: "Published Surelog v2.2 enabling recursive-descent SystemVerilog parser by default"
+    url: "https://github.com/chipsalliance/Surelog/releases/tag/v2.2"
+  - id: release-2-3
+    title: "Published Surelog v2.3 with large-design elaboration and UHDM write speedups"
+    url: "https://github.com/chipsalliance/Surelog/releases/tag/v2.3"
+  - id: unnamed-gate-terminal-preservation
+    title: "December 25 unnamed gate, switch and UDP terminal preservation"
+    url: "https://github.com/chipsalliance/Surelog/commit/22e6b462b063d33e9f440d3bdce4562cb947605f"
+  - id: vhdl-port-map-actual-folding
+    title: "December 25 VHDL port-map actual folding in instantiating scope"
+    url: "https://github.com/chipsalliance/Surelog/commit/d5ac13be4006152ba899514cfa048b5ad6570a63"
 ---
+
+### Scope and limits
+
+Surelog + UHDM remains a conventional `Design` frontend (`ai: false`). Preprocessing, parsing, elaboration, serialized UHDM models and public design-model APIs support SystemVerilog and, since `v2.0`, VHDL-2008/2019 sources. Separate synthesis, simulation, lint and formal consumers do not make those downstream workflows part of this frontend, and conventional frontend diagnostics or design-session helpers do not add Verification or runtime-AI stages. [Canonical repository](#source-code) · [UHDM project](#source-uhdm).
 
 ### Implementation
 
-Preprocessing, parsing, elaboration, serialized UHDM models and public design-model APIs supply conventional Design infrastructure. Separate synthesis, simulation and formal consumers do not make those complete downstream operations part of this frontend. Only Surelog history supplies monthly activity; UHDM counts are not added. [Frontend uses and APIs](#source-readme); [UHDM project](#source-uhdm).
+The stack preprocesses, parses and elaborates SystemVerilog and VHDL-2008/2019 designs into serialized UHDM models exposed via VPI-style C++ APIs. Releases `v2.0` through `v2.3` (December 12–16, 2026) introduced the VHDL-2008/2019 frontend and UHDM elaboration (including VHDL libraries, separate compilation, precompiled Synopsys `ieee` packages and `-synth` report/assert lowering), switched SystemVerilog parsing and preprocessing to a recursive-descent implementation by default (replacing ANTLR on the default path alongside UHDM `v2.2`), and optimized large-design elaboration and UHDM serialization. Only Surelog history supplies monthly activity; UHDM counts are not added. [Frontend uses and APIs](#source-readme) · [UHDM project](#source-uhdm) · [v2.0 VHDL release](#source-release-2-0) · [v2.1 VHDL libraries](#source-release-2-1) · [v2.2 recursive-descent parser](#source-release-2-2) · [v2.3 performance release](#source-release-2-3).
 
 ### Maintenance evidence
 
-The September 29 change preserves packed dimensions when evaluating anonymous logic/bit/reg types through $bits, with scalar, typedef and multidimensional regression cases. This corrects elaborated widths rather than only updating a dependency or documentation. [Reviewed change](#source-activity-refresh); [current expression implementation](#source-implementation).
+Six December 2026 releases (`v1.95`, `v1.96`, `v2.0`, `v2.1`, `v2.2` and `v2.3`) supersede the previously reviewed August 24 `v1.87` release, delivering SystemVerilog elaboration fixes, VHDL-2008/2019 UHDM elaboration, the default recursive-descent SystemVerilog parser and large-design speedups. Post-`v2.3` `master` commits on December 24–25 add VHDL recursion diagnostics and `-vhdlrecursionlimit`, `fixed_pkg`/`float_pkg` operator elaboration, `include` source-span accuracy, unnamed gate/switch/UDP terminal preservation, and the latest reviewed meaningful commit on December 25 at 13:36:25 UTC folding VHDL port-map actuals in the instantiating scope. [v1.95](#source-release-1-95) · [v1.96](#source-release-1-96) · [v2.0](#source-release-2-0) · [v2.1](#source-release-2-1) · [v2.2](#source-release-2-2) · [v2.3](#source-release-2-3) · [Unnamed gate terminals](#source-unnamed-gate-terminal-preservation) · [VHDL port-map folding](#source-vhdl-port-map-actual-folding).
 
-The reviewed elaboration changes resolve cross-file $unit constants, packed widths on grouped typed ports and non-ANSI function initializers. Matching cases establish targeted frontend corrections, not complete SystemVerilog compatibility. [Reviewed implementation integration](#source-review-20261011-1)
+Earlier reviewed checkpoints document sustained SystemVerilog frontend work across autumn 2026. The September 29 change preserves packed dimensions when evaluating anonymous logic/bit/reg types through `$bits`, with scalar, typedef and multidimensional regression cases. October elaboration updates resolved cross-file `$unit` constants, packed widths on grouped typed ports and non-ANSI function initializers. [Reviewed change](#source-activity-refresh) · [Current expression implementation](#source-implementation) · [October integration](#source-review-20261011-1).
 
-The review preserves existing Scope and development-provenance classifications. Source and regression evidence was inspected; external EDA/model/conformance experiments were not rerun.
-
-The November 14 default-branch repair preserves the packed range and signedness of non-ANSI subroutine ports such as `input signed [7:0] a`, and represents `input signed b` as a signed scalar. Previously, the leading signing keyword bypassed typespec construction. The matching input and checked-in expected UHDM output cover the two declarations; the regression configuration requests parsing, AST output and UHDM elaboration, rather than downstream simulation. This retained repair is the meaningful first-parent checkpoint at `00bdd1d1925ac7565f422be77c07e5667c99aae8`. [Integrated repair and expected output](#source-activity-review-20261115) · [Retained implementation](#source-implementation-review-20261115) · [Regression input](#source-tests-review-20261115) · [Test configuration](#source-test-config-review-20261115).
-
-The November 13 integration also represents tagged unions, wildcard/named patterns and guarded matches in UHDM, retaining conditional branches and case-pattern items that were previously dropped. Its fixture covers conditional, if and case matches with `&&&` guards and pattern variables. This is frontend representation work for consumers, not evidence that Surelog itself simulates or synthesizes these constructs. [Integrated representation changes](#source-patterns-review-20261115) · [Retained regression input](#source-pattern-tests-review-20261115).
-
-The latest published release reviewed is v1.87 from August 24; these November master changes are not attributed to it. Conventional Design and the existing AI-ASSISTED provenance are retained, without attributing these new changes to AI or adding UHDM repository counts. Source, expected outputs and release metadata were inspected without executing upstream code or reproducing conformance results. [Published release](#source-release-review-20261115).
+The November 14 default-branch repair preserves the packed range and signedness of non-ANSI subroutine ports such as `input signed [7:0] a`, and represents `input signed b` as a signed scalar, while the November 13 integration represents tagged unions, wildcard/named patterns and guarded matches in UHDM. Those November changes postdated `v1.87` and were subsequently incorporated into the December release line. Source, expected outputs and release metadata were inspected without executing upstream code or reproducing conformance results. [November subroutine-port repair](#source-activity-review-20261115) · [Retained implementation](#source-implementation-review-20261115) · [Regression input](#source-tests-review-20261115) · [Test configuration](#source-test-config-review-20261115) · [Pattern representation](#source-patterns-review-20261115) · [Pattern regression input](#source-pattern-tests-review-20261115) · [Prior v1.87 release](#source-release-review-20261115).
 
 ### Development provenance
 
-Reviewed 2026-10-01: **AI-ASSISTED**. A cross-cutting September frontend-correctness campaign explicitly credits Claude Code in integrated implementation changes. Reviewed diffs modify preprocessing grammar and macro/include handling, preserve instance-specific complex parameter overrides, and recursively expand multidimensional parameter defaults with corresponding UHDM integration and regression fixtures. These paths remain present in the reviewed head. These retained executable corrections support AI-assisted development, independently of runtime AI. [Preprocessing changes](#source-development-preprocessor); [parameter resolution](#source-development-parameters); [array-default implementation](#source-development-arrays).
+Reviewed 2026-10-01: **AI-ASSISTED**. A cross-cutting September frontend-correctness campaign explicitly credits Claude Code in integrated implementation changes. Reviewed diffs modify preprocessing grammar and macro/include handling, preserve instance-specific complex parameter overrides, and recursively expand multidimensional parameter defaults with corresponding UHDM integration and regression fixtures. These paths remain present in the reviewed head. These retained executable corrections support AI-assisted development, independently of runtime AI. [Preprocessing changes](#source-development-preprocessor) · [Parameter resolution](#source-development-parameters) · [Array-default implementation](#source-development-arrays).
 
 Reported Caliptra, CVA6 and regression outcomes are upstream evidence, not catalog-reproduced experiments. The badge concerns the attributable implementation contribution; it does not assert that every recent change or upstream UHDM feature was AI-written.
+
+### Selection boundary
+
+Surelog + UHDM remains a distinct Digital Design frontend alongside slang and downstream UHDM consumers such as `uhdm2rtlil`, providing serialized UHDM design models across SystemVerilog and VHDL-2008/2019. Keep downstream synthesis, simulation and formal tools separate from this frontend's scope, and keep activity tracking scoped to the canonical `chipsalliance/Surelog` repository. [Canonical repository](#source-code) · [UHDM project](#source-uhdm).

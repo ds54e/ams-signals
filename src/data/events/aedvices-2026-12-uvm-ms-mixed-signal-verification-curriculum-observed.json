@@ -1,0 +1,34 @@
+{
+  "id": "aedvices-2026-12-uvm-ms-mixed-signal-verification-curriculum-observed",
+  "when": {
+    "start": "2026-12-25",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "aedvices"
+  ],
+  "people": [],
+  "headline": "Aedvices publishes UVM-MS and mixed-signal verification training curriculum",
+  "fact": "Aedvices’ training catalog, observed December 25, 2026, lists three dedicated mixed-signal verification courses: TM530b (Mixed-Signal Verification Fundamentals covering DMS and AMS modeling), TM531 (UVM-MS Fundamentals and Mixed-Signal Design Verification covering AMS/DMS co-simulation, digital-to-analog transaction translation, UVM-MS architecture, extending digital VIP to mixed-signal, and metric-driven verification), and TM532 (Advanced Mixed-Signal Design Verification with UVM-MS covering MS bridge and proxy design, behavioral modeling for verification, and analog metric-driven verification). The observation date is used because an original publication date is not displayed on the catalog page.",
+  "sources": [
+    {
+      "title": "Aedvices Training Catalog",
+      "url": "https://aedvices.com/en/training/",
+      "kind": "company-page",
+      "dateBasis": "observed",
+      "checkedAt": "2026-12-25",
+      "status": "available",
+      "summary": "Training catalog page observed December 25, 2026 detailing mixed-signal verification courses TM530b, TM531, and TM532 covering DMS/AMS modeling, UVM-MS bridges/proxies, mixed-signal VIP extension, and behavioral modeling for verification."
+    },
+    {
+      "title": "Aedvices",
+      "url": "https://aedvices.com/",
+      "kind": "company-page",
+      "checkedAt": "2026-12-25",
+      "status": "available",
+      "summary": "Company homepage identifying Aedvices as an ASIC/FPGA design and verification consulting and training firm."
+    }
+  ],
+  "addedAt": "2026-12-25"
+}

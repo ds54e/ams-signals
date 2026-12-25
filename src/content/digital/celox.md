@@ -8,11 +8,13 @@ scope:
   aiDevelopment: assisted
 developmentEvidence:
   summary: "A Claude-coauthored change implemented clock and reset options and corrected reset polarity in the TypeScript testbench layer. The option plumbing remains in the reviewed master implementation."
-  sources: ["development-implementation", "development-retained"]
+  sources:
+    - development-implementation
+    - development-retained
   reviewedAt: "2026-11-20"
 access: "Public Rust and TypeScript source under Apache-2.0 or MIT. The Veryl test workflow uses the Celox npm and Vite packages; the native CLI is available via Cargo, and the VPI workflow additionally needs cocotb."
 addedAt: "2026-11-20"
-reviewedAt: '2026-12-22'
+reviewedAt: '2026-12-25'
 sources:
   - id: "official"
     title: "Official project website"
@@ -76,6 +78,18 @@ sources:
   - id: simulator-release-v017
     title: "Celox v0.17.0 simulator release"
     url: https://github.com/celox-sim/celox/releases/tag/v0.17.0
+  - id: simulator-release-v018
+    title: "Celox v0.18.0 simulator release"
+    url: "https://github.com/celox-sim/celox/releases/tag/v0.18.0"
+  - id: clock-cone-separation
+    title: "Clock-input combinational cone separation from flip-flop domains"
+    url: "https://github.com/celox-sim/celox/commit/e84ea7f017e64c8b13be143bdf310c00003f6acc"
+  - id: aarch64-callee-outlining
+    title: "Scheduler callee outlining for AArch64 native images"
+    url: "https://github.com/celox-sim/celox/commit/87fc9209a08cd115074ae867ada87a669b51dcf2"
+  - id: domain-halt-nba-boundary
+    title: "Domain-halt NBA boundary unification across reference and compiled schedulers"
+    url: "https://github.com/celox-sim/celox/commit/f72241ffc9d3e5cab46691492f993ba971ad04ef"
 ---
 
 ### Scope and limits
@@ -88,9 +102,9 @@ Celox is an independent simulator, not Veryl's built-in simulator. Its compiled 
 
 ### Maintenance evidence
 
-Celox v0.17.0 was published December 21, 2026, with scheduler/native execution work and selected SystemVerilog additions, including real procedural assign/force and delayed-antecedent until monitoring. This is the simulator release, distinct from aplite component versions. Later master fixes fold constant tick expressions for real-valued `$past` and wake concurrent callers when a named block is disabled; the latter carries a breaking-change marker. [Simulator release](#source-simulator-release-v017) · [Tick-expression repair](#source-real-past-tick-folding) · [Runtime repair](#source-disabled-block-callers).
+Celox `v0.18.0` was published December 22, 2026, shipping the earlier constant tick-folding fix for real-valued `$past`, the breaking disabled-block caller-wakeup and named-event suspension fixes, write-site property sampling in compiled schedulers, shared disabled-block generations for resumable tasks and CoreMark/UVM/four-state benchmark harnesses. Post-`v0.18.0` `master` commits on December 25 separate clock-input combinational cones from flip-flop domains, enable scheduler callee outlining for AArch64 native images, and unify domain-halt NBA boundaries across reference and compiled paths in the latest reviewed meaningful commit at 13:14:10 UTC. These changes are internal scheduler and native-backend engineering updates rather than independently reproduced speedups or expanded HDL conformance claims. [Simulator release v0.18.0](#source-simulator-release-v018) · [Clock-cone separation](#source-clock-cone-separation) · [AArch64 callee outlining](#source-aarch64-callee-outlining) · [Domain-halt NBA boundary](#source-domain-halt-nba-boundary).
 
-The latest reviewed meaningful commit is December 21 at 23:03:40 UTC: an executable harness and tests reproduce short four-state benchmarks with released binaries. This supports technical maintenance, not a new HDL feature or an independently reproduced speedup. [Benchmark implementation and regressions](#source-short-four-state-benchmarks).
+Prior to `v0.18.0`, Celox `v0.17.0` was published December 21, 2026, with scheduler/native execution work and selected SystemVerilog additions, including real procedural assign/force and delayed-antecedent until monitoring (distinct from aplite component versions). The December 21 `master` fixes for real-valued `$past` tick folding, disabled-block caller wakeups and the four-state benchmark harness were subsequently incorporated into `v0.18.0`. [Simulator release v0.17.0](#source-simulator-release-v017) · [Tick-expression repair](#source-real-past-tick-folding) · [Runtime repair](#source-disabled-block-callers) · [Benchmark implementation and regressions](#source-short-four-state-benchmarks).
 
 Repository access is restored on `master`, without a namespace migration. After v0.16.0, the December 18, 2026 integration changes native x86 known-bit propagation and avoids unnecessary dependency-graph construction. Upstream reports reduced instruction counts but no consistent wall-time improvement, so the change does not establish a general speedup. The supported language subset remains the boundary. [Implementation checkpoint](#source-native-known-bits-checkpoint) · [Implementation](#source-native-known-bits-implementation) · [Integration and review](#source-native-known-bits-review) · [Release v0.16.0](#source-native-known-bits-release).
 

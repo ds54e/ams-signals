@@ -1,17 +1,22 @@
 ---
 name: "kirimasim"
-aliases: ["KirimaSim"]
-description: "SystemVerilog simulator with a pinned slang frontend, serialized circuit IR, four-state VM and optional native C++ execution. Published releases add timing checks, SDF, module paths and charge-storage nets in v0.6.0, then DPI-C library packaging in v0.6.1; UVM, assertions, coverage and VPI/cocotb remain supported subsets."
+aliases:
+  - "KirimaSim"
+description: "SystemVerilog simulator with a pinned slang frontend, serialized circuit IR, four-state VM and adaptive parallel native C++ execution. Releases through v0.7.3 ship prebuilt Linux and macOS archives alongside timing/SDF support, DPI-C packaging, expression and FSM code coverage, and top-level parameter overrides; UVM, assertions and VPI/cocotb remain supported subsets."
 scope:
-  verification: { ai: false }
+  verification:
+    ai: false
   aiDevelopment: assisted
 developmentEvidence:
   summary: "Codex GPT-6 is explicitly credited on the November 28 randsequence lowering repair and executable scheduler, dump and VPI regression additions. The reviewed main retains the statement-owned production lookup and scheduler tests."
-  sources: ["randsequence","randsequence-retained","scheduler-tests"]
+  sources:
+    - randsequence
+    - randsequence-retained
+    - scheduler-tests
   reviewedAt: "2026-11-28"
-access: "Public C++23 implementation (Apache-2.0 with LLVM exception); native build and selected waveform dependencies are documented."
+access: "Public C++23 implementation (Apache-2.0 with LLVM exception); prebuilt Linux x86_64 and macOS arm64 binary archives ship with releases since v0.6.2 alongside documented native build and waveform dependencies."
 addedAt: "2026-11-28"
-reviewedAt: '2026-12-12'
+reviewedAt: '2026-12-25'
 sources:
   - id: code
     title: "Canonical kirimasim simulator"
@@ -74,19 +79,42 @@ sources:
   - id: slang-ams-derivative
     title: "Independent ChunzhengLab slang-ams derivative and frontend scope"
     url: "https://github.com/ChunzhengLab/slang-ams/blob/1454b807f791ac79df07be7eb9d2cd16dbf9b3c5/README.md"
+  - id: release-0-6-2
+    title: "Published kirimasim v0.6.2 with initial Linux and macOS binary archives"
+    url: "https://github.com/kurochan001/kirimasim/releases/tag/v0.6.2"
+  - id: release-0-7-0
+    title: "Published kirimasim v0.7.0 with adaptive native worker parallelism"
+    url: "https://github.com/kurochan001/kirimasim/releases/tag/v0.7.0"
+  - id: release-0-7-1
+    title: "Published kirimasim v0.7.1 with expression and FSM code coverage"
+    url: "https://github.com/kurochan001/kirimasim/releases/tag/v0.7.1"
+  - id: release-0-7-2
+    title: "Published kirimasim v0.7.2 with shared native combinational functions and VPI expansion"
+    url: "https://github.com/kurochan001/kirimasim/releases/tag/v0.7.2"
+  - id: release-0-7-3
+    title: "Published kirimasim v0.7.3 with top-module parameter overrides and PGO archives"
+    url: "https://github.com/kurochan001/kirimasim/releases/tag/v0.7.3"
+  - id: gcc-library-compatibility
+    title: "December 25 GCC 13 and 14 standard library build compatibility fix"
+    url: "https://github.com/kurochan001/kirimasim/commit/daee4355260aed2accda804da92ba8066d948436"
+  - id: vpi-name-order-checkpoint
+    title: "December 25 VPI test plugin fixed-order object name reading"
+    url: "https://github.com/kurochan001/kirimasim/commit/ec6fd779672cf07da03a919d7151448070290525"
 ---
 
 ### Scope and limits
 
-Verification covers conventional SystemVerilog simulation through a pinned slang frontend, serialized SIR, a four-state VM and optional native C++ execution. The internal representation does not establish a separate user-facing Design or Synthesis workflow. Supported UVM, constrained-randomization, DPI-C, assertion, coverage and VPI/cocotb paths are implemented subsets, not full IEEE SystemVerilog or UVM qualification. Parallel execution and broader debug work remain roadmap items. [Current execution and limits](#source-readme).
+Verification covers conventional SystemVerilog simulation through a pinned slang frontend, serialized SIR, a four-state VM and optional adaptive parallel native C++ execution (defaulting to single-threaded execution since `v0.7.0`). The internal representation does not establish a separate user-facing Design or Synthesis workflow. Supported UVM, constrained-randomization, DPI-C, assertion, coverage and VPI/cocotb paths remain implemented subsets rather than full IEEE SystemVerilog or UVM conformance, and broader interactive debug capabilities remain bounded. [Current execution and limits](#source-readme) · [v0.7.0 parallelism release](#source-release-0-7-0).
 
-The December 5 P5 note records restrictions including asynchronous assertion accept/reject controls, recursive and multiply clocked properties, real coverpoints and selected VPI/UVM cases. It is historical subset evidence; the published timing and library-packaging boundaries are now v0.6.0 and v0.6.1. Passive module paths remain unsupported in the timing release. [P5 subset evidence](#source-p5-implementation-boundary) · [Timing release limits](#source-release-0-6-0) · [Library packaging](#source-release-0-6-1).
+The December 5 P5 note records historical subset restrictions including asynchronous assertion accept/reject controls, recursive and multiply clocked properties, real coverpoints and selected VPI/UVM cases. Passive module paths remain unsupported in the timing workflow; subsequent releases through `v0.7.3` expand binary packaging, native parallelism, expression/FSM code coverage and parameter overrides without claiming complete LRM conformance. [P5 subset evidence](#source-p5-implementation-boundary) · [Timing release limits](#source-release-0-6-0) · [Library packaging](#source-release-0-6-1) · [Latest reviewed release](#source-release-0-7-3).
 
 ### Implementation
 
 The simulator lowers supported SystemVerilog constructs into SIR, verifies and executes that representation, and can save it for later simulation. All execution tiers share the scheduler and value semantics. Z3-backed constrained randomization and the documented UVM-library workflow remain bounded verification capabilities. Unsupported randsequence forms are rejected explicitly. [Overview](#source-readme) · [Lowering implementation](#source-randsequence-retained).
 
-Published v0.6.0 adds timing checks, module paths, SDF annotation and charge-storage nets, including `trireg` charge, decay and charge sharing. Published v0.6.1, dated December 7, 2026, adds `lib-create`: supported designs can be packaged as shared/static libraries with a DPI-C wrapper for host simulation. The release documents kirimasim and Verilator host checks; those results do not establish unrestricted embedding compatibility. [v0.6.0](#source-release-0-6-0) · [v0.6.1](#source-release-0-6-1).
+Published `v0.6.0` adds timing checks, module paths, SDF annotation and charge-storage nets, including `trireg` charge, decay and charge sharing. Published `v0.6.1`, dated December 7, 2026, adds `lib-create` so supported designs can be packaged as shared or static libraries with a DPI-C wrapper for host simulation, documented with kirimasim and Verilator host checks rather than unrestricted embedding guarantees. [v0.6.0](#source-release-0-6-0) · [v0.6.1](#source-release-0-6-1).
+
+Releases `v0.6.2` through `v0.7.3` (December 16–25, 2026) materially expand packaged execution and verification features: `v0.6.2` introduced prebuilt `linux-x86_64` and `macos-arm64` archives with checksums; `v0.7.0` added adaptive worker parallelism in native simulation, streaming `kirimasim inspect` and coverage file hashes; `v0.7.1` added expression and FSM code coverage (`--code-coverage=expression,fsm`), gated `$past` and clocking-block `#1step` output skew; `v0.7.2` added shared generated native functions for static combinational islands, expanded VPI/DPI-C/assertion handling and `unr-targets` table export; and `v0.7.3` added `-G` top-module parameter overrides, partial `randomize`, VPI system calls from class methods and ThinLTO/PGO macOS archives. [v0.6.2](#source-release-0-6-2) · [v0.7.0](#source-release-0-7-0) · [v0.7.1](#source-release-0-7-1) · [v0.7.2](#source-release-0-7-2) · [v0.7.3](#source-release-0-7-3).
 
 The separate `kirimasim-ams` VPI plugin implements the connection to electrical simulation through kirimaspice transient sessions, coordinating digital/analog updates, advancement, rollback and replay. Its reviewed limits include fixed analog steps, restricted signal mappings and electrical fixtures; it does not supply a native Verilog-AMS frontend in kirimasim. `kirimasim-fmi` remains an M0 mock-backed scaffold with real FMU loading and simulator integration planned. [Implemented AMS connection](#source-ams-bridge) · [Bridge code](#source-ams-implementation) · [FMI boundary](#source-fmi-boundary).
 
@@ -94,7 +122,7 @@ The pinned `kurochan001/slang` dependency is a temporary downstream compatibilit
 
 ### Maintenance evidence
 
-November 22 native-tier integration and November 28 randsequence lowering and scheduler-observation regressions show technical follow-through. The December 12, 2026 activity checkpoint adds an executable setup action that selects an archive, verifies its checksum and checks the installed version. Downloadable Linux/macOS binary archives are described as work for the release after v0.6.1; the reviewed v0.6.1 release does not supply them. [Native tier](#source-native-tier) · [Lowering repair](#source-randsequence) · [Scheduler maintenance](#source-scheduler-maintenance) · [Scheduler tests](#source-scheduler-tests) · [Archive setup action](#source-activity) · [Next-release boundary](#source-readme).
+Release cadence and `main` commit history show continuous technical execution through December 25, 2026. Following the November 22 native-tier integration, November 28 randsequence/scheduler regressions and December 12 executable archive setup action, prebuilt Linux and macOS binary archives shipped in `v0.6.2` on December 16 and continued through `v0.7.3` on December 25. On December 25, post-release `main` fixes restored GCC 13/14 library build compatibility across core frontend, VPI kernel and VM sources and enforced deterministic object-name iteration in VPI test plugins, with the latest reviewed meaningful commit at 13:00:07 UTC. [Native tier](#source-native-tier) · [Lowering repair](#source-randsequence) · [Scheduler maintenance](#source-scheduler-maintenance) · [Scheduler tests](#source-scheduler-tests) · [Archive setup action](#source-activity) · [Initial binary archive release](#source-release-0-6-2) · [Latest release](#source-release-0-7-3) · [GCC compatibility fix](#source-gcc-library-compatibility) · [VPI test checkpoint](#source-vpi-name-order-checkpoint).
 
 ### Development provenance
 

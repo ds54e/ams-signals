@@ -1,6 +1,6 @@
 ---
 name: circuitRF
-description: RF circuit and electromagnetic simulator with schematic editing, filter synthesis, harmonic balance and parameterized layout. Development integrations add native/ngspice/VACASK AC paths and VACASK shooting and oscillator execution after version 1.11.1; method availability and periodic-analysis limits depend on the selected backend.
+description: RF circuit and electromagnetic simulator with schematic editing, filter synthesis, harmonic balance, parameterized layout, a thick-metal planar MoM solver and a 2D BEM line calculator. Releases through 1.11.5 ship native, ngspice and VACASK AC and periodic backends; method availability and periodic-analysis limits depend on the selected backend.
 scope:
   design:
     ai: false
@@ -18,7 +18,7 @@ developmentEvidence:
   reviewedAt: '2026-11-15'
 access: MIT project source; .NET 10/Avalonia desktop application and CLI. Bundled third-party components have separate terms, including LGPL CSparse.NET and Open CASCADE and an MPL OSDI header. 3D EM requires the selected external solver and mesher; external device kits/models have their own requirements.
 addedAt: '2026-11-15'
-reviewedAt: '2026-12-21'
+reviewedAt: '2026-12-25'
 sources:
   - id: official
     title: Official project website
@@ -88,6 +88,18 @@ sources:
   - id: release-current
     title: circuitRF version 1.11.1 before the backend integrations
     url: https://github.com/potatobeanradio/circuitRF/releases/tag/1.11.1
+  - id: release-1112
+    title: circuitRF version 1.11.2 release with VACASK and ngspice backends
+    url: https://github.com/potatobeanradio/circuitRF/releases/tag/1.11.2
+  - id: release-1113
+    title: circuitRF version 1.11.3 release with thick-metal planar MoM solver
+    url: https://github.com/potatobeanradio/circuitRF/releases/tag/1.11.3
+  - id: release-1115
+    title: circuitRF version 1.11.5 release with 2D BEM Line Calculator
+    url: https://github.com/potatobeanradio/circuitRF/releases/tag/1.11.5
+  - id: maintenance-20261225
+    title: Lossless drawing-data embedding in exported Windows EMF graphics
+    url: https://github.com/potatobeanradio/circuitRF/commit/a1e1ce37503402679c529cc81fbf380389e308a5
 ---
 
 ### Scope and limits
@@ -104,7 +116,9 @@ The November 14 meaningful checkpoint resolves pin-purpose layers onto stackup c
 
 ### Maintenance evidence
 
-December 21 integrates VACASK-backed harmonic balance, shooting and free-running oscillator execution after native/ngspice/VACASK AC paths. Both integrations postdate 1.11.1 and must not be attributed to that release. Solver selection exposes backend-specific method options; shooting requires commensurate tones, invalid combinations and nonoscillating solutions are rejected, and VACASK periodic small-signal, noise and phase-noise paths remain refused. [Periodic execution](#source-maintenance-current) · [AC integration](#source-ac-backends) · [Earlier release](#source-release-current).
+Releases 1.11.2 through 1.11.5 (December 21–24, 2026) ship the earlier native, ngspice and VACASK AC and periodic/oscillator backend integrations alongside two major electromagnetic additions: version 1.11.2 delivers the backend integrations plus microstrip step, stub, tee/cross, narrow-line conductor-loss and spiral self-resonant model fixes; version 1.11.3 adds a thick-metal planar MoM EM solver modeling currents on top, bottom and sidewalls (2–3x more unknowns and incompatible with Accelerated solve); and versions 1.11.4–1.11.5 introduce a 2D BEM Line Calculator comparing field-solver and closed-form transmission-line models with solder mask, etch, copper roughness, surface finishes, near/far-end crosstalk, `.ctech` substrate import and direct schematic/Touchstone export. Post-1.11.5 first-parent commit `a1e1ce37503402679c529cc81fbf380389e308a5` (2026-12-25T06:48:40Z) embeds lossless drawing data in copied Windows EMF graphics (extending SVG/PDF round-trip export) with UI tests, forming the latest reviewed meaningful checkpoint. [Version 1.11.2](#source-release-1112) · [Version 1.11.3](#source-release-1113) · [Version 1.11.5](#source-release-1115) · [Latest checkpoint](#source-maintenance-20261225).
+
+Earlier December 21 commits integrated VACASK-backed harmonic balance, shooting and free-running oscillator execution after native/ngspice/VACASK AC paths (following version 1.11.1). Solver selection exposes backend-specific method options; shooting requires commensurate tones, invalid combinations and nonoscillating solutions are rejected, and VACASK periodic small-signal, noise and phase-noise paths remain refused. [Periodic execution](#source-maintenance-current) · [AC integration](#source-ac-backends) · [Earlier release](#source-release-current).
 
 Reviewed November 28, 2026. The November 24 LC Filter Designer correction includes the requested load in minimum-order mask searches: for equal terminations it steps past an unsuitable even-order Chebyshev ladder. Schematic placement can bring its own S-parameter sweep, while retaining an existing sweep. The executable regressions exercise mask and termination conditions; this is passive-network synthesis and modeled response checking, not production RF signoff. [LC implementation](#source-review-20261128-filter) · [Mask regressions](#source-review-20261128-filter-tests).
 

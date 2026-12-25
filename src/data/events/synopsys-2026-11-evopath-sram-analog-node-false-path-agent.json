@@ -1,0 +1,34 @@
+{
+  "id": "synopsys-2026-11-evopath-sram-analog-node-false-path-agent",
+  "when": {
+    "start": "2026-11-29",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "synopsys"
+  ],
+  "people": [],
+  "headline": "Synopsys and ASU authors publish EvoPath LLM-agent flow for SRAM analog-node false-path analysis",
+  "fact": "In a November 29, 2026 arXiv preprint (revised December 1, 2026), Arizona State University and Synopsys, Inc. authors present EvoPath, an LLM-agent workflow for transistor-level SRAM false-path identification. The agent inspects multi-view netlist graphs to recover circuit topology and construct functional plans with analog-node sensitization conditions, then screens paths with differential SPICE simulation, event-sound SAT proofs, and SAT-guided SPICE validation alongside Synopsys NanoTime and ESP. Across 12 SRAM designs, the authors report agreement with switch-level symbolic reference on digital paths while complementing it on paths through analog nodes. These are author-reported preprint results.",
+  "sources": [
+    {
+      "title": "EvoPath: An LLM-Agent Flow for False-Path Identification in Transistor-Level SRAM Timing Sign-Off (arXiv abstract)",
+      "url": "https://arxiv.org/abs/2611.39308",
+      "kind": "paper",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-25",
+      "status": "available",
+      "summary": "arXiv record submitted November 29, 2026 (v2 December 1, 2026) describing the EvoPath LLM-agent flow for transistor-level SRAM false-path identification including analog-node sensitization."
+    },
+    {
+      "title": "EvoPath: An LLM-Agent Flow for False-Path Identification in Transistor-Level SRAM Timing Sign-Off (PDF)",
+      "url": "https://arxiv.org/pdf/2611.39308",
+      "kind": "paper",
+      "checkedAt": "2026-12-25",
+      "status": "available",
+      "summary": "Full preprint text identifying Huiping Huang and Mayukh Bhattacharya with Synopsys, Inc. (Sunnyvale, CA), noting Synopsys grant support, and detailing analog-node sensitization and SPICE/SAT validation."
+    }
+  ],
+  "addedAt": "2026-12-25"
+}

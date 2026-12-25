@@ -1,0 +1,37 @@
+{
+  "id": "nxp-2026-11-uvm-ms-extension-library-ms-vip",
+  "when": {
+    "start": "2026-11-17",
+    "end": "2026-11-18",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "nxp"
+  ],
+  "people": [
+    "martin-barnasconi"
+  ],
+  "headline": "NXP authors win DVCon Europe Best Engineering Paper for UVM-MS extension library",
+  "fact": "The DVCon Europe 2026 awards page lists Manish Patel, Martin Barnasconi, and Shuang Han (NXP Technologies) as recipients of the Best Engineering Paper award for “Extending UVM-MS to create Scalable Mixed-Signal Verification IP: An UVM-MS extension library enabling reusable MS-VIP development.” The conference ran November 17–18, 2026 in Munich, Germany. This record reflects the official conference award listing without claiming uninspected full-paper implementation metrics or external adoption.",
+  "sources": [
+    {
+      "title": "DVCon Europe 2026 Awards",
+      "url": "https://dvcon-europe.org/about/awards",
+      "kind": "proceedings",
+      "dateBasis": "presented",
+      "checkedAt": "2026-12-25",
+      "status": "available",
+      "summary": "Official DVCon Europe awards page listing the 2026 Best Engineering Paper by Manish Patel, Martin Barnasconi, and Shuang Han (NXP Technologies) on a UVM-MS extension library for reusable MS-VIP development."
+    },
+    {
+      "title": "DVCon Europe 2026 Conference Homepage",
+      "url": "https://dvcon-europe.org/",
+      "kind": "proceedings",
+      "checkedAt": "2026-12-25",
+      "status": "available",
+      "summary": "Official DVCon Europe 2026 conference homepage confirming the November 17–18, 2026 conference dates."
+    }
+  ],
+  "addedAt": "2026-12-25"
+}

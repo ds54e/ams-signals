@@ -1,0 +1,42 @@
+{
+  "id": "teraprime-2026-11-chipomni-agentic-analog-circuit-generation",
+  "when": {
+    "start": "2026-11-09",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "teraprime"
+  ],
+  "people": [],
+  "headline": "TeraPrime-affiliated and university authors publish ChipOmni multi-agent EDA framework with analog topology tasks",
+  "fact": "In a November 9, 2026 arXiv preprint, authors from USTC, Stanford University, City University of Hong Kong, Tongji University, and TeraPrime (Suzhou, China) present ChipOmni, a verification-driven multi-agent EDA framework spanning analog circuit topology generation, RTL, testbench, and formal-assertion tasks. On the 30-task AnalogCoder-Pro benchmark covering amplifiers, current mirrors, comparators, filters, op-amps, oscillators, mixers, VCOs, and PLLs, the authors report closed-loop PySpice netlist simulation (operating-point, DC, AC, transient, and FFT checks) and automated repair, solving all 30 tasks across three LLM backbones. These are author-reported preprint results.",
+  "sources": [
+    {
+      "title": "ChipOmni: A General-Purpose AI Agent for Electronic Design Automation (arXiv abstract)",
+      "url": "https://arxiv.org/abs/2611.13020",
+      "kind": "paper",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-25",
+      "status": "available",
+      "summary": "arXiv record submitted November 9, 2026 presenting ChipOmni, a verification-driven multi-agent EDA framework evaluated on AnalogCoder-Pro analog circuit generation and digital benchmarks."
+    },
+    {
+      "title": "ChipOmni: A General-Purpose AI Agent for Electronic Design Automation (PDF)",
+      "url": "https://arxiv.org/pdf/2611.13020",
+      "kind": "paper",
+      "checkedAt": "2026-12-25",
+      "status": "available",
+      "summary": "Full preprint text identifying co-author Song Xu with TeraPrime (Suzhou, China) and detailing closed-loop PySpice analog circuit generation across 30 AnalogCoder-Pro tasks including op-amps, VCOs, and PLLs."
+    },
+    {
+      "title": "TeraPrime",
+      "url": "https://teraprime.cn/",
+      "kind": "company-page",
+      "checkedAt": "2026-12-25",
+      "status": "available",
+      "summary": "Company homepage identifying TeraPrime (Suzhou TeraPrime Intelligent Technology Co., Ltd.) as a semiconductor Physical AI and EDA/TCAD agent company."
+    }
+  ],
+  "addedAt": "2026-12-25"
+}

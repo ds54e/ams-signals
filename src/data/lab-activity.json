@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-22",
-  "capturedAt": "2026-12-22T11:05:40.765Z",
+  "reviewedAt": "2026-12-25",
+  "capturedAt": "2026-12-25T13:50:34.046Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -121,9 +121,9 @@
       "kind": "github",
       "repository": "Koheron/koheron-sdk",
       "repositoryId": 45677828,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2026-12-25T13:43:11.370Z",
       "defaultBranch": "V1",
-      "headSha": "199b8abb1388a41018c113a6877f713ab5e0d3d0",
+      "headSha": "4f8158002a4a90d4f07705e46c0931c3a0dcfd73",
       "commits": [
         0,
         0,
@@ -136,11 +136,11 @@
         25,
         167,
         1,
-        0
+        18
       ],
-      "lastCommitAt": "2026-11-23",
-      "lastMeaningfulCommitAt": "2026-10-20",
-      "lastMeaningfulCommitSha": "77861da8b5bc853b633cd0eed9ab8980b547f97f"
+      "lastCommitAt": "2026-12-18",
+      "lastMeaningfulCommitAt": "2026-12-18",
+      "lastMeaningfulCommitSha": "4f8158002a4a90d4f07705e46c0931c3a0dcfd73"
     },
     "librevna": {
       "kind": "github",
@@ -168,12 +168,12 @@
       "lastMeaningfulCommitSha": "e21e2fe218b7cc61dca85f3897a945711118389d"
     },
     "glasgow": {
-      "kind": "github",
-      "repository": "GlasgowEmbedded/glasgow",
-      "repositoryId": 118316091,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "kind": "repository",
+      "repository": "https://codeberg.org/GlasgowEmbedded/glasgow",
+      "repositoryId": "codeberg:3070334",
+      "capturedAt": "2026-12-25T13:43:11.370Z",
       "defaultBranch": "main",
-      "headSha": "fe84050f284b1bd931e3e5045cd9e4c86ce825e2",
+      "headSha": "2e16390a46629a0324822a4ca5dbd3227848b4ae",
       "commits": [
         9,
         31,
@@ -186,11 +186,12 @@
         54,
         45,
         30,
-        3
+        27
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-11-22",
-      "lastMeaningfulCommitSha": "208f01f21e1d0fa71b52965910592a3ab6363cc7"
+      "lastCommitAt": "2026-12-23",
+      "lastMeaningfulCommitAt": "2026-12-23",
+      "lastMeaningfulCommitSha": "3da142a99757c4cf800ba78a8f5bee54b2aec72b",
+      "lastMeaningfulCommitSource": "maintenance-codeberg-20261223"
     },
     "joulescope-driver": {
       "kind": "github",
@@ -3321,9 +3322,9 @@
       "kind": "github",
       "repository": "daqifi/daqifi-core",
       "repositoryId": 952776160,
-      "capturedAt": "2026-12-14T02:41:50.107Z",
+      "capturedAt": "2026-12-25T13:43:11.370Z",
       "defaultBranch": "main",
-      "headSha": "460e7f6105e03503b813e4fa6b34981b102777b4",
+      "headSha": "0f9009b654c4d15b25547d10ceea901d565e1129",
       "commits": [
         15,
         25,
@@ -3336,11 +3337,11 @@
         61,
         39,
         131,
-        52
+        177
       ],
-      "lastCommitAt": "2026-12-13",
-      "lastMeaningfulCommitAt": "2026-12-13",
-      "lastMeaningfulCommitSha": "460e7f6105e03503b813e4fa6b34981b102777b4"
+      "lastCommitAt": "2026-12-24",
+      "lastMeaningfulCommitAt": "2026-12-24",
+      "lastMeaningfulCommitSha": "0f9009b654c4d15b25547d10ceea901d565e1129"
     },
     "labbench": {
       "kind": "github",
@@ -3371,9 +3372,9 @@
       "kind": "github",
       "repository": "corail-labs/labcraft",
       "repositoryId": 1443689428,
-      "capturedAt": "2026-12-14T02:41:50.107Z",
+      "capturedAt": "2026-12-25T13:43:11.370Z",
       "defaultBranch": "main",
-      "headSha": "ebcdad5337d4f4c92826dfb9fd73773c7695143e",
+      "headSha": "f332f9ca602eccbf2f3c421095e577a301f988bd",
       "commits": [
         0,
         0,
@@ -3386,11 +3387,11 @@
         0,
         0,
         278,
-        132
+        256
       ],
-      "lastCommitAt": "2026-12-12",
-      "lastMeaningfulCommitAt": "2026-12-12",
-      "lastMeaningfulCommitSha": "ebcdad5337d4f4c92826dfb9fd73773c7695143e"
+      "lastCommitAt": "2026-12-25",
+      "lastMeaningfulCommitAt": "2026-12-25",
+      "lastMeaningfulCommitSha": "a1b966ca6c5b11db2a89a4d466546c09b1c20a5d"
     },
     "nanovna-saver": {
       "kind": "github",
@@ -3746,9 +3747,9 @@
       "kind": "github",
       "repository": "mtharrison/edgewise",
       "repositoryId": 1385033472,
-      "capturedAt": "2026-12-21T14:55:29.351Z",
+      "capturedAt": "2026-12-25T13:43:11.370Z",
       "defaultBranch": "main",
-      "headSha": "302b41e82377193ed676167d78d358747a1697aa",
+      "headSha": "9b446d7e4537171aaf826543a2a46ac2d9171004",
       "commits": [
         0,
         0,
@@ -3761,11 +3762,11 @@
         49,
         0,
         4,
-        28
+        84
       ],
-      "lastCommitAt": "2026-12-21",
-      "lastMeaningfulCommitAt": "2026-12-21",
-      "lastMeaningfulCommitSha": "2aeb0e83102f16725f70e32c76a83a64a33b3353"
+      "lastCommitAt": "2026-12-25",
+      "lastMeaningfulCommitAt": "2026-12-24",
+      "lastMeaningfulCommitSha": "02ac70f8c3518129c71540dc6d3e33b4146c1873"
     },
     "chipscopy": {
       "kind": "github",
@@ -3816,6 +3817,81 @@
       "lastCommitAt": "2026-12-18",
       "lastMeaningfulCommitAt": "2026-12-18",
       "lastMeaningfulCommitSha": "3b2706a3631a17e1548b7266c73f39cbe626b789"
+    },
+    "eez-studio": {
+      "kind": "github",
+      "repository": "eez-open/studio",
+      "repositoryId": 59030961,
+      "capturedAt": "2026-12-25T13:50:34.046Z",
+      "defaultBranch": "master",
+      "headSha": "069e6ccf4506fe540be5b8fc456af4fea37872e2",
+      "commits": [
+        55,
+        45,
+        29,
+        15,
+        9,
+        18,
+        8,
+        42,
+        10,
+        29,
+        164,
+        112
+      ],
+      "lastCommitAt": "2026-12-24",
+      "lastMeaningfulCommitAt": "2026-12-24",
+      "lastMeaningfulCommitSha": "069e6ccf4506fe540be5b8fc456af4fea37872e2"
+    },
+    "iio-oscilloscope": {
+      "kind": "github",
+      "repository": "analogdevicesinc/iio-oscilloscope",
+      "repositoryId": 6261011,
+      "capturedAt": "2026-12-25T13:50:34.046Z",
+      "defaultBranch": "main",
+      "headSha": "6b12baa36787db44a9f18a24026352f5dad1fc37",
+      "commits": [
+        0,
+        0,
+        5,
+        9,
+        3,
+        0,
+        0,
+        0,
+        5,
+        3,
+        0,
+        0
+      ],
+      "lastCommitAt": "2026-10-30",
+      "lastMeaningfulCommitAt": "2026-10-20",
+      "lastMeaningfulCommitSha": "2e073b053ea5da56b324427d89e722094881f7b6"
+    },
+    "red-pitaya-notes": {
+      "kind": "github",
+      "repository": "pavel-demin/red-pitaya-notes",
+      "repositoryId": 28404370,
+      "capturedAt": "2026-12-25T13:50:34.046Z",
+      "defaultBranch": "master",
+      "headSha": "16037a931ecf434900f0479c424ac6b81a892f2a",
+      "commits": [
+        0,
+        2,
+        0,
+        2,
+        0,
+        1,
+        3,
+        13,
+        2,
+        0,
+        0,
+        11
+      ],
+      "lastCommitAt": "2026-12-24",
+      "lastMeaningfulCommitAt": "2026-12-24",
+      "lastMeaningfulCommitSha": "16037a931ecf434900f0479c424ac6b81a892f2a"
     }
   }
 }

@@ -2,7 +2,7 @@
 name: VACASK
 aliases:
   - Verilog-A Circuit Analysis Kernel
-description: Analog simulator loading OSDI device models for DC, AC, transient, noise and periodic analyses, with Python bindings and on-demand Verilog-A compilation. Current development adds a cryogenic HEMT model and bypass corrections; device-specific fitting and compiler compatibility remain necessary, and periodic noise excludes oscillator phase noise.
+description: Analog simulator loading OSDI device models for DC, AC, transient, noise and periodic analyses, with Python bindings and on-demand Verilog-A compilation. Release 0.4 ships OSDI 0.5, the RF analysis suite, OpenMP parallel device loading and expanded Verilog-A primitives; device-specific fitting and compiler compatibility remain necessary, and periodic noise excludes oscillator phase noise.
 scope:
   simulation:
     ai: false
@@ -15,7 +15,7 @@ developmentEvidence:
   reviewedAt: '2026-10-22'
 access: AGPL-3.0 C++ source, Python bindings and prebuilt packages. Binary distributions bundle OpenVAF-Reloaded; source builds require a compatible compiler and numerical/build dependencies. Process-specific models remain separate.
 addedAt: '2026-10-05'
-reviewedAt: '2026-12-21'
+reviewedAt: '2026-12-25'
 sources:
   - id: site
     title: Official VACASK overview and distributions
@@ -67,11 +67,17 @@ sources:
   - id: cryogenic-hemt
     title: Cryogenic HEMT implementation and model documentation
     url: https://codeberg.org/arpadbuermen/VACASK/commit/8ce8c97335912da4ad614b227fc52c5933eb84f1
+  - id: release-04
+    title: VACASK version 0.4 release with OSDI 0.5, RF suite and OpenMP loading
+    url: https://codeberg.org/arpadbuermen/VACASK/releases/tag/_0.4
+  - id: maintenance-20261224
+    title: BSIM3v3 geometry, impact ionization and overlap charge fixes
+    url: https://codeberg.org/arpadbuermen/VACASK/commit/17e173876f9f5e0faf98072ccf88220ceaaa003f
 ---
 
 ### Implementation
 
-A `load` directive naming a `.va` file invokes OpenVAF-Reloaded on demand and loads the resulting model library. Binary packages bundle the compiler; source builds need a suitable compiler plus the documented numerical and build libraries. The package documents OSDI 0.4 compatibility and development OSDI 0.5 support, with bundled binaries using 0.5. Its compiler reference is the distinct `OpenVAF-Reloaded/OpenVAF` lineage (`master` for 0.4, `mb-experimental` for 0.5), so compatibility must be checked against the actual host/compiler pair. [Package and build contract](#source-package-capabilities).
+A `load` directive naming a `.va` file invokes OpenVAF-Reloaded on demand and loads the resulting model library. Binary packages bundle the compiler; source builds need a suitable compiler plus the documented numerical and build libraries. Release `_0.4` formally ships OSDI 0.5 support, OpenMP parallel device evaluation and loading, the RF analyses suite (transient noise, PSS, HB, PAC, PNOISE, HBAC and HBNOISE) and expanded Verilog-A runtime primitives (`hidden state`, global events, `last_crossing()`, `slew()`, `transition()`, random generators, vector ports, hierarchy, `absdelay()`, `laplace_*()` and `$discontinuity`). Its compiler reference remains the distinct `OpenVAF-Reloaded/OpenVAF` lineage (`master` for 0.4, `mb-experimental` for 0.5), so compatibility must still be checked against the actual host/compiler pair. [Version 0.4 release](#source-release-04) · [Package and build contract](#source-package-capabilities).
 
 Python bindings expose simulator operations, and Latin-hypercube Monte Carlo supports repeated parameterized analyses. Optional foreign parsers cover subsets of ngspice, HSPICE, PSPICE, Xyce and Spectre syntax; parser availability does not guarantee netlist equivalence. [Supported workflows](#source-package-capabilities).
 
@@ -81,7 +87,9 @@ Author-reported performance comparisons depend on the stated circuits, model lib
 
 ### Maintenance evidence
 
-Canonical Codeberg work on December 16 replaces frozen bypass residuals with linearized contributions and adds `nr_bypassconvcheck`; bypass remains opt-in and early acceptance has explicit exclusions. December 17 adds a cryogenic HEMT model, followed by generator restart/move regression tests at 13:30:16 UTC, the meaningful checkpoint. HEMT defaults are illustrative and need device-specific fitting; the model omits self-heating and dispersion. The existing oscillator phase-noise limitation remains. [Bypass correction](#source-bypass-correction) · [HEMT model](#source-cryogenic-hemt) · [Regression checkpoint](#source-maintenance-current).
+Canonical Codeberg release `_0.4` was published December 23, 2026 (06:59:59 UTC), formally shipping OSDI 0.5 support, the RF analysis suite, OpenMP parallel device loading, single-CPU speedups and expanded Verilog-A primitives. On December 24, 2026 at 10:28:09 UTC, post-release first-parent commit `17e173876f9f5e0faf98072ccf88220ceaaa003f` repaired BSIM3v3 `xl`/`xw` geometry, impact ionization and overlap charge in `devices/bsim3v3.va` with new regression tests, forming the latest reviewed meaningful checkpoint. [Version 0.4 release](#source-release-04) · [BSIM3v3 fix checkpoint](#source-maintenance-20261224).
+
+Earlier canonical Codeberg work on December 16 replaced frozen bypass residuals with linearized contributions and added `nr_bypassconvcheck`; bypass remains opt-in and early acceptance has explicit exclusions. December 17 added a cryogenic HEMT model, followed by generator restart/move regression tests at 13:30:16 UTC. HEMT defaults are illustrative and need device-specific fitting; the model omits self-heating and dispersion. The existing oscillator phase-noise limitation remains. [Bypass correction](#source-bypass-correction) · [HEMT model](#source-cryogenic-hemt) · [Earlier regression checkpoint](#source-maintenance-current).
 
 Canonical Codeberg identity, main branch and complete first-parent committer history were captured directly. The October 2 UTC implementation replaces repeated node-pointer lookups with cached index mappings in OSDI input/output bypass checks. The later demo reorganization advances the repository tip without replacing this reviewed implementation checkpoint. [Reviewed change](#source-activity).
 

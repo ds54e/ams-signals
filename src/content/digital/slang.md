@@ -10,11 +10,13 @@ scope:
   aiDevelopment: assisted
 developmentEvidence:
   summary: "Claude is credited for correcting parseGuess to handle member keywords that do not parse as members, avoiding a null dereference. The canonical project retains the parser correction and tests."
-  sources: ["development-implementation-20261018", "development-retained-20261018"]
+  sources:
+    - development-implementation-20261018
+    - development-retained-20261018
   reviewedAt: '2026-10-18'
 access: "Public source implementation; tool and environment requirements are documented by the project."
 addedAt: "2026-09-05"
-reviewedAt: '2026-12-12'
+reviewedAt: '2026-12-25'
 sources:
   - id: "code"
     title: "Canonical slang repository"
@@ -81,6 +83,21 @@ sources:
   - id: slang-ams-derivative
     title: "Independently maintained ChunzhengLab slang-ams derivative"
     url: "https://github.com/ChunzhengLab/slang-ams/blob/1454b807f791ac79df07be7eb9d2cd16dbf9b3c5/README.md"
+  - id: release-12-3
+    title: "Published slang v12.3 SystemVerilog compatibility release"
+    url: "https://github.com/MikePopoloski/slang/releases/tag/v12.3"
+  - id: flow-analysis-loop-exit
+    title: "Flow analysis loopExit hook and static loop-variable unrolling"
+    url: "https://github.com/MikePopoloski/slang/commit/5a41baf9b37544166e9a54b7dafa99708c4f6361"
+  - id: tidy-no-randomize-constructor
+    title: "Added NoRandomizeInConstructor static check in slang-tidy"
+    url: "https://github.com/MikePopoloski/slang/commit/1407522797babc39b12699acb8af747a34d03bc5"
+  - id: tidy-unbounded-delay-consequent
+    title: "Added UnboundedDelayInConsequent static check in slang-tidy"
+    url: "https://github.com/MikePopoloski/slang/commit/98886be900b894e5c733cee61e1891ce7c7b9be3"
+  - id: implicit-function-return-order
+    title: "Implicit function return variable ordering before ANSI port arguments"
+    url: "https://github.com/MikePopoloski/slang/commit/0f471e136aa5fc81b43630e1e81f6324e570ebfc"
 ---
 
 ### Scope and limits
@@ -93,15 +110,11 @@ Related derivative: `ChunzhengLab/slang-ams` is independently maintained and exp
 
 Round-trippable syntax, reusable elaborated design models and C++/Python APIs support conventional Design representation, source inspection and refactoring. The standalone executable also provides static analysis and diagnostics for Verification. Downstream simulator/synthesis consumers are separate tools; slang is not itself a simulator or logic-synthesis engine. [Documented uses](#source-readme).
 
-The reviewed published release is v12.2, dated November 20, 2026. Its language-compatibility and correctness improvements are separate from later master-branch maintenance; the December 11 include-name correction below is not claimed as part of that release. [Published v12.2](#source-release-12-2).
-
-### Development provenance
-
-The September 30 change corrects zero-multiplier string replication and string-concatenation folding, with runtime-evaluation and diagnostic tests. This is compiler correctness work. These runtime operations remain conventional; credited software-development contributions are assessed separately. [Reviewed change](#source-activity-refresh); [current expression implementation](#source-implementation).
-
-Claude is credited for correcting parseGuess to handle member keywords that do not parse as members, avoiding a null dereference. The canonical project retains the parser correction and tests. This supports AI-assisted development. [AI-credited executable implementation](#source-development-implementation-20261018) · [Retained executable code at the reviewed canonical head](#source-development-retained-20261018).
+The latest reviewed published release is `v12.3`, dated December 22, 2026 (superseding November 20 `v12.2`). It converts numerous former hard errors into downgradable SystemVerilog compatibility diagnostics and incorporates the December 11 include-name fix, while the December 22–23 flow-analysis, `slang-tidy` and AST ordering updates postdate `v12.3`. [Published v12.3](#source-release-12-3) · [Prior v12.2](#source-release-12-2).
 
 ### Maintenance evidence
+
+Following `v12.3` on December 22, 2026, `master` commits on December 22–23 extend flow analysis with a `loopExit` hook and static loop-variable unrolling (including `pyslang` bindings), add `NoRandomizeInConstructor` and `UnboundedDelayInConsequent` checks to `slang-tidy`, and land the latest reviewed meaningful commit on December 23 at 18:48:06 UTC inserting the implicit function return variable before ANSI port-list arguments with AST and serializer regression tests. These updates continue frontend semantic and static-analysis maintenance without adding simulation, synthesis or runtime-AI coverage. [Published v12.3](#source-release-12-3) · [Flow-analysis loopExit hook](#source-flow-analysis-loop-exit) · [NoRandomizeInConstructor check](#source-tidy-no-randomize-constructor) · [UnboundedDelayInConsequent check](#source-tidy-unbounded-delay-consequent) · [Implicit return variable ordering](#source-implicit-function-return-order).
 
 Reviewed 2026-10-05. Python bindings add checked conversion from scope-bearing symbols to Scope views, retaining object lifetime. This is a concrete reusable design-API improvement, not simulation or synthesis execution. [Reviewed change](#source-activity-current).
 
@@ -120,6 +133,12 @@ The repair and regressions remain at master head `2664c559c78c150e8b144c8be2cfc1
 Reviewed November 28, 2026. The November 27 implementation makes the global simulation time unit consider compilation units and packages only when they declare or use a time scale, with regressions for time-unit queries and scopes that do not participate. This is frontend semantic correctness, not an added event-driven simulator capability. The reviewed master integration and executable tests do not establish a tagged release or comprehensive LRM compliance; upstream tests were inspected, not run. Existing Scope and development provenance are unchanged. [Integration](#source-review-20261128-activity) · [Regressions](#source-review-20261128-timescale-tests).
 
 The December 11, 2026 master-branch correction preserves the final character of a malformed include name when its closing quote is absent, avoiding truncated filenames and split UTF-8 diagnostics. It adds an executable preprocessor regression checking the missing-quote and file-open diagnostics. This is continued frontend correctness work; it does not add simulation, synthesis or runtime-AI coverage. The already paired Claude parseGuess evidence continues to support the existing AI-ASSISTED label. [Include-name correction and test](#source-activity).
+
+### Development provenance
+
+The September 30 change corrects zero-multiplier string replication and string-concatenation folding, with runtime-evaluation and diagnostic tests. This is compiler correctness work. These runtime operations remain conventional; credited software-development contributions are assessed separately. [Reviewed change](#source-activity-refresh); [current expression implementation](#source-implementation).
+
+Claude is credited for correcting parseGuess to handle member keywords that do not parse as members, avoiding a null dereference. The canonical project retains the parser correction and tests. This supports AI-assisted development. [AI-credited executable implementation](#source-development-implementation-20261018) · [Retained executable code at the reviewed canonical head](#source-development-retained-20261018).
 
 ### Selection boundary
 

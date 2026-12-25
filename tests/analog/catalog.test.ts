@@ -514,7 +514,7 @@ test('Analog AI stages distinguish runtime decisions, explicit benchmark tasks, 
     'analog-design-bench': [['design', true], ['simulation', false]],
     'razavi-bench': [['design', true], ['simulation', false]], evas: [['simulation', false]],
     // Model-authored physical decisions and electrical setup count even with conventional engines.
-    chipjev: [['design', true], ['simulation', false], ['layout', true]], 'vibe-analog': [['design', true], ['simulation', true]],
+    chipjev: [['design', true], ['simulation', false], ['layout', true]], 'analog-canvas': [['design', true], ['simulation', true]],
     'verilog-a-sim': [['simulation', false]],
     // Reward/candidate ranking alone remains Design, not AI Simulation.
     'analoggym-opt': [['design', true], ['simulation', false]],

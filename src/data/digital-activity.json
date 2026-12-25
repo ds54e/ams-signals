@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-22",
-  "capturedAt": "2026-12-22T11:05:32.183Z",
+  "reviewedAt": "2026-12-25",
+  "capturedAt": "2026-12-25T13:50:28.186Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -296,9 +296,9 @@
       "kind": "github",
       "repository": "MikePopoloski/slang",
       "repositoryId": 80874333,
-      "capturedAt": "2026-12-12T09:34:07.702Z",
+      "capturedAt": "2026-12-25T13:43:04.392Z",
       "defaultBranch": "master",
-      "headSha": "4250187010e571ffee81fa72bd68b09450dbf447",
+      "headSha": "0f471e136aa5fc81b43630e1e81f6324e570ebfc",
       "commits": [
         24,
         80,
@@ -311,19 +311,19 @@
         43,
         98,
         290,
-        143
+        189
       ],
-      "lastCommitAt": "2026-12-11",
-      "lastMeaningfulCommitAt": "2026-12-11",
-      "lastMeaningfulCommitSha": "4250187010e571ffee81fa72bd68b09450dbf447"
+      "lastCommitAt": "2026-12-23",
+      "lastMeaningfulCommitAt": "2026-12-23",
+      "lastMeaningfulCommitSha": "0f471e136aa5fc81b43630e1e81f6324e570ebfc"
     },
     "surelog-uhdm": {
       "kind": "github",
       "repository": "chipsalliance/Surelog",
       "repositoryId": 218417034,
-      "capturedAt": "2026-12-05T02:14:48.695Z",
+      "capturedAt": "2026-12-25T13:43:04.392Z",
       "defaultBranch": "master",
-      "headSha": "544d022d30afe43a7899680cf4632243121136aa",
+      "headSha": "d5ac13be4006152ba899514cfa048b5ad6570a63",
       "commits": [
         0,
         3,
@@ -336,11 +336,11 @@
         37,
         29,
         116,
-        32
+        359
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-11-14",
-      "lastMeaningfulCommitSha": "00bdd1d1925ac7565f422be77c07e5667c99aae8"
+      "lastCommitAt": "2026-12-25",
+      "lastMeaningfulCommitAt": "2026-12-25",
+      "lastMeaningfulCommitSha": "d5ac13be4006152ba899514cfa048b5ad6570a63"
     },
     "surfer": {
       "kind": "repository",
@@ -2191,9 +2191,9 @@
       "kind": "github",
       "repository": "celox-sim/celox",
       "repositoryId": 1169247221,
-      "capturedAt": "2026-12-22T10:58:27.562Z",
+      "capturedAt": "2026-12-25T13:43:04.392Z",
       "defaultBranch": "master",
-      "headSha": "c34eb173d2bfdedaeecba62c6fec30f5b4f2bc72",
+      "headSha": "f72241ffc9d3e5cab46691492f993ba971ad04ef",
       "commits": [
         0,
         80,
@@ -2206,11 +2206,11 @@
         128,
         866,
         1082,
-        1020
+        1090
       ],
-      "lastCommitAt": "2026-12-21",
-      "lastMeaningfulCommitAt": "2026-12-21",
-      "lastMeaningfulCommitSha": "b8b026833b3cb9dea8fb4719cefb21bc41f0d1fa"
+      "lastCommitAt": "2026-12-25",
+      "lastMeaningfulCommitAt": "2026-12-25",
+      "lastMeaningfulCommitSha": "f72241ffc9d3e5cab46691492f993ba971ad04ef"
     },
     "autombist": {
       "kind": "github",
@@ -2791,9 +2791,9 @@
       "kind": "github",
       "repository": "kurochan001/kirimasim",
       "repositoryId": 1419000061,
-      "capturedAt": "2026-12-12T09:34:07.702Z",
+      "capturedAt": "2026-12-25T13:43:04.392Z",
       "defaultBranch": "main",
-      "headSha": "883908cef85fbeb9065801af0ed43c9451f37913",
+      "headSha": "ec6fd779672cf07da03a919d7151448070290525",
       "commits": [
         0,
         0,
@@ -2806,11 +2806,11 @@
         0,
         1062,
         742,
-        637
+        1567
       ],
-      "lastCommitAt": "2026-12-12",
-      "lastMeaningfulCommitAt": "2026-12-12",
-      "lastMeaningfulCommitSha": "883908cef85fbeb9065801af0ed43c9451f37913"
+      "lastCommitAt": "2026-12-25",
+      "lastMeaningfulCommitAt": "2026-12-25",
+      "lastMeaningfulCommitSha": "ec6fd779672cf07da03a919d7151448070290525"
     },
     "vyges-syn": {
       "kind": "github",
@@ -4361,6 +4361,81 @@
       "lastCommitAt": "2026-11-16",
       "lastMeaningfulCommitAt": "2026-10-29",
       "lastMeaningfulCommitSha": "a8675dc620e39b54e5373d66fcff0d066a2b8a32"
+    },
+    "apicula": {
+      "kind": "github",
+      "repository": "YosysHQ/apicula",
+      "repositoryId": 223360084,
+      "capturedAt": "2026-12-25T13:50:28.186Z",
+      "defaultBranch": "master",
+      "headSha": "2b32dffbbb0cb0d88b0b3f5e62e5e819d1f0889a",
+      "commits": [
+        6,
+        31,
+        19,
+        16,
+        1,
+        10,
+        1,
+        7,
+        12,
+        19,
+        74,
+        17
+      ],
+      "lastCommitAt": "2026-12-22",
+      "lastMeaningfulCommitAt": "2026-12-22",
+      "lastMeaningfulCommitSha": "2b32dffbbb0cb0d88b0b3f5e62e5e819d1f0889a"
+    },
+    "bsc": {
+      "kind": "github",
+      "repository": "B-Lang-org/bsc",
+      "repositoryId": 237523651,
+      "capturedAt": "2026-12-25T13:50:28.186Z",
+      "defaultBranch": "main",
+      "headSha": "d0ecddfd19e5b39f9d27427b7f865fbcdb14642e",
+      "commits": [
+        28,
+        3,
+        9,
+        40,
+        5,
+        25,
+        78,
+        4,
+        5,
+        1,
+        0,
+        0
+      ],
+      "lastCommitAt": "2026-10-03",
+      "lastMeaningfulCommitAt": "2026-09-17",
+      "lastMeaningfulCommitSha": "8b1d3e7cc0bc607096b2b7e82a7829ceb768ac6b"
+    },
+    "openfpga": {
+      "kind": "github",
+      "repository": "lnis-uofu/OpenFPGA",
+      "repositoryId": 137416811,
+      "capturedAt": "2026-12-25T13:50:28.186Z",
+      "defaultBranch": "master",
+      "headSha": "9662b45bf1518bd3da1b013c3514e858243fbb60",
+      "commits": [
+        26,
+        28,
+        20,
+        34,
+        44,
+        45,
+        24,
+        37,
+        18,
+        25,
+        6,
+        17
+      ],
+      "lastCommitAt": "2026-12-25",
+      "lastMeaningfulCommitAt": "2026-12-25",
+      "lastMeaningfulCommitSha": "d97051a56b0c8c25c4d4d06643886896c6b30aa2"
     }
   }
 }
