@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-25",
-  "capturedAt": "2026-12-25T13:50:34.046Z",
+  "reviewedAt": "2026-12-26",
+  "capturedAt": "2026-12-26T23:36:22.140Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -2447,9 +2447,9 @@
       "kind": "github",
       "repository": "CalibraFacil/calibrafacil",
       "repositoryId": 1400859503,
-      "capturedAt": "2026-12-18T10:12:24.327Z",
+      "capturedAt": "2026-12-26T23:28:55.230Z",
       "defaultBranch": "main",
-      "headSha": "323112926c2a15e5c308c13c90c60ad2e10a6586",
+      "headSha": "7d12bc892ea053fe669dd0fabc8d994d706f74c2",
       "commits": [
         38,
         33,
@@ -2462,11 +2462,11 @@
         33,
         166,
         221,
-        955
+        1076
       ],
-      "lastCommitAt": "2026-12-18",
-      "lastMeaningfulCommitAt": "2026-12-18",
-      "lastMeaningfulCommitSha": "cef72023e5c51e0ad991b3d42cfc1516249de7bf"
+      "lastCommitAt": "2026-12-23",
+      "lastMeaningfulCommitAt": "2026-12-23",
+      "lastMeaningfulCommitSha": "81af018c695b6792d15cadaaabfd0a7af72624ad"
     },
     "statime": {
       "kind": "github",
@@ -2547,9 +2547,9 @@
       "kind": "github",
       "repository": "little-did-I-know/SCPI-Instrument-Control",
       "repositoryId": 1122949604,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2026-12-26T23:28:55.230Z",
       "defaultBranch": "main",
-      "headSha": "f0fd42134c1ef30e5de9bd39b052069316e9e931",
+      "headSha": "d08ebecd816e6c947aee1f495a4a3a85dc4fd9b9",
       "commits": [
         24,
         0,
@@ -2562,11 +2562,11 @@
         2,
         1,
         1,
-        0
+        5
       ],
-      "lastCommitAt": "2026-11-09",
-      "lastMeaningfulCommitAt": "2026-10-04",
-      "lastMeaningfulCommitSha": "e252a04dd33d57a543f5a65280cadfbaa634a4a5"
+      "lastCommitAt": "2026-12-24",
+      "lastMeaningfulCommitAt": "2026-12-24",
+      "lastMeaningfulCommitSha": "d08ebecd816e6c947aee1f495a4a3a85dc4fd9b9"
     },
     "agentic-web-instrument-control": {
       "kind": "github",
@@ -2697,9 +2697,9 @@
       "kind": "github",
       "repository": "newaetech/chipwhisperer",
       "repositoryId": 23514290,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2026-12-26T23:28:55.230Z",
       "defaultBranch": "develop",
-      "headSha": "08ad88c910bf501908e8790c00c2e1f6aa238912",
+      "headSha": "967bf6d3bf78f49e687d129a0bb28b5a4a749e11",
       "commits": [
         1,
         21,
@@ -2712,11 +2712,11 @@
         11,
         20,
         12,
-        12
+        16
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-11-24",
-      "lastMeaningfulCommitSha": "780b6533ef0538328d6b535c3316c51625445fcf"
+      "lastCommitAt": "2026-12-15",
+      "lastMeaningfulCommitAt": "2026-12-11",
+      "lastMeaningfulCommitSha": "c53b787b7f611d49679085e7def64acebbc54f0e"
     },
     "hardpy": {
       "kind": "github",
@@ -3322,9 +3322,9 @@
       "kind": "github",
       "repository": "daqifi/daqifi-core",
       "repositoryId": 952776160,
-      "capturedAt": "2026-12-25T13:43:11.370Z",
+      "capturedAt": "2026-12-26T23:28:55.230Z",
       "defaultBranch": "main",
-      "headSha": "0f9009b654c4d15b25547d10ceea901d565e1129",
+      "headSha": "08868ace2762ca74f1d67167a76a50ac52fbea40",
       "commits": [
         15,
         25,
@@ -3337,11 +3337,11 @@
         61,
         39,
         131,
-        177
+        182
       ],
-      "lastCommitAt": "2026-12-24",
-      "lastMeaningfulCommitAt": "2026-12-24",
-      "lastMeaningfulCommitSha": "0f9009b654c4d15b25547d10ceea901d565e1129"
+      "lastCommitAt": "2026-12-26",
+      "lastMeaningfulCommitAt": "2026-12-26",
+      "lastMeaningfulCommitSha": "139dcb13963ed9948e91ba503e5ad0e1f7157d8a"
     },
     "labbench": {
       "kind": "github",
@@ -3892,6 +3892,81 @@
       "lastCommitAt": "2026-12-24",
       "lastMeaningfulCommitAt": "2026-12-24",
       "lastMeaningfulCommitSha": "16037a931ecf434900f0479c424ac6b81a892f2a"
+    },
+    "hackrf": {
+      "kind": "github",
+      "repository": "greatscottgadgets/hackrf",
+      "repositoryId": 3681392,
+      "capturedAt": "2026-12-26T23:36:22.140Z",
+      "defaultBranch": "main",
+      "headSha": "6166455ade2685559d2472e8ec8e178f5279bd14",
+      "commits": [
+        17,
+        10,
+        12,
+        28,
+        13,
+        13,
+        3,
+        2,
+        2,
+        1,
+        3,
+        0
+      ],
+      "lastCommitAt": "2026-11-24",
+      "lastMeaningfulCommitAt": "2026-11-24",
+      "lastMeaningfulCommitSha": "6166455ade2685559d2472e8ec8e178f5279bd14"
+    },
+    "limesuiteng": {
+      "kind": "github",
+      "repository": "myriadrf/LimeSuiteNG",
+      "repositoryId": 771556424,
+      "capturedAt": "2026-12-26T23:36:22.140Z",
+      "defaultBranch": "develop",
+      "headSha": "043c6441c062395a67ac38b97b59ef76fbc10467",
+      "commits": [
+        6,
+        9,
+        1,
+        20,
+        2,
+        1,
+        125,
+        35,
+        0,
+        2,
+        5,
+        104
+      ],
+      "lastCommitAt": "2026-12-21",
+      "lastMeaningfulCommitAt": "2026-12-21",
+      "lastMeaningfulCommitSha": "56c849bb3721b09a6563fd721da9c7e66db70b4b"
+    },
+    "qttinysa": {
+      "kind": "github",
+      "repository": "g4ixt/QtTinySA",
+      "repositoryId": 639325114,
+      "capturedAt": "2026-12-26T23:36:22.140Z",
+      "defaultBranch": "main",
+      "headSha": "388d4f63bedd28fde7416060a40a4a142bb62409",
+      "commits": [
+        5,
+        0,
+        0,
+        0,
+        0,
+        22,
+        3,
+        9,
+        0,
+        1,
+        2,
+        0
+      ],
+      "lastCommitAt": "2026-11-03",
+      "lastMeaningfulCommitAt": "2026-11-03",
+      "lastMeaningfulCommitSha": "de39f0a891fab12598c12c66c38b183756f0427b"
     }
   }
 }

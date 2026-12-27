@@ -1,7 +1,7 @@
 ---
 name: OpenVAF-Reloaded
 aliases: []
-description: Verilog-A compiler producing OSDI 0.5 model libraries for compatible circuit simulators from its current development branch. Salsa 0.29 requires Rust 1.95+; hidden-state diagnostics and crash fixes improve implementation, while monitored event controls still warn that their events are not scheduled.
+description: Verilog-A compiler producing OSDI 0.5 model libraries for compatible circuit simulators, shipped in v24.0.3mob with Salsa 0.29 incremental compilation and LLVM 18–23 support. Hidden-state diagnostics, VAMS-2023 event/filter parsing and crash fixes improve compilation, while monitored event controls still warn that events are not scheduled.
 scope:
   simulation:
     ai: false
@@ -13,9 +13,9 @@ developmentEvidence:
     - development-audit-extension
     - development-audit-retained
   reviewedAt: '2026-12-21'
-access: Public Rust/LLVM compiler; generated libraries require a simulator implementing the matching OSDI interface. Current development requires Rust 1.95+ and uses Salsa 0.29.
+access: Public Rust/LLVM compiler; generated libraries require a simulator implementing the matching OSDI interface. Release v24.0.3mob requires Rust 1.95+ with Salsa 0.29, supports LLVM 18–23 and ships macOS ARM64 bundles pinned to LLVM 21 (Intel macOS dropped).
 addedAt: '2026-09-05'
-reviewedAt: '2026-12-21'
+reviewedAt: '2026-12-26'
 sources:
   - id: code
     title: Canonical public source repository
@@ -81,38 +81,36 @@ sources:
   - id: hidden-state-warning
     title: Diagnostics for operators requiring hidden-state mode
     url: https://github.com/OpenVAF/OpenVAF-Reloaded/commit/51a6849cb6a8b3f50ff835d9f04829044dddfc73
+  - id: release-v24-0-3mob
+    title: Published OpenVAF-Reloaded v24.0.3mob release
+    url: https://github.com/OpenVAF/OpenVAF-Reloaded/releases/tag/v24.0.3mob
+  - id: maintenance-v24-0-3mob
+    title: Release packaging, LLVM 21 macOS ARM64 pinning and startup check script
+    url: https://github.com/OpenVAF/OpenVAF-Reloaded/commit/041cb45b75d133da936a995e08a3a5c29741a0f4
 ---
 
 ### Scope and limits
 
-Compiles Verilog-A models into dynamic libraries implementing the OSDI simulator API. The delivered model libraries serve Simulation; electrical execution occurs in the host simulator. [Compiler documentation](#source-readme) and [OSDI header](#source-interface).
+Compiles Verilog-A models into dynamic libraries implementing the OSDI simulator API. The delivered model libraries serve conventional Simulation; electrical execution occurs in the host simulator, and host OSDI 0.5 compatibility remains separate from compiler generation. [Compiler documentation](#source-readme) · [OSDI 0.5 header](#source-review-20261103-interface) · [Historical OSDI 0.4 header](#source-interface).
 
-The compiler turns Verilog-A models into OSDI libraries consumed by simulators. The compiled simulation models are the user-facing deliverable; the host simulator executes electrical analyses. [Reviewed source](#source-readme).
+The October 23 lowering change takes the minimum across multiple `$bound_step` calls instead of allowing the last call to overwrite an earlier tighter bound, with a conditional-call MIR fixture. Separately, the `unscheduled_event` lint still warns that `cross`, `above`, `timer` and `absdelta` event expressions are checked without participating in simulator event-time scheduling; the guarded body evaluates on each analog-block evaluation. Retained-state handling and named-event lowering do not supply missing event-time scheduling. [Bound and regression](#source-review-20261031-bounds) · [Diagnostic and fixtures](#source-review-20261031-events) · [Retained scheduling limitation](#source-review-20261103-events).
 
-Verilog-A-to-OSDI compilation enables numerical simulation in a host tool. This compiler path does not use reviewed AI inference. [AI/stage evidence](#source-readme).
-
-The October 23 lowering change takes the minimum across multiple $bound_step calls instead of allowing the last call to overwrite an earlier tighter bound. Its MIR fixture includes a conditional second call. Separately, the new unscheduled_event lint warns that cross, above, timer and absdelta event expressions are checked but do not participate in scheduling; the guarded body is evaluated on each analog-block evaluation. Retained-state handling and named-event lowering do not supply missing event-time scheduling. This is a material capability limitation, not a new claim of complete event support. [Bound and regression](#source-review-20261031-bounds) · [Diagnostic and fixtures](#source-review-20261031-events).
-
-The October 25 batch-compiler corrections incorporate target/CPU/optimization/codegen settings in cache keys and use unique temporary artifacts with final rename, reducing incorrect cache reuse and concurrent file collisions. At the October review, meaningful activity advanced to that first-parent cache-key change; the November review below records its rewritten replacement. These are canonical development changes; tagged-release inclusion and external simulator behavior were not independently reproduced. Existing AI-development provenance remains supported independently. [Cache key](#source-review-20261031-cache) · [Concurrent output handling](#source-review-20261031-concurrency).
+Batch-compiler corrections incorporate target/CPU/optimization/codegen settings in cache keys and use unique temporary artifacts with atomic final rename, reducing incorrect cache reuse and concurrent file collisions. Release `v24.0.3mob` drops Intel macOS release bundles while pinning macOS ARM64 bundles to LLVM 21 alongside LLVM 18–23 Rust dependency support. [Cache key](#source-review-20261031-cache) · [Concurrent output handling](#source-review-20261031-concurrency) · [Version 24.0.3mob release](#source-release-v24-0-3mob).
 
 ### Maintenance evidence
 
-December 20 migrates incremental compilation to Salsa 0.29 and raises the build requirement to Rust 1.95+, with incremental compiler tests. December 19 fixes a simulator crash from binary-format `$strobe`, and December 13 adds warnings when `transition`, `slew` or `last_crossing` compile without hidden-state mode. These are development-branch integrations, separate from released host compatibility. [Compiler migration](#source-maintenance-current) · [Crash fix](#source-strobe-fix) · [Hidden-state diagnostics](#source-hidden-state-warning).
+Tagged release `v24.0.3mob` (published 2026-12-26T01:12:57Z, the first numbered release since August `v24.0.2mob`) ships the `mob` development work into a published release: OSDI 0.5 output, Salsa 0.29 incremental compilation (Rust 1.95+), LLVM 18–23 Rust dependency support, macOS ARM64 release bundles pinned to LLVM 21, VAMS-2023 A.6.4/A.6.5 analog event/filter argument parsing, Laplace normalized complex-root fixes, HIR nested-call input preservation, small-signal reactive coupling preservation, Jacobian flags and hidden-state mode warnings, and batch artifact separation by simulation mode. The latest reviewed meaningful `mob` first-parent checkpoint is `041cb45b75d133da936a995e08a3a5c29741a0f4` (2026-12-25T22:30:45Z), updating the executable release-verification script `scripts/openvaf-check-fetch.sh` and release workflow for the `v24.0.3mob` tag. [Version 24.0.3mob release](#source-release-v24-0-3mob) · [Latest meaningful checkpoint](#source-maintenance-v24-0-3mob) · [Salsa migration](#source-maintenance-current) · [Crash fix](#source-strobe-fix) · [Hidden-state diagnostics](#source-hidden-state-warning).
 
-The December 2 change corrects principal-range math simplification, preserves observable zero-voltage sensing currents and applies model multiplicity to annotated real outputs without scaling internal arithmetic. Compiled numerical and Jacobian regressions cover these paths. This is development-source evidence after the saved activity checkpoint, not a release or activity recapture. [Correction and regressions](#source-numerical-jacobian-fixes).
+Earlier December 2 numerical, sensing-current and output-multiplicity fixes, November OSDI 0.5 reconciliation on the rewritten `mob` lineage (`2b5909bccd17b1cdc01a3ebced8ca7b3833c8a5c`) and earlier October checkpoints establish sustained compiler maintenance across the year. [Correction and regressions](#source-numerical-jacobian-fixes) · [OSDI 0.5 reconciliation](#source-review-20261103-integration) · [Earlier default-branch checkpoint](#source-activity).
 
-The verified default branch is mob, despite older master wording in the README. The October review established OSDI 0.4 on that earlier lineage; the November source review below supersedes the current-interface claim. The legacy OSDI 0.3 branch was documented as unmaintained. Simulator compatibility and available OSDI features are separate from compiler generation. [Interface boundary](#source-readme).
-
-The named-event and jump-statement sources now point to their credited replacements on the current mob lineage. Both replacements are ancestors of the reviewed head, and the current lowering file retains the executable paths. Earlier commit IDs becoming non-ancestors did not remove the implementation or its attribution. [Named events](#source-development-audit-implementation) · [Jump statements](#source-development-audit-extension) · [Current lowering](#source-development-audit-retained).
+The verified default branch is `mob`, despite older `master` wording in historical README snapshots. First-parent committer counts are not verified push times, and generated libraries still require a host simulator supporting the emitted OSDI version. [Interface boundary](#source-readme) · [Current OSDI 0.5 header](#source-review-20261103-interface).
 
 ### Development provenance
 
-Named-event declaration/trigger/detection and break/continue/return support span syntax, HIR, semantic diagnostics and control-flow lowering, with compiler/OSDI regression fixtures. This is executable language implementation within OpenVAF-Reloaded; attribution is not borrowed from the separately cataloged ngspice/OpenVAF enhancement repository. [Implementation](#source-development-audit-implementation) · [Implementation](#source-development-audit-extension) · [Retained code](#source-development-audit-retained)
+Named-event declaration/trigger/detection and `break`/`continue`/`return` support span syntax, HIR, semantic diagnostics and control-flow lowering, with compiler/OSDI regression fixtures. Both credited replacements on the `mob` lineage are ancestors of the reviewed head, and `openvaf/hir_lower/src/stmt.rs` retains the executable lowering paths at `v24.0.3mob`. Attribution is within OpenVAF-Reloaded and is not borrowed from the separately cataloged `ngspice-openvaf-enhancements` repository. [Named events](#source-development-audit-implementation) · [Jump statements](#source-development-audit-extension) · [Retained lowering](#source-development-audit-retained).
 
 ### Selection boundary
 
-Two repositories use similar names. This entry's Code remains `OpenVAF/OpenVAF-Reloaded` (repository ID 896282056), whose default branch is `mob` and whose current output uses OSDI 0.5. `OpenVAF-Reloaded/OpenVAF` is a distinct repository (ID 748163781): its default `master` documents OSDI 0.4, with OSDI 0.5 work on `mb-experimental`. The old `arpadbuermen/OpenVAF` endpoint redirects to that second identity. Their histories and activity counts remain separate. A compatible compiler artifact and host OSDI implementation are both required; similarly named branches do not establish interchangeable binaries. [Catalog implementation](#source-code) · [Other lineage](#source-related-compiler-lineage) · [Former endpoint](#source-legacy-compiler-endpoint).
-
-The canonical default remains mob. Its November history was rewritten: the previously reviewed cache-key SHA is absent from the captured first-parent lineage. The historical replacement checkpoint was the inspected OSDI 0.5 reconciliation (2b5909b, replacing the former 9a75d3d checkpoint), including lowering, limiting-delta handling and diagnostic/integration-test changes; it retains the code-generation cache fix on the new lineage. First-parent committer counts are not verified push times. The historical header/descriptor and README establish OSDI 0.5 development output, while older README references to master/mb-experimental describe other lines. Do not infer released host support from that compiler interface or transfer this update to the August v24.0.2mob tag. The unscheduled_event lint and fixtures still warn for cross/above/timer/absdelta. Existing credited named-event/jump implementation remains independent software-development provenance. [Reconciliation](#source-review-20261103-integration) · [Current interface](#source-review-20261103-interface) · [Retained scheduling limitation](#source-review-20261103-events).
+Two repositories use similar names. This entry's Code remains `OpenVAF/OpenVAF-Reloaded` (repository ID 896282056), whose default branch is `mob` and whose `v24.0.3mob` release outputs OSDI 0.5. `OpenVAF-Reloaded/OpenVAF` is a distinct repository (ID 748163781): its default `master` documents OSDI 0.4, with OSDI 0.5 work on `mb-experimental`, and the old `arpadbuermen/OpenVAF` endpoint redirects there. Their histories and activity counts remain separate. [Catalog implementation](#source-code) · [Other lineage](#source-related-compiler-lineage) · [Former endpoint](#source-legacy-compiler-endpoint).
 
 VA-Models supplies model implementations and compatibility notes. The compiler supplies the OSDI artifact path, not device calibration or guaranteed support for every example. [Model sources and examples](#source-va-models-corpus).

@@ -12,11 +12,13 @@ scope:
   aiDevelopment: assisted
 developmentEvidence:
   summary: "The maintainer reports that Claude Code implemented module instantiation and much of the remaining native-simulator syntax after its overall structure was in place. The simulator remains integrated with Veryl’s native test command."
-  sources: ["claude-development", "test-cli"]
+  sources:
+    - claude-development
+    - test-cli
   reviewedAt: "2026-10-01"
 access: "Public source implementation and releases; native and external test backends have documented compiler and simulator requirements."
 addedAt: "2026-09-06"
-reviewedAt: "2026-11-28"
+reviewedAt: '2026-12-26'
 sources:
   - id: "official"
     title: "Official Veryl website"
@@ -89,7 +91,17 @@ sources:
   - id: review-20261128-hier-tests
     title: "Retained hierarchy simulation tests"
     url: "https://github.com/veryl-lang/veryl/blob/4d67bdf383d2c8fa3045166dc00acf451b66b7f3/crates/simulator/src/tests/hier.rs"
+  - id: release-v0-23-0
+    title: "Veryl 0.23.0 stable release"
+    url: "https://github.com/veryl-lang/veryl/releases/tag/v0.23.0"
+  - id: part-select-range-fix
+    title: "Fix out-of-range part-select handling across analyzer IR and tests"
+    url: "https://github.com/veryl-lang/veryl/commit/bbc85866d7061845494799e4b0f78743a1409d60"
 ---
+
+### Scope and limits
+
+Design covers RTL authoring and transpilation; Synthesis covers native gate synthesis and PPA estimation; Verification includes simulation and testbenches under the existing Digital stage definition. The reviewed capabilities do not establish Layout. Adding `veryl new/init --agent` in `v0.23.0` emits project scaffolding and agent-oriented instructions rather than runtime AI, so all three functional stage booleans remain `false`. [Reviewed README](#source-readme) · [Veryl 0.23.0 release](#source-release-v0-23-0).
 
 ### Implementation
 
@@ -103,24 +115,14 @@ Veryl is a SystemVerilog-based HDL whose Rust toolchain emits readable SystemVer
 
 Reviewed October 1, 2026 at `d76466c5ee7cafeac7d6f679cc0c40c2c22a32a6`. The October 1 first-parent merge emits typedefs for type-bound generic parameters and constants, with emitter and expected-output tests. The current native simulator and synthesis commands remain integrated; no physical implementation stage is inferred from PPA estimates. [Current project source](#source-readme); [meaningful activity](#source-activity-refresh).
 
-Stable **0.22.0** was published October 2, including native-simulator, analyzer and emitted-SystemVerilog corrections. Native testbenches and lightweight synthesis shipped earlier in 0.19.1 and 0.20.0; later main-branch changes are not automatically part of the numbered release. [Stable release](#source-release); [native testing](#source-native-release); [synthesis release](#source-synthesis-release).
+Stable `0.22.0` was published October 2, including native-simulator, analyzer and emitted-SystemVerilog corrections after native testbenches (`0.19.1`) and lightweight synthesis (`0.20.0`). Later October and November `master` integrations landed the `$define` namespace, interface-array call and slice lowering corrections (`c839d68384a55adc250391d87e8829a69ea33bb4`) and nested named hierarchy templates in the simulator IR and AOT-C backend (`4d67bdf383d2c8fa3045166dc00acf451b66b7f3`). [Stable 0.22.0 release](#source-release); [native testing](#source-native-release); [synthesis release](#source-synthesis-release); [macro namespace integration](#source-review-20261011-1); [interface-array integration](#source-review-20261112-activity); [interface-array lowering](#source-review-20261112-implementation); [interface-array tests](#source-review-20261112-tests); [hierarchy templates](#source-review-20261128-activity); [hierarchy regressions](#source-review-20261128-hier-tests).
 
-The implemented $define namespace emits SystemVerilog macro references, with analyzer/emitter fixtures. Its first-parent integration is distinct from the author branch's commit. Native-simulator and AOT fixes remain targeted correctness evidence rather than additional design stages. [Reviewed implementation integration](#source-review-20261011-1)
-
-The review preserves existing Scope and development-provenance classifications. Source and regression evidence was inspected; external EDA/model/conformance experiments were not rerun.
-
-The November 12 first-parent merge integrates interface-array function-call and slice-connection corrections. It distinguishes shared function locals from instance members, replicates nested bodies and call indices correctly and computes selected array shapes. Native simulator regressions exercise arguments, returns, output arguments, nested arrays and slices across configurations. This is analyzer/simulator correctness work, not independently reproduced emitted-SystemVerilog conformance or a numbered-release claim. Existing conventional Design, Synthesis and Verification remain unchanged. [Integrated activity](#source-review-20261112-activity). [Interface-array function and selected-shape lowering](#source-review-20261112-implementation) · [Native interface-array function and slice simulation regressions](#source-review-20261112-tests).
-
-The November 28 first-parent integration implements nested named hierarchy templates in the simulator IR and AOT-C backend. Its executable hierarchical test extension instantiates repeated groups beneath a common top and checks template execution across configurations. This improves existing native simulation of hierarchical designs; it is not an independently reproduced performance improvement, a new synthesis operation or a tagged-release claim. Scope and development provenance remain unchanged. [Integration](#source-review-20261128-activity) · [Hierarchy regressions](#source-review-20261128-hier-tests).
-
-### Scope and limits
-
-Design covers RTL authoring and transpilation; Synthesis covers native gate synthesis and PPA estimation; Verification includes simulation and testbenches under the existing Digital stage definition. The reviewed capabilities do not establish Layout.
-
-The March 13 maintainer article documents significant Claude-assisted native simulator development. dalance says the broad architecture was already nearly complete before Claude Code implemented module instantiation and remaining syntax under human planning and structural review. Claude also ran tests, generated and debugged a Wallace multiplier benchmark, and investigated a branch-related performance bottleneck. [Original account](#source-claude-development).
-
-The engine landing remains in current history, the Wallace benchmark remains present, and the CLI invokes the evolved simulator. The retained native simulator implementation supports AI-ASSISTED for that contribution. The account does not attribute the original HDL, compiler or simulator architecture to AI. All three runtime stage booleans remain false. The simulator remains part of this one Veryl entry. [Engine landing](#source-simulator-landing); [retained benchmark](#source-simulator-benchmark); [current CLI](#source-test-cli).
+Stable **`v0.23.0`** was published December 2, 2026 UTC, adding `veryl check --json` and `--fix`, `veryl new/init --agent`, shared simulation schedules across `[test] shared_modules`, a bounded local AOT-C cache, runtime test arguments, `$tb::clock_gen::start`, `std` arbiter modules, global `lzc`, signal/modport references in component methods and stricter clock/reset and enum type-mismatch checks. Post-`v0.23.0` `master` work through December 21, 2026 UTC repaired out-of-range part-select diagnostics and analyzer IR handling (`bbc85866d7061845494799e4b0f78743a1409d60`, PR #3920) alongside AOT-C/Cranelift member part-select clipping and simulation fixes, skipping a subsequent Dependabot `Cargo.lock` bump. Source and regression evidence was inspected; external EDA/model/conformance experiments were not rerun. [Stable 0.23.0 release](#source-release-v0-23-0) · [Part-select range fix](#source-part-select-range-fix).
 
 ### Development provenance
 
-Reviewed 2026-10-01: **AI-ASSISTED**. The maintainer explicitly describes Claude Code implementing module instantiation and much of the remaining syntax after the simulator structure already existed. Current native-test dispatch and simulator crate confirm integration; this is significant simulator assistance, not creation of the HDL/compiler. [Maintainer account](#source-claude-development); [Current native-test integration](#source-test-cli).
+Reviewed 2026-10-01: **AI-ASSISTED**. The March 13 maintainer article documents significant Claude-assisted native simulator development: dalance says the broad architecture was already nearly complete before Claude Code implemented module instantiation and much of the remaining syntax under human planning and structural review, while also generating and debugging a Wallace multiplier benchmark and investigating a branch-related bottleneck. The engine landing remains in current history, the Wallace benchmark remains present, and the CLI invokes the evolved simulator. This supports AI-ASSISTED for that contribution without attributing the original HDL, compiler or simulator architecture to AI. [Maintainer account](#source-claude-development); [engine landing](#source-simulator-landing); [retained benchmark](#source-simulator-benchmark); [current CLI](#source-test-cli).
+
+### Selection boundary
+
+Veryl is retained as an independently usable SystemVerilog-transpiling HDL combining RTL design tooling, native and external/cocotb test execution and lightweight early-stage synthesis within one toolchain; the native simulator stays part of this single entry. [Canonical repository](#source-code) · [Official website](#source-official).

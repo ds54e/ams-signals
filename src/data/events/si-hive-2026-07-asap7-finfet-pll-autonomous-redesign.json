@@ -1,0 +1,34 @@
+{
+  "id": "si-hive-2026-07-asap7-finfet-pll-autonomous-redesign",
+  "when": {
+    "start": "2026-07",
+    "precision": "month"
+  },
+  "kind": "technical",
+  "companies": [
+    "si-hive"
+  ],
+  "people": [],
+  "headline": "Si-Hive reports autonomous agentic re-architecture of its ring PLL onto predictive 7 nm ASAP7 FinFET",
+  "fact": "In a July 2026 milestone report, Si-Hive Technologies described using its autonomous design and grid-layout engine to re-architect its 270 MHz sky130 ring-oscillator PLL onto the predictive academic 7 nm FinFET ASAP7 PDK at a 0.7 V rail. According to Si-Hive, the workflow generated on-chip biasing, device layout, routing, DRC/LVS checks, and a full mixed-signal chip wrapper (PLL_CHIP_ASAP7) with digital control, ESD, and pad ring, reporting 5.0 GHz simulated lock across PVT corners. Si-Hive explicitly notes that ASAP7 is a non-manufacturable predictive academic PDK and presents the results as a model-grade automation demonstration rather than fabricated silicon.",
+  "sources": [
+    {
+      "title": "Planar 130 nm to 7 nm FinFET: a PLL signed off hands-off — Si-Hive",
+      "url": "https://si-hive.com/planar-to-finfet",
+      "kind": "company-page",
+      "checkedAt": "2026-12-26",
+      "status": "available",
+      "summary": "Si-Hive technical report describing autonomous re-architecture of its sky130 ring PLL onto the predictive ASAP7 7 nm FinFET PDK as mixed-signal chip PLL_CHIP_ASAP7."
+    },
+    {
+      "title": "Si-Hive — AI-Driven Mixed-Signal Chip Design",
+      "url": "https://si-hive.com/",
+      "kind": "company-page",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-26",
+      "status": "available",
+      "summary": "Si-Hive homepage dating the 7 nm ASAP7 mixed-signal PLL chip milestone to July 2026."
+    }
+  ],
+  "addedAt": "2026-12-26"
+}

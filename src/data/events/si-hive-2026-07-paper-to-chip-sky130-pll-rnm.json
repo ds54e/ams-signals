@@ -1,0 +1,34 @@
+{
+  "id": "si-hive-2026-07-paper-to-chip-sky130-pll-rnm",
+  "when": {
+    "start": "2026-07-02",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "si-hive"
+  ],
+  "people": [],
+  "headline": "Si-Hive open-sources agentic-AI sky130 ring-oscillator PLL chip with RNM and SystemVerilog models",
+  "fact": "Si-Hive Technologies published the MIT-licensed Paper-to-Chip repository on July 2, 2026 (with updates on July 4, 2026) and an accompanying technical write-up describing an agentic-AI-driven mixed-signal design experiment on the open-source SkyWater sky130 PDK. Starting from a published IEEE CICC 2004 dual-control ring-oscillator PLL paper, the workflow drove ngspice, Magic, netgen, and KLayout to produce device-level netlists, transistor sizing, Python-generated layout for the PLLTOP4_D40 analog macro, a digital control subsystem, DRC/LVS signoff reports, and SystemVerilog behavioral and Real-Number Models (RNM). Si-Hive describes the effort as a capability exploration rather than a commercial product or fabricated silicon result.",
+  "sources": [
+    {
+      "title": "NavinSiHive/Paper-to-Chip: AI-driven Paper-to-Chip sky130 Ring-Oscillator PLL",
+      "url": "https://github.com/NavinSiHive/Paper-to-Chip",
+      "kind": "repository",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-26",
+      "status": "available",
+      "summary": "MIT-licensed GitHub repository created July 2, 2026 (updated July 4, 2026) releasing sky130 PLL schematics, GDS, signoff reports, and SystemVerilog plus Real-Number Model (RNM) behavioral models generated via Si-Hive’s agentic AI flow."
+    },
+    {
+      "title": "Can today’s AI design a whole mixed-signal chip? — Si-Hive",
+      "url": "https://si-hive.com/paper-to-chip",
+      "kind": "company-page",
+      "checkedAt": "2026-12-26",
+      "status": "available",
+      "summary": "Si-Hive technical write-up detailing how an agentic AI workflow drove ngspice, Magic, netgen, and KLayout to retarget a published IEEE CICC 2004 PLL paper onto sky130."
+    }
+  ],
+  "addedAt": "2026-12-26"
+}

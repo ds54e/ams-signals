@@ -1,0 +1,42 @@
+{
+  "id": "chipnexus-2026-11-nex-analog-agent-workflow",
+  "when": {
+    "start": "2026-11-17",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "chipnexus"
+  ],
+  "people": [],
+  "headline": "ChipNexus announces NEX Analog Agent orchestrating Cadence Virtuoso, Spectre, and Siemens Calibre",
+  "fact": "A November 17, 2026 Electronics For You report (used as the verified publication date because the original wire release was inaccessible to direct HTTP inspection) covers ChipNexus’s availability announcement for the NEX Analog Agent within its multi-agent NEX platform. According to the report, the agent operates on customers’ existing Cadence Virtuoso, Spectre, and Siemens Calibre licenses and PDKs, delegating project setup, schematic creation and editing, netlist export, Spectre simulation and result analysis, layout, Calibre DRC/LVS verification, and GDS comparison to specialized sub-agents, and quotes CEO Dan Elmhurst on reporting results against tool evidence. Earlier July 23, 2026 Semiconductor Digest coverage recorded Primis AI’s rebrand to ChipNexus and initial NEX platform launch. Claims reflect vendor statements without independent benchmarks.",
+  "sources": [
+    {
+      "title": "AI Agent Automates Analogue Chip Design",
+      "url": "https://www.electronicsforu.com/news/ai-agent-automates-analogue-chip-design",
+      "kind": "news",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-26",
+      "status": "available",
+      "summary": "Electronics For You article published November 17, 2026 reporting ChipNexus’s availability announcement for the NEX Analog Agent on Cadence Virtuoso, Spectre, and Siemens Calibre and quoting CEO Dan Elmhurst."
+    },
+    {
+      "title": "Primis AI Becomes ChipNexus and Launches NEX for Agentic Chip-Design Automation",
+      "url": "https://www.semiconductor-digest.com/primis-ai-becomes-chipnexus-and-launches-nex-for-agentic-chip-design-automation/",
+      "kind": "news",
+      "checkedAt": "2026-12-26",
+      "status": "available",
+      "summary": "Semiconductor Digest report dated July 23, 2026 documenting Primis AI’s rebrand to ChipNexus and the launch of the NEX multi-agent platform across digital, analog, and physical design workflows."
+    },
+    {
+      "title": "ChipNexus — AI-Powered Chip Design Automation",
+      "url": "https://www.chipnexus.ai/",
+      "kind": "company-page",
+      "checkedAt": "2026-12-26",
+      "status": "available",
+      "summary": "Official ChipNexus website confirming corporate identity (ChipNexus, Inc.), leadership (CEO Dan Elmhurst), and supported EDA integrations including Virtuoso and Calibre."
+    }
+  ],
+  "addedAt": "2026-12-26"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "synopsys-nvidia-2026-07-autonomous-ams-agentengineer-workflows",
+  "when": {
+    "start": "2026-07-26",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "synopsys",
+    "nvidia"
+  ],
+  "people": [],
+  "headline": "Synopsys showcases NVIDIA-developed AgentEngineer orchestration for autonomous AMS design flows",
+  "fact": "In a July 26, 2026 press release covering its DAC 2026 showcase with NVIDIA, Synopsys described Autonomous Analog & Mixed-Signal (AMS) Workflows combining AI-powered Custom Compiler Layout Synthesis (CCLS) with Synopsys AgentEngineer technology built on NVIDIA agentic AI infrastructure. Synopsys stated that AgentEngineer orchestrates multi-step analog flows spanning design creation, SPICE simulation, implementation, and verification from natural-language design intent and performance goals, alongside GPU-accelerated PrimeSim SPICE, and reported up to 3X productivity improvements while noting customer evaluations were underway with availability planned for the second half of 2026. These are vendor-reported capabilities rather than independent verification.",
+  "sources": [
+    {
+      "title": "Synopsys Showcases Comprehensive Autonomous Engineering Workflows from Silicon to Systems, Developed with NVIDIA Technology",
+      "url": "https://news.synopsys.com/2026-07-26-Synopsys-Showcases-Comprehensive-Autonomous-Engineering-Workflows-from-Silicon-to-Systems,-Developed-with-NVIDIA-Technology",
+      "kind": "press-release",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-26",
+      "status": "available",
+      "summary": "Official Synopsys press release dated July 26, 2026 detailing AgentEngineer orchestration of multi-step AMS flows across design creation, SPICE simulation, implementation, and verification with NVIDIA technology."
+    }
+  ],
+  "addedAt": "2026-12-26"
+}

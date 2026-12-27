@@ -1,0 +1,27 @@
+{
+  "id": "synopsys-amd-2026-03-rnm-hardware-assisted-verification",
+  "when": {
+    "start": "2026-03-11",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "synopsys",
+    "amd"
+  ],
+  "people": [],
+  "headline": "Synopsys announces RNM emulation in software-defined HAV with AMD pre-silicon statement",
+  "fact": "In a March 11, 2026 announcement introducing software-defined hardware-assisted verification across its ZeBu-200 and HAPS-200 platforms, Synopsys stated that Real-Number Models (RNM) emulation enables abstraction of analog behavior within digital-centric verification flows for mixed-signal and system-level designs. In the same release, AMD Corporate Fellow Alex Starr stated that teams can cover pre-silicon analog, digital, and software design verification using Real-Number Models in emulation. This records vendor-announced capabilities and a partner quotation without independent benchmark or silicon validation.",
+  "sources": [
+    {
+      "title": "Synopsys Introduces Software-Defined Hardware-Assisted Verification to Enable AI Proliferation",
+      "url": "https://news.synopsys.com/2026-03-11-Synopsys-Introduces-Software-Defined-Hardware-Assisted-Verification-to-Enable-AI-Proliferation",
+      "kind": "press-release",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-26",
+      "status": "available",
+      "summary": "Official Synopsys press release dated March 11, 2026 describing RNM emulation for mixed-signal designs and quoting AMD Corporate Fellow Alex Starr on pre-silicon analog, digital, and software verification using RNM in emulation."
+    }
+  ],
+  "addedAt": "2026-12-26"
+}

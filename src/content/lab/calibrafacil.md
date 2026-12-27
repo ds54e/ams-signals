@@ -1,17 +1,24 @@
 ---
 name: "Calibra Fácil"
-aliases: ["CalibraFacil", "calibration laboratory", "GUM uncertainty engine"]
-description: "Calibration-laboratory application with an inspectable TypeScript numerical engine for measurement models, Type A and B uncertainties, correlations, uncertainty budgets and coverage factors. Supports calibration records, review and certificate workflows, and draft measurement-method templates."
+aliases:
+  - "CalibraFacil"
+  - "calibration laboratory"
+  - "GUM uncertainty engine"
+description: "Calibration-laboratory application with an inspectable Rust/WebAssembly and TypeScript numerical engine for linked measurement models, Type A and B uncertainties, correlated curve fitting, Monte Carlo validation and uncertainty budgets. Supports calibration records, certificate workflows and draft method templates that still require independent laboratory validation."
 scope:
-  analysis: { ai: false }
+  analysis:
+    ai: false
   aiDevelopment: assisted
 developmentEvidence:
-  summary: "Claude Fable is co-credited for correcting the numerical sensitivity fallback to use input uncertainty with a relative-step floor and adding regression cases. The implementation and tests remain in the reviewed math engine."
-  sources: [activity, measurement-model, regressions]
-  reviewedAt: "2026-11-25"
-access: "Database deployment requires a connection-pooler configuration compatible with prepared statements. MIT repository license; self-hosted application and reusable TypeScript math engine. The laboratory must independently validate its methods and results; the supplied frequency-indication template is explicitly draft."
+  summary: "Claude Opus 5.6 is co-credited for fixing empty desktop authentication URL handling and adding transport unit tests and launch smoke checks ahead of v2.1.0. The implementation and tests remain in packages/auth at the reviewed commit."
+  sources:
+    - desktop-signin-fix
+    - auth-client-transport
+    - auth-client-tests
+  reviewedAt: '2026-12-26'
+access: "MIT; self-hosted web/API stack and desktop installers (including Apple Silicon macOS disk images from v2.1.0); database deployment requires a connection pooler compatible with prepared statements. Laboratories must independently validate and accredit methods and results."
 addedAt: "2026-11-25"
-reviewedAt: "2026-12-18"
+reviewedAt: '2026-12-26'
 sources:
   - id: code
     title: "Canonical calibration application and numerical engine"
@@ -47,16 +54,45 @@ sources:
   - id: portal-fixture-tests
     title: "Retained asset-detail tests using instrument-type slugs"
     url: "https://github.com/CalibraFacil/calibrafacil/blob/cef72023e5c51e0ad991b3d42cfc1516249de7bf/apps/portal/src/features/assets/asset-detail-page.test.tsx"
+  - id: release-v2-0-0
+    title: "Version 2.0.0 linked-model and Monte Carlo release"
+    url: "https://github.com/CalibraFacil/calibrafacil/releases/tag/v2.0.0"
+  - id: release-v2-0-1
+    title: "Version 2.0.1 CRLF headers CSP parsing fix release"
+    url: "https://github.com/CalibraFacil/calibrafacil/releases/tag/v2.0.1"
+  - id: release-v2-1-0
+    title: "Version 2.1.0 Apple Silicon desktop packaging release"
+    url: "https://github.com/CalibraFacil/calibrafacil/releases/tag/v2.1.0"
+  - id: desktop-signin-fix
+    title: "December 2026 Claude-credited desktop sign-in transport fix"
+    url: "https://github.com/CalibraFacil/calibrafacil/commit/81af018c695b6792d15cadaaabfd0a7af72624ad"
+  - id: auth-client-transport
+    title: "Retained desktop authentication client transport logic"
+    url: "https://github.com/CalibraFacil/calibrafacil/blob/81af018c695b6792d15cadaaabfd0a7af72624ad/packages/auth/src/auth-client-transport.ts"
+  - id: auth-client-tests
+    title: "Retained desktop authentication transport unit tests"
+    url: "https://github.com/CalibraFacil/calibrafacil/blob/81af018c695b6792d15cadaaabfd0a7af72624ad/packages/auth/src/auth-client-transport.spec.ts"
+  - id: wasm-math-engine
+    title: "Rust WebAssembly math engine overview and contract"
+    url: "https://github.com/CalibraFacil/calibrafacil/blob/81af018c695b6792d15cadaaabfd0a7af72624ad/packages/math-engine/README.md"
 ---
 
 ### Scope and limits
 
-The measurement-model engine evaluates formulas with specified standard uncertainties and pairwise correlation or covariance information. It produces combined and expanded uncertainty and budget entries; the application connects numerical results to calibration records and review workflows. This is an independently inspectable analysis and record workflow distinct from a general uncertain-number arithmetic library or a standalone GUM calculator. It does not implement a frequency counter or an RF reference calibration procedure. The frequency-indication template is specifically for tachometer rotational-speed indication and is marked draft pending metrologist review, not a validated electronic frequency-standard method. [Measurement model](#source-measurement-model) · [Draft method](#source-frequency-template) · [Application overview](#source-overview).
+Calibra Fácil covers deterministic Analysis for calibration-laboratory uncertainty modeling and certificate workflows. It does not control instruments or acquire live hardware readings, and it does not replace independent metrological validation or laboratory accreditation. Method templates (including earlier draft rotational-speed indication templates and updated weighing, force, volume and electrical templates) remain subject to independent metrologist review before operational use. [Rust WebAssembly math engine](#source-wasm-math-engine) · [Draft method](#source-frequency-template) · [Application overview](#source-overview).
+
+### Implementation
+
+In v2.x, `@calibra-facil/math-engine` 1.4.0 combines a compiled Rust WebAssembly numerical core with a typed TypeScript client evaluating linked measurement models, Type A and B uncertainties, pairwise correlations, correlated curve fitting and bounded background Monte Carlo validations, returning decimal-text uncertainty budgets and SHA-256 module fingerprints for Analysis. Web, API and packaged desktop applications connect those calculations to asset records, authorization profiles and calibration certificates with no runtime AI. [Rust WebAssembly math engine](#source-wasm-math-engine) · [Version 2.0.0 release](#source-release-v2-0-0).
 
 ### Maintenance evidence
 
-Version 1.0.0 adds signing-profile validation, accreditation and authorization records, and customer-access workflows. On December 18, 2026, the checkpoint in PR #523 updates portal test fixtures to match the API contract for instrument-type slugs. These workflow additions and regression repairs do not establish independently validated metrological performance. [Workflow release](#source-release-1-0) · [Fixture correction](#source-portal-fixture-fix) · [Repair PR](#source-portal-fixture-pr) · [Retained portal tests](#source-portal-fixture-tests).
+Version 2.0.0 (December 23, 2026) introduces math-engine 1.4.0 with joint linked-model evaluation at per-model coverage, work-bounded background Monte Carlo validation, correlated curve fitting accounting for shared influences and excess scatter, and dominant-contribution coverage-factor calculations alongside updated method templates. Version 2.0.1 fixes CRLF headers-file CSP parsing, and v2.1.0 adds Apple Silicon macOS `.dmg` desktop packaging plus the December 23 meaningful checkpoint fixing installed-app desktop sign-in transport handling (`auth-client-transport.ts` and smoke checks). Earlier checkpoints include v1.0.0 laboratory workflows, the December 18 portal fixture repair (PR #523) and November numerical reviews. Dates use UTC commit history. [Desktop sign-in fix](#source-desktop-signin-fix) · [Version 2.1.0 release](#source-release-v2-1-0) · [Version 2.0.1 release](#source-release-v2-0-1) · [Version 2.0.0 release](#source-release-v2-0-0) · [Fixture correction](#source-portal-fixture-fix) · [Repair PR](#source-portal-fixture-pr) · [Retained portal tests](#source-portal-fixture-tests) · [Workflow release](#source-release-1-0).
 
 ### Development provenance
 
-The repository history includes development before the reviewed October 2026 public repository creation. The first-parent committer timestamps describe retained history, not necessarily historical public availability. November 11 revises Student-t, beta-function, derivative and rounding calculations with independent-reference regression inputs. November 12 revises the numerical sensitivity step and guards against loss of numerical resolution for very small input uncertainty. The latter carries explicit Claude Fable credit and the code and regression remain at the reviewed head. These are concrete corrections to usable numerical code; the tests and dossiers are not independent accreditation or approval. No upstream tests or calibration were independently executed. [November 11 review](#source-earlier) · [November 12 correction](#source-activity) · [Regression tests](#source-regressions).
+The repository history includes earlier Claude Fable-credited November 2026 TypeScript sensitivity changes that were later replaced when the math engine migrated to Rust/WebAssembly in v2.0.0. Current AI-ASSISTED provenance is anchored to retained December 23, 2026 executable code co-credited to Claude Opus 5.6: commit `81af018c` fixes empty desktop authentication API URL handling in `auth-client-transport.ts`, adds unit regressions in `auth-client-transport.spec.ts` and strengthens desktop launch smoke verification. Repository tests and audit dossiers do not constitute independent accreditation; no upstream tests or calibrations were independently executed. [Desktop sign-in fix](#source-desktop-signin-fix) · [Retained auth transport](#source-auth-client-transport) · [Retained auth tests](#source-auth-client-tests) · [Historical November 12 correction](#source-activity) · [Historical November 11 review](#source-earlier) · [Historical measurement model](#source-measurement-model) · [Historical regression tests](#source-regressions).
+
+### Selection boundary
+
+Distinct from generic uncertain-number arithmetic libraries or standalone GUM calculators, Calibra Fácil couples an inspectable high-precision WebAssembly uncertainty engine with linked-model budgets, Monte Carlo checks and calibration-laboratory record workflows. Source inspection only; no upstream suite or calibration procedure was independently run. [Canonical repository](#source-code).

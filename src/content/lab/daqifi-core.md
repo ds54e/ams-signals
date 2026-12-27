@@ -15,10 +15,10 @@ developmentEvidence:
   sources:
     - development-credit
     - file-4
-  reviewedAt: '2026-12-14'
+  reviewedAt: '2026-12-26'
 access: "MIT; requires supported DAQiFi Nyquist hardware and compatible firmware capabilities."
 addedAt: '2026-12-14'
-reviewedAt: '2026-12-25'
+reviewedAt: '2026-12-26'
 sources:
   - id: code
     title: "Canonical project source"
@@ -57,11 +57,17 @@ sources:
   - id: release-v2-4-0
     title: "Version 2.4.0 faster board discovery and SD reliability release"
     url: "https://github.com/daqifi/daqifi-core/releases/tag/v2.4.0"
+  - id: release-v2-5-0
+    title: "Version 2.5.0 multi-client ownership and recording release"
+    url: "https://github.com/daqifi/daqifi-core/releases/tag/v2.5.0"
+  - id: streaming-start-fix
+    title: "December 2026 late-first-frame streaming start confirmation fix"
+    url: "https://github.com/daqifi/daqifi-core/commit/139dcb13963ed9948e91ba503e5ad0e1f7157d8a"
 ---
 
 ### Scope and limits
 
-DaqifiAgent is a deterministic device facade exposed over MCP, not an embedded language-model agent. Stimulus scheduling is software-timed and does not establish hardware-trigger synchronization or calibrated timing. Frame decoding, scaling, bounded capture querying and CSV export do not independently establish a separate Analysis stage, and export formatting precision is not device timebase accuracy. [Device facade](#source-file-2) · [CSV exporter](#source-file-4) · [License](#source-file-1).
+DaqifiAgent is a deterministic device facade exposed over MCP, not an embedded language-model agent. Stimulus scheduling is software-timed and does not establish hardware-trigger synchronization or calibrated timing. Frame decoding, scaling, bounded capture querying, 24-hour background recording queries and CSV export do not independently establish a separate Analysis stage, and export formatting precision is not device timebase accuracy. [Device facade](#source-file-2) · [CSV exporter](#source-file-4) · [License](#source-file-1).
 
 ### Implementation
 
@@ -69,12 +75,12 @@ The SDK and MCP facade configure analog channels, digital and analog outputs and
 
 ### Maintenance evidence
 
-Releases v2.2.0 through v2.4.0 (December 14–23, 2026) add SD bucket-folder import beyond 65 logs, damaged USB analog frame rejection, protection of prior SD recordings during USB streaming, forward compatibility for device firmware 3.10.0, faster multi-transport board discovery and macOS USB board-restart recovery. Post-v2.4.0 main commits add deterministic MCP channel naming, scaling and capture-file window or threshold queries, culminating in the December 24, 2026 meaningful checkpoint resetting staged analog-output voltages when a connection ends. This builds on the December 13 mixed-sample alignment fix and September 28 cancellation repair. Dates use UTC commit history. [December 24 fix](#source-maintenance-20261224) · [Version 2.4.0](#source-release-v2-4-0) · [Version 2.2.0](#source-release-v2-2-0) · [December 13 fix](#source-activity) · [September repair](#source-maintenance-earlier).
+Version 2.5.0 (December 26, 2026) adds multi-program board ownership arbitration (`GetStreamOwnerAsync`) to prevent a second client from disrupting an active stream or SD recording, `StreamStalled` and `StreamResumed` health events, connect-time PWM pin-state queries and deterministic MCP background recording up to 24 hours with live threshold queries. The December 26, 2026 meaningful checkpoint (`139dcb13`, PR #1393) confirms a streaming start even when its first frame arrives late, with unit regressions in `DaqifiStreamingDevice` tests. This follows v2.2.0–v2.4.0 (December 14–23, 2026), the December 24 disconnect analog-output reset fix, the December 13 mixed-sample alignment fix and the September 28 cancellation repair. Dates use UTC commit history. [December 26 streaming fix](#source-streaming-start-fix) · [Version 2.5.0](#source-release-v2-5-0) · [December 24 fix](#source-maintenance-20261224) · [Version 2.4.0](#source-release-v2-4-0) · [Version 2.2.0](#source-release-v2-2-0) · [December 13 fix](#source-activity) · [September repair](#source-maintenance-earlier).
 
 ### Development provenance
 
-Claude Opus 5.5 is credited for the integrated CsvExporter.FormatRelative correction using decimal arithmetic and seven fractional digits. The implementation remains in CsvExporter.cs; this is export formatting, not hardware timing accuracy. [Credited change](#source-development-credit) · [Retained implementation](#source-file-4).
+Claude Opus 5.5 is credited for the integrated `CsvExporter.FormatRelative` correction using decimal arithmetic and seven fractional digits. The implementation remains retained in `CsvExporter.cs` at the December 26, 2026 review checkpoint; this is export formatting, not hardware timing accuracy. [Credited change](#source-development-credit) · [Retained implementation](#source-file-4).
 
 ### Selection boundary
 
-DAQiFi Core serves Nyquist acquisition boards with native transport, frame decoding, SD-card log management and software-timed stimulus-response capture exposed both as a .NET SDK and an MCP server. No hardware measurements or upstream regression runs were independently reproduced for this review. [Canonical source](#source-code).
+DAQiFi Core serves Nyquist acquisition boards with native transport, frame decoding, multi-client ownership arbitration, SD-card log management and software-timed stimulus-response capture exposed both as a .NET SDK and a deterministic MCP server. No hardware measurements or upstream regression runs were independently reproduced for this review. [Canonical source](#source-code).

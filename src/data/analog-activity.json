@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-25",
-  "capturedAt": "2026-12-25T13:50:23.489Z",
+  "reviewedAt": "2026-12-26",
+  "capturedAt": "2026-12-26T23:36:07.866Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -396,9 +396,9 @@
       "kind": "github",
       "repository": "OpenVAF/OpenVAF-Reloaded",
       "repositoryId": 896282056,
-      "capturedAt": "2026-12-21T14:55:18.712Z",
+      "capturedAt": "2026-12-26T23:28:37.206Z",
       "defaultBranch": "mob",
-      "headSha": "c73ac1ee6a70833da50a8739cd36228244d2b7a2",
+      "headSha": "041cb45b75d133da936a995e08a3a5c29741a0f4",
       "commits": [
         42,
         4,
@@ -411,11 +411,11 @@
         0,
         3,
         24,
-        141
+        147
       ],
-      "lastCommitAt": "2026-12-20",
-      "lastMeaningfulCommitAt": "2026-12-20",
-      "lastMeaningfulCommitSha": "c73ac1ee6a70833da50a8739cd36228244d2b7a2"
+      "lastCommitAt": "2026-12-25",
+      "lastMeaningfulCommitAt": "2026-12-25",
+      "lastMeaningfulCommitSha": "041cb45b75d133da936a995e08a3a5c29741a0f4"
     },
     "klayout": {
       "kind": "github",
@@ -1404,8 +1404,8 @@
     },
     "uberwave": {
       "kind": "public-update",
-      "lastPublicUpdateAt": "2026-10-22",
-      "lastPublicUpdateSource": "release",
+      "lastPublicUpdateAt": "2026-12-19",
+      "lastPublicUpdateSource": "release-wp5-v1-2",
       "lastPublicUpdateType": "release"
     },
     "gnucap-modelgen-verilog": {
@@ -2088,9 +2088,9 @@
       "kind": "github",
       "repository": "VolkerMuehlhaus/gds2palace_ihp_sg13g2",
       "repositoryId": 1073603194,
-      "capturedAt": "2026-12-05T02:20:01.586Z",
+      "capturedAt": "2026-12-26T23:28:37.206Z",
       "defaultBranch": "main",
-      "headSha": "428d021ad3d685305a1eba4d541099346ece325f",
+      "headSha": "6564334b7337052c07ff670cedc104c18599b97d",
       "commits": [
         10,
         2,
@@ -2103,11 +2103,11 @@
         14,
         24,
         29,
-        1
+        37
       ],
-      "lastCommitAt": "2026-12-03",
-      "lastMeaningfulCommitAt": "2026-11-22",
-      "lastMeaningfulCommitSha": "2e26c45d928d506667393ae6b84faa53fff63891"
+      "lastCommitAt": "2026-12-26",
+      "lastMeaningfulCommitAt": "2026-12-26",
+      "lastMeaningfulCommitSha": "3b8afce149154e0a41993b8d3a0f3fb20ff5f85a"
     },
     "paramrf": {
       "kind": "github",
@@ -2965,9 +2965,9 @@
       "kind": "github",
       "repository": "kurochan001/kirimaspice",
       "repositoryId": 1456769971,
-      "capturedAt": "2026-12-25T13:42:51.113Z",
+      "capturedAt": "2026-12-26T23:28:37.206Z",
       "defaultBranch": "main",
-      "headSha": "5e66ba1086b6abf7883535ceb89072491f7d31bd",
+      "headSha": "9d4205501fd69d0d6b5d8a7266d4a1bfc7f3e7e1",
       "commits": [
         0,
         0,
@@ -2980,11 +2980,11 @@
         0,
         0,
         552,
-        442
+        494
       ],
-      "lastCommitAt": "2026-12-25",
-      "lastMeaningfulCommitAt": "2026-12-25",
-      "lastMeaningfulCommitSha": "5e66ba1086b6abf7883535ceb89072491f7d31bd"
+      "lastCommitAt": "2026-12-26",
+      "lastMeaningfulCommitAt": "2026-12-26",
+      "lastMeaningfulCommitSha": "dc49839ba43046e374c0f1db2378159e9b60b7fb"
     },
     "sindr": {
       "kind": "github",
@@ -3140,9 +3140,9 @@
       "kind": "github",
       "repository": "lgili/Pulsim",
       "repositoryId": 1111440210,
-      "capturedAt": "2026-12-05T02:20:01.586Z",
+      "capturedAt": "2026-12-26T23:28:37.206Z",
       "defaultBranch": "main",
-      "headSha": "b44020c4b93092459edf9d26bcee990830c6dd33",
+      "headSha": "e292ab0cc8460c5c8c651b5f77416ffc38fb8f8a",
       "commits": [
         0,
         0,
@@ -3155,11 +3155,11 @@
         21,
         0,
         7,
-        4
+        8
       ],
-      "lastCommitAt": "2026-12-03",
-      "lastMeaningfulCommitAt": "2026-11-27",
-      "lastMeaningfulCommitSha": "04f27ac3dab3aa518a89a3d6baa2aa36c1e78cf3"
+      "lastCommitAt": "2026-12-10",
+      "lastMeaningfulCommitAt": "2026-12-10",
+      "lastMeaningfulCommitSha": "e292ab0cc8460c5c8c651b5f77416ffc38fb8f8a"
     },
     "rfx": {
       "kind": "github",
@@ -4190,9 +4190,9 @@
       "kind": "github",
       "repository": "ds54e/zams",
       "repositoryId": 1492004501,
-      "capturedAt": "2026-12-25T13:42:51.113Z",
+      "capturedAt": "2026-12-26T23:28:37.206Z",
       "defaultBranch": "main",
-      "headSha": "a2b674971ce90b9a8a11cda2e9e5275a49194e96",
+      "headSha": "04d2c8a1d29d2d9a430e693bbc62da4386c3c26b",
       "commits": [
         0,
         0,
@@ -4205,11 +4205,11 @@
         0,
         0,
         0,
-        196
+        306
       ],
-      "lastCommitAt": "2026-12-25",
-      "lastMeaningfulCommitAt": "2026-12-25",
-      "lastMeaningfulCommitSha": "dd5dabfc27efb3dea0a6cbcff9091a987f05cab4"
+      "lastCommitAt": "2026-12-26",
+      "lastMeaningfulCommitAt": "2026-12-26",
+      "lastMeaningfulCommitSha": "972eaa54aa91e2023e2c93064af3bc64dec5c44c"
     },
     "zpdk45": {
       "kind": "github",
@@ -4810,6 +4810,131 @@
       "lastCommitAt": "2026-12-25",
       "lastMeaningfulCommitAt": "2026-12-25",
       "lastMeaningfulCommitSha": "08bba1c4ce2324f0e1be050a93f783d448feb4a1"
+    },
+    "emstudio": {
+      "kind": "github",
+      "repository": "IHP-GmbH/EMStudio",
+      "repositoryId": 1095193188,
+      "capturedAt": "2026-12-26T23:36:07.866Z",
+      "defaultBranch": "main",
+      "headSha": "c778fb7b9a02dc1905aaf4f70cbe93973437ab28",
+      "commits": [
+        37,
+        45,
+        13,
+        16,
+        0,
+        7,
+        0,
+        6,
+        60,
+        34,
+        36,
+        23
+      ],
+      "lastCommitAt": "2026-12-21",
+      "lastMeaningfulCommitAt": "2026-12-18",
+      "lastMeaningfulCommitSha": "a1bcdb205a63ec7b576355cb3b44c3f06c5eeb6d"
+    },
+    "gnucsator": {
+      "kind": "github",
+      "repository": "Qucs/gnucsator",
+      "repositoryId": 41756590,
+      "capturedAt": "2026-12-26T23:36:07.866Z",
+      "defaultBranch": "develop",
+      "headSha": "9b2e03b52de531bf1c8fccb568eb572b26614bba",
+      "commits": [
+        1,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "lastCommitAt": "2026-12-11",
+      "lastMeaningfulCommitAt": "2026-12-11",
+      "lastMeaningfulCommitSha": "9b2e03b52de531bf1c8fccb568eb572b26614bba"
+    },
+    "meep": {
+      "kind": "github",
+      "repository": "NanoComp/meep",
+      "repositoryId": 18223131,
+      "capturedAt": "2026-12-26T23:36:07.866Z",
+      "defaultBranch": "master",
+      "headSha": "d3bc29567bcfcdf91e081c31e30ce1c2290a14fc",
+      "commits": [
+        3,
+        6,
+        10,
+        26,
+        6,
+        9,
+        14,
+        10,
+        13,
+        25,
+        19,
+        42
+      ],
+      "lastCommitAt": "2026-12-26",
+      "lastMeaningfulCommitAt": "2026-12-26",
+      "lastMeaningfulCommitSha": "d3bc29567bcfcdf91e081c31e30ce1c2290a14fc"
+    },
+    "pycell4klayout-api": {
+      "kind": "github",
+      "repository": "IHP-GmbH/pycell4klayout-api",
+      "repositoryId": 818636347,
+      "capturedAt": "2026-12-26T23:36:07.866Z",
+      "defaultBranch": "main",
+      "headSha": "0ea9cecfa34fda5322b11bef2e1423574382d547",
+      "commits": [
+        0,
+        2,
+        1,
+        2,
+        0,
+        3,
+        1,
+        2,
+        4,
+        2,
+        3,
+        1
+      ],
+      "lastCommitAt": "2026-12-23",
+      "lastMeaningfulCommitAt": "2026-12-23",
+      "lastMeaningfulCommitSha": "0ea9cecfa34fda5322b11bef2e1423574382d547"
+    },
+    "pyepr": {
+      "kind": "github",
+      "repository": "zlatko-minev/pyEPR",
+      "repositoryId": 101073856,
+      "capturedAt": "2026-12-26T23:36:07.866Z",
+      "defaultBranch": "master",
+      "headSha": "97be9f15212e6ddd427e7ee310dacfa778240fe0",
+      "commits": [
+        1,
+        0,
+        0,
+        0,
+        57,
+        3,
+        3,
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      "lastCommitAt": "2026-09-28",
+      "lastMeaningfulCommitAt": "2026-09-28",
+      "lastMeaningfulCommitSha": "a0361d298a65dc2a4ea40754c99d3ac9b906b599"
     }
   }
 }
