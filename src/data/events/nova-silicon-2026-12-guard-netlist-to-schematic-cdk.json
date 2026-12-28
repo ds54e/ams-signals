@@ -1,0 +1,35 @@
+{
+  "id": "nova-silicon-2026-12-guard-netlist-to-schematic-cdk",
+  "when": {
+    "start": "2026-12-24",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "nova-silicon"
+  ],
+  "people": [],
+  "headline": "NovaSilicon publishes GUARD netlist-to-schematic CDK with AI policy and Virtuoso export",
+  "fact": "Nova-Silicon Team published the arXiv preprint “From Netlist to Schematic: A CDK with AI Reasoning and AI-Native Tools,” introducing GUARD for converting analog netlists into verified schematics. The paper describes a deterministic placement, routing, and connectivity-reconstruction engine paired with a foundation-model policy over constrained structural choices, with gated redraw checks against the input netlist. It reports passing connectivity and geometry checks on 152 circuits and exporting interactive SVG and editable OpenAccess schematics for Cadence Virtuoso via SKILL. These are author-reported preprint results, without independent reproduction or customer deployment evidence.",
+  "sources": [
+    {
+      "title": "From Netlist to Schematic: A CDK with AI Reasoning and AI-Native Tools (arXiv:2612.40264)",
+      "url": "https://arxiv.org/abs/2612.40264",
+      "kind": "paper",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-28",
+      "status": "available",
+      "summary": "arXiv abstract dated December 24, 2026 by Nova-Silicon Team describing GUARD, a deterministic placement/routing and connectivity-verification engine with foundation-model policy selection and Cadence Virtuoso SKILL schematic export."
+    },
+    {
+      "title": "GUARD preprint PDF (arXiv:2612.40264v1)",
+      "url": "https://arxiv.org/pdf/2612.40264",
+      "kind": "paper",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-28",
+      "status": "available",
+      "summary": "Preprint PDF confirming December 24, 2026 submission date and Nova-Silicon Team corporate affiliation (xinxingyuan-sh@nova-silicon.com)."
+    }
+  ],
+  "addedAt": "2026-12-28"
+}

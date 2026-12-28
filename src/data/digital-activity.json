@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-26",
-  "capturedAt": "2026-12-26T23:37:13.593Z",
+  "reviewedAt": "2026-12-28",
+  "capturedAt": "2026-12-28T01:32:17.932Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -722,9 +722,9 @@
       "kind": "repository",
       "repository": "https://codeberg.org/spade-lang/spade",
       "repositoryId": "codeberg:2600806",
-      "capturedAt": "2026-12-01T11:34:24.519Z",
+      "capturedAt": "2026-12-28T01:24:08.138Z",
       "defaultBranch": "main",
-      "headSha": "33831ac360f36d269b654861053f7fc6361d8656",
+      "headSha": "02658a138d472fe64e074453580edceee659cdf7",
       "commits": [
         49,
         31,
@@ -737,12 +737,12 @@
         51,
         52,
         20,
-        0
+        25
       ],
-      "lastCommitAt": "2026-11-23",
-      "lastMeaningfulCommitAt": "2026-10-18",
-      "lastMeaningfulCommitSha": "14016f476f6868881b045611fe06cff54665bcb4",
-      "lastMeaningfulCommitSource": "activity-reviewed-20261022"
+      "lastCommitAt": "2026-12-19",
+      "lastMeaningfulCommitAt": "2026-12-19",
+      "lastMeaningfulCommitSha": "02658a138d472fe64e074453580edceee659cdf7",
+      "lastMeaningfulCommitSource": "maintenance-20261219"
     },
     "kanagawa": {
       "kind": "github",
@@ -2135,9 +2135,9 @@
       "kind": "github",
       "repository": "kleverhq/wavepeek",
       "repositoryId": 1146435912,
-      "capturedAt": "2026-12-05T02:14:48.695Z",
+      "capturedAt": "2026-12-28T01:24:08.138Z",
       "defaultBranch": "main",
-      "headSha": "cf0b5acb3d0947be74d5b43b9f0cf3d9fa2f786c",
+      "headSha": "6da68f3ab4ba583200d8cccd0398d4a2db3b3f57",
       "commits": [
         4,
         121,
@@ -2150,11 +2150,11 @@
         2,
         9,
         73,
-        10
+        12
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-11-26",
-      "lastMeaningfulCommitSha": "e55d1f417117344ef2171deba3c40beba23cd358"
+      "lastCommitAt": "2026-12-17",
+      "lastMeaningfulCommitAt": "2026-12-17",
+      "lastMeaningfulCommitSha": "889ced39e9ff9eade90b0cf40bec3d356e8b202f"
     },
     "xlsynth": {
       "kind": "github",
@@ -2791,9 +2791,9 @@
       "kind": "github",
       "repository": "kurochan001/kirimasim",
       "repositoryId": 1419000061,
-      "capturedAt": "2026-12-26T23:28:47.292Z",
+      "capturedAt": "2026-12-28T01:24:08.138Z",
       "defaultBranch": "main",
-      "headSha": "53a5c5595e45302e501773a679afbb11de395b7b",
+      "headSha": "c89090dbad7587501e5384865800cb405fe6e1ce",
       "commits": [
         0,
         0,
@@ -2806,11 +2806,11 @@
         0,
         1062,
         742,
-        1713
+        1861
       ],
-      "lastCommitAt": "2026-12-26",
-      "lastMeaningfulCommitAt": "2026-12-26",
-      "lastMeaningfulCommitSha": "1f1a93b42f035f4694383b31c2f0f1135319e12e"
+      "lastCommitAt": "2026-12-28",
+      "lastMeaningfulCommitAt": "2026-12-28",
+      "lastMeaningfulCommitSha": "a10bce78e8c9c3356037988c174b635c364db0fb"
     },
     "vyges-syn": {
       "kind": "github",
@@ -3816,9 +3816,9 @@
       "kind": "github",
       "repository": "mirekez/cpphdl",
       "repositoryId": 1079967642,
-      "capturedAt": "2026-12-12T09:45:31.569Z",
+      "capturedAt": "2026-12-28T01:24:08.138Z",
       "defaultBranch": "main",
-      "headSha": "62d32a82326557019f27095f5640bbe6f54f3169",
+      "headSha": "d532859a38a68af9de9b0c2cd77c3316b136a650",
       "commits": [
         32,
         29,
@@ -3831,11 +3831,11 @@
         10,
         35,
         73,
-        15
+        54
       ],
-      "lastCommitAt": "2026-12-11",
-      "lastMeaningfulCommitAt": "2026-12-11",
-      "lastMeaningfulCommitSha": "62d32a82326557019f27095f5640bbe6f54f3169"
+      "lastCommitAt": "2026-12-27",
+      "lastMeaningfulCommitAt": "2026-12-27",
+      "lastMeaningfulCommitSha": "d532859a38a68af9de9b0c2cd77c3316b136a650"
     },
     "sv-rnm-formal-verification": {
       "kind": "github",
@@ -4511,6 +4511,81 @@
       "lastCommitAt": "2026-12-14",
       "lastMeaningfulCommitAt": "2026-12-14",
       "lastMeaningfulCommitSha": "17db338a932e7760b135dcbd1534d306241e1666"
+    },
+    "ieda": {
+      "kind": "github",
+      "repository": "OSCC-Project/iEDA",
+      "repositoryId": 529779698,
+      "capturedAt": "2026-12-28T01:32:17.932Z",
+      "defaultBranch": "master",
+      "headSha": "5e9911809e276350dd15e05121b321037a47a75b",
+      "commits": [
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "lastCommitAt": "2026-12-24",
+      "lastMeaningfulCommitAt": "2026-12-24",
+      "lastMeaningfulCommitSha": "5e9911809e276350dd15e05121b321037a47a75b"
+    },
+    "kactus2": {
+      "kind": "github",
+      "repository": "kactus2/kactus2dev",
+      "repositoryId": 76343562,
+      "capturedAt": "2026-12-28T01:32:17.932Z",
+      "defaultBranch": "main",
+      "headSha": "b30cc9613138e4dd26a0679764f4457d715dc3e5",
+      "commits": [
+        5,
+        2,
+        4,
+        1,
+        7,
+        10,
+        11,
+        1,
+        3,
+        1,
+        4,
+        11
+      ],
+      "lastCommitAt": "2026-12-08",
+      "lastMeaningfulCommitAt": "2026-12-07",
+      "lastMeaningfulCommitSha": "30814bb72c56c5867b4167fce8507911cf70b352"
+    },
+    "svunit": {
+      "kind": "github",
+      "repository": "svunit/svunit",
+      "repositoryId": 45945753,
+      "capturedAt": "2026-12-28T01:32:17.932Z",
+      "defaultBranch": "main",
+      "headSha": "8098b909e7c7c0a0a836ac1c57cc2078466bd523",
+      "commits": [
+        0,
+        0,
+        15,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        11
+      ],
+      "lastCommitAt": "2026-12-22",
+      "lastMeaningfulCommitAt": "2026-12-22",
+      "lastMeaningfulCommitSha": "cc9501e08f3c2b0bcc7c2a668bcd2ad2441bfc07"
     }
   }
 }

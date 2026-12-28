@@ -2,7 +2,7 @@
 name: kirimaspice
 aliases:
   - KirimaSPICE
-description: C++23 SPICE simulator using SuiteSparse KLU for operating-point, DC, transient, AC, noise, sensitivity, S-parameter, distortion, Monte Carlo, worst-case and optimization analyses. Version 0.0.3 broadens ngspice, LTspice and PSpice netlist and BSIM4/diode/BJT coverage with .control math and faster BSIM transients; early-development compatibility limits and fixed-step kirimasim-ams sessions remain.
+description: C++23 SPICE simulator using SuiteSparse KLU for operating-point, DC, transient, AC, noise, sensitivity, S-parameter, distortion, Monte Carlo, worst-case and optimization analyses. Version 0.0.4 expands ngspice .control commands, adds Level-2 JFET models and JSON netlist inspection and improves operating-point convergence; early-development compatibility limits and fixed-step kirimasim-ams sessions remain.
 scope:
   simulation:
     ai: false
@@ -13,9 +13,9 @@ developmentEvidence:
     - activity
     - parser
   reviewedAt: '2026-12-12'
-access: Public C++23 source under Apache-2.0 with LLVM exception; six BSIM4-derived files also retain ECL-2.0 notices. Requires CMake, SuiteSparse and documented dependencies. Version 0.0.3 is the latest source release, superseding v0.0.2 and fixing six further silent-result faults.
+access: Public C++23 source under Apache-2.0 with LLVM exception; six BSIM4-derived files also retain ECL-2.0 notices. Requires CMake, SuiteSparse and documented dependencies. Version 0.0.4 is the latest source release, superseding v0.0.3 and fixing three further silent-wrong-result faults.
 addedAt: '2026-11-28'
-reviewedAt: '2026-12-26'
+reviewedAt: '2026-12-28'
 sources:
   - id: code
     title: Canonical kirimaspice implementation
@@ -114,25 +114,37 @@ sources:
   - id: overview-v003
     title: Version 0.0.3 analysis coverage, device parameters and benchmark boundaries
     url: https://github.com/kurochan001/kirimaspice/blob/b46b89c49a24c6d9aa7f4ceadc624472444a1d26/README.md
+  - id: release-v004
+    title: kirimaspice version 0.0.4 release with control commands, Level-2 JFET and JSON inspect
+    url: https://github.com/kurochan001/kirimaspice/releases/tag/v0.0.4
+  - id: release-v004-commit
+    title: Version 0.0.4 release commit on main
+    url: https://github.com/kurochan001/kirimaspice/commit/2a3af3940aff2430e7abccd6b24392309d24eb22
+  - id: maintenance-20261227
+    title: Source line numbers in missing-element and subcircuit error diagnostics
+    url: https://github.com/kurochan001/kirimaspice/commit/78fa4c7265e901c3e8c6231f888c1c934c3d2285
+  - id: overview-v004
+    title: Version 0.0.4 analysis coverage, inspect CLI and status overview
+    url: https://github.com/kurochan001/kirimaspice/blob/86d9de7ae0b711b2bb613b47f86ea977416c8823/README.md
 ---
 
 ### Scope and limits
 
-The CLI executes operating-point, DC-sweep, transient, AC, small-signal noise, transfer-function, sensitivity, bounded pole-zero, S-parameter (`.SP` with Touchstone export), distortion (`.DISTO`), Monte Carlo (`.MC`), worst-case (`.WCASE`) and optimization (`.OPTIMIZE`) analyses. Version 0.0.3 broadens ngspice, LTspice and PSpice netlist compatibility, computes nearly all diode, BJT and BSIM4 card parameters, adds `.control` block result computations and fixes six silent-wrong-result faults from v0.0.2. Pole-zero execution remains bounded to supported circuits, and early-development device/model coverage and comparison fixtures do not establish comprehensive SPICE compatibility or oscillator periodic phase-noise analysis. [Version 0.0.3 overview](#source-overview-v003) · [Version 0.0.3 release](#source-release-v003) · [Version 0.0.2 release](#source-release-v002) · [CLI implementation](#source-cli) · [Earlier limitations and reference caveats](#source-known-issues).
+The CLI executes operating-point, DC-sweep, transient, AC, small-signal noise, transfer-function, sensitivity, bounded pole-zero, S-parameter (`.SP` with Touchstone export), distortion (`.DISTO`), Monte Carlo (`.MC`), worst-case (`.WCASE`) and optimization (`.OPTIMIZE`) analyses. Version 0.0.4 expands ngspice `.control` commands (`write`, `option`, `fft`, `altermod`, `load`), adds Level-2 JFET device support and `kirimaspice inspect --format=json` netlist inspection, improves operating-point convergence and fixes three silent-wrong-result faults from v0.0.3 (`set temp`/`reltol`/`units=degrees` ignored in `.control`, nodes named `e`/`pi`/`i` shadowed by math constants, and `appendwrite`+`setplot`+`wrdata` data loss). Pole-zero execution remains bounded to supported circuits, and early-development device/model coverage and comparison fixtures do not establish comprehensive SPICE compatibility or oscillator periodic phase-noise analysis. [Version 0.0.4 overview](#source-overview-v004) · [Version 0.0.4 release](#source-release-v004) · [Version 0.0.3 release](#source-release-v003) · [CLI implementation](#source-cli) · [Earlier limitations and reference caveats](#source-known-issues).
 
 Simulation remains conventional numerical execution. The internal parser/model machinery does not independently establish Design, and kirimaspice does not supply a Verilog-A/Verilog-AMS language frontend. [Implementation](#source-code) · [Supported scope](#source-readme).
 
 ### Implementation
 
-The C++23 implementation reads SPICE netlists and uses SuiteSparse KLU for electrical solving. Transient-session state and a C interface support coordinated advancement and rollback; ADC/DAC bridge elements and externally driven independent voltage sources support coupling to digital execution. The standalone CLI offers opt-in adaptive stepping, while the reviewed co-simulation session remains on a fixed-step grid. Version 0.0.3 adds BSIM3/BSIM4 tangent stamping and once-per-step linear device stamping for author-reported ~3x faster BSIM transients. [Session implementation](#source-transient-session) · [BSIM4 tangent stamping](#source-bsim4-tangent-stamp) · [CLI](#source-cli) · [Option handling](#source-parser) · [Interface overview](#source-readme).
+The C++23 implementation reads SPICE netlists and uses SuiteSparse KLU for electrical solving. Transient-session state and a C interface support coordinated advancement and rollback; ADC/DAC bridge elements and externally driven independent voltage sources support coupling to digital execution. The standalone CLI offers opt-in adaptive stepping and JSON netlist inspection (`inspect --format=json`), while the reviewed co-simulation session remains on a fixed-step grid. Versions 0.0.3 and 0.0.4 add BSIM3/BSIM4 tangent stamping and once-per-step linear device stamping (author-reported ~3x faster BSIM transients), Level-2 JFET modeling, expanded `.control` commands and source-line error reporting for missing elements and subcircuits. [Session implementation](#source-transient-session) · [Version 0.0.4 release](#source-release-v004) · [Latest diagnostics checkpoint](#source-maintenance-20261227) · [BSIM4 tangent stamping](#source-bsim4-tangent-stamp) · [CLI](#source-cli) · [Option handling](#source-parser).
 
 Electrical co-simulation is implemented through the separate kirimasim-ams VPI plugin, which coordinates kirimaspice with kirimasim or Icarus Verilog 13. Its scheduler performs settled updates, rollback/replay and waveform observation. This is an implemented electrical bridge with fixed-step and signal-mapping limits, not a native Verilog-AMS frontend. [Bridge project](#source-related-ams) · [Pinned bridge source](#source-bridge) · [Bridge tests](#source-bridge-tests) · [Related digital simulator](#source-related).
 
 ### Maintenance evidence
 
-Version 0.0.3 was published December 26, 2026 (15:40:06 UTC), expanding ngspice/LTspice/PSpice netlist support, diode/BJT/BSIM4 card parameters and `.control` math while correcting six silent-wrong-result faults from v0.0.2 (SI-infix `4k7` expressions, non-integer-step `T`/`O` transmission-line reflection corners, `UIC` t=0 transmission-line slope, `.IC`+`UIC` with `B` capacitor-current reference, BSIM4 `DTOX`/`GAMMA1`/`A2`/`VSAT`, and binned BSIM3 `NCH`/`LNCH` units). The latest reviewed meaningful `main` first-parent checkpoint is `dc49839ba43046e374c0f1db2378159e9b60b7fb` (2026-12-26T12:19:24Z), repairing `.control` comment parsing in `src/parser/control_commands.cpp` with executable Python tests ahead of subsequent release-packaging and documentation commits, following same-day BSIM4 tangent-stamping work at `44f70dc2f54e8325d51aa88bd2f9da7386c660c6`. [Version 0.0.3 release](#source-release-v003) · [Latest meaningful checkpoint](#source-maintenance-20261226) · [BSIM4 tangent stamping](#source-bsim4-tangent-stamp) · [Version 0.0.3 overview](#source-overview-v003).
+Version 0.0.4 was published December 27, 2026 (15:46:24 UTC, commit `2a3af3940aff2430e7abccd6b24392309d24eb22`), adding expanded ngspice `.control` commands, Level-2 JFET support, improved operating-point convergence, `inspect --format=json` and three silent-wrong-result fixes over v0.0.3. Post-release `main` work on December 27 adds unsaved-text/model-card `inspect` support and source line numbers for netlist errors, reaching the latest reviewed meaningful first-parent checkpoint `78fa4c7265e901c3e8c6231f888c1c934c3d2285` (2026-12-27T23:56:20Z) across `include/kirimaspice/circuit/circuit_graph.hpp`, `subcircuit.hpp` and companion source/test files; the subsequent December 28 README-only commit `86d9de7ae0b711b2bb613b47f86ea977416c8823` is skipped as non-executable. [Version 0.0.4 release](#source-release-v004) · [Version 0.0.4 commit](#source-release-v004-commit) · [Latest meaningful checkpoint](#source-maintenance-20261227) · [Version 0.0.4 overview](#source-overview-v004).
 
-This continues directly from v0.0.2 (December 24, 2026), December 25 `.control wrdata` and expression-printing work (`5e66ba1086b6abf7883535ceb89072491f7d31bd`), v0.0.1 (December 20, 2026), December 6 adaptive-step CLI selection (`baf3f2d72cbae2adbeb5b21f586ecf0bde185739`), and November 23–28 device-fixture, noise-solver and lossy-line corrections. [Version 0.0.2 release](#source-release-v002) · [December 25 checkpoint](#source-maintenance-20261225) · [Earlier v0.0.1 release](#source-release-current) · [Adaptive-step checkpoint](#source-activity) · [Device fixtures](#source-earlier-tests) · [Noise integration](#source-noise-change) · [Line correction](#source-line-change) · [Fourier correction](#source-fourier-exit) · [Comment parsing](#source-end-comments).
+This continues directly from v0.0.3 (December 26, 2026, checkpoint `dc49839ba43046e374c0f1db2378159e9b60b7fb`), v0.0.2 (December 24, 2026), December 25 `.control wrdata` work (`5e66ba1086b6abf7883535ceb89072491f7d31bd`), v0.0.1 (December 20, 2026), December 6 adaptive-step CLI selection (`baf3f2d72cbae2adbeb5b21f586ecf0bde185739`), and November 23–28 device-fixture, noise-solver and lossy-line corrections. [Version 0.0.3 release](#source-release-v003) · [December 26 checkpoint](#source-maintenance-20261226) · [Version 0.0.2 release](#source-release-v002) · [December 25 checkpoint](#source-maintenance-20261225) · [Earlier v0.0.1 release](#source-release-current) · [Adaptive-step checkpoint](#source-activity) · [Device fixtures](#source-earlier-tests) · [Noise integration](#source-noise-change) · [Line correction](#source-line-change) · [Fourier correction](#source-fourier-exit) · [Comment parsing](#source-end-comments).
 
 ### Development provenance
 
@@ -140,4 +152,4 @@ The December 6 commit credits Claude Code/Opus 5.5, and its adaptive-step option
 
 ### Selection boundary
 
-The standalone solver, compact-model paths and explicit ngspice comparisons provide a distinct simulation implementation; kirimasim-ams adds an independently maintained synchronization/rollback operation. Upstream test counts and ~3x BSIM transient speedups are author-reported; the catalog did not rerun upstream tests or numerical comparisons, and limited bridge fixtures do not establish transistor-level co-simulation qualification. [Version 0.0.3 overview](#source-overview-v003) · [Reported checks and model limits](#source-readme) · [Earlier comparison caveats](#source-known-issues) · [Bridge implementation](#source-bridge) · [Bridge comparisons](#source-bridge-tests).
+The standalone solver, compact-model paths and explicit ngspice comparisons provide a distinct simulation implementation; kirimasim-ams adds an independently maintained synchronization/rollback operation. Upstream test counts and ~3x BSIM transient speedups are author-reported; the catalog did not rerun upstream tests or numerical comparisons, and limited bridge fixtures do not establish transistor-level co-simulation qualification. [Version 0.0.4 overview](#source-overview-v004) · [Earlier v0.0.3 overview](#source-overview-v003) · [Reported checks and model limits](#source-readme) · [Earlier comparison caveats](#source-known-issues) · [Bridge implementation](#source-bridge) · [Bridge comparisons](#source-bridge-tests).

@@ -1,0 +1,26 @@
+{
+  "id": "siemens-eda-2026-12-adaptive-mixed-signal-simulation-patent",
+  "when": {
+    "start": "2026-12-22",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "siemens-eda"
+  ],
+  "people": [],
+  "headline": "Siemens EDA patent grant describes design-aware adaptive mixed-signal simulation partitioning",
+  "fact": "U.S. patent US12839280B2, granted December 22, 2026 to Siemens Industry Software Inc. and naming Abhijeet Kolpekwar and Kingshuk Banerjee as inventors, discloses classifying mixed-signal circuit designs by design hierarchy and connectivity across SystemVerilog, VHDL, Verilog-AMS, VHDL-AMS, SystemC, and SPICE descriptions. It describes selectively partitioning designs at the block level or via the Verilog-AMS Language Reference Manual signal-level algorithm, inserting boundary design blocks and translator cells, and co-simulating the analog and digital partitions. This Event dates the patent grant from an August 25, 2020 filing; grant publication does not establish product implementation or customer deployment.",
+  "sources": [
+    {
+      "title": "US12839280B2: Aware adaptive mixed-signal simulation",
+      "url": "https://patents.google.com/patent/US12839280B2/en",
+      "kind": "patent",
+      "dateBasis": "granted",
+      "checkedAt": "2026-12-28",
+      "status": "available",
+      "summary": "Patent grant record listing December 22, 2026 issue date, August 25, 2020 filing date, inventors Abhijeet Kolpekwar and Kingshuk Banerjee, assignee Siemens Industry Software Inc., and design-aware Verilog-AMS/SystemVerilog/SPICE partitioning claims."
+    }
+  ],
+  "addedAt": "2026-12-28"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "kandou-ai-2026-12-serdes-uvm-ams-verification-hiring",
+  "when": {
+    "start": "2026-12-07",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "kandou-ai"
+  ],
+  "people": [],
+  "headline": "Kandou AI posts SerDes mixed-signal verification role using UVM-AMS and AI-assisted workflows",
+  "fact": "Kandou AI posted a Mixed Signal Verification Engineer role in Reading, UK assigning verification of analog/mixed-signal blocks in high-speed SerDes designs using UVM-AMS testbenches and AI-assisted workflows. Listed responsibilities include building UVM-AMS testbenches for automated behavioral-model quality checks, owning AMS regression, CI, and coverage closure, and signing off on behavioral-model quality before release. Required experience cites connect modules, electrical/discrete partitioning, UDN, wreal, SVA, PLL/LDO/ADC/DAC behavioral modeling, and Cadence AMS Designer, Spectre X, and Xcelium. This records a posted recruitment mandate rather than verified silicon deployment.",
+  "sources": [
+    {
+      "title": "Kandou AI: Mixed Signal Verification Engineer",
+      "url": "https://jobs.ashbyhq.com/kandou-ai/3ab1634a-00eb-4fae-bfaa-c45599e51f67",
+      "kind": "job-posting",
+      "dateBasis": "posted",
+      "checkedAt": "2026-12-28",
+      "status": "available",
+      "summary": "Official Kandou AI Ashby listing describing Reading, UK SerDes UVM-AMS verification, automated behavioral-model quality checks, and AI-assisted workflow responsibilities. The public Ashby job-board API gives publication as December 7, 2026."
+    },
+    {
+      "title": "Kandou AI",
+      "url": "https://kandou.ai/",
+      "kind": "company-page",
+      "checkedAt": "2026-12-28",
+      "status": "available",
+      "summary": "Official company website identifying Kandou AI as a semiconductor interconnect company building chiplet-based AI memory fabric."
+    }
+  ],
+  "addedAt": "2026-12-28"
+}

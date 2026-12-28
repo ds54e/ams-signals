@@ -1,0 +1,26 @@
+{
+  "id": "ansys-2025-01-verilog-a-bidirectional-optical-port-patent",
+  "when": {
+    "start": "2025-01-21",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "synopsys"
+  ],
+  "people": [],
+  "headline": "Ansys patent grant describes Verilog-A single-port bidirectional optical circuit simulation",
+  "fact": "U.S. patent US12204095B2, granted January 21, 2025 to Ansys, Inc. (later acquired by Synopsys) and naming James Frederick Pond, Zeqin Lu, Adam Robert Reid, Vighen Pacradouni, and Jui Feng Chung as inventors, discloses simulating bidirectional optical signals across single-port interfaces in electrical circuit simulators. The specification describes using Verilog-A conservative potential and flow representations on a single bus line, or runtime/netlist port-direction auto-configuration, to simulate standalone photonic and integrated electro-optical circuits, including Spectre 4-level eye-diagram examples with photonic and electrical models written in Verilog-A. This Event records the patent grant from a March 17, 2023 filing without asserting product adoption.",
+  "sources": [
+    {
+      "title": "US12204095B2: System and method for creating a single port interface for simulating bidirectional signals in circuits using available circuit simulation standards",
+      "url": "https://patents.google.com/patent/US12204095B2/en",
+      "kind": "patent",
+      "dateBasis": "granted",
+      "checkedAt": "2026-12-28",
+      "status": "available",
+      "summary": "Patent grant record listing January 21, 2025 issue date, March 17, 2023 filing date, assignee Ansys, Inc., and Verilog-A conservative potential/flow and port auto-configuration disclosures for bidirectional photonic and electro-optical circuit simulation."
+    }
+  ],
+  "addedAt": "2026-12-28"
+}

@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-26",
-  "capturedAt": "2026-12-26T23:36:22.140Z",
+  "reviewedAt": "2026-12-28",
+  "capturedAt": "2026-12-28T01:32:26.519Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -797,9 +797,9 @@
       "kind": "github",
       "repository": "pyocd/pyOCD",
       "repositoryId": 13862423,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2026-12-28T01:24:20.926Z",
       "defaultBranch": "main",
-      "headSha": "0ce0fbd201010d617d7a4e3582c39b8e8561e33d",
+      "headSha": "3d2ccfc7d005b37b4b3bfce7ebbfc7425d57449d",
       "commits": [
         8,
         16,
@@ -811,12 +811,12 @@
         0,
         28,
         56,
-        2,
-        0
+        13,
+        24
       ],
-      "lastCommitAt": "2026-11-02",
-      "lastMeaningfulCommitAt": "2026-10-29",
-      "lastMeaningfulCommitSha": "20c2dbc5d6c9db5fe7f49f351a9e17ab1fc9ebdd"
+      "lastCommitAt": "2026-12-10",
+      "lastMeaningfulCommitAt": "2026-12-10",
+      "lastMeaningfulCommitSha": "ac5e0f557d42096ad73a6087dd8ba53c39592de6"
     },
     "probe-rs": {
       "kind": "github",
@@ -2072,9 +2072,9 @@
       "kind": "github",
       "repository": "derrynknife/SurPyval",
       "repositoryId": 161888222,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2026-12-28T01:24:20.926Z",
       "defaultBranch": "main",
-      "headSha": "ef32f2092841466a84c6078d8959344d00446de6",
+      "headSha": "7ee310619ac85cfc9b88fec292ed62b25eb55057",
       "commits": [
         0,
         0,
@@ -2087,11 +2087,11 @@
         2,
         6,
         8,
-        1
+        6
       ],
-      "lastCommitAt": "2026-12-02",
-      "lastMeaningfulCommitAt": "2026-11-22",
-      "lastMeaningfulCommitSha": "6fbca35252d6ec7c1b72f7e557c118dc5a7c6d48"
+      "lastCommitAt": "2026-12-27",
+      "lastMeaningfulCommitAt": "2026-12-27",
+      "lastMeaningfulCommitSha": "7ee310619ac85cfc9b88fec292ed62b25eb55057"
     },
     "pyrpl": {
       "kind": "github",
@@ -2822,9 +2822,9 @@
       "kind": "github",
       "repository": "qtdmm/QtDMM",
       "repositoryId": 32583898,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2026-12-28T01:24:20.926Z",
       "defaultBranch": "master",
-      "headSha": "c02ab5e7edab21ef6174d82187667439a08731ad",
+      "headSha": "4082f52cefe55341a5096d67dc35b70fbebbc7d2",
       "commits": [
         0,
         0,
@@ -2837,11 +2837,11 @@
         106,
         220,
         305,
-        35
+        258
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-12-04",
-      "lastMeaningfulCommitSha": "c02ab5e7edab21ef6174d82187667439a08731ad"
+      "lastCommitAt": "2026-12-23",
+      "lastMeaningfulCommitAt": "2026-12-23",
+      "lastMeaningfulCommitSha": "4082f52cefe55341a5096d67dc35b70fbebbc7d2"
     },
     "sigrok-pico": {
       "kind": "github",
@@ -2922,9 +2922,9 @@
       "kind": "github",
       "repository": "drandyhaas/HaasoscopePro",
       "repositoryId": 833859066,
-      "capturedAt": "2026-12-06T06:01:28.188Z",
+      "capturedAt": "2026-12-28T01:24:20.926Z",
       "defaultBranch": "main",
-      "headSha": "1dc91b5127e5f80aa8170788289d3c5871640ff1",
+      "headSha": "7932cb1acdad7f706d55f05e5d71010db31d6646",
       "commits": [
         0,
         5,
@@ -2937,11 +2937,11 @@
         3,
         1,
         0,
-        0
+        24
       ],
-      "lastCommitAt": "2026-10-04",
-      "lastMeaningfulCommitAt": "2026-09-05",
-      "lastMeaningfulCommitSha": "0fb73ba62c6e57e4dd00144e50d6340268ca3da9"
+      "lastCommitAt": "2026-12-19",
+      "lastMeaningfulCommitAt": "2026-12-19",
+      "lastMeaningfulCommitSha": "7932cb1acdad7f706d55f05e5d71010db31d6646"
     },
     "labrador": {
       "kind": "github",
@@ -3967,6 +3967,81 @@
       "lastCommitAt": "2026-11-03",
       "lastMeaningfulCommitAt": "2026-11-03",
       "lastMeaningfulCommitSha": "de39f0a891fab12598c12c66c38b183756f0427b"
+    },
+    "fpgacapzero": {
+      "kind": "github",
+      "repository": "lcapossio/fpgacapZero",
+      "repositoryId": 1193234868,
+      "capturedAt": "2026-12-28T01:32:26.519Z",
+      "defaultBranch": "main",
+      "headSha": "cc3b9d79dc183eee16d1cdd853f137653039e2c4",
+      "commits": [
+        0,
+        0,
+        0,
+        26,
+        11,
+        7,
+        1,
+        10,
+        5,
+        28,
+        30,
+        22
+      ],
+      "lastCommitAt": "2026-12-26",
+      "lastMeaningfulCommitAt": "2026-12-25",
+      "lastMeaningfulCommitSha": "0449a5a1511c16f096c941171d486ab1fda01671"
+    },
+    "satpulse": {
+      "kind": "github",
+      "repository": "jclark/satpulse",
+      "repositoryId": 580371277,
+      "capturedAt": "2026-12-28T01:32:26.519Z",
+      "defaultBranch": "master",
+      "headSha": "78ffb1a39abceedb6817b3de0ed8a9333da1f276",
+      "commits": [
+        58,
+        114,
+        223,
+        75,
+        88,
+        145,
+        174,
+        118,
+        108,
+        54,
+        58,
+        27
+      ],
+      "lastCommitAt": "2026-12-27",
+      "lastMeaningfulCommitAt": "2026-12-04",
+      "lastMeaningfulCommitSha": "ee18dab59d8807dfafdc849db7e8d904f4b79b04"
+    },
+    "soapysdr": {
+      "kind": "github",
+      "repository": "pothosware/SoapySDR",
+      "repositoryId": 24799629,
+      "capturedAt": "2026-12-28T01:32:26.519Z",
+      "defaultBranch": "master",
+      "headSha": "756886fdae059444f26b9ac03a166af402a61df0",
+      "commits": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        8
+      ],
+      "lastCommitAt": "2026-12-23",
+      "lastMeaningfulCommitAt": "2026-12-23",
+      "lastMeaningfulCommitSha": "6aa26a2a0edb2ebf212ae5b92cae1a76fd8ae2fd"
     }
   }
 }

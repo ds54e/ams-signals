@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-26",
-  "capturedAt": "2026-12-26T23:36:07.866Z",
+  "reviewedAt": "2026-12-28",
+  "capturedAt": "2026-12-28T01:32:10.683Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -2339,9 +2339,9 @@
       "kind": "github",
       "repository": "2AMLogic/fasterhenry",
       "repositoryId": 1376535334,
-      "capturedAt": "2026-12-05T02:20:01.586Z",
+      "capturedAt": "2026-12-28T01:23:52.721Z",
       "defaultBranch": "main",
-      "headSha": "4b953051db705e63598e23f1963afeec9c45382d",
+      "headSha": "3929bd07491b7f718421f640e4bd714600b7866f",
       "commits": [
         0,
         0,
@@ -2354,11 +2354,11 @@
         109,
         228,
         124,
-        31
+        100
       ],
-      "lastCommitAt": "2026-12-05",
-      "lastMeaningfulCommitAt": "2026-11-22",
-      "lastMeaningfulCommitSha": "195b265274abd2f89fd4d51415377d1143b7f660"
+      "lastCommitAt": "2026-12-27",
+      "lastMeaningfulCommitAt": "2026-12-27",
+      "lastMeaningfulCommitSha": "3929bd07491b7f718421f640e4bd714600b7866f"
     },
     "lcapy": {
       "kind": "github",
@@ -2965,9 +2965,9 @@
       "kind": "github",
       "repository": "kurochan001/kirimaspice",
       "repositoryId": 1456769971,
-      "capturedAt": "2026-12-26T23:28:37.206Z",
+      "capturedAt": "2026-12-28T01:23:52.721Z",
       "defaultBranch": "main",
-      "headSha": "9d4205501fd69d0d6b5d8a7266d4a1bfc7f3e7e1",
+      "headSha": "86d9de7ae0b711b2bb613b47f86ea977416c8823",
       "commits": [
         0,
         0,
@@ -2980,11 +2980,11 @@
         0,
         0,
         552,
-        494
+        539
       ],
-      "lastCommitAt": "2026-12-26",
-      "lastMeaningfulCommitAt": "2026-12-26",
-      "lastMeaningfulCommitSha": "dc49839ba43046e374c0f1db2378159e9b60b7fb"
+      "lastCommitAt": "2026-12-28",
+      "lastMeaningfulCommitAt": "2026-12-27",
+      "lastMeaningfulCommitSha": "78fa4c7265e901c3e8c6231f888c1c934c3d2285"
     },
     "sindr": {
       "kind": "github",
@@ -3015,9 +3015,9 @@
       "kind": "github",
       "repository": "repath-sim/repath",
       "repositoryId": 1319733079,
-      "capturedAt": "2026-12-05T02:20:01.586Z",
+      "capturedAt": "2026-12-28T01:23:52.721Z",
       "defaultBranch": "main",
-      "headSha": "ab12364b847615c8c277ced72e033cc0de1de30b",
+      "headSha": "942ab0fd65ebeab4d02a4aeafad86b2f5b12faeb",
       "commits": [
         0,
         0,
@@ -3030,11 +3030,11 @@
         87,
         0,
         15,
-        2
+        104
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-11-21",
-      "lastMeaningfulCommitSha": "be973dba0e7af3e16b731f536b2b07d91d6af253"
+      "lastCommitAt": "2026-12-27",
+      "lastMeaningfulCommitAt": "2026-12-27",
+      "lastMeaningfulCommitSha": "ef841e8e49afb4cd45ad19e51d5baf3f4ed3e080"
     },
     "aspice": {
       "kind": "github",
@@ -3440,9 +3440,9 @@
       "kind": "github",
       "repository": "SpiceSharp/SpiceSharp",
       "repositoryId": 93537226,
-      "capturedAt": "2026-12-22T11:05:28.384Z",
+      "capturedAt": "2026-12-28T01:23:52.721Z",
       "defaultBranch": "master",
-      "headSha": "bfce5c61b250793d8d1a76f3d57216c4ce0721e6",
+      "headSha": "a1ff47d7fdc85a746b5cc529a333c7ff3470ea3a",
       "commits": [
         0,
         0,
@@ -3455,11 +3455,11 @@
         0,
         0,
         0,
-        0
+        5
       ],
-      "lastCommitAt": "2026-08-09",
-      "lastMeaningfulCommitAt": "2026-08-09",
-      "lastMeaningfulCommitSha": "bfce5c61b250793d8d1a76f3d57216c4ce0721e6"
+      "lastCommitAt": "2026-12-27",
+      "lastMeaningfulCommitAt": "2026-12-27",
+      "lastMeaningfulCommitSha": "444cbfeb4263cb081d898e4bb0e4e97cb9b798d7"
     },
     "vajax": {
       "kind": "github",
@@ -4190,9 +4190,9 @@
       "kind": "github",
       "repository": "ds54e/zams",
       "repositoryId": 1492004501,
-      "capturedAt": "2026-12-26T23:28:37.206Z",
+      "capturedAt": "2026-12-28T01:23:52.721Z",
       "defaultBranch": "main",
-      "headSha": "04d2c8a1d29d2d9a430e693bbc62da4386c3c26b",
+      "headSha": "b7ebac2375ca463ced4920c1c47a2bfeed4b294b",
       "commits": [
         0,
         0,
@@ -4205,11 +4205,11 @@
         0,
         0,
         0,
-        306
+        338
       ],
-      "lastCommitAt": "2026-12-26",
-      "lastMeaningfulCommitAt": "2026-12-26",
-      "lastMeaningfulCommitSha": "972eaa54aa91e2023e2c93064af3bc64dec5c44c"
+      "lastCommitAt": "2026-12-28",
+      "lastMeaningfulCommitAt": "2026-12-28",
+      "lastMeaningfulCommitSha": "b7ebac2375ca463ced4920c1c47a2bfeed4b294b"
     },
     "zpdk45": {
       "kind": "github",
@@ -4515,9 +4515,9 @@
       "kind": "github",
       "repository": "hyoseokp/TorchFDTD",
       "repositoryId": 1377286391,
-      "capturedAt": "2026-12-25T13:42:51.113Z",
+      "capturedAt": "2026-12-28T01:23:52.721Z",
       "defaultBranch": "main",
-      "headSha": "b4688a1ca50581a5bd97e47a4dae80eec5731a23",
+      "headSha": "46a43611858c5e24a64a771ba048982caf1c4ffb",
       "commits": [
         0,
         0,
@@ -4530,11 +4530,11 @@
         504,
         26,
         26,
-        72
+        101
       ],
-      "lastCommitAt": "2026-12-25",
-      "lastMeaningfulCommitAt": "2026-12-25",
-      "lastMeaningfulCommitSha": "b4688a1ca50581a5bd97e47a4dae80eec5731a23"
+      "lastCommitAt": "2026-12-27",
+      "lastMeaningfulCommitAt": "2026-12-27",
+      "lastMeaningfulCommitSha": "8a30438842cf5b216368ba3c0b392689310e2276"
     },
     "tsumiki": {
       "kind": "github",
@@ -4935,6 +4935,131 @@
       "lastCommitAt": "2026-09-28",
       "lastMeaningfulCommitAt": "2026-09-28",
       "lastMeaningfulCommitSha": "a0361d298a65dc2a4ea40754c99d3ac9b906b599"
+    },
+    "devicelayout": {
+      "kind": "github",
+      "repository": "aws-cqc/DeviceLayout.jl",
+      "repositoryId": 936839147,
+      "capturedAt": "2026-12-28T01:32:10.683Z",
+      "defaultBranch": "main",
+      "headSha": "e35566fca3bc005de4fbff4c93046572d9dc2038",
+      "commits": [
+        9,
+        10,
+        22,
+        20,
+        10,
+        6,
+        14,
+        20,
+        19,
+        23,
+        32,
+        18
+      ],
+      "lastCommitAt": "2026-12-14",
+      "lastMeaningfulCommitAt": "2026-12-14",
+      "lastMeaningfulCommitSha": "e35566fca3bc005de4fbff4c93046572d9dc2038"
+    },
+    "door": {
+      "kind": "github",
+      "repository": "IHP-GmbH/Door",
+      "repositoryId": 660117007,
+      "capturedAt": "2026-12-28T01:32:10.683Z",
+      "defaultBranch": "main",
+      "headSha": "c1408ac5a9edd34a6fc3ffa6ab10605b32a065de",
+      "commits": [
+        0,
+        9,
+        15,
+        0,
+        40,
+        34,
+        5,
+        12,
+        18,
+        27,
+        46,
+        75
+      ],
+      "lastCommitAt": "2026-12-24",
+      "lastMeaningfulCommitAt": "2026-12-24",
+      "lastMeaningfulCommitSha": "c1408ac5a9edd34a6fc3ffa6ab10605b32a065de"
+    },
+    "fdtdx": {
+      "kind": "github",
+      "repository": "ymahlau/fdtdx",
+      "repositoryId": 894340568,
+      "capturedAt": "2026-12-28T01:32:10.683Z",
+      "defaultBranch": "main",
+      "headSha": "a5131a05681a82d91c5650d0852eb5a892efc9d1",
+      "commits": [
+        6,
+        8,
+        10,
+        26,
+        13,
+        30,
+        39,
+        5,
+        7,
+        24,
+        2,
+        4
+      ],
+      "lastCommitAt": "2026-12-14",
+      "lastMeaningfulCommitAt": "2026-12-08",
+      "lastMeaningfulCommitSha": "cfbf2845834d04af7f2a6821176f43b3da07f99b"
+    },
+    "meow": {
+      "kind": "github",
+      "repository": "gdsfactory/meow",
+      "repositoryId": 563583432,
+      "capturedAt": "2026-12-28T01:32:10.683Z",
+      "defaultBranch": "main",
+      "headSha": "ce71c48f56ba5b2043796f664b0c32083452590b",
+      "commits": [
+        0,
+        0,
+        15,
+        0,
+        1,
+        2,
+        0,
+        0,
+        5,
+        4,
+        4,
+        5
+      ],
+      "lastCommitAt": "2026-12-11",
+      "lastMeaningfulCommitAt": "2026-12-09",
+      "lastMeaningfulCommitSha": "1a9cc5973bd7e6a9eb06051f7c72560963be2f45"
+    },
+    "xnec2c": {
+      "kind": "github",
+      "repository": "KJ7LNW/xnec2c",
+      "repositoryId": 423017829,
+      "capturedAt": "2026-12-28T01:32:10.683Z",
+      "defaultBranch": "master",
+      "headSha": "f7615fc81ccabf1d5fdc1c4e2f2f0981e64b8f22",
+      "commits": [
+        15,
+        37,
+        117,
+        57,
+        60,
+        39,
+        76,
+        105,
+        39,
+        63,
+        66,
+        0
+      ],
+      "lastCommitAt": "2026-11-26",
+      "lastMeaningfulCommitAt": "2026-11-25",
+      "lastMeaningfulCommitSha": "e5f67eec9fefa5ad617d95e1011ff6220ed6e578"
     }
   }
 }

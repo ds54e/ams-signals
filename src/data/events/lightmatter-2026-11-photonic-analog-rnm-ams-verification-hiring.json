@@ -1,0 +1,34 @@
+{
+  "id": "lightmatter-2026-11-photonic-analog-rnm-ams-verification-hiring",
+  "when": {
+    "start": "2026-11-20",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "lightmatter"
+  ],
+  "people": [],
+  "headline": "Lightmatter posts verification role assigning RNM and AMS verification for photonic and analog devices",
+  "fact": "Lightmatter posted a Staff/Sr. Staff Design Verification Engineer role in Mountain View, California assigning Real Number Modeling (RNM) and AMS verification for integrated digital, analog, and photonic devices. Responsibilities include working with analog designers to create behavioral models for analog designs, integrating vendor and internal analog IPs into UVM simulation and emulation environments, and closing DV coverage and signoff using mixed-signal simulations. This records a posted hiring mandate rather than independently verified internal deployment or RNM execution on emulators.",
+  "sources": [
+    {
+      "title": "Lightmatter: Staff/Sr. Staff Design Verification Engineer",
+      "url": "https://job-boards.greenhouse.io/lightmatter/jobs/5485388008",
+      "kind": "job-posting",
+      "dateBasis": "posted",
+      "checkedAt": "2026-12-28",
+      "status": "available",
+      "summary": "Official Lightmatter Greenhouse posting assigning RNM, analog behavioral model creation, and mixed-signal verification across integrated digital, analog, and photonic devices. Its public Greenhouse job-board API gives first publication as November 20, 2026."
+    },
+    {
+      "title": "Lightmatter",
+      "url": "https://lightmatter.com/",
+      "kind": "company-page",
+      "checkedAt": "2026-12-28",
+      "status": "available",
+      "summary": "Official company website identifying Lightmatter as a photonic computing and optical interconnect company."
+    }
+  ],
+  "addedAt": "2026-12-28"
+}
