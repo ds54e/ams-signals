@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-28",
-  "capturedAt": "2026-12-28T01:32:10.683Z",
+  "reviewedAt": "2026-12-29",
+  "capturedAt": "2026-12-29T13:20:21.451Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -1381,9 +1381,9 @@
       "kind": "github",
       "repository": "wrcad/xictools",
       "repositoryId": 105790172,
-      "capturedAt": "2026-12-05T02:20:01.586Z",
+      "capturedAt": "2026-12-29T13:20:21.451Z",
       "defaultBranch": "master",
-      "headSha": "c1244c23a99118843db48cee9860218befe98753",
+      "headSha": "d4f6bb6e586a156cec87e428608abd61ffb30b97",
       "commits": [
         0,
         0,
@@ -1394,13 +1394,13 @@
         0,
         1,
         0,
-        15,
-        0,
-        0
+        34,
+        16,
+        3
       ],
-      "lastCommitAt": "2026-10-08",
-      "lastMeaningfulCommitAt": "2026-10-07",
-      "lastMeaningfulCommitSha": "54d16b5f20a470fdde1e3e7606292c31a8fccf8c"
+      "lastCommitAt": "2026-12-14",
+      "lastMeaningfulCommitAt": "2026-12-14",
+      "lastMeaningfulCommitSha": "d4f6bb6e586a156cec87e428608abd61ffb30b97"
     },
     "uberwave": {
       "kind": "public-update",
@@ -1938,9 +1938,9 @@
       "kind": "github",
       "repository": "razorback16/neospice",
       "repositoryId": 1214537937,
-      "capturedAt": "2026-12-05T02:20:01.586Z",
+      "capturedAt": "2026-12-29T13:20:21.451Z",
       "defaultBranch": "main",
-      "headSha": "0f1841250088d2de118c15e190aee2d2aa9aea28",
+      "headSha": "5158fc5ea5a6eb01997c750810f0e9e89c06c3de",
       "commits": [
         0,
         0,
@@ -1953,11 +1953,11 @@
         27,
         34,
         170,
-        0
+        137
       ],
-      "lastCommitAt": "2026-11-13",
-      "lastMeaningfulCommitAt": "2026-11-12",
-      "lastMeaningfulCommitSha": "3783d5bf4b19d9bfc7373b1bc4acb3d8e8aeece7"
+      "lastCommitAt": "2026-12-29",
+      "lastMeaningfulCommitAt": "2026-12-29",
+      "lastMeaningfulCommitSha": "324e19214144beb23a8b285bd8a7af33b90a4afb"
     },
     "ordec": {
       "kind": "github",
@@ -2965,9 +2965,9 @@
       "kind": "github",
       "repository": "kurochan001/kirimaspice",
       "repositoryId": 1456769971,
-      "capturedAt": "2026-12-28T01:23:52.721Z",
+      "capturedAt": "2026-12-29T13:20:21.451Z",
       "defaultBranch": "main",
-      "headSha": "86d9de7ae0b711b2bb613b47f86ea977416c8823",
+      "headSha": "c6309599298b80165034f898749ac2e5832f860a",
       "commits": [
         0,
         0,
@@ -2980,11 +2980,11 @@
         0,
         0,
         552,
-        539
+        586
       ],
-      "lastCommitAt": "2026-12-28",
-      "lastMeaningfulCommitAt": "2026-12-27",
-      "lastMeaningfulCommitSha": "78fa4c7265e901c3e8c6231f888c1c934c3d2285"
+      "lastCommitAt": "2026-12-29",
+      "lastMeaningfulCommitAt": "2026-12-29",
+      "lastMeaningfulCommitSha": "364bcf6cdd8e04afbf0d0d5322b659565de794a7"
     },
     "sindr": {
       "kind": "github",
@@ -3015,9 +3015,9 @@
       "kind": "github",
       "repository": "repath-sim/repath",
       "repositoryId": 1319733079,
-      "capturedAt": "2026-12-28T01:23:52.721Z",
+      "capturedAt": "2026-12-29T13:20:21.451Z",
       "defaultBranch": "main",
-      "headSha": "942ab0fd65ebeab4d02a4aeafad86b2f5b12faeb",
+      "headSha": "0377e786b1f34703270a2d9a5a93723ceaebfa1b",
       "commits": [
         0,
         0,
@@ -3030,11 +3030,11 @@
         87,
         0,
         15,
-        104
+        169
       ],
-      "lastCommitAt": "2026-12-27",
-      "lastMeaningfulCommitAt": "2026-12-27",
-      "lastMeaningfulCommitSha": "ef841e8e49afb4cd45ad19e51d5baf3f4ed3e080"
+      "lastCommitAt": "2026-12-29",
+      "lastMeaningfulCommitAt": "2026-12-29",
+      "lastMeaningfulCommitSha": "78fb954d8d45db6bb517527c5819d6c0a9c8e68f"
     },
     "aspice": {
       "kind": "github",
@@ -3165,9 +3165,9 @@
       "kind": "github",
       "repository": "bk-squared/rfx",
       "repositoryId": 1193730921,
-      "capturedAt": "2026-12-05T02:20:01.586Z",
+      "capturedAt": "2026-12-29T13:20:21.451Z",
       "defaultBranch": "main",
-      "headSha": "673820f7d7fb4be332481b0b7f4f227e59854c08",
+      "headSha": "18ae5cc6bc8474c2bda9bd05428049dd2f9f9059",
       "commits": [
         0,
         0,
@@ -3180,11 +3180,11 @@
         388,
         575,
         487,
-        9
+        310
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-11-27",
-      "lastMeaningfulCommitSha": "e67b841e9d39a88554ddff7cea5ef6d887385871"
+      "lastCommitAt": "2026-12-29",
+      "lastMeaningfulCommitAt": "2026-12-29",
+      "lastMeaningfulCommitSha": "18ae5cc6bc8474c2bda9bd05428049dd2f9f9059"
     },
     "ice": {
       "kind": "github",
@@ -3815,9 +3815,9 @@
       "kind": "github",
       "repository": "gdsfactory/bosdi",
       "repositoryId": 1266589210,
-      "capturedAt": "2026-12-21T14:45:04.546Z",
+      "capturedAt": "2026-12-29T13:20:21.451Z",
       "defaultBranch": "main",
-      "headSha": "387ed025f054a66ecef3a231eeb9a0e1fd5eb704",
+      "headSha": "12a5fbec1090873f1a2543b0e0f896c7da22b9b0",
       "commits": [
         0,
         0,
@@ -3830,11 +3830,11 @@
         1,
         6,
         6,
-        4
+        7
       ],
-      "lastCommitAt": "2026-12-21",
-      "lastMeaningfulCommitAt": "2026-12-21",
-      "lastMeaningfulCommitSha": "387ed025f054a66ecef3a231eeb9a0e1fd5eb704"
+      "lastCommitAt": "2026-12-22",
+      "lastMeaningfulCommitAt": "2026-12-22",
+      "lastMeaningfulCommitSha": "fcc1d29bd08351a9f2678dfc58251defa0ec8e07"
     },
     "coresplice": {
       "kind": "github",
@@ -4190,9 +4190,9 @@
       "kind": "github",
       "repository": "ds54e/zams",
       "repositoryId": 1492004501,
-      "capturedAt": "2026-12-28T01:23:52.721Z",
+      "capturedAt": "2026-12-29T13:20:21.451Z",
       "defaultBranch": "main",
-      "headSha": "b7ebac2375ca463ced4920c1c47a2bfeed4b294b",
+      "headSha": "3ab367ae0da28d35245ef1ab8f6c7ac5b98abe2e",
       "commits": [
         0,
         0,
@@ -4205,11 +4205,11 @@
         0,
         0,
         0,
-        338
+        593
       ],
-      "lastCommitAt": "2026-12-28",
-      "lastMeaningfulCommitAt": "2026-12-28",
-      "lastMeaningfulCommitSha": "b7ebac2375ca463ced4920c1c47a2bfeed4b294b"
+      "lastCommitAt": "2026-12-29",
+      "lastMeaningfulCommitAt": "2026-12-29",
+      "lastMeaningfulCommitSha": "3ab367ae0da28d35245ef1ab8f6c7ac5b98abe2e"
     },
     "zpdk45": {
       "kind": "github",
@@ -5060,6 +5060,81 @@
       "lastCommitAt": "2026-11-26",
       "lastMeaningfulCommitAt": "2026-11-25",
       "lastMeaningfulCommitSha": "e5f67eec9fefa5ad617d95e1011ff6220ed6e578"
+    },
+    "eespice": {
+      "kind": "github",
+      "repository": "eelab-dev/EEspice",
+      "repositoryId": 867838845,
+      "capturedAt": "2026-12-29T13:20:21.451Z",
+      "defaultBranch": "main",
+      "headSha": "44f485fed1c49b9dec525d3a15b720a1658e23b0",
+      "commits": [
+        16,
+        17,
+        5,
+        17,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lastCommitAt": "2026-05-06",
+      "lastMeaningfulCommitAt": "2026-05-06",
+      "lastMeaningfulCommitSha": "05236d19b8d1a35810ef818118a1c28f462a77c4"
+    },
+    "fastspice": {
+      "kind": "github",
+      "repository": "xuio/fastspice",
+      "repositoryId": 1482773040,
+      "capturedAt": "2026-12-29T13:20:21.451Z",
+      "defaultBranch": "main",
+      "headSha": "38d855916c956e2c56d19867a637c3fc60dc229a",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        31
+      ],
+      "lastCommitAt": "2026-12-29",
+      "lastMeaningfulCommitAt": "2026-12-29",
+      "lastMeaningfulCommitSha": "14578b5e9b86b81e5254e4267526033cd8477971"
+    },
+    "thevenin": {
+      "kind": "github",
+      "repository": "cramt/thevenin",
+      "repositoryId": 1176254692,
+      "capturedAt": "2026-12-29T13:20:21.451Z",
+      "defaultBranch": "main",
+      "headSha": "3b399893e63cd6618b254aabaaa0e0363f6531f5",
+      "commits": [
+        0,
+        0,
+        323,
+        145,
+        122,
+        20,
+        26,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "lastCommitAt": "2026-12-13",
+      "lastMeaningfulCommitAt": "2026-12-13",
+      "lastMeaningfulCommitSha": "3b399893e63cd6618b254aabaaa0e0363f6531f5"
     }
   }
 }

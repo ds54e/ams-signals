@@ -12,7 +12,7 @@ developmentEvidence:
   reviewedAt: "2026-11-29"
 access: "MIT-licensed Python/JAX package; GPU or multi-device runs require compatible JAX accelerator runtimes."
 addedAt: "2026-11-29"
-reviewedAt: "2026-11-29"
+reviewedAt: "2026-12-29"
 sources:
   - id: code
     title: "Canonical rfx repository"
@@ -34,15 +34,21 @@ sources:
   - id: earlier
     title: "Fix coaxial termination resistor discretization"
     url: "https://github.com/bk-squared/rfx/commit/7f34df565c02bd6da41d3c414246bb2da045bded"
+  - id: release-2-3-1
+    title: "rfx version 2.3.1 release with port_power gain/efficiency and ringdown records"
+    url: "https://github.com/bk-squared/rfx/releases/tag/v2.3.1"
+  - id: maintenance-20261229
+    title: "Laminates with dispersion, coaxial ports, round wires and size reports (#3913)"
+    url: "https://github.com/bk-squared/rfx/commit/18ae5cc6bc8474c2bda9bd05428049dd2f9f9059"
 ---
 
 ### Scope and limits
 
-rfx covers conventional full-wave RF electromagnetic Simulation using JAX-accelerated 3D FDTD with S-parameter extraction and differentiable sensitivities. Automatic differentiation is deterministic numerical sensitivity analysis rather than model-driven runtime AI. [Documentation](#source-website).
+rfx covers conventional full-wave RF electromagnetic Simulation using JAX-accelerated 3D FDTD with S-parameter extraction, realized-gain/radiation-efficiency port power accounting and differentiable sensitivities. Automatic differentiation is deterministic numerical sensitivity analysis rather than model-driven runtime AI. [Documentation](#source-website) · [Version 2.3.1 release](#source-release-2-3-1).
 
 ### Maintenance evidence
 
-September 30, 2026 fixed coaxial termination-resistor discretization, and November 27, 2026 integrated coaxial-port vector padding and precomputed CPML magnetic-coefficient setup on `main` with contract and unit tests. [Earlier coax fix](#source-earlier) · [CPML update](#source-ai-cpml) · [Vector padding](#source-activity).
+September 30, 2026 fixed coaxial termination-resistor discretization, and November 27, 2026 integrated coaxial-port vector padding and precomputed CPML magnetic-coefficient setup on `main` with contract and unit tests. Version `v2.3.1` (published 2026-12-25T11:02:59Z) adds `rfx.port_power` for realized gain and radiation efficiency from lumped or wire ports, enables wire-port radii with subpixel smoothing, exports `rfx.ringdown.identification_record` and protects HDF5 exports against partial writes on failure. On `main`, the latest reviewed meaningful first-parent checkpoint is `18ae5cc6bc8474c2bda9bd05428049dd2f9f9059` (2026-12-29T12:50:01Z, PR #3913), repairing laminates with dispersion, coaxial ports, round wires and size reports across seven closed issues. [Latest meaningful checkpoint](#source-maintenance-20261229) · [Version 2.3.1 release](#source-release-2-3-1) · [Earlier coax fix](#source-earlier) · [CPML update](#source-ai-cpml) · [Vector padding](#source-activity).
 
 ### Development provenance
 

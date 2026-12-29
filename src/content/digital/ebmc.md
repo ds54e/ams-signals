@@ -12,7 +12,7 @@ developmentEvidence:
   reviewedAt: '2026-10-22'
 access: "Public C++ implementation; selected SAT/SMT or automata backend dependencies are required."
 addedAt: "2026-10-22"
-reviewedAt: '2026-12-14'
+reviewedAt: '2026-12-29'
 sources:
   - id: "code"
     title: "Canonical public implementation"
@@ -64,6 +64,12 @@ sources:
   - id: "release"
     title: "Release ebmc-6.3"
     url: "https://github.com/diffblue/hw-cbmc/releases/tag/ebmc-6.3"
+  - id: "release-6-5"
+    title: "Release ebmc-6.5"
+    url: "https://github.com/diffblue/hw-cbmc/releases/tag/ebmc-6.5"
+  - id: "maintenance-20261229"
+    title: "December 29 PR #2934 vlsim -E preprocessor support and tests"
+    url: "https://github.com/diffblue/hw-cbmc/commit/207bfcf81191d20281ac9cbce41df40fd0a19ad2"
 ---
 
 ### Implementation
@@ -82,7 +88,9 @@ Review was static: public implementation and published tests/documentation were 
 
 ### Maintenance evidence
 
-EBMC 6.3 was released December 9, 2026. The December 13 executable lifting repair and same-day KNOWNBUG regression are post-release changes and must not be attributed to 6.3. The executable repair is the reviewed meaningful first-parent checkpoint. [Release](#source-release) · [Repair](#source-activity-20261214) · [Regression](#source-ic3-knownbug).
+EBMC 6.3 was released December 9, 2026. The December 13 executable lifting repair and same-day KNOWNBUG regression are post-release changes and must not be attributed to 6.3. The executable repair was the prior reviewed meaningful first-parent checkpoint. [Release](#source-release) · [Repair](#source-activity-20261214) · [Regression](#source-ic3-knownbug).
+
+Reviewed December 29, 2026. EBMC 6.5 was released December 28, 2026. On December 29, 2026 UTC, first-parent merge PR #2934 (`207bfcf81191d20281ac9cbce41df40fd0a19ad2`) added `vlsim -E` preprocessor support and accompanying tests as a post-release change on the default branch, establishing the updated reviewed meaningful checkpoint. [Release ebmc-6.5](#source-release-6-5) · [vlsim -E preprocessor merge](#source-maintenance-20261229).
 
 ### Development provenance
 

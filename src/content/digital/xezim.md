@@ -12,7 +12,7 @@ developmentEvidence:
   reviewedAt: "2026-11-12"
 access: "Public source implementation; tool and environment requirements are documented by the project."
 addedAt: "2026-09-05"
-reviewedAt: "2026-11-28"
+reviewedAt: "2026-12-29"
 sources:
   - id: "code"
     title: "Canonical xezim repository"
@@ -135,6 +135,15 @@ sources:
   - id: review-20261128-tests
     title: "Retained Chapter 7 aggregate regression expectations"
     url: "https://github.com/aionhw/xezim/blob/a9782f6f7176ba3d45d7f89ef0fce70b6324470c/tests/lrm/ch07_aggregates.rs"
+  - id: release-0-11-8
+    title: "xezim 0.11.8 release"
+    url: "https://github.com/aionhw/xezim/releases/tag/0.11.8"
+  - id: maintenance-20261229
+    title: "December 29 direct-connection settling metadata skip commit"
+    url: "https://github.com/aionhw/xezim/commit/67af07cd653940c0284c809bc80e84a640abe0d0"
+  - id: maintenance-20261229-tests
+    title: "December 29 direct-fanout and large combinational block regression commit"
+    url: "https://github.com/aionhw/xezim/commit/4b0e33a1ffe946401feaa6f6c0f8265aeff517f5"
 ---
 
 ### Implementation
@@ -180,6 +189,8 @@ Reviewed November 19, 2026. The reviewed simulator regression covers real-valued
 Reviewed November 23. The interpreter changes reference lookup, integer-expression fast paths and short-circuit evaluation. These upstream changes do not establish broader SystemVerilog conformance or independently measured performance. [Reviewed implementation](#source-review-20261123).
 
 The November 28 implementation recognizes additional fixed multidimensional array storage, corrects traversal and reduction dispatch, and handles omitted parentheses for applicable reduction iterator methods. The following regression commit restores previously omitted Chapter 7 aggregate expectations. This is specific SystemVerilog array-semantics correctness work, not proof of complete Chapter 7 or IEEE 1800 conformance. The reviewed main integration is not a release claim; upstream tests were inspected without independent execution. Scope and development provenance remain unchanged. [Implementation](#source-review-20261128-collections) · [Regression integration](#source-review-20261128-activity) · [Retained tests](#source-review-20261128-tests).
+
+Reviewed December 29, 2026. Release `0.11.8` shipped on December 19, 2026. Subsequent default-branch commits on December 29, 2026 UTC skip unused settling metadata for direct connections (`67af07cd653940c0284c809bc80e84a640abe0d0`) and add a paired regression exercising direct fanout alongside a large combinational block (`4b0e33a1ffe946401feaa6f6c0f8265aeff517f5`). These post-release changes establish the updated meaningful checkpoint without altering conventional Verification scope, existing AI-assisted development provenance or the analog-solver boundary; upstream tests were inspected without independent execution. [0.11.8 release](#source-release-0-11-8) · [Direct-connection settling update](#source-maintenance-20261229) · [Direct-fanout regression](#source-maintenance-20261229-tests).
 
 ### Development provenance
 

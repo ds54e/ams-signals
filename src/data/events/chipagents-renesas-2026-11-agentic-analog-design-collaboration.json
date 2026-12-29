@@ -1,0 +1,27 @@
+{
+  "id": "chipagents-renesas-2026-11-agentic-analog-design-collaboration",
+  "when": {
+    "start": "2026-11-23",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "chipagents",
+    "renesas"
+  ],
+  "people": [],
+  "headline": "ChipAgents announces expanded Renesas adoption with next phase targeting analog design and RTL closure",
+  "fact": "In a November 23, 2026 press release, ChipAgents announced that Renesas Electronics Corporation is expanding adoption of its IC-star agentic AI platform across engineering teams in Japan, the United States, Europe, and India, supported by ChipAgents' Forward Deployed Engineering organization. ChipAgents CEO William Wang described bringing digital and analog workflows into a unified agentic approach, and Renesas VP of Engineering Manoher Bommena cited scaling routine design and verification tasks. The release identifies PPA-optimized RTL closure and analog design as the two focus areas for the next phase of the collaboration. This records a vendor-published collaboration announcement without quantified analog-specific benchmarks or proof of completed analog deployment.",
+  "sources": [
+    {
+      "title": "ChipAgents Collaborates with Renesas in AI-Native Chip Design",
+      "url": "https://chipagents.ai/newsroom/chipagents-renesas-ai-native-chip-design",
+      "kind": "press-release",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-29",
+      "status": "available",
+      "summary": "Official ChipAgents press release dated November 23, 2026 (via Business Wire) reporting Renesas' expanded global adoption of IC-star and naming PPA-optimized RTL closure and analog design as the next-phase collaboration focus."
+    }
+  ],
+  "addedAt": "2026-12-29"
+}

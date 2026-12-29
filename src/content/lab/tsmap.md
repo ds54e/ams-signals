@@ -6,7 +6,7 @@ scope:
   analysis: { ai: false }
 access: "MIT; underlying dependencies have separate terms."
 addedAt: "2026-11-24"
-reviewedAt: "2026-11-28"
+reviewedAt: "2026-12-29"
 sources:
   - id: website
     title: "Project documentation"
@@ -19,6 +19,12 @@ sources:
   - id: activity
     title: "Reviewed implementation or test change"
     url: "https://github.com/wafertools/tsmap/commit/8cda82b0094acb9add38225ff36a6d0eb1674624"
+  - id: release-0-4-0
+    title: "tsmap v0.4.0 release"
+    url: "https://github.com/wafertools/tsmap/releases/tag/v0.4.0"
+  - id: maintenance-20261227
+    title: "Worker-based large-lot analysis and view preservation across setting changes"
+    url: "https://github.com/wafertools/tsmap/commit/856b6ed546af7697a807373f0067ef112fad900f"
   - id: wafermap
     title: "wafermap engine"
     url: "https://github.com/wafertools/wafermap"
@@ -53,7 +59,7 @@ The retained workflow is interactive multi-file and multi-format wafer review, i
 
 ### Maintenance evidence
 
-August 2026 work preserves dies without reported coordinates across the STDF, ATDF and mapped-import paths. November work replaces concatenated multi-session example files with a zip of separate session files and updates the load pipeline and regressions to keep each wafer's source while opening the lot together. These are successive parser and workflow corrections; the examples remain synthetic data. [Coordinate-less imports](#source-maintenance-earlier) · [Session-file and load correction](#source-activity).
+August 2026 work preserves dies without reported coordinates across the STDF, ATDF and mapped-import paths. November work replaces concatenated multi-session example files with a zip of separate session files and updates the load pipeline and regressions to keep each wafer's source while opening the lot together. Reviewed December 29, 2026: December 27, 2026 commit `856b6ed546af7697a807373f0067ef112fad900f` (UTC committer date) moves large-lot analysis into a worker and preserves the active view when settings change, released in `v0.4.0`. These are successive parser and workflow corrections; the examples remain synthetic data. [Coordinate-less imports](#source-maintenance-earlier) · [Session-file and load correction](#source-activity) · [Worker-based lot analysis](#source-maintenance-20261227) · [Release v0.4.0](#source-release-0-4-0).
 
 Reviewed November 28, 2026. The native STDF parser preserves tester-recorded pass/fail separately from numeric PTR values and propagates superseding-part flags. It also reads WRR part and good counts as separate wafer metadata, leaving absent sentinel counts unset. These fields are not automatically equivalent to a recomputed bin yield for a selected population. Long-format CSV/JSON imports generate deterministic numbers from test identities and probe occupied numbers on collisions within a parse; native STDF and ATDF test numbers are not generated this way. Cross-file test matching still depends on consistent identities and record semantics. [STDF parser](#source-stdf-verdicts) · [Mapped test identities](#source-test-identity).
 

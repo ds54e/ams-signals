@@ -1,0 +1,26 @@
+{
+  "id": "synopsys-2026-09-real-time-view-swapping-mixed-signal-patent",
+  "when": {
+    "start": "2026-09-01",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "synopsys"
+  ],
+  "people": [],
+  "headline": "Synopsys patent grant describes real-time view swapping between digital HDL and SPICE views in mixed-signal simulation",
+  "fact": "U.S. patent US12724951B2, granted September 1, 2026 to Synopsys, Inc. and naming Henry Jyu, Xiaonan Shi, and Tingting Jiang as inventors, discloses real-time view swapping (RTVS) across simulation time windows in mixed-signal verification. The specification describes running a digital simulation file with a circuit block in an HDL digital view (such as Verilog or SystemVerilog in Synopsys VCS) during a first time window, generating a waveform file to derive analog values for the block, and running a mixed simulation file with an analog SPICE view (such as FineSim or PrimeSim) during a second time window with those analog values annotated at handoff. This Event dates the patent grant from a March 31, 2022 filing; grant publication does not establish product implementation or customer deployment.",
+  "sources": [
+    {
+      "title": "US12724951B2: Real time view swapping (RTVS) in a mixed signal simulation",
+      "url": "https://patents.google.com/patent/US12724951B2/en",
+      "kind": "patent",
+      "dateBasis": "granted",
+      "checkedAt": "2026-12-29",
+      "status": "available",
+      "summary": "Patent grant record listing September 1, 2026 issue date, March 31, 2022 filing date, inventors Henry Jyu, Xiaonan Shi, and Tingting Jiang, assignee Synopsys, Inc., and HDL digital-view to SPICE analog-view swapping claims."
+    }
+  ],
+  "addedAt": "2026-12-29"
+}

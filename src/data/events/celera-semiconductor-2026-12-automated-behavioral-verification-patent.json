@@ -1,0 +1,26 @@
+{
+  "id": "celera-semiconductor-2026-12-automated-behavioral-verification-patent",
+  "when": {
+    "start": "2026-12-08",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "celera-semiconductor"
+  ],
+  "people": [],
+  "headline": "Celera patent grant describes parameterized Verilog-A/Verilog-AMS behavioral models for IC verification",
+  "fact": "U.S. patent US12824661B2, granted December 8, 2026 to Celera, Inc. (Celera Semiconductor) and naming Calum Macrae, Richard Philpott, and Jim LoCascio as inventors, discloses automated integrated-circuit generation and mixed-signal verification using stored behavioral models, including Verilog-A and Verilog-AMS descriptions. Parameter values of functional circuit components select corresponding behavioral models whose parameters are derived from simulated transistor-level schematics or physical circuit measurements. This Event dates the patent grant from a March 1, 2023 filing; grant publication does not establish product implementation or customer deployment.",
+  "sources": [
+    {
+      "title": "US12824661B2: Automated verification of integrated circuits",
+      "url": "https://patents.google.com/patent/US12824661B2/en",
+      "kind": "patent",
+      "dateBasis": "granted",
+      "checkedAt": "2026-12-29",
+      "status": "available",
+      "summary": "Patent grant record listing December 8, 2026 issue date, March 1, 2023 filing date, inventors Calum Macrae, Richard Philpott, and Jim LoCascio, assignee Celera, Inc., and behavioral-model selection and Verilog-A/Verilog-AMS mixed-signal verification disclosures."
+    }
+  ],
+  "addedAt": "2026-12-29"
+}

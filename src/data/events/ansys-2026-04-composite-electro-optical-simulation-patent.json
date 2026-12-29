@@ -1,0 +1,26 @@
+{
+  "id": "ansys-2026-04-composite-electro-optical-simulation-patent",
+  "when": {
+    "start": "2026-04-07",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "synopsys"
+  ],
+  "people": [],
+  "headline": "Ansys patent grant describes composite multi-domain models for Verilog-A and photonic electro-optical simulation",
+  "fact": "U.S. patent US12596862B1, granted April 7, 2026 to Ansys, Inc. (acquired by Synopsys) and naming Gilles Simon Claude Lamant, James Frederick Pond, Jackson Klein, Zeqin Lu, and Ahmadreza Farsaei as inventors, discloses composite multi-domain models for integrated electro-optical and photonic circuit simulation. The specification describes connecting domain-specific electronic and photonic model representations--including Verilog-A and behavioral/SystemVerilog interfaces--with external actual ports or virtual ports implemented via simulator API calls so domain-appropriate simulators co-simulate hybrid electronic-photonic circuits. This Event records the patent grant from a March 13, 2024 filing without asserting product adoption.",
+  "sources": [
+    {
+      "title": "US12596862B1: Method and system to implement a composite, multi-domain model for electro-optical modeling and simulation",
+      "url": "https://patents.google.com/patent/US12596862B1/en",
+      "kind": "patent",
+      "dateBasis": "granted",
+      "checkedAt": "2026-12-29",
+      "status": "available",
+      "summary": "Patent grant record listing April 7, 2026 issue date, March 13, 2024 filing date, assignee Ansys, Inc., and composite multi-domain Verilog-A and photonic electro-optical co-simulation model disclosures."
+    }
+  ],
+  "addedAt": "2026-12-29"
+}

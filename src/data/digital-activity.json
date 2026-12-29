@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-28",
-  "capturedAt": "2026-12-28T01:32:17.932Z",
+  "reviewedAt": "2026-12-29",
+  "capturedAt": "2026-12-29T13:20:32.147Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -622,9 +622,9 @@
       "kind": "github",
       "repository": "aionhw/xezim",
       "repositoryId": 1215528740,
-      "capturedAt": "2026-12-05T02:14:48.695Z",
+      "capturedAt": "2026-12-29T13:20:32.147Z",
       "defaultBranch": "main",
-      "headSha": "d9aa140f1c88eacd645c0c5580b3853c76d5887e",
+      "headSha": "4b0e33a1ffe946401feaa6f6c0f8265aeff517f5",
       "commits": [
         0,
         0,
@@ -637,11 +637,11 @@
         160,
         995,
         1822,
-        98
+        1108
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-11-28",
-      "lastMeaningfulCommitSha": "a9782f6f7176ba3d45d7f89ef0fce70b6324470c"
+      "lastCommitAt": "2026-12-29",
+      "lastMeaningfulCommitAt": "2026-12-29",
+      "lastMeaningfulCommitSha": "67af07cd653940c0284c809bc80e84a640abe0d0"
     },
     "yosys": {
       "kind": "github",
@@ -1260,9 +1260,9 @@
       "kind": "github",
       "repository": "Dragon-Git/uvm_bridge",
       "repositoryId": 813642194,
-      "capturedAt": "2026-12-05T02:14:48.695Z",
+      "capturedAt": "2026-12-29T13:20:32.147Z",
       "defaultBranch": "main",
-      "headSha": "0982943d53d74795f0e74d4273c78cde1dab9757",
+      "headSha": "14df78a1d35e3909d38424dd807265acbc922862",
       "commits": [
         0,
         7,
@@ -1277,9 +1277,9 @@
         35,
         3
       ],
-      "lastCommitAt": "2026-12-02",
-      "lastMeaningfulCommitAt": "2026-11-25",
-      "lastMeaningfulCommitSha": "bc7f7cb18de270c52e309341a826c4fc9508071a"
+      "lastCommitAt": "2026-12-08",
+      "lastMeaningfulCommitAt": "2026-12-08",
+      "lastMeaningfulCommitSha": "14df78a1d35e3909d38424dd807265acbc922862"
     },
     "verilua": {
       "kind": "github",
@@ -1535,9 +1535,9 @@
       "kind": "github",
       "repository": "diffblue/hw-cbmc",
       "repositoryId": 89927379,
-      "capturedAt": "2026-12-14T02:33:17.580Z",
+      "capturedAt": "2026-12-29T13:20:32.147Z",
       "defaultBranch": "main",
-      "headSha": "cb44d5e2fb3d0fcecf459a5d097f98dad77266fb",
+      "headSha": "207bfcf81191d20281ac9cbce41df40fd0a19ad2",
       "commits": [
         52,
         67,
@@ -1550,11 +1550,11 @@
         74,
         115,
         131,
-        66
+        300
       ],
-      "lastCommitAt": "2026-12-13",
-      "lastMeaningfulCommitAt": "2026-12-13",
-      "lastMeaningfulCommitSha": "162c44de6fc1abe0ed7b4d763baf8d32f55622d9"
+      "lastCommitAt": "2026-12-29",
+      "lastMeaningfulCommitAt": "2026-12-29",
+      "lastMeaningfulCommitSha": "207bfcf81191d20281ac9cbce41df40fd0a19ad2"
     },
     "faultflow": {
       "kind": "github",
@@ -2316,9 +2316,9 @@
       "kind": "github",
       "repository": "smprather/open-eda-file-tools",
       "repositoryId": 1235171914,
-      "capturedAt": "2026-12-05T02:14:48.695Z",
+      "capturedAt": "2026-12-29T13:20:32.147Z",
       "defaultBranch": "main",
-      "headSha": "c932ca1c23d09b4fd96c993ddc1014e2dca26588",
+      "headSha": "fab41e4a349b0638617a66b45b70d419063379f2",
       "commits": [
         0,
         0,
@@ -2331,11 +2331,11 @@
         0,
         27,
         91,
-        6
+        68
       ],
-      "lastCommitAt": "2026-12-05",
-      "lastMeaningfulCommitAt": "2026-11-22",
-      "lastMeaningfulCommitSha": "c93723815679e0ff4c83614645a0ac13d020e456"
+      "lastCommitAt": "2026-12-28",
+      "lastMeaningfulCommitAt": "2026-12-28",
+      "lastMeaningfulCommitSha": "40feda63571e82932f46fc9b37cbfb1d6e94c2e9"
     },
     "ovip": {
       "kind": "github",
@@ -4586,6 +4586,106 @@
       "lastCommitAt": "2026-12-22",
       "lastMeaningfulCommitAt": "2026-12-22",
       "lastMeaningfulCommitSha": "cc9501e08f3c2b0bcc7c2a668bcd2ad2441bfc07"
+    },
+    "firesim": {
+      "kind": "github",
+      "repository": "firesim/firesim",
+      "repositoryId": 133268556,
+      "capturedAt": "2026-12-29T13:20:32.147Z",
+      "defaultBranch": "main",
+      "headSha": "880f875a6328e64e9f39af9ffdf34409ae79ec30",
+      "commits": [
+        15,
+        4,
+        1,
+        1,
+        0,
+        2,
+        0,
+        0,
+        2,
+        21,
+        0,
+        7
+      ],
+      "lastCommitAt": "2026-12-11",
+      "lastMeaningfulCommitAt": "2026-12-11",
+      "lastMeaningfulCommitSha": "9111252f9f7201813c7a9da538e966a896d20aac"
+    },
+    "icestorm": {
+      "kind": "github",
+      "repository": "YosysHQ/icestorm",
+      "repositoryId": 39295557,
+      "capturedAt": "2026-12-29T13:20:32.147Z",
+      "defaultBranch": "main",
+      "headSha": "3e2956fe3bb7d216d3e796a3ad5e8e122b7ae1a7",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        21
+      ],
+      "lastCommitAt": "2026-12-13",
+      "lastMeaningfulCommitAt": "2026-12-13",
+      "lastMeaningfulCommitSha": "d9526279e3eacd12ff9168976ef0a384061902ab"
+    },
+    "sus-compiler": {
+      "kind": "github",
+      "repository": "pc2/sus-compiler",
+      "repositoryId": 522509221,
+      "capturedAt": "2026-12-29T13:20:32.147Z",
+      "defaultBranch": "master",
+      "headSha": "e01d2930db513cb09efcd0a12080e84a80e1c650",
+      "commits": [
+        49,
+        39,
+        27,
+        46,
+        13,
+        8,
+        27,
+        10,
+        4,
+        27,
+        38,
+        9
+      ],
+      "lastCommitAt": "2026-12-21",
+      "lastMeaningfulCommitAt": "2026-12-21",
+      "lastMeaningfulCommitSha": "e01d2930db513cb09efcd0a12080e84a80e1c650"
+    },
+    "systemc": {
+      "kind": "github",
+      "repository": "accellera-official/systemc",
+      "repositoryId": 198899920,
+      "capturedAt": "2026-12-29T13:20:32.147Z",
+      "defaultBranch": "main",
+      "headSha": "f43db02fb59b2fae122dcb94f6378c043fcd7122",
+      "commits": [
+        1,
+        0,
+        3,
+        4,
+        1,
+        0,
+        0,
+        1,
+        1,
+        2,
+        4,
+        0
+      ],
+      "lastCommitAt": "2026-11-13",
+      "lastMeaningfulCommitAt": "2026-10-20",
+      "lastMeaningfulCommitSha": "97854d65db14c0fe74db45fb018592451617a519"
     }
   }
 }

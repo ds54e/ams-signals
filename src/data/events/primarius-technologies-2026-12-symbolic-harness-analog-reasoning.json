@@ -1,0 +1,43 @@
+{
+  "id": "primarius-technologies-2026-12-symbolic-harness-analog-reasoning",
+  "when": {
+    "start": "2026-12-12",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "primarius-technologies"
+  ],
+  "people": [],
+  "headline": "Primarius-affiliated authors publish Symbolic Harness for LLM analog topology design reasoning",
+  "fact": "A December 12, 2026 arXiv preprint accepted to AAAI 2027, with coauthors Mingzhen Li and Bei Yu affiliated with Primarius Technologies Company Ltd. alongside CUHK, Xidian University, and Shanghai Jiao Tong University, introduces Symbolic Harness for topology-agnostic analog design reasoning. A GPDD symbolic circuit-analysis engine derives exact and simplified transfer functions and pole-zero expressions from analog macromodel netlists, compiles them into a structured Symbolic IR exposing controllable dependencies, and validates LLM-proposed design actions deterministically. Across eight LLMs and 30 three-stage op-amp compensation topologies (20 published and 10 novel), the paper reports a 92.5% pass rate versus 50.4% with numerical feedback and 65.4% with retrieval. These are author-reported preprint results, not independent reproduction or commercial EDA deployment.",
+  "sources": [
+    {
+      "title": "Symbolic Harness: A Topology-Agnostic Derive-and-Reason Framework for Analog Design (arXiv:2612.19545)",
+      "url": "https://arxiv.org/abs/2612.19545",
+      "kind": "paper",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-29",
+      "status": "available",
+      "summary": "arXiv record dated December 12, 2026 (accepted to AAAI 2027) describing the GPDD symbolic engine, reasoning-oriented Symbolic IR, and deterministic validation across 30 op-amp compensation topologies."
+    },
+    {
+      "title": "Symbolic Harness preprint PDF (arXiv:2612.19545v1)",
+      "url": "https://arxiv.org/pdf/2612.19545",
+      "kind": "paper",
+      "dateBasis": "published",
+      "checkedAt": "2026-12-29",
+      "status": "available",
+      "summary": "Preprint PDF confirming December 12, 2026 submission date and Primarius Technologies Company Ltd., Shanghai, China corporate affiliation for Mingzhen Li and Bei Yu."
+    },
+    {
+      "title": "SymbolicHarness official code repository",
+      "url": "https://github.com/leemzmz/SymbolicHarness",
+      "kind": "repository",
+      "checkedAt": "2026-12-29",
+      "status": "available",
+      "summary": "MIT-licensed repository linked from the paper providing the Symbolic-IR runner and GPDD API integration documentation for analog macromodel netlists."
+    }
+  ],
+  "addedAt": "2026-12-29"
+}

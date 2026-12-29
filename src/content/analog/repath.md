@@ -1,7 +1,7 @@
 ---
 name: repath
 aliases: []
-description: Browser-local schematic and breadboard editor with a Rust/WASM mixed-signal circuit simulator, CLI and MCP server. Couples modified nodal analog analysis with event-driven digital logic for DC, AC and transient experiments across versions 0.6.0 through 0.7.0, while excluding sparse solving, noise/distortion analysis and short-channel MOSFET models.
+description: Browser-local schematic and breadboard editor with a Rust/WASM mixed-signal circuit simulator, CLI and MCP server. Couples modified nodal analog analysis with event-driven digital logic for DC, AC, transient and small-signal noise experiments across versions 0.6.0 through 0.8.0, while excluding sparse solving, distortion analysis and short-channel MOSFET models.
 scope:
   design:
     ai: false
@@ -16,7 +16,7 @@ developmentEvidence:
   reviewedAt: '2026-11-28'
 access: MIT-licensed browser application, CLI, MCP server and Rust/WASM engine; runs in-browser or from a local Rust, Node.js and wasm-pack build.
 addedAt: '2026-11-28'
-reviewedAt: '2026-12-28'
+reviewedAt: '2026-12-29'
 sources:
   - id: code
     title: Canonical repath source
@@ -64,21 +64,33 @@ sources:
   - id: maintenance-20261227
     title: Non-mirrored rotated symbol faces and board tests integration
     url: https://github.com/repath-sim/repath/commit/ef841e8e49afb4cd45ad19e51d5baf3f4ed3e080
+  - id: release-v080
+    title: Version 0.8.0 release with part-number search, pinout labels and breadboard chips
+    url: https://github.com/repath-sim/repath/releases/tag/v0.8.0
+  - id: maintenance-20261229
+    title: Decode 1-Wire, DHT, WS2812 and servo device buses (PR #342)
+    url: https://github.com/repath-sim/repath/commit/78fb954d8d45db6bb517527c5819d6c0a9c8e68f
+  - id: readme-20261229
+    title: December 29 README documenting implemented noise analysis and solver limits
+    url: https://github.com/repath-sim/repath/blob/78fb954d8d45db6bb517527c5819d6c0a9c8e68f/README.md
+  - id: noise-solver
+    title: Implemented small-signal noise analysis module in repath-core
+    url: https://github.com/repath-sim/repath/blob/78fb954d8d45db6bb517527c5819d6c0a9c8e68f/crates/repath-core/src/noise.rs
 ---
 
 ### Scope and limits
 
-Design covers interactive browser schematic and 830-hole breadboard editing (including shareable URL circuits and embeddable views); Simulation covers conventional modified-nodal analog analysis coupled with event-driven digital components for DC, AC and transient experiments via browser WASM, CLI or MCP server. Both stages remain conventional; exposing a generic MCP server interface does not establish runtime AI. [Version 0.7.0 overview](#source-readme-v070) · [Earlier overview](#source-readme) · [Version 0.6.0 release](#source-release-v060).
+Design covers interactive browser schematic and 830-hole breadboard editing (including part-number search with pinout/label annotation, shareable URL circuits and embeddable views); Simulation covers conventional modified-nodal analog analysis coupled with event-driven digital components for DC, AC, transient and small-signal noise experiments via browser WASM, CLI or MCP server. Both stages remain conventional; exposing a generic MCP server interface does not establish runtime AI. [December 29 README](#source-readme-20261229) · [Version 0.8.0 release](#source-release-v080) · [Version 0.6.0 release](#source-release-v060).
 
-The reviewed scope targets interactive circuit and behavioral experiments rather than full HDL co-simulation, foundry-PDK verification or transistor-level signoff. The current version 0.7.0 README continues to state explicitly that sparse solving, noise and distortion analysis and short-channel MOSFET models are not yet implemented. Upstream tests and performance claims were not independently reproduced. [Version 0.7.0 overview](#source-readme-v070) · [Diode implementation](#source-diode).
+The reviewed scope targets interactive circuit and behavioral experiments rather than full HDL co-simulation, foundry-PDK verification or transistor-level signoff. At the December 29 head, small-signal noise analysis is implemented in `crates/repath-core/src/noise.rs` and documented under the README's Noise section (thermal, shot, MOSFET channel, op-amp input and `KF` flicker noise, excluding BJT terminal resistances), even though the top Status and Roadmap paragraphs of the same README still list noise as unimplemented alongside sparse solving, distortion analysis and short-channel MOSFET models, which remain absent. Upstream tests and performance claims were not independently reproduced. [December 29 README](#source-readme-20261229) · [Noise module](#source-noise-solver) · [Version 0.7.0 overview](#source-readme-v070) · [Diode implementation](#source-diode).
 
 ### Implementation
 
-The SvelteKit/TypeScript browser editor (`web/src/lib/canvas/editor.ts`) and Rust/WASM simulation engine (`crates/repath-core`, `crates/repath-wasm`) expose a direct local schematic- and breadboard-to-simulation workflow without a backend server, alongside a companion CLI and MCP server unified under versioned releases starting in version 0.6.0. ADC bridges detect and interpolate threshold crossings while DAC bridges drive finite transition ramps, and the transient solver uses trapezoidal/backward-Euler companion models with gmin and source-stepping fallbacks. Versions 0.6.0 through 0.7.0 add DC motor and breadboard relay models, inductive-kickback charge-recovery fixes eliminating timestep stalls on coil switching, 555/LM393/LM339 timing corrections, LC ringing local-truncation-error (LTE) precision fixes, live current-flow animation, LED burnout indicators and non-mirrored rotated part displays across schematic and 3D breadboard views. [Editor](#source-editor) · [Bridges](#source-bridge) · [Solver](#source-solver) · [Version 0.6.1 release](#source-release-v061) · [Version 0.7.0 release](#source-release-v070) · [LC ringing fix](#source-lc-ringing-fix).
+The SvelteKit/TypeScript browser editor (`web/src/lib/canvas/editor.ts`) and Rust/WASM simulation engine (`crates/repath-core`, `crates/repath-wasm`) expose a direct local schematic- and breadboard-to-simulation workflow without a backend server, alongside a companion CLI and MCP server unified under versioned releases starting in version 0.6.0. ADC bridges detect and interpolate threshold crossings while DAC bridges drive finite transition ramps, and the transient solver uses trapezoidal/backward-Euler companion models with gmin and source-stepping fallbacks. Versions 0.6.0 through 0.8.0 add DC motor and breadboard relay models, inductive-kickback charge-recovery fixes, 555/LM393/LM339 timing corrections, LC ringing LTE precision fixes, live current-flow animation, non-mirrored rotated part displays, 80 pluggable catalog chips on breadboards, direct part-number search with automatic pinouts/labels across the UI/CLI/MCP and implemented small-signal noise analysis (`noise.rs`). Post-v0.8.0 `main` adds protocol decoders for 1-Wire, DHT, WS2812 and servo device buses. [Editor](#source-editor) · [Bridges](#source-bridge) · [Solver](#source-solver) · [Noise module](#source-noise-solver) · [Version 0.8.0 release](#source-release-v080) · [Version 0.7.0 release](#source-release-v070) · [Bus decoder PR](#source-maintenance-20261229).
 
 ### Maintenance evidence
 
-First-parent `main` history advances continuously from the September 22 diode AC and zero-delay digital-loop repair (`79de9a5c5db54c81890594ab9581c53b472a11c0`) and November 21 interactive-execution checkpoint (`be973dba0e7af3e16b731f536b2b07d91d6af253`) through unified releases `v0.6.0` (December 22, 2026), `v0.6.1` (December 23, 2026) and `v0.7.0` (December 27, 2026). On December 27, 2026, PR 213 (`def1f21e45b125a0590db2c63f351c7bcabe9a03`) repairs LC ringing precision in `crates/repath-core/src/lte.rs`, followed by the latest reviewed meaningful first-parent checkpoint `ef841e8e49afb4cd45ad19e51d5baf3f4ed3e080` (2026-12-27T20:24:46Z, PR 217), updating schematic/board symbol faces and tests across `web/src/lib/schematic/` ahead of the `v0.7.0` release-packaging bump (`942ab0fd65ebeab4d02a4aeafad86b2f5b12faeb`). [Latest meaningful checkpoint](#source-maintenance-20261227) · [LC ringing fix](#source-lc-ringing-fix) · [Version 0.7.0 release](#source-release-v070) · [Version 0.6.1 release](#source-release-v061) · [Version 0.6.0 release](#source-release-v060) · [November checkpoint](#source-activity) · [Earlier repair](#source-earlier) · [Interactive workload](#source-interactive-test).
+First-parent `main` history advances continuously from the September 22 diode AC and zero-delay digital-loop repair (`79de9a5c5db54c81890594ab9581c53b472a11c0`) and November 21 interactive-execution checkpoint (`be973dba0e7af3e16b731f536b2b07d91d6af253`) through unified releases `v0.6.0` (December 22), `v0.6.1` (December 23), `v0.7.0` (December 27, preceded by PR #213 `def1f21e45b125a0590db2c63f351c7bcabe9a03` and PR #217 `ef841e8e49afb4cd45ad19e51d5baf3f4ed3e080`) and `v0.8.0` (published 2026-12-29T00:46:10Z, adding part-number search, pinout labels and breadboard chip packages). On `main`, the latest reviewed meaningful first-parent checkpoint is `78fb954d8d45db6bb517527c5819d6c0a9c8e68f` (2026-12-29T12:41:21Z, PR #342 `decode/device-buses`), adding 1-Wire, DHT, WS2812 and servo signal decoders. [Latest meaningful checkpoint](#source-maintenance-20261229) · [Version 0.8.0 release](#source-release-v080) · [December 27 checkpoint](#source-maintenance-20261227) · [LC ringing fix](#source-lc-ringing-fix) · [Version 0.7.0 release](#source-release-v070) · [Version 0.6.1 release](#source-release-v061) · [Version 0.6.0 release](#source-release-v060) · [November checkpoint](#source-activity) · [Earlier repair](#source-earlier) · [Interactive workload](#source-interactive-test).
 
 ### Development provenance
 
@@ -86,4 +98,4 @@ Claude Opus 5 is co-credited on the September 22 diode AC series-resistance corr
 
 ### Selection boundary
 
-repath combines a server-free browser schematic and 3D breadboard editor with a local Rust/WASM mixed-signal MNA/event-driven engine, CLI and MCP server, distinct from browser frontends backed by remote SPICE servers or standalone solver libraries. [Canonical source](#source-code) · [Version 0.7.0 overview](#source-readme-v070).
+repath combines a server-free browser schematic and 3D breadboard editor with a local Rust/WASM mixed-signal MNA/event-driven engine, CLI and MCP server, distinct from browser frontends backed by remote SPICE servers or standalone solver libraries. [Canonical source](#source-code) · [December 29 README](#source-readme-20261229) · [Earlier overview](#source-readme).

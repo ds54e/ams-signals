@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-12-28",
-  "capturedAt": "2026-12-28T01:32:26.519Z",
+  "reviewedAt": "2026-12-29",
+  "capturedAt": "2026-12-29T13:20:50.179Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-01",
@@ -272,9 +272,9 @@
       "kind": "github",
       "repository": "wafertools/tsmap",
       "repositoryId": 1255289194,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2026-12-29T13:20:50.179Z",
       "defaultBranch": "main",
-      "headSha": "73dd469554775d4afc0d847e0a2e20be94708915",
+      "headSha": "1a3dfbee185b21b97a2aa982552bf2ed1da2933b",
       "commits": [
         0,
         0,
@@ -287,11 +287,11 @@
         46,
         70,
         44,
-        3
+        26
       ],
-      "lastCommitAt": "2026-12-03",
-      "lastMeaningfulCommitAt": "2026-11-06",
-      "lastMeaningfulCommitSha": "8cda82b0094acb9add38225ff36a6d0eb1674624"
+      "lastCommitAt": "2026-12-27",
+      "lastMeaningfulCommitAt": "2026-12-27",
+      "lastMeaningfulCommitSha": "856b6ed546af7697a807373f0067ef112fad900f"
     },
     "libm2k": {
       "kind": "github",
@@ -822,9 +822,9 @@
       "kind": "github",
       "repository": "probe-rs/probe-rs",
       "repositoryId": 170021740,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2026-12-29T13:20:50.179Z",
       "defaultBranch": "master",
-      "headSha": "407328219b2622115078a26fcf757eaabc3e5031",
+      "headSha": "8565f868dfd14b821e2b57f7648b9f401db52435",
       "commits": [
         76,
         36,
@@ -837,11 +837,11 @@
         54,
         156,
         180,
-        13
+        136
       ],
-      "lastCommitAt": "2026-12-04",
-      "lastMeaningfulCommitAt": "2026-11-22",
-      "lastMeaningfulCommitSha": "02d10bdec3891bcf0b469286ee706440f0b1ad20"
+      "lastCommitAt": "2026-12-29",
+      "lastMeaningfulCommitAt": "2026-12-29",
+      "lastMeaningfulCommitSha": "8565f868dfd14b821e2b57f7648b9f401db52435"
     },
     "labgrid": {
       "kind": "github",
@@ -967,31 +967,6 @@
       "lastCommitAt": "2026-07-24",
       "lastMeaningfulCommitAt": "2026-06-24",
       "lastMeaningfulCommitSha": "3f86e4e64772ae04971283c4979ea84355febd00"
-    },
-    "speckit": {
-      "kind": "github",
-      "repository": "mdovale/SpecKit",
-      "repositoryId": 847720330,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
-      "defaultBranch": "main",
-      "headSha": "8c1d1070d6a6c752482f4a0bfdaa87e30878c6df",
-      "commits": [
-        3,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        54,
-        0,
-        0
-      ],
-      "lastCommitAt": "2026-10-25",
-      "lastMeaningfulCommitAt": "2026-10-25",
-      "lastMeaningfulCommitSha": "1900827bcd5daad49855a46670d4c8b23ce0e3f1"
     },
     "thunderscope-ts-net": {
       "kind": "github",
@@ -1918,31 +1893,6 @@
       "lastMeaningfulCommitAt": "2026-11-16",
       "lastMeaningfulCommitSha": "ac1de16ce8358129bc46f045aa689d97bda0788f"
     },
-    "stdf-reader": {
-      "kind": "github",
-      "repository": "showjim/STDFReader",
-      "repositoryId": 209222578,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
-      "defaultBranch": "master",
-      "headSha": "e5639bab63f20b11243dd4a43353c7390eef4834",
-      "commits": [
-        10,
-        2,
-        2,
-        17,
-        3,
-        0,
-        0,
-        0,
-        0,
-        6,
-        0,
-        0
-      ],
-      "lastCommitAt": "2026-10-17",
-      "lastMeaningfulCommitAt": "2026-10-17",
-      "lastMeaningfulCommitSha": "47e09172daa6e456335d39b1d1a61efecfe0c235"
-    },
     "nimi-python": {
       "kind": "github",
       "repository": "ni/nimi-python",
@@ -2797,9 +2747,9 @@
       "kind": "github",
       "repository": "bve/OpenOSC",
       "repositoryId": 1456669244,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2026-12-29T13:20:50.179Z",
       "defaultBranch": "main",
-      "headSha": "3b8f45ec7557aa7c8ae37d7a8182916b06d9b2c1",
+      "headSha": "95877f9a6d55e83c60b942a5ca7f55e53ec959a5",
       "commits": [
         0,
         0,
@@ -2812,11 +2762,11 @@
         0,
         0,
         222,
-        99
+        348
       ],
-      "lastCommitAt": "2026-12-05",
-      "lastMeaningfulCommitAt": "2026-12-04",
-      "lastMeaningfulCommitSha": "97241f845eddf19b29c8674e089ee5bedf9862af"
+      "lastCommitAt": "2026-12-29",
+      "lastMeaningfulCommitAt": "2026-12-29",
+      "lastMeaningfulCommitSha": "95877f9a6d55e83c60b942a5ca7f55e53ec959a5"
     },
     "qtdmm": {
       "kind": "github",
@@ -4042,6 +3992,131 @@
       "lastCommitAt": "2026-12-23",
       "lastMeaningfulCommitAt": "2026-12-23",
       "lastMeaningfulCommitSha": "6aa26a2a0edb2ebf212ae5b92cae1a76fd8ae2fd"
+    },
+    "epics-base": {
+      "kind": "github",
+      "repository": "epics-base/epics-base",
+      "repositoryId": 32164818,
+      "capturedAt": "2026-12-29T13:20:50.179Z",
+      "defaultBranch": "7.0",
+      "headSha": "8a15bfee8d45c9ba86ce49509010272d87024a5a",
+      "commits": [
+        11,
+        26,
+        8,
+        18,
+        21,
+        20,
+        29,
+        9,
+        10,
+        24,
+        15,
+        10
+      ],
+      "lastCommitAt": "2026-12-23",
+      "lastMeaningfulCommitAt": "2026-12-23",
+      "lastMeaningfulCommitSha": "8a15bfee8d45c9ba86ce49509010272d87024a5a"
+    },
+    "python-can": {
+      "kind": "github",
+      "repository": "hardbyte/python-can",
+      "repositoryId": 69090889,
+      "capturedAt": "2026-12-29T13:20:50.179Z",
+      "defaultBranch": "main",
+      "headSha": "70e3bebe38713a75ca5a5da54480fa8f4bb59dcf",
+      "commits": [
+        0,
+        6,
+        6,
+        0,
+        1,
+        5,
+        0,
+        0,
+        0,
+        0,
+        57,
+        62
+      ],
+      "lastCommitAt": "2026-12-25",
+      "lastMeaningfulCommitAt": "2026-12-25",
+      "lastMeaningfulCommitSha": "70e3bebe38713a75ca5a5da54480fa8f4bb59dcf"
+    },
+    "scopefoundry": {
+      "kind": "github",
+      "repository": "ScopeFoundry/ScopeFoundry",
+      "repositoryId": 78039186,
+      "capturedAt": "2026-12-29T13:20:50.179Z",
+      "defaultBranch": "master",
+      "headSha": "bf01c4c819718eac9d38cf61efd610562d159e50",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        36,
+        0,
+        16,
+        0,
+        0,
+        5
+      ],
+      "lastCommitAt": "2026-12-03",
+      "lastMeaningfulCommitAt": "2026-12-03",
+      "lastMeaningfulCommitSha": "d3f5d7cedf260e265879667e84bb0ba6de2e44ce"
+    },
+    "sdrplusplus": {
+      "kind": "github",
+      "repository": "AlexandreRouma/SDRPlusPlus",
+      "repositoryId": 271154586,
+      "capturedAt": "2026-12-29T13:20:50.179Z",
+      "defaultBranch": "master",
+      "headSha": "cd06c7d19214b6c5250d9d46c21d5294f8d89fa0",
+      "commits": [
+        0,
+        0,
+        15,
+        0,
+        11,
+        1,
+        1,
+        0,
+        0,
+        16,
+        5,
+        3
+      ],
+      "lastCommitAt": "2026-12-15",
+      "lastMeaningfulCommitAt": "2026-12-15",
+      "lastMeaningfulCommitSha": "cd06c7d19214b6c5250d9d46c21d5294f8d89fa0"
+    },
+    "speckit": {
+      "kind": "github",
+      "repository": "mdovale/SpecKit",
+      "repositoryId": 847720330,
+      "capturedAt": "2026-12-29T13:20:50.179Z",
+      "defaultBranch": "main",
+      "headSha": "453d2ab18b0e7e52195cc5c43258851f442b914d",
+      "commits": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        53,
+        0,
+        69
+      ],
+      "lastCommitAt": "2026-12-29",
+      "lastMeaningfulCommitAt": "2026-12-29",
+      "lastMeaningfulCommitSha": "453d2ab18b0e7e52195cc5c43258851f442b914d"
     }
   }
 }
