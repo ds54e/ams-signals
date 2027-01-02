@@ -1,7 +1,7 @@
 ---
 name: "xezim"
 aliases: ["sisSIM"]
-description: "Rust SystemVerilog simulator for RTL, gate-level and UVM verification, with randomization, coverage, DPI/VPI, SDF timing and optional native compilation. The reviewed default branch supports real-valued user-defined nettype input resolution; UPF and resolved-real/wreal support remain partial, without a general analog solver."
+description: "Rust SystemVerilog and mixed-language VHDL simulator (via --ena-vhd since 0.12.0) for RTL, gate-level and UVM verification, with randomization, coverage, DPI/VPI, SDF timing and optional native compilation. Real-valued user-defined nettype input resolution is supported; UPF and resolved-real/wreal support remain partial, without a general analog solver."
 scope:
   verification:
     ai: false
@@ -12,7 +12,7 @@ developmentEvidence:
   reviewedAt: "2026-11-12"
 access: "Public source implementation; tool and environment requirements are documented by the project."
 addedAt: "2026-09-05"
-reviewedAt: "2026-12-29"
+reviewedAt: "2027-01-02"
 sources:
   - id: "code"
     title: "Canonical xezim repository"
@@ -144,6 +144,12 @@ sources:
   - id: maintenance-20261229-tests
     title: "December 29 direct-fanout and large combinational block regression commit"
     url: "https://github.com/aionhw/xezim/commit/4b0e33a1ffe946401feaa6f6c0f8265aeff517f5"
+  - id: release-0-12-0
+    title: "xezim 0.12.0 release adding mixed-language VHDL simulation"
+    url: "https://github.com/aionhw/xezim/releases/tag/0.12.0"
+  - id: maintenance-20261231
+    title: "December 31 Release 0.12.0 commit"
+    url: "https://github.com/aionhw/xezim/commit/aeb82d387db102c84e773d4bbd67c9bff5adea1a"
 ---
 
 ### Implementation
@@ -191,6 +197,8 @@ Reviewed November 23. The interpreter changes reference lookup, integer-expressi
 The November 28 implementation recognizes additional fixed multidimensional array storage, corrects traversal and reduction dispatch, and handles omitted parentheses for applicable reduction iterator methods. The following regression commit restores previously omitted Chapter 7 aggregate expectations. This is specific SystemVerilog array-semantics correctness work, not proof of complete Chapter 7 or IEEE 1800 conformance. The reviewed main integration is not a release claim; upstream tests were inspected without independent execution. Scope and development provenance remain unchanged. [Implementation](#source-review-20261128-collections) · [Regression integration](#source-review-20261128-activity) · [Retained tests](#source-review-20261128-tests).
 
 Reviewed December 29, 2026. Release `0.11.8` shipped on December 19, 2026. Subsequent default-branch commits on December 29, 2026 UTC skip unused settling metadata for direct connections (`67af07cd653940c0284c809bc80e84a640abe0d0`) and add a paired regression exercising direct fanout alongside a large combinational block (`4b0e33a1ffe946401feaa6f6c0f8265aeff517f5`). These post-release changes establish the updated meaningful checkpoint without altering conventional Verification scope, existing AI-assisted development provenance or the analog-solver boundary; upstream tests were inspected without independent execution. [0.11.8 release](#source-release-0-11-8) · [Direct-connection settling update](#source-maintenance-20261229) · [Direct-fanout regression](#source-maintenance-20261229-tests).
+
+Reviewed January 2, 2027. Release `0.12.0` (`aeb82d387db102c84e773d4bbd67c9bff5adea1a`, December 31, 2026 UTC) brings mixed-language VHDL simulation (`--ena-vhd`) into the standard build alongside existing Verilog and SystemVerilog execution. This expands verified mixed-language simulation while preserving conventional Verification scope, existing AI-assisted development provenance and the partial UPF/RNM and analog-solver boundaries. [0.12.0 release](#source-release-0-12-0) · [Release 0.12.0 commit](#source-maintenance-20261231).
 
 ### Development provenance
 

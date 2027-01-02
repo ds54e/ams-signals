@@ -6,7 +6,7 @@ scope:
     ai: false
 access: Public GPL-3.0-or-later C++ source; requires a compatible Gnucap snapshot and C++ toolchain. Generated output follows the input model license under the documented conditions.
 addedAt: '2026-10-31'
-reviewedAt: "2026-12-05"
+reviewedAt: "2027-01-02"
 sources:
 - id: code
   title: Canonical public implementation
@@ -30,6 +30,9 @@ sources:
 - id: fosdem-architecture
   title: "February 1 FOSDEM 2026 explanation of behavioral-model plugins and simulator extensions"
   url: "https://archive.fosdem.org/2026/schedule/event/NLEESQ-gnucap-verilog-ams/"
+- id: maintenance-20261226
+  title: "Synchronize modelgen-verilog with Gnucap node refactor on develop"
+  url: https://codeberg.org/gnucap/gnucap-modelgen-verilog/commit/aa31526e87d2180e9c9cbd380d73e5d1279c5f36
 ---
 
 ### Implementation
@@ -45,3 +48,5 @@ The October 29 change makes generated modules request evaluation when a soft eve
 Activity is captured from Codeberg's actual develop branch, repository ID 119338, using its full first-parent committer history. The GitHub repository describes itself as a mirror and is not the activity source. This article describes the compiler; the Gnucap article describes the host simulator. [Canonical source](#source-code).
 
 Reviewed December 1, 2026. On the rebased Codeberg `develop` branch, November 27 fixed matrix node counting following November 24 `vapot_br` fixes and `logic_nomatrix` synchronization. [November 27 fix](#source-review-20261201-activity).
+
+Following the `20261224-dev` rebase of Codeberg `develop`, commit `aa31526e87d2180e9c9cbd380d73e5d1279c5f36` (2026-12-26T00:00:00Z) synchronizes Modelgen-Verilog with the matching Gnucap `node` refactor (`sync with node`). [December 26 node sync](#source-maintenance-20261226).

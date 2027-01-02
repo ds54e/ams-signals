@@ -6,7 +6,7 @@ scope:
     ai: false
 access: Public Python package; supported solver dependencies vary by platform and selected backend.
 addedAt: '2026-11-16'
-reviewedAt: '2026-11-16'
+reviewedAt: '2027-01-02'
 sources:
 - id: code
   title: Maintainer-declared canonical source host
@@ -28,6 +28,9 @@ sources:
 - id: backends
   title: Solver semantics and reproducibility boundaries on the mirror
   url: https://github.com/fvutils/pyvsc/blob/40576bb4b451aa01ad1a4880c6f1ddeb4743774f/doc/source/solver_backends.rst
+- id: release-1-2-0
+  title: Published PyVSC 1.2.0 distribution, December 21, 2026
+  url: https://pypi.org/project/pyvsc/1.2.0/
 ---
 
 ### Implementation
@@ -37,3 +40,7 @@ Constraint-based stimulus generation and coverage-model authoring complement the
 The maintainer identifies git.dvkit.org as the publishing location and GitHub as a mirror. The activity record therefore uses the verified PyPI release, not borrowed GitHub monthly counts or an invented host repository ID. Mirror links are explicitly identified as implementation evidence. [Hosting](#source-hosting).
 
 Verification is conventional stimulus and coverage logic. Switching solver backend or optimizations can change generated values for the same seed; greedy soft-constraint relaxation need not minimize discarded constraints. Code and documentation were reviewed, but downstream simulation and solver results were not independently reproduced. [Backend boundaries](#source-backends).
+
+### Maintenance evidence
+
+PyPI `1.2.0` was published December 21, 2026 UTC, adding coverpoint `iff` bitwise operations, `with_sample()` array subscripts, `enum_t` plain `Enum` conversion, nested `rand_mode` handling and a Boolector `unique` guard, updating the reviewed public-update checkpoint without changing conventional Verification scope or repository-mirror boundaries. [PyPI 1.2.0](#source-release-1-2-0).

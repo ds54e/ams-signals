@@ -12,7 +12,7 @@ scope:
     ai: false
 access: "Apache-2.0 public RTL, Python and web frontend source; live FPGA capture requires synthesizing the debug cores into a target FPGA bitstream and connecting a supported transport."
 addedAt: '2026-12-28'
-reviewedAt: '2026-12-28'
+reviewedAt: '2027-01-02'
 sources:
   - id: code
     title: "Canonical fpgacapZero repository"
@@ -48,6 +48,12 @@ sources:
   - id: license
     title: "Repository Apache-2.0 license"
     url: "https://github.com/lcapossio/fpgacapZero/blob/cc3b9d79dc183eee16d1cdd853f137653039e2c4/LICENSE"
+  - id: release-0-6-0
+    title: "fpgacapZero v0.6.0 release (protocol 0.6 and wide-trigger VHDL ELA)"
+    url: "https://github.com/lcapossio/fpgacapZero/releases/tag/v0.6.0"
+  - id: maintenance-20270101
+    title: "Merge PR #154 releasing v0.6.0 with protocol 0.6 and wide-trigger VHDL ELA"
+    url: "https://github.com/lcapossio/fpgacapZero/commit/6152664db407329ac636e34ed3b82f4db0b6b181"
 ---
 
 ### Scope and limits
@@ -60,7 +66,7 @@ Native Verilog and VHDL cores implement the embedded logic analyzer (`fcapz_ela.
 
 ### Maintenance evidence
 
-First-parent history on `main` spans nine consecutive months in 2026 with substantive technical checkpoints in separate periods: August 13, 2026 merges the Intel USB-Blaster transport backend, Intel ELA/AXI RTL cores and transport tests, and December 25, 2026 merges AXI-attached ELA/EIO debug core integration, Arty A7 integration examples, firmware and hardware smoke tests (the December 26 HEAD commit updates only README contributor documentation and is not promoted as the meaningful checkpoint). All dates are UTC committer dates. [USB-Blaster integration](#source-usb-blaster-backend) · [AXI ELA/EIO integration](#source-activity).
+First-parent history on `main` spans nine consecutive months in 2026 into January 2027 with substantive technical checkpoints across separate periods: August 13, 2026 merges the Intel USB-Blaster transport backend, Intel ELA/AXI RTL cores and transport tests, December 25, 2026 merges AXI-attached ELA/EIO debug core integration, Arty A7 integration examples, firmware and hardware smoke tests, and January 1, 2027 merges PR #154 (`6152664d`) and publishes release `v0.6.0` introducing protocol 0.6, strict `Analyzer.configure` feature validation and wide-trigger VHDL ELA updates. All dates are UTC committer or release publication dates. [USB-Blaster integration](#source-usb-blaster-backend) · [AXI ELA/EIO integration](#source-activity) · [PR #154 merge](#source-maintenance-20270101) · [Release v0.6.0](#source-release-0-6-0).
 
 ### Development provenance
 

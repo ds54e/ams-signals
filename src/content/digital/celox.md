@@ -14,7 +14,7 @@ developmentEvidence:
   reviewedAt: "2026-11-20"
 access: "Public Rust and TypeScript source under Apache-2.0 or MIT. The Veryl test workflow uses the Celox npm and Vite packages; the native CLI is available via Cargo, and the VPI workflow additionally needs cocotb."
 addedAt: "2026-11-20"
-reviewedAt: '2026-12-25'
+reviewedAt: '2027-01-02'
 sources:
   - id: "official"
     title: "Official project website"
@@ -90,6 +90,12 @@ sources:
   - id: domain-halt-nba-boundary
     title: "Domain-halt NBA boundary unification across reference and compiled schedulers"
     url: "https://github.com/celox-sim/celox/commit/f72241ffc9d3e5cab46691492f993ba971ad04ef"
+  - id: release-0-20-0
+    title: "Celox v0.20.0 simulator release"
+    url: "https://github.com/celox-sim/celox/releases/tag/v0.20.0"
+  - id: maintenance-20270101
+    title: "January 1 PR #7928 preserving wide enumerators in coverage bins"
+    url: "https://github.com/celox-sim/celox/commit/d5d6e6bfb139f4b61ebfdc0a4d1f365cbbd732b0"
 ---
 
 ### Scope and limits
@@ -101,6 +107,8 @@ Verification covers compiled RTL simulation through TypeScript/Vitest, native CL
 Celox is an independent simulator, not Veryl's built-in simulator. Its compiled kernels execute RTL for verification. The Vite/Vitest workflow exposes Veryl using typed TypeScript ports and hierarchy; the Rust API and CLI also run supported SystemVerilog designs and timed testbenches. The native executable can run cocotb testbenches via VPI. Internal elaboration, compiler IR and executable code generation do not provide separate RTL Design or logic Synthesis stages. The supported SystemVerilog subset is not full IEEE 1800 conformance; gate-level timing and AMS simulation are outside the reviewed workflow. [Project and implementation](#source-code)
 
 ### Maintenance evidence
+
+Celox `v0.20.0` was published January 1, 2027 UTC, introducing indirect `SignalTable` handles for `SignalRef`, two-state evaluation work and `aplite-v0.3.0` updates. Later on January 1, 2027 UTC, default-branch commit `d5d6e6bfb139f4b61ebfdc0a4d1f365cbbd732b0` (PR #7928) preserved wide enumerators in SystemVerilog coverage bins, establishing the latest reviewed meaningful checkpoint without altering conventional Verification scope, existing AI-assisted development provenance or the supported SystemVerilog subset boundary. [Simulator release v0.20.0](#source-release-0-20-0) · [Wide enumerators in coverage bins](#source-maintenance-20270101).
 
 Celox `v0.18.0` was published December 22, 2026, shipping the earlier constant tick-folding fix for real-valued `$past`, the breaking disabled-block caller-wakeup and named-event suspension fixes, write-site property sampling in compiled schedulers, shared disabled-block generations for resumable tasks and CoreMark/UVM/four-state benchmark harnesses. Post-`v0.18.0` `master` commits on December 25 separate clock-input combinational cones from flip-flop domains, enable scheduler callee outlining for AArch64 native images, and unify domain-halt NBA boundaries across reference and compiled paths in the latest reviewed meaningful commit at 13:14:10 UTC. These changes are internal scheduler and native-backend engineering updates rather than independently reproduced speedups or expanded HDL conformance claims. [Simulator release v0.18.0](#source-simulator-release-v018) · [Clock-cone separation](#source-clock-cone-separation) · [AArch64 callee outlining](#source-aarch64-callee-outlining) · [Domain-halt NBA boundary](#source-domain-halt-nba-boundary).
 

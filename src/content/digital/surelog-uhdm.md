@@ -15,7 +15,7 @@ developmentEvidence:
   reviewedAt: "2026-10-01"
 access: "Public source implementation; tool and environment requirements are documented by the project."
 addedAt: "2026-09-05"
-reviewedAt: '2026-12-25'
+reviewedAt: '2027-01-02'
 sources:
   - id: "code"
     title: "Canonical Surelog + UHDM repository"
@@ -96,6 +96,12 @@ sources:
   - id: vhdl-port-map-actual-folding
     title: "December 25 VHDL port-map actual folding in instantiating scope"
     url: "https://github.com/chipsalliance/Surelog/commit/d5ac13be4006152ba899514cfa048b5ad6570a63"
+  - id: release-2-4
+    title: "Published Surelog v2.4 with UHDM v2.4, VHDL front-end updates and -sourceview"
+    url: "https://github.com/chipsalliance/Surelog/releases/tag/v2.4"
+  - id: maintenance-20261231
+    title: "December 31 PR #5023 Version 2.4, with UHDM v2.4 commit"
+    url: "https://github.com/chipsalliance/Surelog/commit/af0324001d92c6fb40e468feecf76cd7d05db62a"
 ---
 
 ### Scope and limits
@@ -108,7 +114,9 @@ The stack preprocesses, parses and elaborates SystemVerilog and VHDL-2008/2019 d
 
 ### Maintenance evidence
 
-Six December 2026 releases (`v1.95`, `v1.96`, `v2.0`, `v2.1`, `v2.2` and `v2.3`) supersede the previously reviewed August 24 `v1.87` release, delivering SystemVerilog elaboration fixes, VHDL-2008/2019 UHDM elaboration, the default recursive-descent SystemVerilog parser and large-design speedups. Post-`v2.3` `master` commits on December 24–25 add VHDL recursion diagnostics and `-vhdlrecursionlimit`, `fixed_pkg`/`float_pkg` operator elaboration, `include` source-span accuracy, unnamed gate/switch/UDP terminal preservation, and the latest reviewed meaningful commit on December 25 at 13:36:25 UTC folding VHDL port-map actuals in the instantiating scope. [v1.95](#source-release-1-95) · [v1.96](#source-release-1-96) · [v2.0](#source-release-2-0) · [v2.1](#source-release-2-1) · [v2.2](#source-release-2-2) · [v2.3](#source-release-2-3) · [Unnamed gate terminals](#source-unnamed-gate-terminal-preservation) · [VHDL port-map folding](#source-vhdl-port-map-actual-folding).
+Release `v2.4` (`af0324001d92c6fb40e468feecf76cd7d05db62a`, PR #5023, December 31, 2026 UTC) updates Surelog and UHDM to `v2.4`, expanding the VHDL front-end and adding `-sourceview` while preserving conventional Design scope and existing AI-assisted development provenance. [v2.4](#source-release-2-4) · [Version 2.4 commit](#source-maintenance-20261231).
+
+Six earlier December 2026 releases (`v1.95`, `v1.96`, `v2.0`, `v2.1`, `v2.2` and `v2.3`) superseded the previously reviewed August 24 `v1.87` release, delivering SystemVerilog elaboration fixes, VHDL-2008/2019 UHDM elaboration, the default recursive-descent SystemVerilog parser and large-design speedups. Post-`v2.3` `master` commits on December 24–25 added VHDL recursion diagnostics and `-vhdlrecursionlimit`, `fixed_pkg`/`float_pkg` operator elaboration, `include` source-span accuracy, unnamed gate/switch/UDP terminal preservation, and folding VHDL port-map actuals in the instantiating scope. [v1.95](#source-release-1-95) · [v1.96](#source-release-1-96) · [v2.0](#source-release-2-0) · [v2.1](#source-release-2-1) · [v2.2](#source-release-2-2) · [v2.3](#source-release-2-3) · [Unnamed gate terminals](#source-unnamed-gate-terminal-preservation) · [VHDL port-map folding](#source-vhdl-port-map-actual-folding).
 
 Earlier reviewed checkpoints document sustained SystemVerilog frontend work across autumn 2026. The September 29 change preserves packed dimensions when evaluating anonymous logic/bit/reg types through `$bits`, with scalar, typedef and multidimensional regression cases. October elaboration updates resolved cross-file `$unit` constants, packed widths on grouped typed ports and non-ANSI function initializers. [Reviewed change](#source-activity-refresh) · [Current expression implementation](#source-implementation) · [October integration](#source-review-20261011-1).
 

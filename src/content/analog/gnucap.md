@@ -6,7 +6,7 @@ scope:
     ai: false
 access: Public C++ source; build dependencies and additional model/language plugins follow the official project documentation.
 addedAt: '2026-10-18'
-reviewedAt: "2026-12-05"
+reviewedAt: "2027-01-02"
 sources:
 - id: code
   title: Canonical Gnucap Codeberg repository
@@ -46,6 +46,9 @@ sources:
 - id: fosdem-architecture
   title: "February 1 FOSDEM 2026 talk on Gnucap and Modelgen-Verilog architecture"
   url: "https://archive.fosdem.org/2026/schedule/event/NLEESQ-gnucap-verilog-ams/"
+- id: maintenance-20261226
+  title: "Set ports in DEV_SUBCKT::expand_first on rebased develop"
+  url: https://codeberg.org/gnucap/gnucap/commit/8f91b8d29d7dbc1fad95489fe40de3362ffcb31c
 ---
 
 ### Implementation
@@ -67,3 +70,5 @@ The October 22 implementation adds an interpolation-order argument and Neville-s
 Reviewed in November. The maintained develop branch corrects emitted Verilog directive syntax by omitting semicolons after backtick directives and updates corresponding regression outputs. This is language/interchange maintenance, not expanded analog-language conformance. Source and expected outputs were inspected without running the simulator. [Reviewed implementation](#source-review-20261107-implementation).
 
 Reviewed December 1, 2026. On the rebased Codeberg `develop` branch, November 27 fixed `unique_common` so static commons are not tracked alongside November 24–25 transmission-line `q_load`/`q_accept` and `bm_cond` nullptr fixes. [November 27 fix](#source-review-20261201-activity).
+
+Following the `20261224-dev` rebase of Codeberg `develop`, commit `8f91b8d29d7dbc1fad95489fe40de3362ffcb31c` (2026-12-26T00:00:00Z) refactors node port setup in `DEV_SUBCKT::expand_first`. [December 26 node refactor](#source-maintenance-20261226).

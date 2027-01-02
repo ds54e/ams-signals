@@ -1,0 +1,35 @@
+{
+  "id": "siemens-eda-nvidia-2026-11-fuse-agentic-solido-spice-closure",
+  "when": {
+    "start": "2026-11-02",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "siemens-eda",
+    "nvidia"
+  ],
+  "people": [],
+  "headline": "Siemens EDA details Fuse AI agent workflows orchestrating Calibre and Solido SPICE for analog and 3D IC closure",
+  "fact": "A November 2, 2026 Siemens EDA Custom IC blog post summarizing a joint NVIDIA GTC Berlin livestream details two SPICE-backed autonomous workflows alongside digital RTL-to-GDS and DFT flows using Siemens' Fuse EDA AI Agent and NVIDIA NeMo Gym, Nemotron open models, and NeMo RL. One workflow coordinates Calibre and Solido to flag victim/aggressor nets, run LVS, floating-gate, and layout parasitic extraction checks, detect crosstalk violations, and execute SPICE transient and PVTMC worst-case-corner simulations. A second nine-stage 3D IC workflow uses Claude Code over an aggregate Fuse MCP server spanning Innovator3D IC Integrator, Solido Characterizer, mPower Digital, Calibre 3DThermal, Simcenter Flotherm, Calibre xACT, and Solido SPICE for Liberty characterization, thermal design-space exploration, and power- and temperature-aware SPICE simulation. This builds on a July 26, 2026 Siemens-NVIDIA DAC release; both are vendor-reported demonstrations, not independent customer deployment.",
+  "sources": [
+    {
+      "title": "From specification to signoff: Autonomous EDA agents across the design flow",
+      "url": "https://blogs.sw.siemens.com/cicv/2026/11/02/autonomous-eda-agents/",
+      "kind": "company-page",
+      "dateBasis": "published",
+      "checkedAt": "2027-01-02",
+      "status": "available",
+      "summary": "November 2, 2026 Siemens Custom IC blog post summarizing a GTC Berlin livestream with NVIDIA detailing Fuse EDA AI Agent aggregate-MCP orchestration of Calibre, Solido Characterizer, and Solido SPICE for parasitic-aware transient/PVTMC closure and electro-thermal 3D IC design-space exploration."
+    },
+    {
+      "title": "Siemens advances self-verifying agentic AI workflows for semiconductor and PCB design",
+      "url": "https://news.siemens.com/en-us/siemens-nvidia-dac-2026/",
+      "kind": "press-release",
+      "checkedAt": "2027-01-02",
+      "status": "available",
+      "summary": "July 26, 2026 Siemens-NVIDIA DAC press release announcing Fuse EDA AI Agent integration with NVIDIA NeMo Gym, OpenShell, and Nemotron models, including agentic Solido Characterization Suite automation with Solido LibSPICE."
+    }
+  ],
+  "addedAt": "2027-01-02"
+}

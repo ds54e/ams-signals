@@ -12,7 +12,7 @@ developmentEvidence:
   reviewedAt: '2026-12-20'
 access: "Apache-2.0; physical tests require configured instrument bindings and hardware. Quick-start examples use mocks; optional AI workflows require an external model host."
 addedAt: '2026-12-20'
-reviewedAt: '2026-12-20'
+reviewedAt: '2027-01-02'
 relations: []
 sources:
   - id: code
@@ -20,7 +20,10 @@ sources:
     url: "https://github.com/pragmatest-dev/testerkit"
     purpose: code
   - id: activity
-    title: "Latest meaningful first-parent maintenance checkpoint"
+    title: "Report undefined default_station or default_fixture in testerkit validate (PR #392)"
+    url: "https://github.com/pragmatest-dev/testerkit/commit/2df1e097cd2e42108c3215f831718f51c172831d"
+  - id: activity-202612
+    title: "December 2026 CI and release verification checkpoint"
     url: "https://github.com/pragmatest-dev/testerkit/commit/77e52671783a59d33c8695e3378037efd948dc42"
   - id: earlier-maintenance
     title: "Earlier substantive engineering maintenance"
@@ -58,7 +61,7 @@ Verification judges and records measured values while pytest integrates repeatab
 
 ### Maintenance evidence
 
-December 20, 2026 changes CI and release verification to four workers with slow-test reporting. The preceding product-code change repairs optional and unknown units. October 1, 2026 separately corrects live event accumulation so a marker sweep stays running between points. These are substantive verification and product maintenance checkpoints in UTC history. [Latest verification change](#source-activity) · [Unit repair](#source-development-credit) · [Earlier sweep fix](#source-earlier-maintenance).
+January 1, 2027 merges PR #392 (`2df1e097`) so `testerkit validate` reports an undefined `default_station` or `default_fixture` in `testerkit.yaml` with regression tests matching runtime error messages. Earlier checkpoints include December 20, 2026 updating CI and release verification to four workers with slow-test reporting, the preceding unit-handling repair, and October 1, 2026 correcting live event accumulation so a marker sweep stays running between points. These are substantive verification and product maintenance checkpoints in UTC history. [Validation fix](#source-activity) · [December verification change](#source-activity-202612) · [Unit repair](#source-development-credit) · [Earlier sweep fix](#source-earlier-maintenance).
 
 ### Development provenance
 

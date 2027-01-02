@@ -1,9 +1,8 @@
 {
-  "reviewedAt": "2026-12-29",
-  "capturedAt": "2026-12-29T13:20:50.179Z",
+  "reviewedAt": "2027-01-02",
+  "capturedAt": "2027-01-02T00:43:21.150Z",
   "method": "first-parent-committer-utc",
   "months": [
-    "2026-01",
     "2026-02",
     "2026-03",
     "2026-04",
@@ -14,18 +13,18 @@
     "2026-09",
     "2026-10",
     "2026-11",
-    "2026-12"
+    "2026-12",
+    "2027-01"
   ],
   "projects": {
     "qcodes": {
       "kind": "github",
       "repository": "microsoft/Qcodes",
       "repositoryId": 37137879,
-      "capturedAt": "2026-12-18T10:12:24.327Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "1ae1c848ce53a035dfdee2362490e21733dab195",
+      "headSha": "c043bfa4a80e6c7a88f53b60049a41060c4b5a85",
       "commits": [
-        70,
         62,
         92,
         83,
@@ -36,9 +35,10 @@
         83,
         118,
         131,
-        55
+        103,
+        0
       ],
-      "lastCommitAt": "2026-12-18",
+      "lastCommitAt": "2026-12-29",
       "lastMeaningfulCommitAt": "2026-12-18",
       "lastMeaningfulCommitSha": "1ae1c848ce53a035dfdee2362490e21733dab195"
     },
@@ -46,11 +46,10 @@
       "kind": "github",
       "repository": "google/openhtf",
       "repositoryId": 41519483,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
-      "headSha": "ad7263f4e0decbc13cc2a7b4ee688c05eea37d7e",
+      "headSha": "0b1fd07d7977925368b9cac5fc969462891be828",
       "commits": [
-        2,
         2,
         2,
         3,
@@ -61,9 +60,10 @@
         2,
         12,
         9,
-        1
+        9,
+        0
       ],
-      "lastCommitAt": "2026-12-02",
+      "lastCommitAt": "2026-12-29",
       "lastMeaningfulCommitAt": "2026-11-13",
       "lastMeaningfulCommitSha": "2ea7793293e6c076aa59254ad75788eec3ff2c49"
     },
@@ -71,11 +71,10 @@
       "kind": "github",
       "repository": "opentap/opentap",
       "repositoryId": 436397521,
-      "capturedAt": "2026-12-14T02:33:26.301Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "0e95bf8791ec96e4389d0c5734ed175cd76dad2e",
       "commits": [
-        18,
         17,
         11,
         19,
@@ -86,7 +85,8 @@
         20,
         7,
         25,
-        15
+        15,
+        0
       ],
       "lastCommitAt": "2026-12-11",
       "lastMeaningfulCommitAt": "2026-12-11",
@@ -96,11 +96,10 @@
       "kind": "github",
       "repository": "pymeasure/pymeasure",
       "repositoryId": 18864038,
-      "capturedAt": "2026-12-14T02:33:26.301Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
-      "headSha": "0c532c5e40c5ed132cbf83a13567a8f0ff968db7",
+      "headSha": "e2db1891df70d3955ce304cc2d54419a8b71a349",
       "commits": [
-        1,
         2,
         5,
         7,
@@ -111,9 +110,10 @@
         8,
         22,
         12,
-        7
+        24,
+        0
       ],
-      "lastCommitAt": "2026-12-09",
+      "lastCommitAt": "2026-12-31",
       "lastMeaningfulCommitAt": "2026-12-09",
       "lastMeaningfulCommitSha": "0c532c5e40c5ed132cbf83a13567a8f0ff968db7"
     },
@@ -121,11 +121,10 @@
       "kind": "github",
       "repository": "Koheron/koheron-sdk",
       "repositoryId": 45677828,
-      "capturedAt": "2026-12-25T13:43:11.370Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "V1",
       "headSha": "4f8158002a4a90d4f07705e46c0931c3a0dcfd73",
       "commits": [
-        0,
         0,
         0,
         3,
@@ -136,7 +135,8 @@
         25,
         167,
         1,
-        18
+        18,
+        0
       ],
       "lastCommitAt": "2026-12-18",
       "lastMeaningfulCommitAt": "2026-12-18",
@@ -146,11 +146,10 @@
       "kind": "github",
       "repository": "jankae/LibreVNA",
       "repositoryId": 282472168,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
-      "headSha": "e21e2fe218b7cc61dca85f3897a945711118389d",
+      "headSha": "b282c4cd4013e26d8566828a3c194f533ce7b878",
       "commits": [
-        4,
         1,
         3,
         2,
@@ -161,9 +160,10 @@
         1,
         3,
         24,
+        1,
         0
       ],
-      "lastCommitAt": "2026-11-22",
+      "lastCommitAt": "2026-12-16",
       "lastMeaningfulCommitAt": "2026-11-22",
       "lastMeaningfulCommitSha": "e21e2fe218b7cc61dca85f3897a945711118389d"
     },
@@ -171,11 +171,10 @@
       "kind": "repository",
       "repository": "https://codeberg.org/GlasgowEmbedded/glasgow",
       "repositoryId": "codeberg:3070334",
-      "capturedAt": "2026-12-25T13:43:11.370Z",
+      "capturedAt": "2027-01-02T00:02:48.715Z",
       "defaultBranch": "main",
-      "headSha": "2e16390a46629a0324822a4ca5dbd3227848b4ae",
+      "headSha": "a60e44e0c6377375c2c2962584ebbb6305f61bb3",
       "commits": [
-        9,
         31,
         49,
         9,
@@ -186,9 +185,10 @@
         54,
         45,
         30,
-        27
+        30,
+        0
       ],
-      "lastCommitAt": "2026-12-23",
+      "lastCommitAt": "2026-12-29",
       "lastMeaningfulCommitAt": "2026-12-23",
       "lastMeaningfulCommitSha": "3da142a99757c4cf800ba78a8f5bee54b2aec72b",
       "lastMeaningfulCommitSource": "maintenance-codeberg-20261223"
@@ -197,11 +197,10 @@
       "kind": "github",
       "repository": "jetperch/joulescope_driver",
       "repositoryId": 520251055,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "1469bd77e89c9f0e684f202f223bafd5db8f3f71",
       "commits": [
-        2,
         1,
         0,
         21,
@@ -212,6 +211,7 @@
         0,
         79,
         17,
+        0,
         0
       ],
       "lastCommitAt": "2026-11-29",
@@ -222,11 +222,10 @@
       "kind": "github",
       "repository": "noonchen/STDF-Viewer",
       "repositoryId": 321024713,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "170f5a1dc7df8f46950a1ad6b920d032e000a254",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -236,6 +235,7 @@
         5,
         5,
         6,
+        0,
         0,
         0
       ],
@@ -247,11 +247,10 @@
       "kind": "github",
       "repository": "noonchen/rust-stdf",
       "repositoryId": 544603403,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "5160dc3859ea1ed19c94f008a1a6133299715993",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -260,6 +259,7 @@
         0,
         7,
         1,
+        0,
         0,
         0,
         0
@@ -272,11 +272,10 @@
       "kind": "github",
       "repository": "wafertools/tsmap",
       "repositoryId": 1255289194,
-      "capturedAt": "2026-12-29T13:20:50.179Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "1a3dfbee185b21b97a2aa982552bf2ed1da2933b",
+      "headSha": "f3f914593280d2d25c04be5d38b3113c49b66c55",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -287,9 +286,10 @@
         46,
         70,
         44,
-        26
+        27,
+        0
       ],
-      "lastCommitAt": "2026-12-27",
+      "lastCommitAt": "2026-12-30",
       "lastMeaningfulCommitAt": "2026-12-27",
       "lastMeaningfulCommitSha": "856b6ed546af7697a807373f0067ef112fad900f"
     },
@@ -297,11 +297,10 @@
       "kind": "github",
       "repository": "analogdevicesinc/libm2k",
       "repositoryId": 189372256,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "213273ea103d1ee105c66b6dd7b7aeff32f56144",
+      "headSha": "6ca70de438db454b5a9a58a41ac6cd777c4d07ed",
       "commits": [
-        1,
         13,
         0,
         0,
@@ -312,9 +311,10 @@
         1,
         0,
         1,
-        3
+        4,
+        0
       ],
-      "lastCommitAt": "2026-12-02",
+      "lastCommitAt": "2026-12-15",
       "lastMeaningfulCommitAt": "2026-11-19",
       "lastMeaningfulCommitSha": "a4f6d8a87fc26acfd0b2a569ce2cfd182349d1e8"
     },
@@ -322,11 +322,10 @@
       "kind": "github",
       "repository": "analogdevicesinc/scopy",
       "repositoryId": 68070804,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "0727ff34bd01d008d05ee9b38052362555842a1f",
+      "headSha": "0405ec65d6588ee7871f0d3e548f05d6e2a022c4",
       "commits": [
-        70,
         88,
         90,
         22,
@@ -337,9 +336,10 @@
         49,
         144,
         117,
+        145,
         0
       ],
-      "lastCommitAt": "2026-11-27",
+      "lastCommitAt": "2026-12-22",
       "lastMeaningfulCommitAt": "2026-11-27",
       "lastMeaningfulCommitSha": "0727ff34bd01d008d05ee9b38052362555842a1f"
     },
@@ -347,11 +347,10 @@
       "kind": "github",
       "repository": "knarfS/smuview",
       "repositoryId": 102384100,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "1a98415669b2006f53606e003461e0c4994ee3af",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -362,6 +361,7 @@
         40,
         29,
         47,
+        0,
         0
       ],
       "lastCommitAt": "2026-11-29",
@@ -372,11 +372,10 @@
       "kind": "github",
       "repository": "INTI-CMNB/KiBot",
       "repositoryId": 246344800,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
-      "headSha": "b81caf648b7eaf687b14c4290cc7e50d66eede33",
+      "headSha": "040a96197162dff663299a97a3130cb5d81dd464",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -387,9 +386,10 @@
         0,
         1,
         2,
+        3,
         0
       ],
-      "lastCommitAt": "2026-11-13",
+      "lastCommitAt": "2026-12-21",
       "lastMeaningfulCommitAt": "2026-11-10",
       "lastMeaningfulCommitSha": "6f93e6a365f83647cbe5ee569953a9c665f273c2"
     },
@@ -397,11 +397,10 @@
       "kind": "github",
       "repository": "aewallin/allantools",
       "repositoryId": 16369189,
-      "capturedAt": "2026-12-20T10:34:02.708Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "7ab918240d733716776c759076106edb0e156dbf",
       "commits": [
-        0,
         0,
         0,
         12,
@@ -412,7 +411,8 @@
         0,
         2,
         1,
-        8
+        8,
+        0
       ],
       "lastCommitAt": "2026-12-16",
       "lastMeaningfulCommitAt": "2026-12-16",
@@ -422,11 +422,10 @@
       "kind": "github",
       "repository": "ngscopeclient/scopehal-apps",
       "repositoryId": 139762258,
-      "capturedAt": "2026-12-22T10:59:25.859Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
-      "headSha": "08389ca315d6addf172f80674850eb02994777b9",
+      "headSha": "d37ca6a3ad0a05245ddc7fc9e3ab1c39211eaae9",
       "commits": [
-        103,
         44,
         42,
         53,
@@ -437,9 +436,10 @@
         16,
         25,
         33,
-        8
+        14,
+        0
       ],
-      "lastCommitAt": "2026-12-20",
+      "lastCommitAt": "2026-12-27",
       "lastMeaningfulCommitAt": "2026-12-20",
       "lastMeaningfulCommitSha": "08389ca315d6addf172f80674850eb02994777b9"
     },
@@ -447,11 +447,10 @@
       "kind": "github",
       "repository": "pyvisa/pyvisa",
       "repositoryId": 12338875,
-      "capturedAt": "2026-12-22T10:59:25.859Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "c9cfc1cccc6310fb0067c8bca0d432fa7b8c2df2",
+      "headSha": "0ffbd29eeeb8472ebc281eabeea3a98e9dd51668",
       "commits": [
-        6,
         1,
         4,
         0,
@@ -462,9 +461,10 @@
         1,
         5,
         1,
-        9
+        15,
+        0
       ],
-      "lastCommitAt": "2026-12-19",
+      "lastCommitAt": "2026-12-31",
       "lastMeaningfulCommitAt": "2026-12-19",
       "lastMeaningfulCommitSha": "c9cfc1cccc6310fb0067c8bca0d432fa7b8c2df2"
     },
@@ -472,11 +472,10 @@
       "kind": "github",
       "repository": "pyvisa/pyvisa-sim",
       "repositoryId": 24314533,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "16e39c8c0701108a6d754bdbd077498828a602af",
+      "headSha": "1f0d033ff697b992df8277f276b8766b2ca60dab",
       "commits": [
-        3,
         3,
         7,
         4,
@@ -487,9 +486,10 @@
         5,
         5,
         5,
+        10,
         0
       ],
-      "lastCommitAt": "2026-11-24",
+      "lastCommitAt": "2026-12-31",
       "lastMeaningfulCommitAt": "2026-10-26",
       "lastMeaningfulCommitSha": "aea284b00a1c1b4eac8d9e1cb78a54ec21c84a89"
     },
@@ -497,11 +497,10 @@
       "kind": "github",
       "repository": "bluesky/bluesky",
       "repositoryId": 36754446,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "8365110e22359e31c1cdc28356d4454df769b4b3",
+      "headSha": "c72afe9d17d63b072f89c244432b9ea65142694f",
       "commits": [
-        1,
         4,
         2,
         7,
@@ -512,9 +511,10 @@
         19,
         17,
         4,
-        1
+        6,
+        0
       ],
-      "lastCommitAt": "2026-12-03",
+      "lastCommitAt": "2026-12-11",
       "lastMeaningfulCommitAt": "2026-11-20",
       "lastMeaningfulCommitSha": "d960763a10645c5117aacd791424f67d68b5f544"
     },
@@ -522,17 +522,17 @@
       "kind": "github",
       "repository": "RedPitaya/RedPitaya",
       "repositoryId": 17261658,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "0e46d64396a57752bf97315789d6cc6c9fbddad8",
       "commits": [
-        0,
         1,
         0,
         0,
         0,
         0,
         7,
+        0,
         0,
         0,
         0,
@@ -547,11 +547,10 @@
       "kind": "github",
       "repository": "enjoy-digital/litescope",
       "repositoryId": 42044258,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "1ed85cb16d9a4c2d1f682d2654a6a4762e2ce308",
       "commits": [
-        3,
         3,
         0,
         18,
@@ -562,6 +561,7 @@
         1,
         0,
         28,
+        0,
         0
       ],
       "lastCommitAt": "2026-11-24",
@@ -572,11 +572,10 @@
       "kind": "github",
       "repository": "analogdevicesinc/libiio",
       "repositoryId": 16914258,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "51f1d93883e09229f94db2b7e0f5229f27ea037f",
+      "headSha": "a143c6871d57f1077244ab9c9a6e381e182a23b2",
       "commits": [
-        10,
         25,
         27,
         91,
@@ -587,9 +586,10 @@
         113,
         28,
         73,
-        18
+        48,
+        0
       ],
-      "lastCommitAt": "2026-12-03",
+      "lastCommitAt": "2026-12-22",
       "lastMeaningfulCommitAt": "2026-11-27",
       "lastMeaningfulCommitSha": "e6064c815710edce1f0870c401f96de2d12f9840"
     },
@@ -597,11 +597,10 @@
       "kind": "github",
       "repository": "PyMoDAQ/PyMoDAQ",
       "repositoryId": 150546761,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "5.3.x",
-      "headSha": "548714c8701f253e8456e8a35bb35af45332c797",
+      "headSha": "364f71888a49c36f10c380f2cd2977e6df2cfdca",
       "commits": [
-        38,
         25,
         41,
         26,
@@ -612,9 +611,10 @@
         36,
         144,
         50,
-        2
+        28,
+        0
       ],
-      "lastCommitAt": "2026-12-03",
+      "lastCommitAt": "2026-12-23",
       "lastMeaningfulCommitAt": "2026-11-23",
       "lastMeaningfulCommitSha": "53a9bb574908b9c3e17578ceebce9e1102a53adc"
     },
@@ -622,11 +622,10 @@
       "kind": "github",
       "repository": "QuTech-Delft/QMI",
       "repositoryId": 605613560,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "c0d445d1758d35661cc3226ea092a6c76e30449b",
+      "headSha": "51ca11cbeb85e71150d83419751ca93571e0c706",
       "commits": [
-        0,
         1,
         2,
         14,
@@ -637,9 +636,10 @@
         1,
         14,
         17,
-        3
+        4,
+        0
       ],
-      "lastCommitAt": "2026-12-04",
+      "lastCommitAt": "2026-12-08",
       "lastMeaningfulCommitAt": "2026-11-16",
       "lastMeaningfulCommitSha": "14d079df902bc19880e67e006fb5312e89bc10ab"
     },
@@ -647,11 +647,10 @@
       "kind": "github",
       "repository": "Time-Appliances-Project/Time-Card",
       "repositoryId": 280271608,
-      "capturedAt": "2026-12-21T14:46:00.557Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
-      "headSha": "a356fb0e0901768f732e0ac15dc33d3bd109bae5",
+      "headSha": "bab8a54a53dcd4a50cc3302197219d4b65f22661",
       "commits": [
-        0,
         0,
         7,
         2,
@@ -662,9 +661,10 @@
         62,
         0,
         3,
-        29
+        44,
+        0
       ],
-      "lastCommitAt": "2026-12-21",
+      "lastCommitAt": "2026-12-31",
       "lastMeaningfulCommitAt": "2026-12-21",
       "lastMeaningfulCommitSha": "a356fb0e0901768f732e0ac15dc33d3bd109bae5"
     },
@@ -672,11 +672,10 @@
       "kind": "github",
       "repository": "leoleovich/oscillatord",
       "repositoryId": 1184205953,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "ac5afa15acf34dd120ccbc845db53f9b9b91b265",
+      "headSha": "5c8c12e93a104286a05f46460f7c958de9824db4",
       "commits": [
-        0,
         0,
         1,
         2,
@@ -687,9 +686,10 @@
         1,
         0,
         1,
+        2,
         0
       ],
-      "lastCommitAt": "2026-11-13",
+      "lastCommitAt": "2026-12-09",
       "lastMeaningfulCommitAt": "2026-11-13",
       "lastMeaningfulCommitSha": "ac5afa15acf34dd120ccbc845db53f9b9b91b265"
     },
@@ -697,11 +697,10 @@
       "kind": "github",
       "repository": "tektronix/tm_devices",
       "repositoryId": 673856097,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "eb4969cd15795999b9184e679b1b65d847ac8e01",
+      "headSha": "d02d75ce07b1aabffb0225cc4ae9a58f675ba613",
       "commits": [
-        10,
         5,
         7,
         12,
@@ -712,9 +711,10 @@
         5,
         2,
         2,
+        2,
         0
       ],
-      "lastCommitAt": "2026-11-18",
+      "lastCommitAt": "2026-12-22",
       "lastMeaningfulCommitAt": "2026-11-17",
       "lastMeaningfulCommitSha": "61af41a2c49560c6363c5d32d63aafa30189517e"
     },
@@ -722,11 +722,10 @@
       "kind": "github",
       "repository": "tektronix/tm_data_types",
       "repositoryId": 811047155,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "7a0bfc4d4fd23cfff0b70296431f6d2252a3dce1",
       "commits": [
-        4,
         7,
         1,
         2,
@@ -737,6 +736,7 @@
         3,
         1,
         3,
+        0,
         0
       ],
       "lastCommitAt": "2026-11-16",
@@ -747,11 +747,10 @@
       "kind": "github",
       "repository": "adamreeve/npTDMS",
       "repositoryId": 3533807,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
-      "headSha": "939f32a4bb37cc7404eab4255a305ed54ca98f1d",
+      "headSha": "e236ab77abf383f14ad47f01de1fd874b62129b3",
       "commits": [
-        0,
         3,
         0,
         0,
@@ -762,9 +761,10 @@
         1,
         12,
         4,
+        3,
         0
       ],
-      "lastCommitAt": "2026-11-07",
+      "lastCommitAt": "2026-12-06",
       "lastMeaningfulCommitAt": "2026-11-07",
       "lastMeaningfulCommitSha": "36a3b7f73c49a4c346c084bc257c576cecfffa83"
     },
@@ -772,11 +772,10 @@
       "kind": "github",
       "repository": "scottprahl/RigolWFM",
       "repositoryId": 244228290,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "18abaf005779b3e018b7f8e6062623136131dde3",
+      "headSha": "32a84947b7b6822d34a04610894eaf0d9d291656",
       "commits": [
-        0,
         2,
         105,
         26,
@@ -787,9 +786,10 @@
         27,
         1,
         6,
+        13,
         0
       ],
-      "lastCommitAt": "2026-11-30",
+      "lastCommitAt": "2026-12-30",
       "lastMeaningfulCommitAt": "2026-09-10",
       "lastMeaningfulCommitSha": "881bc547bb5873543822a11a0d37fabde99b3251"
     },
@@ -797,11 +797,10 @@
       "kind": "github",
       "repository": "pyocd/pyOCD",
       "repositoryId": 13862423,
-      "capturedAt": "2026-12-28T01:24:20.926Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "3d2ccfc7d005b37b4b3bfce7ebbfc7425d57449d",
       "commits": [
-        8,
         16,
         46,
         7,
@@ -812,7 +811,8 @@
         28,
         56,
         13,
-        24
+        24,
+        0
       ],
       "lastCommitAt": "2026-12-10",
       "lastMeaningfulCommitAt": "2026-12-10",
@@ -822,11 +822,10 @@
       "kind": "github",
       "repository": "probe-rs/probe-rs",
       "repositoryId": 170021740,
-      "capturedAt": "2026-12-29T13:20:50.179Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
-      "headSha": "8565f868dfd14b821e2b57f7648b9f401db52435",
+      "headSha": "ea97824008f14afe849e95afb7c0cb6926890e84",
       "commits": [
-        76,
         36,
         39,
         34,
@@ -837,9 +836,10 @@
         54,
         156,
         180,
-        136
+        164,
+        8
       ],
-      "lastCommitAt": "2026-12-29",
+      "lastCommitAt": "2027-01-01",
       "lastMeaningfulCommitAt": "2026-12-29",
       "lastMeaningfulCommitSha": "8565f868dfd14b821e2b57f7648b9f401db52435"
     },
@@ -847,11 +847,10 @@
       "kind": "github",
       "repository": "labgrid-project/labgrid",
       "repositoryId": 82293105,
-      "capturedAt": "2026-12-20T10:34:02.708Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
-      "headSha": "4f658d1a72514d4a4d6fd6de16be950e5e08f080",
+      "headSha": "2818c820c9da220190f16007c48237a593f95de0",
       "commits": [
-        8,
         13,
         8,
         3,
@@ -862,9 +861,10 @@
         6,
         47,
         43,
-        43
+        55,
+        0
       ],
-      "lastCommitAt": "2026-12-17",
+      "lastCommitAt": "2026-12-31",
       "lastMeaningfulCommitAt": "2026-12-16",
       "lastMeaningfulCommitSha": "35f2fd36652d933d255b33be835bcb8ececaa509"
     },
@@ -872,11 +872,10 @@
       "kind": "github",
       "repository": "Arcadia-1/ADCToolbox",
       "repositoryId": 1044123662,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "9340460d483b76f420338a9fc1bad72f60329437",
+      "headSha": "71a3955fc2a2c62c05504bc396f6400ff3cdce60",
       "commits": [
-        3,
         0,
         17,
         7,
@@ -887,9 +886,10 @@
         8,
         1,
         17,
-        0
+        10,
+        5
       ],
-      "lastCommitAt": "2026-11-24",
+      "lastCommitAt": "2027-01-01",
       "lastMeaningfulCommitAt": "2026-11-24",
       "lastMeaningfulCommitSha": "9340460d483b76f420338a9fc1bad72f60329437"
     },
@@ -897,11 +897,10 @@
       "kind": "github",
       "repository": "trabucayre/openFPGALoader",
       "repositoryId": 211133953,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
-      "headSha": "ea44bb1beab9057da40815ef34df3e5b05938e76",
+      "headSha": "501a0daa0dd092f6b3a010128197c7bd99ab565d",
       "commits": [
-        18,
         29,
         33,
         24,
@@ -912,9 +911,10 @@
         10,
         12,
         45,
+        26,
         0
       ],
-      "lastCommitAt": "2026-11-28",
+      "lastCommitAt": "2026-12-31",
       "lastMeaningfulCommitAt": "2026-11-23",
       "lastMeaningfulCommitSha": "3c52ab1487ff759e1a3790346455ec7e92ba8c44"
     },
@@ -922,7 +922,7 @@
       "kind": "github",
       "repository": "eblot/pyftdi",
       "repositoryId": 1162758,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "25d77b02960dd42c018ac7c463b6a5500b95b5b6",
       "commits": [
@@ -930,8 +930,8 @@
         0,
         0,
         0,
-        0,
         2,
+        0,
         0,
         0,
         0,
@@ -947,17 +947,17 @@
       "kind": "github",
       "repository": "PyFixate/Fixate",
       "repositoryId": 104846993,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "657713fd5e7b0c416ad8c3293a4e8e1e3114823f",
       "commits": [
-        1,
         4,
         4,
         0,
         0,
         9,
         2,
+        0,
         0,
         0,
         0,
@@ -972,11 +972,10 @@
       "kind": "github",
       "repository": "EEVengers/TS.NET",
       "repositoryId": 447557026,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "e9bd916631807ce09c91caf15e1916c9579db367",
       "commits": [
-        51,
         0,
         0,
         4,
@@ -986,6 +985,7 @@
         35,
         4,
         22,
+        0,
         0,
         0
       ],
@@ -997,11 +997,10 @@
       "kind": "github",
       "repository": "labscript-suite/blacs",
       "repositoryId": 253142443,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "e7bfb89d8fab3c491c3d83b2da2397d53046d604",
       "commits": [
-        0,
         0,
         5,
         0,
@@ -1012,6 +1011,7 @@
         0,
         47,
         3,
+        0,
         0
       ],
       "lastCommitAt": "2026-11-09",
@@ -1022,11 +1022,10 @@
       "kind": "github",
       "repository": "sigmf/sigmf-python",
       "repositoryId": 585193047,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "87b809f871fa51750fbf25456077d0b17dfa8da0",
+      "headSha": "c7396250f1629fdaa313fa5e8a4d730d58bf9913",
       "commits": [
-        12,
         0,
         2,
         3,
@@ -1037,9 +1036,10 @@
         1,
         2,
         0,
+        6,
         0
       ],
-      "lastCommitAt": "2026-10-19",
+      "lastCommitAt": "2026-12-30",
       "lastMeaningfulCommitAt": "2026-10-19",
       "lastMeaningfulCommitSha": "87b809f871fa51750fbf25456077d0b17dfa8da0"
     },
@@ -1047,11 +1047,10 @@
       "kind": "github",
       "repository": "picotech/pyPicoSDK",
       "repositoryId": 950783248,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "2ad6ac4b255fd36dc107e16f74b1f8239e0159be",
       "commits": [
-        0,
         6,
         3,
         3,
@@ -1061,6 +1060,7 @@
         2,
         0,
         5,
+        0,
         0,
         0
       ],
@@ -1072,11 +1072,10 @@
       "kind": "github",
       "repository": "eez-open/eez-bb3plus",
       "repositoryId": 1055001245,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "71a8d8af1d02bbbcf05235a1235fb1a7dc486990",
+      "headSha": "f60bc2d9ef428fb1ff29ed892ef44bd83c64a487",
       "commits": [
-        4,
         3,
         1,
         7,
@@ -1087,9 +1086,10 @@
         25,
         34,
         29,
+        24,
         0
       ],
-      "lastCommitAt": "2026-11-20",
+      "lastCommitAt": "2026-12-26",
       "lastMeaningfulCommitAt": "2026-11-20",
       "lastMeaningfulCommitSha": "c22ade78ec94c66ec70ac64466ba0cb55f1ceb80"
     },
@@ -1097,11 +1097,10 @@
       "kind": "github",
       "repository": "jankae/LibreCAL",
       "repositoryId": 528409618,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "5ff26b504aeb43de66641013e3f3642fbd9f86b7",
+      "headSha": "9166bced89688df7878828111454de9bc3d1cb25",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -1112,9 +1111,10 @@
         0,
         1,
         0,
+        1,
         0
       ],
-      "lastCommitAt": "2026-10-04",
+      "lastCommitAt": "2026-12-11",
       "lastMeaningfulCommitAt": "2026-10-04",
       "lastMeaningfulCommitSha": "5ff26b504aeb43de66641013e3f3642fbd9f86b7"
     },
@@ -1122,11 +1122,10 @@
       "kind": "github",
       "repository": "ni/nidaqmx-python",
       "repositoryId": 82310639,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
-      "headSha": "68e2b7c7683f5260aa10221904f5aadbf03e3766",
+      "headSha": "2260c4ddfb9e12b2b7889a6a45b0ca89f6fa3fbd",
       "commits": [
-        8,
         7,
         9,
         14,
@@ -1137,9 +1136,10 @@
         12,
         8,
         13,
-        3
+        10,
+        0
       ],
-      "lastCommitAt": "2026-12-04",
+      "lastCommitAt": "2026-12-29",
       "lastMeaningfulCommitAt": "2026-11-12",
       "lastMeaningfulCommitSha": "77a0ed807ecec28a7d224428b0650154765f249a"
     },
@@ -1147,11 +1147,10 @@
       "kind": "github",
       "repository": "openDAQ/openDAQ",
       "repositoryId": 705721336,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "8cb3f03307d17ea65c3d8b398755882a09a9a465",
+      "headSha": "7f8ad871c2f53555a88ff39a75eaff2dc9e276fb",
       "commits": [
-        17,
         28,
         31,
         35,
@@ -1162,9 +1161,10 @@
         34,
         27,
         29,
-        1
+        21,
+        0
       ],
-      "lastCommitAt": "2026-12-03",
+      "lastCommitAt": "2026-12-22",
       "lastMeaningfulCommitAt": "2026-11-24",
       "lastMeaningfulCommitSha": "909627dde7ac91e1485d6a3f65abee404efedd13"
     },
@@ -1172,11 +1172,10 @@
       "kind": "github",
       "repository": "anlaco/Crucible",
       "repositoryId": 1321350536,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "bb110c8c669e98cf93876f6b87def24f30b0c4f6",
+      "headSha": "0d6d6083b37753c63074cd3b357a86f65fb19d10",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -1187,9 +1186,10 @@
         21,
         0,
         0,
+        1,
         0
       ],
-      "lastCommitAt": "2026-09-24",
+      "lastCommitAt": "2026-12-11",
       "lastMeaningfulCommitAt": "2026-09-24",
       "lastMeaningfulCommitSha": "ebbf9f29605286fe2d7fb5547b8a71772b37b603"
     },
@@ -1197,11 +1197,10 @@
       "kind": "github",
       "repository": "diodeinc/pcb",
       "repositoryId": 921766884,
-      "capturedAt": "2026-12-18T10:12:24.327Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "a08280f8395c2ec1bbe4870d0db6831bee646b8a",
+      "headSha": "e1f2c4b0f894aab9e6d8d34ad1eb76f5f798243e",
       "commits": [
-        117,
         125,
         160,
         114,
@@ -1212,9 +1211,10 @@
         254,
         255,
         112,
-        83
+        169,
+        3
       ],
-      "lastCommitAt": "2026-12-18",
+      "lastCommitAt": "2027-01-01",
       "lastMeaningfulCommitAt": "2026-12-18",
       "lastMeaningfulCommitSha": "e1318235f1e245375ecc3d7c93bc45a58bb032eb"
     },
@@ -1222,11 +1222,10 @@
       "kind": "github",
       "repository": "HalfSweet/HSync",
       "repositoryId": 1413189190,
-      "capturedAt": "2026-12-14T02:33:26.301Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "7d03fa793247d7196c3b58a5b561c24a8ed8c9f4",
+      "headSha": "a63c0b964e1941f7a40249f4beb9624140ab8b88",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -1237,9 +1236,10 @@
         0,
         609,
         12,
+        9,
         4
       ],
-      "lastCommitAt": "2026-12-01",
+      "lastCommitAt": "2027-01-01",
       "lastMeaningfulCommitAt": "2026-12-01",
       "lastMeaningfulCommitSha": "40d5499ead461fc63e7015b8d4a07415bc04db28"
     },
@@ -1247,11 +1247,10 @@
       "kind": "github",
       "repository": "greatscottgadgets/packetry",
       "repositoryId": 465013704,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "f63dc4a893e9f33649372229d36c8297e6c004d5",
       "commits": [
-        3,
         0,
         1,
         1,
@@ -1262,6 +1261,7 @@
         0,
         0,
         4,
+        0,
         0
       ],
       "lastCommitAt": "2026-11-19",
@@ -1272,14 +1272,14 @@
       "kind": "github",
       "repository": "quartiq/stabilizer",
       "repositoryId": 174817691,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "5d7a40dc960a01bd93f0bbd6a86850f5f6265e45",
       "commits": [
-        0,
         2,
         1,
         2,
+        0,
         0,
         0,
         0,
@@ -1297,11 +1297,10 @@
       "kind": "github",
       "repository": "PyICe-ADI/PyICe",
       "repositoryId": 663628141,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "090d48e3c1f82d060f9c4eee96e96cd9b362b5a2",
+      "headSha": "ff2b6f4c4206184ab75a0f730a884fc99471a496",
       "commits": [
-        2,
         10,
         4,
         2,
@@ -1312,9 +1311,10 @@
         2,
         7,
         2,
-        1
+        2,
+        0
       ],
-      "lastCommitAt": "2026-12-03",
+      "lastCommitAt": "2026-12-18",
       "lastMeaningfulCommitAt": "2026-10-20",
       "lastMeaningfulCommitSha": "f8948068758196b3cbc549917f096416327bb697"
     },
@@ -1322,7 +1322,7 @@
       "kind": "github",
       "repository": "ISISComputingGroup/lewis",
       "repositoryId": 55496490,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "1b2086d6ce5eda9a46c264067f3e6d66d15ac8cf",
       "commits": [
@@ -1331,9 +1331,9 @@
         0,
         0,
         0,
+        1,
+        1,
         0,
-        1,
-        1,
         0,
         0,
         0,
@@ -1347,17 +1347,17 @@
       "kind": "github",
       "repository": "sandialabs/suncal",
       "repositoryId": 165912953,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "1c3bb6846ccf9eb62ef3337230da72b551716fa5",
       "commits": [
-        7,
         1,
         0,
         2,
         0,
         0,
         1,
+        0,
         0,
         0,
         0,
@@ -1372,11 +1372,10 @@
       "kind": "github",
       "repository": "yaqwsx/KiKit",
       "repositoryId": 253615688,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
-      "headSha": "2aa564ff6019560e18553b2c7d16c875fa417d63",
+      "headSha": "0039e886bedd4538de840c219bd4df40b88257c1",
       "commits": [
-        0,
         1,
         1,
         28,
@@ -1387,9 +1386,10 @@
         1,
         1,
         7,
+        60,
         0
       ],
-      "lastCommitAt": "2026-11-08",
+      "lastCommitAt": "2026-12-26",
       "lastMeaningfulCommitAt": "2026-11-08",
       "lastMeaningfulCommitSha": "2aa564ff6019560e18553b2c7d16c875fa417d63"
     },
@@ -1397,11 +1397,10 @@
       "kind": "github",
       "repository": "espressif/pytest-embedded",
       "repositoryId": 374549882,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "6ed0ab38bc609e23e1536bf3ce3c4d6b06fe4516",
+      "headSha": "b715f6567c792a3c84650cc1b4da85f0c45c51fa",
       "commits": [
-        4,
         3,
         8,
         1,
@@ -1412,9 +1411,10 @@
         3,
         3,
         11,
-        4
+        12,
+        0
       ],
-      "lastCommitAt": "2026-12-04",
+      "lastCommitAt": "2026-12-23",
       "lastMeaningfulCommitAt": "2026-11-23",
       "lastMeaningfulCommitSha": "889d61fbe0bb1879c1ee9d39eff5cfa7c9970e2f"
     },
@@ -1422,7 +1422,7 @@
       "kind": "github",
       "repository": "TAPR/TICC",
       "repositoryId": 54783260,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "25adafebc603ebc511429f53c547951fa8999efd",
       "commits": [
@@ -1435,8 +1435,8 @@
         0,
         0,
         0,
-        0,
         4,
+        0,
         0
       ],
       "lastCommitAt": "2026-11-02",
@@ -1447,11 +1447,10 @@
       "kind": "github",
       "repository": "GEMsLab-NUS/semi-auto-probe",
       "repositoryId": 1240001321,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "ef186ed71eb16dcc50d8922f1af4faa4fbfceeff",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -1461,6 +1460,7 @@
         0,
         6,
         1,
+        0,
         0,
         0
       ],
@@ -1472,11 +1472,10 @@
       "kind": "github",
       "repository": "SentioProberDev/SentioProberControl",
       "repositoryId": 275152387,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "fb2876f2bcf5878b35d8ee1c594e77a8d5509847",
       "commits": [
-        0,
         2,
         3,
         4,
@@ -1487,7 +1486,8 @@
         1,
         0,
         0,
-        1
+        1,
+        0
       ],
       "lastCommitAt": "2026-12-01",
       "lastMeaningfulCommitAt": "2026-09-22",
@@ -1497,11 +1497,10 @@
       "kind": "github",
       "repository": "prathameshnium/PICA-Python-Instrument-Control-and-Automation",
       "repositoryId": 728975387,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "19b3a6e1c5198cb8ca5e959400499dad17103dd8",
+      "headSha": "4fec0d4621978c3e6a06175fbf9fd35a9b2c6d84",
       "commits": [
-        2,
         2,
         43,
         1,
@@ -1512,9 +1511,10 @@
         26,
         148,
         24,
+        208,
         0
       ],
-      "lastCommitAt": "2026-11-27",
+      "lastCommitAt": "2026-12-30",
       "lastMeaningfulCommitAt": "2026-11-17",
       "lastMeaningfulCommitSha": "407927d55574a1c4e2c24533b68b1116b34795e1"
     },
@@ -1522,11 +1522,10 @@
       "kind": "github",
       "repository": "SignalHound/gr-signal-hound",
       "repositoryId": 1071852460,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "13217d9902f240d34ac085406ddcdb92e2a1f223",
       "commits": [
-        0,
         2,
         0,
         0,
@@ -1535,6 +1534,7 @@
         0,
         0,
         2,
+        0,
         0,
         0,
         0
@@ -1547,7 +1547,7 @@
       "kind": "github",
       "repository": "dekajoule/openSciLab",
       "repositoryId": 1372724006,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "49bf5ad6e3b8e5103138dfae6e62ac1b279991ec",
       "commits": [
@@ -1558,9 +1558,9 @@
         0,
         0,
         0,
-        0,
         10,
         77,
+        0,
         0,
         0
       ],
@@ -1572,11 +1572,10 @@
       "kind": "github",
       "repository": "dekajoule/oos",
       "repositoryId": 1449731206,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "65eb29558ab1de34aa8541eca36ebdf19d80518c",
+      "headSha": "c787a218fbb36414a2e3ba749fe91ffbb7a8dbba",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -1587,9 +1586,10 @@
         0,
         0,
         817,
-        89
+        405,
+        0
       ],
-      "lastCommitAt": "2026-12-04",
+      "lastCommitAt": "2026-12-23",
       "lastMeaningfulCommitAt": "2026-11-23",
       "lastMeaningfulCommitSha": "6c82c64f5a6ecf68004193b0c97e1c4c91fc1f79"
     },
@@ -1597,11 +1597,10 @@
       "kind": "github",
       "repository": "mede-erik/Open-Lab-Automation",
       "repositoryId": 1066492108,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "e5a387b99b8713d8e8da9f5f4b498f189e6d1560",
+      "headSha": "dea66ca5e9afc3ce9efbe5dc650c986f58cf1fdc",
       "commits": [
-        4,
         3,
         0,
         1,
@@ -1612,9 +1611,10 @@
         0,
         0,
         117,
-        13
+        28,
+        0
       ],
-      "lastCommitAt": "2026-12-04",
+      "lastCommitAt": "2026-12-27",
       "lastMeaningfulCommitAt": "2026-11-27",
       "lastMeaningfulCommitSha": "e9104a584fae25eddd2cfb47e5164f0992d1afd2"
     },
@@ -1622,11 +1622,10 @@
       "kind": "github",
       "repository": "openquantumhardware/qick",
       "repositoryId": 398393723,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "b2abda7b8ad092aca0b9c0ba5f28f429be32efe8",
+      "headSha": "b3e8318b22e6afee1a6c543508fdecb808a437fa",
       "commits": [
-        4,
         0,
         4,
         5,
@@ -1637,9 +1636,10 @@
         3,
         7,
         6,
+        11,
         0
       ],
-      "lastCommitAt": "2026-11-20",
+      "lastCommitAt": "2026-12-31",
       "lastMeaningfulCommitAt": "2026-11-20",
       "lastMeaningfulCommitSha": "b2abda7b8ad092aca0b9c0ba5f28f429be32efe8"
     },
@@ -1647,17 +1647,17 @@
       "kind": "github",
       "repository": "nrc-cnrc/MetroloPy",
       "repositoryId": 177786277,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "3ed1a4dd7c00498aafbbc2f552892826bcec7df7",
       "commits": [
-        0,
         12,
         0,
         0,
         0,
         0,
         17,
+        0,
         0,
         0,
         0,
@@ -1672,11 +1672,10 @@
       "kind": "github",
       "repository": "lagerdata/lager",
       "repositoryId": 1171185418,
-      "capturedAt": "2026-12-14T02:33:26.301Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "ef55c40eaf36332e9307c3c134d97757df285b5a",
+      "headSha": "00db486aa23d75b2c30a0d23350f9e7e31cd2dfe",
       "commits": [
-        0,
         0,
         74,
         74,
@@ -1687,9 +1686,10 @@
         199,
         253,
         98,
-        79
+        130,
+        0
       ],
-      "lastCommitAt": "2026-12-11",
+      "lastCommitAt": "2026-12-18",
       "lastMeaningfulCommitAt": "2026-12-11",
       "lastMeaningfulCommitSha": "ef55c40eaf36332e9307c3c134d97757df285b5a"
     },
@@ -1697,11 +1697,10 @@
       "kind": "github",
       "repository": "Scaxlibur/WaveBench",
       "repositoryId": 1224668859,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "7677f886e748e6acdb254d069a837e578596d482",
       "commits": [
-        0,
         0,
         0,
         86,
@@ -1711,6 +1710,7 @@
         14,
         5,
         1,
+        0,
         0,
         0
       ],
@@ -1722,11 +1722,10 @@
       "kind": "github",
       "repository": "analogdevicesinc/pyadi-iio",
       "repositoryId": 196650246,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "89c2ad39fe96327e83b02a877a7bf9a65226390f",
+      "headSha": "b804192fa75b842f0d1ee1f75b548def6d93248b",
       "commits": [
-        1,
         1,
         7,
         9,
@@ -1737,9 +1736,10 @@
         1,
         12,
         2,
-        14
+        22,
+        0
       ],
-      "lastCommitAt": "2026-12-02",
+      "lastCommitAt": "2026-12-17",
       "lastMeaningfulCommitAt": "2026-10-30",
       "lastMeaningfulCommitSha": "9a0ec238de6824adfd2c3ae69e3df1e49e6d1972"
     },
@@ -1747,11 +1747,10 @@
       "kind": "github",
       "repository": "nominal-io/instro",
       "repositoryId": 1237168785,
-      "capturedAt": "2026-12-20T10:34:02.708Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "3b798411e419b527398d6e3894059805679301af",
+      "headSha": "1a0ac2c74c970d84e544aa0e7cc48614e5ba7c18",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -1762,9 +1761,10 @@
         53,
         35,
         30,
-        33
+        53,
+        0
       ],
-      "lastCommitAt": "2026-12-19",
+      "lastCommitAt": "2026-12-30",
       "lastMeaningfulCommitAt": "2026-12-16",
       "lastMeaningfulCommitSha": "959ec421cf70e5c69c01bc774432ac47105a6e2c"
     },
@@ -1772,11 +1772,10 @@
       "kind": "github",
       "repository": "zhinst/zhinst-toolkit",
       "repositoryId": 245159715,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "48162020bb99b1d5bd3a442de124cf97d7037b69",
+      "headSha": "d7b417450481a707bdfa4235996eea200dca97c5",
       "commits": [
-        2,
         0,
         7,
         5,
@@ -1787,9 +1786,10 @@
         0,
         0,
         3,
+        1,
         0
       ],
-      "lastCommitAt": "2026-11-06",
+      "lastCommitAt": "2026-12-22",
       "lastMeaningfulCommitAt": "2026-11-05",
       "lastMeaningfulCommitSha": "f6ead8b7c41a680a2b1ba885ff8737a37a2f666b"
     },
@@ -1797,11 +1797,10 @@
       "kind": "github",
       "repository": "labscript-suite/labscript",
       "repositoryId": 253142452,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "607cfaecd58869b876d19cf30c52566a4f490cc6",
       "commits": [
-        0,
         0,
         5,
         0,
@@ -1811,6 +1810,7 @@
         0,
         0,
         13,
+        0,
         0,
         0
       ],
@@ -1822,11 +1822,10 @@
       "kind": "github",
       "repository": "Origen-SDK/o2",
       "repositoryId": 223623642,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
-      "headSha": "cc509bb247f708b91c272e734b55d1d93eb1fc8f",
+      "headSha": "e1774acb8a29a8346ab990e9141efc3354e7095a",
       "commits": [
-        0,
         9,
         4,
         0,
@@ -1837,9 +1836,10 @@
         8,
         2,
         28,
-        8
+        14,
+        0
       ],
-      "lastCommitAt": "2026-12-04",
+      "lastCommitAt": "2026-12-14",
       "lastMeaningfulCommitAt": "2026-11-24",
       "lastMeaningfulCommitSha": "78ec0a081291a4edfa2b478cb3962e15eb702aa5"
     },
@@ -1847,11 +1847,10 @@
       "kind": "github",
       "repository": "Semi-ATE/Semi-ATE",
       "repositoryId": 279304034,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "a906e5ba78101c065877c48bb1bbccf5eb45d453",
       "commits": [
-        1,
         0,
         1,
         0,
@@ -1862,6 +1861,7 @@
         2,
         1,
         2,
+        0,
         0
       ],
       "lastCommitAt": "2026-11-19",
@@ -1872,11 +1872,10 @@
       "kind": "github",
       "repository": "ni/semi-test-library-dotnet",
       "repositoryId": 749603971,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "b63ca20058aa147848c71eabadd50b80b73eefab",
+      "headSha": "b6609177155e51f29e75496753a01a542105dfc8",
       "commits": [
-        21,
         13,
         32,
         44,
@@ -1887,9 +1886,10 @@
         17,
         40,
         43,
-        7
+        12,
+        0
       ],
-      "lastCommitAt": "2026-12-03",
+      "lastCommitAt": "2026-12-17",
       "lastMeaningfulCommitAt": "2026-11-16",
       "lastMeaningfulCommitSha": "ac1de16ce8358129bc46f045aa689d97bda0788f"
     },
@@ -1897,11 +1897,10 @@
       "kind": "github",
       "repository": "ni/nimi-python",
       "repositoryId": 91020334,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
-      "headSha": "a5c0aa830863041539a0f6e2567d6b1f65e7ed2e",
+      "headSha": "04e328d94925c8ccf314d3f1854cfb336e6ebddb",
       "commits": [
-        10,
         5,
         6,
         6,
@@ -1912,9 +1911,10 @@
         4,
         13,
         11,
-        1
+        13,
+        0
       ],
-      "lastCommitAt": "2026-12-02",
+      "lastCommitAt": "2026-12-18",
       "lastMeaningfulCommitAt": "2026-11-20",
       "lastMeaningfulCommitSha": "423df7f2e4014e38f6d1c9160b538a71fb5f3f7a"
     },
@@ -1922,11 +1922,10 @@
       "kind": "github",
       "repository": "cnicholas/processbehavior",
       "repositoryId": 1061462283,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "d28e8d15fcabc3485f7c47e0e983b6dffe0d2f17",
       "commits": [
-        23,
         46,
         56,
         21,
@@ -1937,6 +1936,7 @@
         38,
         7,
         13,
+        0,
         0
       ],
       "lastCommitAt": "2026-11-07",
@@ -1947,11 +1947,10 @@
       "kind": "github",
       "repository": "wafer-space/chip-on-board-wire-bonded-pcbs",
       "repositoryId": 1074002573,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "8572b309f1fed3c847581968b0dd383083680082",
       "commits": [
-        0,
         0,
         10,
         7,
@@ -1962,6 +1961,7 @@
         1,
         16,
         1,
+        0,
         0
       ],
       "lastCommitAt": "2026-11-28",
@@ -1972,24 +1972,24 @@
       "kind": "github",
       "repository": "TinyTapeout/tt-demo-pcb",
       "repositoryId": 703524561,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "bbf3dd1f771d5aed249b07ddf130b3ddc8261d60",
+      "headSha": "babd08059a396bb3377964a8e3c0ede340119516",
       "commits": [
-        1,
         0,
         0,
         0,
         0,
         3,
         0,
-        1,
         0,
         0,
         0,
+        0,
+        4,
         0
       ],
-      "lastCommitAt": "2026-08-29",
+      "lastCommitAt": "2026-12-22",
       "lastMeaningfulCommitAt": "2026-06-23",
       "lastMeaningfulCommitSha": "ecb636aced1a431edb12ec634f3f88c586f39cf4"
     },
@@ -1997,11 +1997,10 @@
       "kind": "github",
       "repository": "SuperHouse/testomatic-runner",
       "repositoryId": 1352309453,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "a45170a754cc2a04f9071649acfc11b1911abbf9",
+      "headSha": "0f3a5af9773b9761a3b3ca0ff6981b4e467bd84b",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -2012,9 +2011,10 @@
         11,
         0,
         2,
+        5,
         0
       ],
-      "lastCommitAt": "2026-11-18",
+      "lastCommitAt": "2026-12-30",
       "lastMeaningfulCommitAt": "2026-11-18",
       "lastMeaningfulCommitSha": "e98731d58c82d919d52e6fd01672ace5bbc122e2"
     },
@@ -2022,11 +2022,10 @@
       "kind": "github",
       "repository": "derrynknife/SurPyval",
       "repositoryId": 161888222,
-      "capturedAt": "2026-12-28T01:24:20.926Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "7ee310619ac85cfc9b88fec292ed62b25eb55057",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -2037,7 +2036,8 @@
         2,
         6,
         8,
-        6
+        6,
+        0
       ],
       "lastCommitAt": "2026-12-27",
       "lastMeaningfulCommitAt": "2026-12-27",
@@ -2047,11 +2047,10 @@
       "kind": "github",
       "repository": "pyrpl-fpga/pyrpl",
       "repositoryId": 58811185,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "68e700ee39f2f1b442f295fc60dc360cd771d7b6",
+      "headSha": "921c7fb294c5e4293525b6737da9162f6e5af730",
       "commits": [
-        7,
         3,
         9,
         3,
@@ -2062,46 +2061,21 @@
         10,
         0,
         2,
-        0
+        13,
+        1
       ],
-      "lastCommitAt": "2026-11-06",
+      "lastCommitAt": "2027-01-01",
       "lastMeaningfulCommitAt": "2026-11-06",
       "lastMeaningfulCommitSha": "19ba082a10d42c901ade5f47d6e65281d1c2eb94"
-    },
-    "gpsdo-pynq-z2": {
-      "kind": "github",
-      "repository": "gallicchio/GPSDO-PYNQ-Z2",
-      "repositoryId": 1462389243,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
-      "defaultBranch": "main",
-      "headSha": "e9a8cf672b9b81e043ad0ebc21af506e4cf04257",
-      "commits": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        6,
-        0
-      ],
-      "lastCommitAt": "2026-11-18",
-      "lastMeaningfulCommitAt": "2026-11-18",
-      "lastMeaningfulCommitSha": "74f04c2cb8b5b72eba90d5733d1012852a911ae7"
     },
     "multiline-trl-calibration": {
       "kind": "github",
       "repository": "ZiadHatab/multiline-trl-calibration",
       "repositoryId": 445356063,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "72931719b345af62a8a7400735c5e3fa8ea5d8aa",
+      "headSha": "fb73c1c563bec2c82749ad005df73cfd7c5ff29e",
       "commits": [
-        0,
         0,
         1,
         3,
@@ -2112,9 +2086,10 @@
         0,
         0,
         0,
+        1,
         0
       ],
-      "lastCommitAt": "2026-06-30",
+      "lastCommitAt": "2026-12-08",
       "lastMeaningfulCommitAt": "2026-06-28",
       "lastMeaningfulCommitSha": "d85494e0883f7b214d77a6d6bcc2803af22b2640"
     },
@@ -2122,11 +2097,10 @@
       "kind": "github",
       "repository": "Anatoly1010/Atomize",
       "repositoryId": 324524534,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
-      "headSha": "c6a3edb334cba5d1f08349c8a89600df5029f274",
+      "headSha": "aad7b5f6526f2d51fd3fa19a2f8606e40f889685",
       "commits": [
-        22,
         22,
         7,
         2,
@@ -2137,9 +2111,10 @@
         36,
         12,
         12,
-        2
+        16,
+        0
       ],
-      "lastCommitAt": "2026-12-03",
+      "lastCommitAt": "2026-12-29",
       "lastMeaningfulCommitAt": "2026-11-24",
       "lastMeaningfulCommitSha": "37a638bafc8bf4a03246c81b986fd80d0225b5d7"
     },
@@ -2147,11 +2122,10 @@
       "kind": "github",
       "repository": "j4ggr/DaSPi",
       "repositoryId": 739054227,
-      "capturedAt": "2026-12-20T10:34:02.708Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "687b6d4df71e9801137e34811e70120f18e6462a",
+      "headSha": "f1ff60cd6c082e179450d4713f84f9c50818e3fd",
       "commits": [
-        9,
         4,
         12,
         0,
@@ -2162,9 +2136,10 @@
         4,
         30,
         4,
-        13
+        18,
+        0
       ],
-      "lastCommitAt": "2026-12-15",
+      "lastCommitAt": "2026-12-23",
       "lastMeaningfulCommitAt": "2026-12-15",
       "lastMeaningfulCommitSha": "687b6d4df71e9801137e34811e70120f18e6462a"
     },
@@ -2172,7 +2147,7 @@
       "kind": "github",
       "repository": "DailyDana/process-capability-analyzer",
       "repositoryId": 1353839478,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "a694dd197840f4859a15e0beabed3f1c7b291f66",
       "commits": [
@@ -2183,11 +2158,11 @@
         0,
         0,
         0,
-        0,
         10,
         6,
         65,
-        4
+        4,
+        0
       ],
       "lastCommitAt": "2026-12-04",
       "lastMeaningfulCommitAt": "2026-11-19",
@@ -2197,11 +2172,10 @@
       "kind": "github",
       "repository": "jmnlabs/GPSDO_FreeRTOS",
       "repositoryId": 1259778167,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "9c55437dcde19c94ca4c32e5aa42525773649b5f",
+      "headSha": "17c04f3d61bf671370d93cdfb034960dc7d89be5",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -2212,9 +2186,10 @@
         4,
         0,
         2,
-        1
+        2,
+        0
       ],
-      "lastCommitAt": "2026-12-01",
+      "lastCommitAt": "2026-12-12",
       "lastMeaningfulCommitAt": "2026-11-24",
       "lastMeaningfulCommitSha": "d2908aad8da8e01fdecf6e76456076ff96bc7e6b"
     },
@@ -2222,7 +2197,7 @@
       "kind": "github",
       "repository": "kjstanford/project_kimchi",
       "repositoryId": 1421504727,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "85c9adfa60a4597441d0582f9bf179d6af41c377",
       "commits": [
@@ -2234,9 +2209,9 @@
         0,
         0,
         0,
-        0,
         3,
         8,
+        0,
         0
       ],
       "lastCommitAt": "2026-11-21",
@@ -2247,11 +2222,10 @@
       "kind": "github",
       "repository": "lbl-camera/gpCAM",
       "repositoryId": 434768487,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "94d23263f65e2012d32b402183fc352526ac6159",
       "commits": [
-        5,
         2,
         0,
         0,
@@ -2262,6 +2236,7 @@
         0,
         6,
         9,
+        0,
         0
       ],
       "lastCommitAt": "2026-11-25",
@@ -2272,11 +2247,10 @@
       "kind": "github",
       "repository": "bluesky/bluesky-adaptive",
       "repositoryId": 274789262,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "1c9b67e9dc43064fffc07cb2a0dc3ed7efe3cd4f",
+      "headSha": "f2ca61fda066269cc1837550d3c2a667368f4bc6",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -2287,9 +2261,10 @@
         1,
         4,
         36,
+        9,
         0
       ],
-      "lastCommitAt": "2026-11-30",
+      "lastCommitAt": "2026-12-30",
       "lastMeaningfulCommitAt": "2026-11-23",
       "lastMeaningfulCommitSha": "13bbd18e2d614fcc5e6bb1d59749075167cea2de"
     },
@@ -2297,15 +2272,15 @@
       "kind": "github",
       "repository": "waudbylab/OptimalDesign.jl",
       "repositoryId": 1186068400,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "453c6f4b3b0f546b43492b11f649f13eef24c62b",
       "commits": [
         0,
-        0,
         27,
         2,
         8,
+        0,
         0,
         0,
         0,
@@ -2322,11 +2297,10 @@
       "kind": "github",
       "repository": "qiboteam/qibocal",
       "repositoryId": 511836317,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "9d988660233eec6f64d99968e8d5159e05769d1c",
+      "headSha": "d212b301ec23f22b5896b3c43765964cd24bc17e",
       "commits": [
-        14,
         10,
         11,
         18,
@@ -2337,9 +2311,10 @@
         18,
         19,
         26,
-        4
+        30,
+        0
       ],
-      "lastCommitAt": "2026-12-01",
+      "lastCommitAt": "2026-12-30",
       "lastMeaningfulCommitAt": "2026-11-17",
       "lastMeaningfulCommitSha": "7f1d85c5127ba470b6a1259167c3463e26ed35d2"
     },
@@ -2347,11 +2322,10 @@
       "kind": "github",
       "repository": "zhinst/laboneq",
       "repositoryId": 527906981,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "197df898eecdcb6a6e64d1d53c94c416103d4b54",
       "commits": [
-        0,
         6,
         2,
         2,
@@ -2362,7 +2336,8 @@
         2,
         2,
         2,
-        1
+        1,
+        0
       ],
       "lastCommitAt": "2026-12-03",
       "lastMeaningfulCommitAt": "2026-12-03",
@@ -2372,11 +2347,10 @@
       "kind": "github",
       "repository": "MSLNZ/msl-equipment",
       "repositoryId": 86027122,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "08bffaa9416f88a1e553d98ab83b2d3bdfbba6c9",
+      "headSha": "911b70423d09ea86e7a9b4d5da0fa70d83ea67ab",
       "commits": [
-        23,
         25,
         21,
         9,
@@ -2387,46 +2361,21 @@
         9,
         12,
         16,
-        1
+        24,
+        3
       ],
-      "lastCommitAt": "2026-12-02",
+      "lastCommitAt": "2027-01-01",
       "lastMeaningfulCommitAt": "2026-11-04",
       "lastMeaningfulCommitSha": "1b7c9fc4dfd2a26a92470d5ab494fae14b97034b"
-    },
-    "calibrafacil": {
-      "kind": "github",
-      "repository": "CalibraFacil/calibrafacil",
-      "repositoryId": 1400859503,
-      "capturedAt": "2026-12-26T23:28:55.230Z",
-      "defaultBranch": "main",
-      "headSha": "7d12bc892ea053fe669dd0fabc8d994d706f74c2",
-      "commits": [
-        38,
-        33,
-        7,
-        69,
-        111,
-        194,
-        194,
-        11,
-        33,
-        166,
-        221,
-        1076
-      ],
-      "lastCommitAt": "2026-12-23",
-      "lastMeaningfulCommitAt": "2026-12-23",
-      "lastMeaningfulCommitSha": "81af018c695b6792d15cadaaabfd0a7af72624ad"
     },
     "statime": {
       "kind": "github",
       "repository": "pendulum-project/statime",
       "repositoryId": 444359788,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "de3d4813fcddd2dcee58dbcce4666480d0c811b4",
       "commits": [
-        10,
         1,
         7,
         4,
@@ -2437,7 +2386,8 @@
         4,
         2,
         8,
-        1
+        1,
+        0
       ],
       "lastCommitAt": "2026-12-03",
       "lastMeaningfulCommitAt": "2026-11-20",
@@ -2447,11 +2397,10 @@
       "kind": "github",
       "repository": "nanosystemslab/OpenPauw",
       "repositoryId": 1103392749,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "2d31fea9cf5364eabb7d87316eae12b0fd5139ef",
+      "headSha": "48cb5d1457ae09b4a0be0c4dc65ff89cbddac7ea",
       "commits": [
-        6,
         18,
         2,
         3,
@@ -2462,9 +2411,10 @@
         0,
         2,
         0,
-        1
+        6,
+        0
       ],
-      "lastCommitAt": "2026-12-02",
+      "lastCommitAt": "2026-12-14",
       "lastMeaningfulCommitAt": "2026-08-07",
       "lastMeaningfulCommitSha": "178a8378f8fb783db921fa65c41693dd89dda9d4"
     },
@@ -2472,11 +2422,10 @@
       "kind": "github",
       "repository": "criscrafter/benchloom",
       "repositoryId": 1453324779,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "e30c05876f6834066a911e19caae07f86fdd8f50",
+      "headSha": "9df65c6e03fc48dfb381e9ffa8dabf87457d8355",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -2487,9 +2436,10 @@
         0,
         0,
         60,
-        1
+        12,
+        0
       ],
-      "lastCommitAt": "2026-12-02",
+      "lastCommitAt": "2026-12-22",
       "lastMeaningfulCommitAt": "2026-11-17",
       "lastMeaningfulCommitSha": "cfc19eb0dd4ca6a088e0d70f5fcb2d76b11bc5f8"
     },
@@ -2497,11 +2447,10 @@
       "kind": "github",
       "repository": "little-did-I-know/SCPI-Instrument-Control",
       "repositoryId": 1122949604,
-      "capturedAt": "2026-12-26T23:28:55.230Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "d08ebecd816e6c947aee1f495a4a3a85dc4fd9b9",
       "commits": [
-        24,
         0,
         0,
         0,
@@ -2512,7 +2461,8 @@
         2,
         1,
         1,
-        5
+        5,
+        0
       ],
       "lastCommitAt": "2026-12-24",
       "lastMeaningfulCommitAt": "2026-12-24",
@@ -2522,11 +2472,10 @@
       "kind": "github",
       "repository": "mrn2se/AgenticWebInstrumentControl",
       "repositoryId": 1414320857,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "961a9886084f02d2759bdf94503de5532837099a",
+      "headSha": "b9ef399c84ac3bdd2212582ccd999907342b2e5f",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -2537,9 +2486,10 @@
         0,
         16,
         15,
+        32,
         0
       ],
-      "lastCommitAt": "2026-11-20",
+      "lastCommitAt": "2026-12-30",
       "lastMeaningfulCommitAt": "2026-11-20",
       "lastMeaningfulCommitSha": "961a9886084f02d2759bdf94503de5532837099a"
     },
@@ -2547,11 +2497,10 @@
       "kind": "github",
       "repository": "DavidClawson/OpenScope-2C53T",
       "repositoryId": 1187657478,
-      "capturedAt": "2026-12-21T14:45:54.064Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "2b004c62732d395422349e02fef3227d2dd80e86",
+      "headSha": "430a6a548cda6530674ef61d9ca222a251ec6348",
       "commits": [
-        0,
         0,
         59,
         51,
@@ -2562,9 +2511,10 @@
         80,
         26,
         18,
-        125
+        157,
+        0
       ],
-      "lastCommitAt": "2026-12-21",
+      "lastCommitAt": "2026-12-31",
       "lastMeaningfulCommitAt": "2026-12-21",
       "lastMeaningfulCommitSha": "990044231783657ff984eb74f76d0defc531f163"
     },
@@ -2572,12 +2522,12 @@
       "kind": "github",
       "repository": "Hagtronics/tinySA-Ultra-Phase-Noise",
       "repositoryId": 793597279,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "45b3e6edad5cda34381014a1c6d9548ca63e4444",
       "commits": [
-        0,
         1,
+        0,
         0,
         0,
         0,
@@ -2597,11 +2547,10 @@
       "kind": "github",
       "repository": "jfrancis42/rf-bench",
       "repositoryId": 1248593624,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "b36bd53bd64f92aff7e87929d6b9cf66b79dd6d4",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -2610,6 +2559,7 @@
         12,
         2,
         1,
+        0,
         0,
         0,
         0
@@ -2622,11 +2572,10 @@
       "kind": "github",
       "repository": "DangerousPrototypes/BusPirate5-firmware",
       "repositoryId": 675342672,
-      "capturedAt": "2026-12-22T11:05:40.765Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "2deb6a4c33b797372f892e9486844082c49746dc",
       "commits": [
-        0,
         0,
         0,
         1,
@@ -2637,7 +2586,8 @@
         0,
         0,
         0,
-        39
+        39,
+        0
       ],
       "lastCommitAt": "2026-12-16",
       "lastMeaningfulCommitAt": "2026-12-16",
@@ -2647,11 +2597,10 @@
       "kind": "github",
       "repository": "newaetech/chipwhisperer",
       "repositoryId": 23514290,
-      "capturedAt": "2026-12-26T23:28:55.230Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "develop",
       "headSha": "967bf6d3bf78f49e687d129a0bb28b5a4a749e11",
       "commits": [
-        1,
         21,
         1,
         0,
@@ -2662,7 +2611,8 @@
         11,
         20,
         12,
-        16
+        16,
+        0
       ],
       "lastCommitAt": "2026-12-15",
       "lastMeaningfulCommitAt": "2026-12-11",
@@ -2672,16 +2622,16 @@
       "kind": "github",
       "repository": "everypinio/hardpy",
       "repositoryId": 771468183,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "4b5613dd292bdee5fac2568b4b5c7f4911dff51a",
       "commits": [
-        5,
         7,
         3,
         1,
         1,
         3,
+        0,
         0,
         0,
         0,
@@ -2697,11 +2647,10 @@
       "kind": "github",
       "repository": "ToyotaCRDL/mahos",
       "repositoryId": 669964934,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "608799e3f113ed20bbecae52f7ab2962f819c247",
+      "headSha": "ab37423fc018a1c8b122b13c921c48babda50672",
       "commits": [
-        23,
         66,
         47,
         16,
@@ -2710,11 +2659,12 @@
         0,
         0,
         4,
-        3,
-        0,
+        7,
+        23,
+        5,
         0
       ],
-      "lastCommitAt": "2026-10-13",
+      "lastCommitAt": "2026-12-24",
       "lastMeaningfulCommitAt": "2026-10-13",
       "lastMeaningfulCommitSha": "608799e3f113ed20bbecae52f7ab2962f819c247"
     },
@@ -2722,15 +2672,15 @@
       "kind": "github",
       "repository": "AlexShkarin/pyLabLib",
       "repositoryId": 367301387,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "96d9504d3e668f18beb3b75503c01b93152dbcd5",
       "commits": [
-        10,
         2,
         3,
         1,
         5,
+        0,
         0,
         0,
         0,
@@ -2747,11 +2697,10 @@
       "kind": "github",
       "repository": "bve/OpenOSC",
       "repositoryId": 1456669244,
-      "capturedAt": "2026-12-29T13:20:50.179Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "95877f9a6d55e83c60b942a5ca7f55e53ec959a5",
+      "headSha": "f94a8f8fa982bd0cfdd9a8f2d32cdac175f84784",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -2762,9 +2711,10 @@
         0,
         0,
         222,
-        348
+        355,
+        1
       ],
-      "lastCommitAt": "2026-12-29",
+      "lastCommitAt": "2027-01-01",
       "lastMeaningfulCommitAt": "2026-12-29",
       "lastMeaningfulCommitSha": "95877f9a6d55e83c60b942a5ca7f55e53ec959a5"
     },
@@ -2772,11 +2722,10 @@
       "kind": "github",
       "repository": "qtdmm/QtDMM",
       "repositoryId": 32583898,
-      "capturedAt": "2026-12-28T01:24:20.926Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
-      "headSha": "4082f52cefe55341a5096d67dc35b70fbebbc7d2",
+      "headSha": "d5fc5227e4325b6f33efe0ab1a1ae2ac3faa2891",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -2787,17 +2736,18 @@
         106,
         220,
         305,
-        258
+        265,
+        2
       ],
-      "lastCommitAt": "2026-12-23",
-      "lastMeaningfulCommitAt": "2026-12-23",
-      "lastMeaningfulCommitSha": "4082f52cefe55341a5096d67dc35b70fbebbc7d2"
+      "lastCommitAt": "2027-01-01",
+      "lastMeaningfulCommitAt": "2027-01-01",
+      "lastMeaningfulCommitSha": "d5fc5227e4325b6f33efe0ab1a1ae2ac3faa2891"
     },
     "sigrok-pico": {
       "kind": "github",
       "repository": "pico-coder/sigrok-pico",
       "repositoryId": 456351764,
-      "capturedAt": "2026-12-05T02:15:42.911Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "9b7d1442be236d38c87959eb1475ce17a6e2cdd9",
       "commits": [
@@ -2807,8 +2757,8 @@
         0,
         0,
         0,
-        0,
         5,
+        0,
         0,
         0,
         0,
@@ -2822,11 +2772,10 @@
       "kind": "github",
       "repository": "steitec/scpi-sim",
       "repositoryId": 1434924134,
-      "capturedAt": "2026-12-05T13:29:15.589Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "fe24e107e788700fc85113b07099f679069e59cd",
+      "headSha": "388c89886a4ce87b8abe226221640aa0ca5b14bc",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -2837,9 +2786,10 @@
         0,
         77,
         15,
+        3,
         1
       ],
-      "lastCommitAt": "2026-12-01",
+      "lastCommitAt": "2027-01-01",
       "lastMeaningfulCommitAt": "2026-11-08",
       "lastMeaningfulCommitSha": "ca1cd78dca433387e9ba63192a596a5c65e64113"
     },
@@ -2847,11 +2797,10 @@
       "kind": "github",
       "repository": "analogdevicesinc/genalyzer",
       "repositoryId": 282284267,
-      "capturedAt": "2026-12-06T06:01:28.188Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "78315eeba4dcfbda42215107ee8320d7ce29ca93",
+      "headSha": "53f491ca57f21f37a99c766d62f0ece2009234f5",
       "commits": [
-        0,
         0,
         7,
         44,
@@ -2862,9 +2811,10 @@
         3,
         0,
         0,
+        3,
         0
       ],
-      "lastCommitAt": "2026-09-02",
+      "lastCommitAt": "2026-12-10",
       "lastMeaningfulCommitAt": "2026-07-10",
       "lastMeaningfulCommitSha": "edea7a6d6bb09801237c7f0e537138b5a67e980c"
     },
@@ -2872,11 +2822,10 @@
       "kind": "github",
       "repository": "drandyhaas/HaasoscopePro",
       "repositoryId": 833859066,
-      "capturedAt": "2026-12-28T01:24:20.926Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "7932cb1acdad7f706d55f05e5d71010db31d6646",
       "commits": [
-        0,
         5,
         1,
         1,
@@ -2887,7 +2836,8 @@
         3,
         1,
         0,
-        24
+        24,
+        0
       ],
       "lastCommitAt": "2026-12-19",
       "lastMeaningfulCommitAt": "2026-12-19",
@@ -2897,11 +2847,10 @@
       "kind": "github",
       "repository": "espotek-org/Labrador",
       "repositoryId": 67556346,
-      "capturedAt": "2026-12-06T06:01:28.188Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
-      "headSha": "a418b02266aafbaac174dfcf8e8791d3850e4d91",
+      "headSha": "d21c6f4fc8468a55f9fec796cb19c02ecfb2af9a",
       "commits": [
-        13,
         23,
         10,
         5,
@@ -2912,9 +2861,10 @@
         9,
         0,
         0,
+        12,
         0
       ],
-      "lastCommitAt": "2026-09-30",
+      "lastCommitAt": "2026-12-29",
       "lastMeaningfulCommitAt": "2026-09-30",
       "lastMeaningfulCommitSha": "a418b02266aafbaac174dfcf8e8791d3850e4d91"
     },
@@ -2922,17 +2872,17 @@
       "kind": "github",
       "repository": "DiSlord/NanoVNA-D",
       "repositoryId": 285542064,
-      "capturedAt": "2026-12-06T06:01:28.188Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "794c04b9aabf7113cefd97616056a249b2112138",
       "commits": [
-        4,
         5,
         8,
         0,
         1,
         10,
         1,
+        0,
         0,
         0,
         0,
@@ -2947,11 +2897,10 @@
       "kind": "github",
       "repository": "OpenHantek/OpenHantek6022",
       "repositoryId": 183421768,
-      "capturedAt": "2026-12-06T06:01:28.188Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "00a622ab2e18290af7c4290e492dadbec3321fb7",
+      "headSha": "28faaa8b11ed93fac6998c3363bed6ecad0325b5",
       "commits": [
-        0,
         0,
         0,
         8,
@@ -2962,9 +2911,10 @@
         0,
         3,
         0,
+        5,
         0
       ],
-      "lastCommitAt": "2026-10-11",
+      "lastCommitAt": "2026-12-08",
       "lastMeaningfulCommitAt": "2026-10-08",
       "lastMeaningfulCommitSha": "059be93cd385cc32ca720a86d19c554670a1240e"
     },
@@ -2972,7 +2922,7 @@
       "kind": "github",
       "repository": "PSU-Ext-Org/psu-ext-hardware",
       "repositoryId": 1326230796,
-      "capturedAt": "2026-12-06T06:01:28.188Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "934ff0767fc26d64555d73246bc7801f90389fa3",
       "commits": [
@@ -2982,10 +2932,10 @@
         0,
         0,
         0,
-        0,
         2,
         1,
         2,
+        0,
         0,
         0
       ],
@@ -2997,11 +2947,10 @@
       "kind": "github",
       "repository": "ducky64/usb-source-measure",
       "repositoryId": 1120328553,
-      "capturedAt": "2026-12-06T06:01:28.188Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "427d46a550280831947d6d0d872df471e48bdd9e",
       "commits": [
-        22,
         3,
         0,
         0,
@@ -3010,6 +2959,7 @@
         0,
         0,
         1,
+        0,
         0,
         0,
         0
@@ -3022,13 +2972,13 @@
       "kind": "github",
       "repository": "sinara-hw/EEM_FMC_Carrier",
       "repositoryId": 381736933,
-      "capturedAt": "2026-12-09T12:15:17.949Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "bd5b703dc0fdd6012bf45831d08e710b79a88aa4",
       "commits": [
         0,
-        0,
         1,
+        0,
         0,
         0,
         0,
@@ -3047,13 +2997,13 @@
       "kind": "github",
       "repository": "sinara-hw/Kasli-SOC",
       "repositoryId": 225417240,
-      "capturedAt": "2026-12-09T12:15:17.949Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "6a9c5adf05ce6058f390d7213dca6664278fecb2",
       "commits": [
         0,
-        0,
         1,
+        0,
         0,
         0,
         0,
@@ -3072,9 +3022,9 @@
       "kind": "github",
       "repository": "hatlabs/kitfg",
       "repositoryId": 949187873,
-      "capturedAt": "2026-12-09T12:15:17.949Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "51007621ece82bd36e568343459c62e59bfc979d",
+      "headSha": "6e99982642722e8bf33516937b8b64b8d613caa4",
       "commits": [
         0,
         0,
@@ -3086,10 +3036,10 @@
         0,
         0,
         0,
-        0,
-        1
+        15,
+        0
       ],
-      "lastCommitAt": "2026-12-07",
+      "lastCommitAt": "2026-12-23",
       "lastMeaningfulCommitAt": "2026-12-07",
       "lastMeaningfulCommitSha": "51007621ece82bd36e568343459c62e59bfc979d"
     },
@@ -3097,11 +3047,10 @@
       "kind": "github",
       "repository": "Anai-Guo/LabAgent",
       "repositoryId": 1209107031,
-      "capturedAt": "2026-12-09T12:15:17.949Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "e149906917248d15ebddd0f624800726ce494c31",
+      "headSha": "84c457e6eb4202229409c65379fd77aa75d4aa00",
       "commits": [
-        0,
         0,
         0,
         47,
@@ -3112,9 +3061,10 @@
         16,
         29,
         14,
-        0
+        12,
+        1
       ],
-      "lastCommitAt": "2026-11-27",
+      "lastCommitAt": "2027-01-01",
       "lastMeaningfulCommitAt": "2026-11-23",
       "lastMeaningfulCommitSha": "219d906f6b10b87cb98547d077ec32a33d9c549a"
     },
@@ -3122,11 +3072,10 @@
       "kind": "github",
       "repository": "akelhashim/qcal",
       "repositoryId": 595775278,
-      "capturedAt": "2026-12-09T12:15:17.949Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "50a10d59425a5752a634e24917ff9edacf0a4c33",
       "commits": [
-        4,
         1,
         12,
         4,
@@ -3137,7 +3086,8 @@
         4,
         0,
         8,
-        2
+        2,
+        0
       ],
       "lastCommitAt": "2026-12-02",
       "lastMeaningfulCommitAt": "2026-12-02",
@@ -3147,15 +3097,15 @@
       "kind": "github",
       "repository": "CGrassin/rf_differential_probe",
       "repositoryId": 625145177,
-      "capturedAt": "2026-12-09T12:15:17.949Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "a18b1cafcc1da280a8314a11a4dcc404f32c7f66",
       "commits": [
         0,
         0,
         0,
-        0,
         4,
+        0,
         0,
         0,
         0,
@@ -3172,7 +3122,7 @@
       "kind": "github",
       "repository": "sinara-hw/KASLI-DIOT",
       "repositoryId": 743579091,
-      "capturedAt": "2026-12-12T01:24:01.449Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "c12af69691e3debbb2bbaf8a805099d579280718",
       "commits": [
@@ -3185,8 +3135,8 @@
         0,
         0,
         0,
-        0,
         2,
+        0,
         0
       ],
       "lastCommitAt": "2026-11-16",
@@ -3197,11 +3147,10 @@
       "kind": "github",
       "repository": "EECSB/LabEquipmentController",
       "repositoryId": 1331177701,
-      "capturedAt": "2026-12-12T01:24:01.449Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "e7f0523e9f5afb1dcc737395869161407a30f2b6",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -3212,6 +3161,7 @@
         31,
         0,
         4,
+        0,
         0
       ],
       "lastCommitAt": "2026-11-09",
@@ -3222,11 +3172,10 @@
       "kind": "github",
       "repository": "TUDA-MUST/Multi-Ferro-DAQ",
       "repositoryId": 868977250,
-      "capturedAt": "2026-12-12T01:24:01.449Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "7e82fdf03eedb888c167fb07175d4fed2f5f83d9",
       "commits": [
-        8,
         0,
         5,
         0,
@@ -3237,7 +3186,8 @@
         0,
         2,
         21,
-        3
+        3,
+        0
       ],
       "lastCommitAt": "2026-12-07",
       "lastMeaningfulCommitAt": "2026-12-01",
@@ -3247,11 +3197,10 @@
       "kind": "github",
       "repository": "TexasInstruments/ti-agentic-skills",
       "repositoryId": 1470183663,
-      "capturedAt": "2026-12-12T01:24:01.449Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
-      "headSha": "8f67094ab8fccf2dec9e36e193638a1ee5984f2f",
+      "headSha": "ad1c2818b89e1e88a36c0454358d46bea307f258",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -3262,9 +3211,10 @@
         0,
         0,
         26,
-        22
+        31,
+        0
       ],
-      "lastCommitAt": "2026-12-10",
+      "lastCommitAt": "2026-12-21",
       "lastMeaningfulCommitAt": "2026-12-10",
       "lastMeaningfulCommitSha": "7df8139f820ca8b3ab9db6483c6cbe663aa57164"
     },
@@ -3272,11 +3222,10 @@
       "kind": "github",
       "repository": "daqifi/daqifi-core",
       "repositoryId": 952776160,
-      "capturedAt": "2026-12-26T23:28:55.230Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "08868ace2762ca74f1d67167a76a50ac52fbea40",
+      "headSha": "b143ed5ddea2bf9ce736245fae085f0aa16ec79d",
       "commits": [
-        15,
         25,
         7,
         15,
@@ -3287,21 +3236,21 @@
         61,
         39,
         131,
-        182
+        236,
+        15
       ],
-      "lastCommitAt": "2026-12-26",
-      "lastMeaningfulCommitAt": "2026-12-26",
-      "lastMeaningfulCommitSha": "139dcb13963ed9948e91ba503e5ad0e1f7157d8a"
+      "lastCommitAt": "2027-01-01",
+      "lastMeaningfulCommitAt": "2026-12-31",
+      "lastMeaningfulCommitSha": "aa4ee994654cba0fcdd27d36ff18ec915ab09cf5"
     },
     "labbench": {
       "kind": "github",
       "repository": "usnistgov/labbench",
       "repositoryId": 60844994,
-      "capturedAt": "2026-12-14T02:41:50.107Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "10d1510f71e7a46cc082e8c3cebcabdc9ee1aec0",
+      "headSha": "213a9f0873c643b9663ab1f98520594c2f6fcb00",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -3312,9 +3261,10 @@
         0,
         4,
         5,
-        2
+        4,
+        0
       ],
-      "lastCommitAt": "2026-12-09",
+      "lastCommitAt": "2026-12-17",
       "lastMeaningfulCommitAt": "2026-12-09",
       "lastMeaningfulCommitSha": "1ff8a4c73fe601d940876c8da447e42f72ca9978"
     },
@@ -3322,11 +3272,10 @@
       "kind": "github",
       "repository": "corail-labs/labcraft",
       "repositoryId": 1443689428,
-      "capturedAt": "2026-12-25T13:43:11.370Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "f332f9ca602eccbf2f3c421095e577a301f988bd",
+      "headSha": "a78a59f10fabd9406697b5b4481db5e862f86d77",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -3337,9 +3286,10 @@
         0,
         0,
         278,
-        256
+        499,
+        32
       ],
-      "lastCommitAt": "2026-12-25",
+      "lastCommitAt": "2027-01-01",
       "lastMeaningfulCommitAt": "2026-12-25",
       "lastMeaningfulCommitSha": "a1b966ca6c5b11db2a89a4d466546c09b1c20a5d"
     },
@@ -3347,14 +3297,14 @@
       "kind": "github",
       "repository": "NanoVNA-Saver/nanovna-saver",
       "repositoryId": 204714892,
-      "capturedAt": "2026-12-14T02:41:50.107Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "3445a0ab86161f9c886c9d6f215eb57cab9b6f45",
       "commits": [
         0,
         0,
-        0,
         4,
+        0,
         0,
         0,
         0,
@@ -3372,11 +3322,10 @@
       "kind": "github",
       "repository": "rolston-lab-asu/PixelMux",
       "repositoryId": 1289480586,
-      "capturedAt": "2026-12-14T02:41:50.107Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "45b3cb41d122a0b2f2b5d01a3728adf2f31645f5",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -3386,6 +3335,7 @@
         1,
         0,
         1,
+        0,
         0,
         0
       ],
@@ -3397,7 +3347,7 @@
       "kind": "github",
       "repository": "mabl/pyMSO5000",
       "repositoryId": 1319843769,
-      "capturedAt": "2026-12-14T02:41:50.107Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "48ebacc0317ada6d6f54a58ab03916c5d5a44e80",
       "commits": [
@@ -3406,9 +3356,9 @@
         0,
         0,
         0,
-        0,
         1,
         285,
+        0,
         0,
         0,
         0,
@@ -3422,11 +3372,10 @@
       "kind": "github",
       "repository": "RFingAdam/RFlect",
       "repositoryId": 1251489031,
-      "capturedAt": "2026-12-14T02:41:50.107Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "cc8c6705fefdd9f1638ab09a3c40a5f5d888c8c8",
       "commits": [
-        0,
         13,
         12,
         3,
@@ -3437,6 +3386,7 @@
         5,
         3,
         4,
+        0,
         0
       ],
       "lastCommitAt": "2026-11-21",
@@ -3447,11 +3397,10 @@
       "kind": "github",
       "repository": "secunet-AG/hwaas",
       "repositoryId": 1299106197,
-      "capturedAt": "2026-12-18T10:23:09.494Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "59dd347005ff6a0761f3ddf30dcea4c7f736b9bd",
+      "headSha": "83e2114e410836158bd6106222d28fdaff288744",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -3462,9 +3411,10 @@
         5,
         50,
         29,
-        25
+        27,
+        0
       ],
-      "lastCommitAt": "2026-12-17",
+      "lastCommitAt": "2026-12-22",
       "lastMeaningfulCommitAt": "2026-12-17",
       "lastMeaningfulCommitSha": "2e164be20a69fe794066e03a5cdfa29a85f973ec"
     },
@@ -3472,11 +3422,10 @@
       "kind": "github",
       "repository": "jumpstarter-dev/jumpstarter",
       "repositoryId": 1138269866,
-      "capturedAt": "2026-12-18T10:23:09.494Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "96520c967cf1c19f06080ba4bc610cc1fe835603",
+      "headSha": "060a0735cfd8632378afb9327e8645c0c6f4729d",
       "commits": [
-        28,
         38,
         42,
         86,
@@ -3487,9 +3436,10 @@
         83,
         65,
         120,
-        38
+        62,
+        0
       ],
-      "lastCommitAt": "2026-12-17",
+      "lastCommitAt": "2026-12-29",
       "lastMeaningfulCommitAt": "2026-12-17",
       "lastMeaningfulCommitSha": "96520c967cf1c19f06080ba4bc610cc1fe835603"
     },
@@ -3497,11 +3447,10 @@
       "kind": "github",
       "repository": "TransluSci/piec",
       "repositoryId": 872167976,
-      "capturedAt": "2026-12-18T10:23:09.494Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
-      "headSha": "f66f8d7ab0a723d357f27cc398cb8ea610e6966b",
+      "headSha": "3db6fbec495cb2e8d8d33026babdf70bb6ae9785",
       "commits": [
-        24,
         29,
         8,
         28,
@@ -3512,9 +3461,10 @@
         2,
         9,
         5,
-        3
+        4,
+        0
       ],
-      "lastCommitAt": "2026-12-16",
+      "lastCommitAt": "2026-12-27",
       "lastMeaningfulCommitAt": "2026-11-30",
       "lastMeaningfulCommitSha": "5fb5681b04d64575ef82a7b09dc89a47727ae765"
     },
@@ -3522,11 +3472,10 @@
       "kind": "github",
       "repository": "qkitgroup/qkit",
       "repositoryId": 42204653,
-      "capturedAt": "2026-12-18T10:23:09.494Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "f7b4db025380e6558a527bf5671d3a972fa9a570",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -3536,6 +3485,7 @@
         15,
         7,
         1,
+        0,
         0,
         0
       ],
@@ -3547,11 +3497,10 @@
       "kind": "github",
       "repository": "tinygo-org/tinyhci",
       "repositoryId": 257104356,
-      "capturedAt": "2026-12-18T10:23:09.494Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "f40f5e0a58a9a8d8aac7e3bb14a06c9ec9d67f43",
       "commits": [
-        0,
         21,
         6,
         3,
@@ -3562,7 +3511,8 @@
         2,
         0,
         4,
-        6
+        6,
+        0
       ],
       "lastCommitAt": "2026-12-17",
       "lastMeaningfulCommitAt": "2026-12-17",
@@ -3572,11 +3522,10 @@
       "kind": "github",
       "repository": "tofupilot/framework",
       "repositoryId": 1095725247,
-      "capturedAt": "2026-12-18T10:23:09.494Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "95ce7e49801731d3d853cd14f2f223714f405f1a",
+      "headSha": "97277050eb53b1a1d952bfb2eb39b99926ec0b24",
       "commits": [
-        2,
         4,
         4,
         2,
@@ -3587,9 +3536,10 @@
         2,
         6,
         12,
-        7
+        8,
+        0
       ],
-      "lastCommitAt": "2026-12-16",
+      "lastCommitAt": "2026-12-22",
       "lastMeaningfulCommitAt": "2026-12-16",
       "lastMeaningfulCommitSha": "95ce7e49801731d3d853cd14f2f223714f405f1a"
     },
@@ -3597,7 +3547,7 @@
       "kind": "github",
       "repository": "km6am/foxsinad",
       "repositoryId": 1442536804,
-      "capturedAt": "2026-12-20T10:39:43.331Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "3f0ca085c5ea07d728665a85abed562027b3846e",
       "commits": [
@@ -3609,9 +3559,9 @@
         0,
         0,
         0,
-        0,
         58,
         31,
+        0,
         0
       ],
       "lastCommitAt": "2026-11-03",
@@ -3622,11 +3572,10 @@
       "kind": "github",
       "repository": "tfcollins/labgrid-plugins",
       "repositoryId": 1113786507,
-      "capturedAt": "2026-12-20T10:39:43.331Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "fcede426033aaebbdf45a0fd04d8a4a0aa062e89",
+      "headSha": "faca089794dd540d3ca417d091ee919e122a5499",
       "commits": [
-        26,
         16,
         3,
         20,
@@ -3637,9 +3586,10 @@
         11,
         43,
         27,
-        44
+        44,
+        2
       ],
-      "lastCommitAt": "2026-12-18",
+      "lastCommitAt": "2027-01-01",
       "lastMeaningfulCommitAt": "2026-12-18",
       "lastMeaningfulCommitSha": "fcede426033aaebbdf45a0fd04d8a4a0aa062e89"
     },
@@ -3647,11 +3597,10 @@
       "kind": "github",
       "repository": "stephtr/LabOrchestra",
       "repositoryId": 782187300,
-      "capturedAt": "2026-12-20T10:39:43.331Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "28322b436d78957427cbb9b7d062acb9f65a92d5",
+      "headSha": "ced09678a445cc04090913ee44c6d6e04e1c68b1",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -3662,46 +3611,21 @@
         0,
         0,
         123,
-        374
-      ],
-      "lastCommitAt": "2026-12-16",
-      "lastMeaningfulCommitAt": "2026-12-16",
-      "lastMeaningfulCommitSha": "c82870355f4bee7d72eac96405dbf9b2b6b4c7a3"
-    },
-    "testerkit": {
-      "kind": "github",
-      "repository": "pragmatest-dev/testerkit",
-      "repositoryId": 1211189396,
-      "capturedAt": "2026-12-20T10:39:43.331Z",
-      "defaultBranch": "main",
-      "headSha": "77e52671783a59d33c8695e3378037efd948dc42",
-      "commits": [
-        55,
-        120,
-        82,
-        38,
-        130,
-        99,
-        60,
-        0,
-        35,
-        19,
-        227,
-        241
+        375,
+        0
       ],
       "lastCommitAt": "2026-12-20",
-      "lastMeaningfulCommitAt": "2026-12-20",
-      "lastMeaningfulCommitSha": "77e52671783a59d33c8695e3378037efd948dc42"
+      "lastMeaningfulCommitAt": "2026-12-16",
+      "lastMeaningfulCommitSha": "c82870355f4bee7d72eac96405dbf9b2b6b4c7a3"
     },
     "edgewise": {
       "kind": "github",
       "repository": "mtharrison/edgewise",
       "repositoryId": 1385033472,
-      "capturedAt": "2026-12-25T13:43:11.370Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "9b446d7e4537171aaf826543a2a46ac2d9171004",
+      "headSha": "504289fd95bbfc6b44ed0e1478adad029bd5d76b",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -3712,9 +3636,10 @@
         49,
         0,
         4,
-        84
+        91,
+        0
       ],
-      "lastCommitAt": "2026-12-25",
+      "lastCommitAt": "2026-12-31",
       "lastMeaningfulCommitAt": "2026-12-24",
       "lastMeaningfulCommitSha": "02ac70f8c3518129c71540dc6d3e33b4146c1873"
     },
@@ -3722,11 +3647,10 @@
       "kind": "github",
       "repository": "Xilinx/chipscopy",
       "repositoryId": 292506210,
-      "capturedAt": "2026-12-22T11:05:40.765Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "e2736817cf2fa64306f3ce7fc6bf9713e8af3689",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -3737,6 +3661,7 @@
         0,
         0,
         8,
+        0,
         0
       ],
       "lastCommitAt": "2026-11-30",
@@ -3747,11 +3672,10 @@
       "kind": "github",
       "repository": "EttusResearch/uhd",
       "repositoryId": 9062266,
-      "capturedAt": "2026-12-22T11:05:40.765Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "3b2706a3631a17e1548b7266c73f39cbe626b789",
       "commits": [
-        50,
         54,
         78,
         58,
@@ -3762,7 +3686,8 @@
         86,
         58,
         76,
-        44
+        44,
+        0
       ],
       "lastCommitAt": "2026-12-18",
       "lastMeaningfulCommitAt": "2026-12-18",
@@ -3772,11 +3697,10 @@
       "kind": "github",
       "repository": "eez-open/studio",
       "repositoryId": 59030961,
-      "capturedAt": "2026-12-25T13:50:34.046Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
-      "headSha": "069e6ccf4506fe540be5b8fc456af4fea37872e2",
+      "headSha": "70787708e70a55d3bf314f220391494678135626",
       "commits": [
-        55,
         45,
         29,
         15,
@@ -3787,9 +3711,10 @@
         10,
         29,
         164,
-        112
+        131,
+        1
       ],
-      "lastCommitAt": "2026-12-24",
+      "lastCommitAt": "2027-01-01",
       "lastMeaningfulCommitAt": "2026-12-24",
       "lastMeaningfulCommitSha": "069e6ccf4506fe540be5b8fc456af4fea37872e2"
     },
@@ -3797,11 +3722,10 @@
       "kind": "github",
       "repository": "analogdevicesinc/iio-oscilloscope",
       "repositoryId": 6261011,
-      "capturedAt": "2026-12-25T13:50:34.046Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "6b12baa36787db44a9f18a24026352f5dad1fc37",
       "commits": [
-        0,
         0,
         5,
         9,
@@ -3811,6 +3735,7 @@
         0,
         5,
         3,
+        0,
         0,
         0
       ],
@@ -3822,11 +3747,10 @@
       "kind": "github",
       "repository": "pavel-demin/red-pitaya-notes",
       "repositoryId": 28404370,
-      "capturedAt": "2026-12-25T13:50:34.046Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
-      "headSha": "16037a931ecf434900f0479c424ac6b81a892f2a",
+      "headSha": "4d5c97127593622ad2381874f3cca204373028ac",
       "commits": [
-        0,
         2,
         0,
         2,
@@ -3837,9 +3761,10 @@
         2,
         0,
         0,
-        11
+        23,
+        0
       ],
-      "lastCommitAt": "2026-12-24",
+      "lastCommitAt": "2026-12-31",
       "lastMeaningfulCommitAt": "2026-12-24",
       "lastMeaningfulCommitSha": "16037a931ecf434900f0479c424ac6b81a892f2a"
     },
@@ -3847,11 +3772,10 @@
       "kind": "github",
       "repository": "greatscottgadgets/hackrf",
       "repositoryId": 3681392,
-      "capturedAt": "2026-12-26T23:36:22.140Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "6166455ade2685559d2472e8ec8e178f5279bd14",
       "commits": [
-        17,
         10,
         12,
         28,
@@ -3862,6 +3786,7 @@
         2,
         1,
         3,
+        0,
         0
       ],
       "lastCommitAt": "2026-11-24",
@@ -3872,11 +3797,10 @@
       "kind": "github",
       "repository": "myriadrf/LimeSuiteNG",
       "repositoryId": 771556424,
-      "capturedAt": "2026-12-26T23:36:22.140Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "develop",
-      "headSha": "043c6441c062395a67ac38b97b59ef76fbc10467",
+      "headSha": "e83ccae652d32473574f77964fbb0f32471bade5",
       "commits": [
-        6,
         9,
         1,
         20,
@@ -3887,9 +3811,10 @@
         0,
         2,
         5,
-        104
+        128,
+        7
       ],
-      "lastCommitAt": "2026-12-21",
+      "lastCommitAt": "2027-01-01",
       "lastMeaningfulCommitAt": "2026-12-21",
       "lastMeaningfulCommitSha": "56c849bb3721b09a6563fd721da9c7e66db70b4b"
     },
@@ -3897,11 +3822,10 @@
       "kind": "github",
       "repository": "g4ixt/QtTinySA",
       "repositoryId": 639325114,
-      "capturedAt": "2026-12-26T23:36:22.140Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "388d4f63bedd28fde7416060a40a4a142bb62409",
       "commits": [
-        5,
         0,
         0,
         0,
@@ -3912,6 +3836,7 @@
         0,
         1,
         2,
+        0,
         0
       ],
       "lastCommitAt": "2026-11-03",
@@ -3922,11 +3847,10 @@
       "kind": "github",
       "repository": "lcapossio/fpgacapZero",
       "repositoryId": 1193234868,
-      "capturedAt": "2026-12-28T01:32:26.519Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "cc3b9d79dc183eee16d1cdd853f137653039e2c4",
+      "headSha": "6152664db407329ac636e34ed3b82f4db0b6b181",
       "commits": [
-        0,
         0,
         0,
         26,
@@ -3937,21 +3861,21 @@
         5,
         28,
         30,
-        22
+        30,
+        5
       ],
-      "lastCommitAt": "2026-12-26",
-      "lastMeaningfulCommitAt": "2026-12-25",
-      "lastMeaningfulCommitSha": "0449a5a1511c16f096c941171d486ab1fda01671"
+      "lastCommitAt": "2027-01-01",
+      "lastMeaningfulCommitAt": "2027-01-01",
+      "lastMeaningfulCommitSha": "6152664db407329ac636e34ed3b82f4db0b6b181"
     },
     "satpulse": {
       "kind": "github",
       "repository": "jclark/satpulse",
       "repositoryId": 580371277,
-      "capturedAt": "2026-12-28T01:32:26.519Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "78ffb1a39abceedb6817b3de0ed8a9333da1f276",
       "commits": [
-        58,
         114,
         223,
         75,
@@ -3962,7 +3886,8 @@
         108,
         54,
         58,
-        27
+        27,
+        0
       ],
       "lastCommitAt": "2026-12-27",
       "lastMeaningfulCommitAt": "2026-12-04",
@@ -3972,11 +3897,10 @@
       "kind": "github",
       "repository": "pothosware/SoapySDR",
       "repositoryId": 24799629,
-      "capturedAt": "2026-12-28T01:32:26.519Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "756886fdae059444f26b9ac03a166af402a61df0",
       "commits": [
-        1,
         0,
         0,
         0,
@@ -3987,7 +3911,8 @@
         0,
         3,
         0,
-        8
+        8,
+        0
       ],
       "lastCommitAt": "2026-12-23",
       "lastMeaningfulCommitAt": "2026-12-23",
@@ -3997,11 +3922,10 @@
       "kind": "github",
       "repository": "epics-base/epics-base",
       "repositoryId": 32164818,
-      "capturedAt": "2026-12-29T13:20:50.179Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "7.0",
-      "headSha": "8a15bfee8d45c9ba86ce49509010272d87024a5a",
+      "headSha": "d550a0525b2dfefd4e25c92df01888592b1ab831",
       "commits": [
-        11,
         26,
         8,
         18,
@@ -4012,9 +3936,10 @@
         10,
         24,
         15,
-        10
+        12,
+        0
       ],
-      "lastCommitAt": "2026-12-23",
+      "lastCommitAt": "2026-12-31",
       "lastMeaningfulCommitAt": "2026-12-23",
       "lastMeaningfulCommitSha": "8a15bfee8d45c9ba86ce49509010272d87024a5a"
     },
@@ -4022,11 +3947,10 @@
       "kind": "github",
       "repository": "hardbyte/python-can",
       "repositoryId": 69090889,
-      "capturedAt": "2026-12-29T13:20:50.179Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
       "headSha": "70e3bebe38713a75ca5a5da54480fa8f4bb59dcf",
       "commits": [
-        0,
         6,
         6,
         0,
@@ -4037,7 +3961,8 @@
         0,
         0,
         57,
-        62
+        62,
+        0
       ],
       "lastCommitAt": "2026-12-25",
       "lastMeaningfulCommitAt": "2026-12-25",
@@ -4047,11 +3972,10 @@
       "kind": "github",
       "repository": "ScopeFoundry/ScopeFoundry",
       "repositoryId": 78039186,
-      "capturedAt": "2026-12-29T13:20:50.179Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "bf01c4c819718eac9d38cf61efd610562d159e50",
       "commits": [
-        0,
         0,
         0,
         0,
@@ -4062,7 +3986,8 @@
         16,
         0,
         0,
-        5
+        5,
+        0
       ],
       "lastCommitAt": "2026-12-03",
       "lastMeaningfulCommitAt": "2026-12-03",
@@ -4072,11 +3997,10 @@
       "kind": "github",
       "repository": "AlexandreRouma/SDRPlusPlus",
       "repositoryId": 271154586,
-      "capturedAt": "2026-12-29T13:20:50.179Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "master",
       "headSha": "cd06c7d19214b6c5250d9d46c21d5294f8d89fa0",
       "commits": [
-        0,
         0,
         15,
         0,
@@ -4087,7 +4011,8 @@
         0,
         16,
         5,
-        3
+        3,
+        0
       ],
       "lastCommitAt": "2026-12-15",
       "lastMeaningfulCommitAt": "2026-12-15",
@@ -4097,11 +4022,10 @@
       "kind": "github",
       "repository": "mdovale/SpecKit",
       "repositoryId": 847720330,
-      "capturedAt": "2026-12-29T13:20:50.179Z",
+      "capturedAt": "2027-01-02T00:43:21.150Z",
       "defaultBranch": "main",
-      "headSha": "453d2ab18b0e7e52195cc5c43258851f442b914d",
+      "headSha": "285a2061a660092c4aa572011abc91493c5cf46f",
       "commits": [
-        3,
         0,
         0,
         0,
@@ -4112,11 +4036,137 @@
         0,
         53,
         0,
-        69
+        79,
+        0
       ],
-      "lastCommitAt": "2026-12-29",
+      "lastCommitAt": "2026-12-30",
       "lastMeaningfulCommitAt": "2026-12-29",
       "lastMeaningfulCommitSha": "453d2ab18b0e7e52195cc5c43258851f442b914d"
+    },
+    "cantools": {
+      "kind": "github",
+      "repository": "cantools/cantools",
+      "repositoryId": 34604098,
+      "capturedAt": "2027-01-02T00:43:21.150Z",
+      "defaultBranch": "master",
+      "headSha": "756edcb5a7ad619c5538f03226a157b70f79006d",
+      "commits": [
+        2,
+        5,
+        1,
+        2,
+        12,
+        11,
+        11,
+        4,
+        34,
+        20,
+        142,
+        0
+      ],
+      "lastCommitAt": "2026-12-31",
+      "lastMeaningfulCommitAt": "2026-12-31",
+      "lastMeaningfulCommitSha": "756edcb5a7ad619c5538f03226a157b70f79006d"
+    },
+    "gnuradio": {
+      "kind": "github",
+      "repository": "gnuradio/gnuradio",
+      "repositoryId": 3030065,
+      "capturedAt": "2027-01-02T00:43:21.150Z",
+      "defaultBranch": "main",
+      "headSha": "85237ea33ad44724ea683fde00e7f6088149fe80",
+      "commits": [
+        19,
+        10,
+        1,
+        2,
+        4,
+        0,
+        74,
+        0,
+        42,
+        19,
+        12,
+        0
+      ],
+      "lastCommitAt": "2026-12-31",
+      "lastMeaningfulCommitAt": "2026-12-31",
+      "lastMeaningfulCommitSha": "85237ea33ad44724ea683fde00e7f6088149fe80"
+    },
+    "gpsdo-pynq-z2": {
+      "kind": "github",
+      "repository": "gallicchio/GPSDO-PYNQ-Z2",
+      "repositoryId": 1462389243,
+      "capturedAt": "2027-01-02T00:43:21.150Z",
+      "defaultBranch": "main",
+      "headSha": "a2caede94d94f90b8baf377e3391736367743990",
+      "commits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        100,
+        0
+      ],
+      "lastCommitAt": "2026-12-23",
+      "lastMeaningfulCommitAt": "2026-12-23",
+      "lastMeaningfulCommitSha": "a2caede94d94f90b8baf377e3391736367743990"
+    },
+    "sdrangel": {
+      "kind": "github",
+      "repository": "f4exb/sdrangel",
+      "repositoryId": 41646286,
+      "capturedAt": "2027-01-02T00:43:21.150Z",
+      "defaultBranch": "master",
+      "headSha": "ee07d1d6d0ac5fd502723713eecb91ca9d2791f0",
+      "commits": [
+        17,
+        11,
+        11,
+        18,
+        10,
+        50,
+        25,
+        42,
+        50,
+        50,
+        117,
+        12
+      ],
+      "lastCommitAt": "2027-01-01",
+      "lastMeaningfulCommitAt": "2027-01-01",
+      "lastMeaningfulCommitSha": "ee07d1d6d0ac5fd502723713eecb91ca9d2791f0"
+    },
+    "testerkit": {
+      "kind": "github",
+      "repository": "pragmatest-dev/testerkit",
+      "repositoryId": 1211189396,
+      "capturedAt": "2027-01-02T00:43:21.150Z",
+      "defaultBranch": "main",
+      "headSha": "2df1e097cd2e42108c3215f831718f51c172831d",
+      "commits": [
+        120,
+        82,
+        38,
+        130,
+        99,
+        60,
+        0,
+        35,
+        19,
+        227,
+        345,
+        2
+      ],
+      "lastCommitAt": "2027-01-01",
+      "lastMeaningfulCommitAt": "2027-01-01",
+      "lastMeaningfulCommitSha": "2df1e097cd2e42108c3215f831718f51c172831d"
     }
   }
 }

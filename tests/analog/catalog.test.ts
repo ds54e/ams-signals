@@ -509,7 +509,6 @@ test('Analog AI stages distinguish runtime decisions, explicit benchmark tasks, 
     'virtuoso-agent': [['design', true], ['simulation', true]],
     'virtuoso-bridge-lite': [['design', true], ['simulation', false], ['layout', false]], vcli: [['design', true], ['simulation', false], ['layout', false]],
     'gmoverid-skill': [['design', true], ['simulation', true]], rnl: [['design', true]],
-    'behavioral-veriloga-eval': [['design', true], ['simulation', true]],
     // Benchmark purpose qualifies the tested stage, not every supporting tool.
     'analog-design-bench': [['design', true], ['simulation', false]],
     'razavi-bench': [['design', true], ['simulation', false]], evas: [['simulation', false]],

@@ -12,7 +12,7 @@ developmentEvidence:
   reviewedAt: "2026-10-01"
 access: "Public Python package; supported coverage exports or compatible UCIS interfaces are required, and format-specific preservation limits apply."
 addedAt: "2026-09-07"
-reviewedAt: "2026-11-24"
+reviewedAt: "2027-01-02"
 sources:
   - id: "documentation"
     title: "Current official PyUCIS documentation"
@@ -61,6 +61,9 @@ sources:
   - id: "agent-skill"
     title: "Packaged agent skill: command and data-model reference"
     url: "https://github.com/fvutils/pyucis/blob/11c39fd03a983fa602eb8967b3640a0fcc532458/src/ucis/share/SKILL.md"
+  - id: "release-0-2-3"
+    title: "PyPI 0.2.3, published December 21, 2026"
+    url: "https://pypi.org/project/pyucis/0.2.3/"
 ---
 
 ### Implementation
@@ -71,7 +74,9 @@ Conversion is format-specific. Recognized unsupported constructs produce warning
 
 ### Maintenance evidence
 
-The reviewed PyPI 0.2.2 release was published November 5, 2026. The canonical Git revision `e57f3816e3903577c7b6fb95157acd0737f9fe73` includes coverage-group option handling during merge and associated SQLite and XML updates. The PyPI wheel digest was verified and the two merge files, XML writer and version file matched the canonical Git tree byte for byte; this does not establish lossless interchange. [PyPI distribution](#source-release).
+PyPI `0.2.3` was published December 21, 2026 UTC, lazily creating the UCIS error callback on library load rather than at import/init time, updating the reviewed public-update release checkpoint without changing conventional Verification scope or existing AI-assisted development provenance. [PyPI 0.2.3](#source-release-0-2-3).
+
+The earlier reviewed PyPI 0.2.2 release was published November 5, 2026. The canonical Git revision `e57f3816e3903577c7b6fb95157acd0737f9fe73` includes coverage-group option handling during merge and associated SQLite and XML updates. The PyPI wheel digest was verified and the two merge files, XML writer and version file matched the canonical Git tree byte for byte; this does not establish lossless interchange. [PyPI distribution](#source-release).
 
 The project's Git host, GitHub mirror, and documentation publication are distinct from package release authority. No stable primary-host repository ID was established for this capture, so the activity record uses the verified PyPI release date rather than borrowing mirror activity counts. [Hosting policy](#source-hosting) · [Publishing workflow](#source-publishing) · [Release switch](#source-release-authority).
 

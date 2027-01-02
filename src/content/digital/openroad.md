@@ -12,7 +12,7 @@ developmentEvidence:
   reviewedAt: '2026-11-24'
 access: "Public source under BSD-3-Clause; build dependencies and process-stack inputs remain project- and technology-specific."
 addedAt: "2026-09-05"
-reviewedAt: '2026-11-24'
+reviewedAt: '2027-01-02'
 relations:
   - company: google
     kind: organization-named-in-source
@@ -110,6 +110,12 @@ sources:
   - id: "company-contributors"
     title: "The OpenROAD Team — Partners & Alumni"
     url: "https://openroad.org/about/people"
+  - id: release-27q1
+    title: "OpenROAD 27Q1 quarterly release"
+    url: "https://github.com/The-OpenROAD-Project/OpenROAD/releases/tag/27Q1"
+  - id: maintenance-20270101
+    title: "January 1 Merge PR #13143 hierarchical net support (27Q1 base commit)"
+    url: "https://github.com/The-OpenROAD-Project/OpenROAD/commit/bd1adac9b4f2a1b59c93aa7f7daff7a5e02e35d3"
 ---
 
 ### Implementation
@@ -141,6 +147,8 @@ The November 15 first-parent integration moves the table-based PEX evaluator int
 At that checkpoint the new 2.5D extractor had no commands and end-to-end integration was unfinished; the November 19 update below records the later command and export. Library components and upstream tests do not establish a completed extraction flow or signoff accuracy. This review concerns canonical master source, without verifying tagged-release inclusion or executing EDA/tests. The existing public description, Layout classification and development-provenance evidence remain applicable. [Current status and limits](#source-review-20261115-pex-status).
 
 The November 19 merge adds the experimental `extract_pex` command in Tcl and Python. It applies an interconnect model to routed signal nets, builds wire/via resistances and grounded/coupling capacitances in ODB, and can write SPEF. This PEX flow is separate from the floating-random-walk field solver and leaves existing OpenRCX untouched. Its ITF/model limits and upstream tests do not establish signoff equivalence. [Default-branch integration](#source-review-20261119-activity) · [Implementation and reported validation](#source-review-20261119-extract).
+
+Reviewed January 2, 2027. Quarterly release `27Q1` was published January 1, 2027 UTC with platform installer packages built from `bd1adac9b4f2a1b59c93aa7f7daff7a5e02e35d3` (PR #13143 `dbsta-make-net-hier-net`), incorporating ongoing hierarchical net, UPF and DFT updates while preserving conventional Layout scope and existing AI-assisted development provenance. [27Q1 release](#source-release-27q1) · [27Q1 base commit](#source-maintenance-20270101).
 
 ### Scope and limits
 

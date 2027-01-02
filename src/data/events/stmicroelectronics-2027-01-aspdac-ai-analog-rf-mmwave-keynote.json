@@ -1,0 +1,35 @@
+{
+  "id": "stmicroelectronics-2027-01-aspdac-ai-analog-rf-mmwave-keynote",
+  "when": {
+    "start": "2027-01-28",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "stmicroelectronics"
+  ],
+  "people": [],
+  "headline": "ASP-DAC 2027 schedules STMicroelectronics keynote on AI-assisted analog, RF, and mmWave circuit design",
+  "fact": "The published ASP-DAC 2027 program schedules a January 28, 2027 keynote titled \"Enabling Scalable Analog, RF, and mmWave Design Through AI: opportunities and challenges\" by Andreia Cathelin, Advanced R&D Technical Director and Technology R&D Fellow at STMicroelectronics in Crolles, France, where she leads the company's Analog & RF Affinity transversal team. The conference abstract states that the talk reviews AI-assisted methodologies for analog, RF, and mmWave circuits and systems, industrial-adoption challenges including data availability, cross-technology model transferability, explainability, and robustness, and hybrid workflows pairing engineering intuition with data-driven acceleration. As of January 2, 2027, this is a scheduled keynote in the published conference program, not a completed presentation or independent proof of internal production deployment.",
+  "sources": [
+    {
+      "title": "ASP-DAC 2027 Keynotes — Enabling Scalable Analog, RF, and mmWave Design Through AI: opportunities and challenges",
+      "url": "https://www.aspdac.com/aspdac2027/keynote/",
+      "kind": "proceedings",
+      "dateBasis": "presented",
+      "checkedAt": "2027-01-02",
+      "status": "available",
+      "summary": "Official ASP-DAC 2027 keynote page scheduling Andreia Cathelin (STMicroelectronics, Crolles, France) for Thursday, January 28, 2027 (09:00–09:50 JST) with full talk abstract and biography."
+    },
+    {
+      "title": "ASP-DAC 2027 EasyChair Technical Program — Session 3K: Keynote Session III",
+      "url": "https://easychair.org/smart-program/ASP-DAC2027/2027-01-28.html#talk:334076",
+      "kind": "proceedings",
+      "dateBasis": "presented",
+      "checkedAt": "2027-01-02",
+      "status": "available",
+      "summary": "Official EasyChair conference schedule listing Andreia Cathelin's keynote in Session 3K at Hitotsubashi Hall on January 28, 2027."
+    }
+  ],
+  "addedAt": "2027-01-02"
+}

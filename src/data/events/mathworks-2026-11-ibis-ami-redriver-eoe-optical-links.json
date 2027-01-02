@@ -1,0 +1,45 @@
+{
+  "id": "mathworks-2026-11-ibis-ami-redriver-eoe-optical-links",
+  "when": {
+    "start": "2026-11-06",
+    "end": "2026-11-10",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "mathworks"
+  ],
+  "people": [],
+  "headline": "MathWorks presents IBIS-AMI redriver behavioral modeling for linear-drive electrical-optical-electrical links",
+  "fact": "MathWorks engineer Tripp Worrell authored \"Applying the IBIS-AMI Redriver Framework to Electrical-Optical-Electrical Links,\" presented November 6, 2026 by Vincent Chen (MathWorks China) at the Hybrid Asian IBIS Summit in Hangzhou and November 10, 2026 by Worrell in Tokyo. The slides model a nine-stage linear-drive optical link (CTLE, AGC, input RC, laser and ring modulator with closed self-heating thermal feedback, fiber, photodiode, TIA, DC block, and output VGA) as an IBIS 8.0 section 10 IBIS-AMI redriver without extending the standard. Between compiled SerDes Tx/Rx IBIS-AMI models, AMI_Init supplies a linear operating-point slope for adaptation while AMI_GetWave models modulator nonlinearity and thermal drift, reporting a 43.6 mV center eye and zero symbol errors with an ADC+DSP receiver versus 15.4 mV and 0.055 SER on a PCIe Gen 6 analog CTLE+DFE receiver. These are vendor-reported simulation results, not silicon validation or customer deployment.",
+  "sources": [
+    {
+      "title": "Applying the IBIS-AMI Redriver Framework to Electrical-Optical-Electrical Links (MathWorks slides)",
+      "url": "https://ibis.org/summits/nov26a/worrell.pdf",
+      "kind": "proceedings",
+      "dateBasis": "presented",
+      "checkedAt": "2027-01-02",
+      "status": "available",
+      "summary": "MathWorks slide deck dated November 6, 2026 detailing an IBIS 8.0 section 10 IBIS-AMI redriver model of a linear-drive electrical-optical-electrical link with nonlinear ring-modulator thermal feedback and AMI_Init/AMI_GetWave SerDes co-simulation results."
+    },
+    {
+      "title": "Hybrid Asian IBIS Summit at IEEE WAI 2026 (Hangzhou) Agenda",
+      "url": "https://ibis.org/summits/nov26a/agenda_china_2026_wlinks.htm",
+      "kind": "proceedings",
+      "dateBasis": "presented",
+      "checkedAt": "2027-01-02",
+      "status": "available",
+      "summary": "Official IBIS Open Forum November 6, 2026 Hangzhou agenda listing Tripp Worrell's MathWorks presentation delivered by Vincent Chen (MathWorks, China)."
+    },
+    {
+      "title": "Hybrid Asian IBIS Summit (Japan) 2026 Agenda",
+      "url": "https://ibis.org/summits/nov26b/agenda_japan_2026.htm",
+      "kind": "proceedings",
+      "dateBasis": "presented",
+      "checkedAt": "2027-01-02",
+      "status": "available",
+      "summary": "Official IBIS Open Forum November 10, 2026 Tokyo agenda listing Tripp Worrell (MathWorks, USA) presenting the IBIS-AMI redriver EOE optical-link talk."
+    }
+  ],
+  "addedAt": "2027-01-02"
+}

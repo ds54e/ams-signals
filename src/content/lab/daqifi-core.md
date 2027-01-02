@@ -18,7 +18,7 @@ developmentEvidence:
   reviewedAt: '2026-12-26'
 access: "MIT; requires supported DAQiFi Nyquist hardware and compatible firmware capabilities."
 addedAt: '2026-12-14'
-reviewedAt: '2026-12-26'
+reviewedAt: '2027-01-02'
 sources:
   - id: code
     title: "Canonical project source"
@@ -63,6 +63,12 @@ sources:
   - id: streaming-start-fix
     title: "December 2026 late-first-frame streaming start confirmation fix"
     url: "https://github.com/daqifi/daqifi-core/commit/139dcb13963ed9948e91ba503e5ad0e1f7157d8a"
+  - id: release-2-8-0
+    title: "Version 2.8.0 signal-driven output automation, calibration backup/restore and SD recovery release"
+    url: "https://github.com/daqifi/daqifi-core/releases/tag/v2.8.0"
+  - id: maintenance-20261231
+    title: "December 31 digital terminal high-state query command (PR #1445)"
+    url: "https://github.com/daqifi/daqifi-core/commit/aa4ee994654cba0fcdd27d36ff18ec915ab09cf5"
 ---
 
 ### Scope and limits
@@ -75,7 +81,7 @@ The SDK and MCP facade configure analog channels, digital and analog outputs and
 
 ### Maintenance evidence
 
-Version 2.5.0 (December 26, 2026) adds multi-program board ownership arbitration (`GetStreamOwnerAsync`) to prevent a second client from disrupting an active stream or SD recording, `StreamStalled` and `StreamResumed` health events, connect-time PWM pin-state queries and deterministic MCP background recording up to 24 hours with live threshold queries. The December 26, 2026 meaningful checkpoint (`139dcb13`, PR #1393) confirms a streaming start even when its first frame arrives late, with unit regressions in `DaqifiStreamingDevice` tests. This follows v2.2.0–v2.4.0 (December 14–23, 2026), the December 24 disconnect analog-output reset fix, the December 13 mixed-sample alignment fix and the September 28 cancellation repair. Dates use UTC commit history. [December 26 streaming fix](#source-streaming-start-fix) · [Version 2.5.0](#source-release-v2-5-0) · [December 24 fix](#source-maintenance-20261224) · [Version 2.4.0](#source-release-v2-4-0) · [Version 2.2.0](#source-release-v2-2-0) · [December 13 fix](#source-activity) · [September repair](#source-maintenance-earlier).
+Releases `v2.6.0` through `v2.8.0` (December 29, 2026 – January 1, 2027) add digital pulse counting and frequency/period/duty-cycle measurement (`IPulseMeasurement`), USB standby wake (`WakeAsync()`), expected-serial verification, rule-based digital output automation (`Daqifi.Core.Automation`), board calibration backup/restore across firmware updates and damaged SD-card readable-data recovery. The December 31, 2026 checkpoint (`aa4ee994`, PR #1445) adds querying which digital terminals are high on a board. Earlier checkpoints include `v2.5.0` (December 26, 2026, adding `GetStreamOwnerAsync` arbitration, `StreamStalled`/`StreamResumed` health events and 24-hour deterministic MCP background recording), the December 26 late-first-frame streaming start fix (`139dcb13`, PR #1393), `v2.2.0`–`v2.4.0` (December 14–23, 2026), the December 24 disconnect analog-output reset fix, the December 13 mixed-sample alignment fix and the September 28 cancellation repair. Dates use UTC commit and release history. [Version 2.8.0](#source-release-2-8-0) · [December 31 digital-state query](#source-maintenance-20261231) · [December 26 streaming fix](#source-streaming-start-fix) · [Version 2.5.0](#source-release-v2-5-0) · [December 24 fix](#source-maintenance-20261224) · [Version 2.4.0](#source-release-v2-4-0) · [Version 2.2.0](#source-release-v2-2-0) · [December 13 fix](#source-activity) · [September repair](#source-maintenance-earlier).
 
 ### Development provenance
 

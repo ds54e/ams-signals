@@ -1,0 +1,26 @@
+{
+  "id": "sitime-2026-12-tempe-ams-behavioral-rnm-verification-hiring",
+  "when": {
+    "start": "2026-12-08",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "sitime"
+  ],
+  "people": [],
+  "headline": "SiTime posts Tempe AMS verification role assigning behavioral modeling and RNM mixed-signal testbenches",
+  "fact": "SiTime posted requisition 10081 (\"Engineer I, Analog/Mixed-Signal Verification\") in Tempe, Arizona, first published December 8, 2026 and updated December 29, 2026 on its Greenhouse careers board. Assigned responsibilities include developing behavioral and functional models for complex analog and mixed-signal circuit blocks, building block-level and chip-level mixed-signal testbenches, verifying and debugging mixed-signal designs combining transistor-level analog circuitry with digital RTL, and contributing to verification of PLLs, frequency synthesizers, oscillators, voltage regulators, DACs, and ADCs. Required qualifications specify Verilog/SystemVerilog including Real Number Modeling (RNM) and hands-on use of Cadence Virtuoso, Spectre, and AMS Designer. These are advertised job responsibilities and requirements, not evidence of completed internal results.",
+  "sources": [
+    {
+      "title": "SiTime — Engineer I, Analog/Mixed-Signal Verification | 10081",
+      "url": "https://job-boards.greenhouse.io/sitimecorporation/jobs/4538884009",
+      "kind": "job-posting",
+      "dateBasis": "posted",
+      "checkedAt": "2027-01-02",
+      "status": "available",
+      "summary": "SiTime Greenhouse listing (requisition 10081, Tempe, AZ; first published December 8, 2026, updated December 29, 2026) assigning analog/mixed-signal behavioral model development, block/chip mixed-signal testbenches, and PLL/oscillator/regulator/ADC/DAC verification using SystemVerilog RNM and Cadence AMS Designer."
+    }
+  ],
+  "addedAt": "2027-01-02"
+}

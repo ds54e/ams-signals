@@ -21,7 +21,7 @@ developmentEvidence:
   reviewedAt: '2026-12-26'
 access: "Public BSD-3-Clause C++ compiler built with Bazel and integrated third-party dependencies including Slang, Yosys, ABC, OpenTimer and Mockturtle. Upstream flags LiveHD as active beta with evolving APIs."
 addedAt: '2026-12-26'
-reviewedAt: '2026-12-26'
+reviewedAt: '2027-01-02'
 sources:
   - id: code
     title: "Canonical LiveHD repository"
@@ -32,6 +32,12 @@ sources:
     url: "https://masc-ucsc.github.io/docs/"
     purpose: official
   - id: activity
+    title: "January 1 synthesis kernel, physical cache and unit/smoke test fixes"
+    url: "https://github.com/masc-ucsc/livehd/commit/4bd2a89597bfa4c2c83b0d1e9a294c3fb34feb65"
+  - id: maintenance-tshape-floorplan
+    title: "January 1 T-shape floorplan, late routing/sizing and placement updates"
+    url: "https://github.com/masc-ucsc/livehd/commit/79edffd8945eda4252388867e576df8a31a50bfa"
+  - id: activity-202612
     title: "Split port launches by port period and yield on stuck timing paths"
     url: "https://github.com/masc-ucsc/livehd/commit/6954c011695349f630a89928865dfd22fb81a640"
   - id: ai-credited-shared-net
@@ -73,7 +79,7 @@ LiveHD lowers SystemVerilog (via Slang) and Pyrope into `LNAST` and `LGraph`, th
 
 ### Maintenance evidence
 
-First-parent history on `master` records sustained high-cadence development across all twelve months of 2026. On January 12, 2026 UTC, Yosys v0.6.0 integration landed. On June 30, 2026 UTC, C++ simulation code generation gained support for combinational false loops with dedicated regression fixtures. On December 26, 2026 UTC, `master` integrated Verilog high-impedance and multi-writer shared-net resolution (`f3a0373704655773d4c606b3b205b515fa5add04`) followed by first-parent timing-pass updates splitting port launches by port period (`6954c011695349f630a89928865dfd22fb81a640`). Dates follow the reviewed first-parent UTC committer history. [Yosys integration](#source-maintenance-yosys-integration) · [Combinational loop sim codegen](#source-maintenance-cgen-sim) · [Shared-net resolution](#source-ai-credited-shared-net) · [Timing port-launch split](#source-activity).
+First-parent history on `master` records sustained high-cadence development through 2026 into January 2027. On January 1, 2027 UTC, `master` integrated T-shape floorplanning, late routing/sizing and placement updates (`79edffd8945eda4252388867e576df8a31a50bfa`) followed by first-parent commit `4bd2a89597bfa4c2c83b0d1e9a294c3fb34feb65` updating `lhd_kernel_synth.cpp`, `physical_cache` and unit/smoke tests, establishing the reviewed meaningful checkpoint. Earlier 2026 milestones include Yosys v0.6.0 integration (January 12, 2026 UTC), combinational false-loop support in C++ simulation code generation (June 30, 2026 UTC), and December 26, 2026 UTC multi-writer shared-net resolution (`f3a0373704655773d4c606b3b205b515fa5add04`) and timing port-launch splitting (`6954c011695349f630a89928865dfd22fb81a640`). Dates follow the reviewed first-parent UTC committer history. [Synthesis and cache fixes](#source-activity) · [T-shape floorplan and routing](#source-maintenance-tshape-floorplan) · [Yosys integration](#source-maintenance-yosys-integration) · [Combinational loop sim codegen](#source-maintenance-cgen-sim) · [Shared-net resolution](#source-ai-credited-shared-net) · [Timing port-launch split](#source-activity-202612).
 
 ### Development provenance
 

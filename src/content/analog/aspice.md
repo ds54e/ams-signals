@@ -11,12 +11,12 @@ scope:
     ai: true
   aiDevelopment: assisted
 developmentEvidence:
-  summary: "Claude Code is credited on executable layout-audit fixes and regression tests in lib/layaudit.py, scripts/layout_audit.py, scripts/layout_search.py and scripts/test_layaudit.py, retained on main."
+  summary: "Claude Opus 5.5 is co-credited on the December 14, 2026 general-purpose release commit resetting main, integrating the executable Python layout-audit, diagnostic and skill toolkit retained in lib/layaudit.py and SKILL.md."
   sources: [activity, development-retained]
-  reviewedAt: "2026-11-29"
+  reviewedAt: "2027-01-02"
 access: "MIT-licensed skill and Python scripts; local simulation uses PySpice and ngspice, while full ADE, Spectre and Quantus flows require licensed Cadence tools and a PDK."
 addedAt: "2026-11-29"
-reviewedAt: "2026-11-29"
+reviewedAt: "2027-01-02"
 sources:
   - id: code
     title: "Canonical Aspice repository"
@@ -24,16 +24,16 @@ sources:
     purpose: code
   - id: skill
     title: "Released analog CMOS design agent skill specification"
-    url: "https://github.com/JonathanLiu1401/Aspice/blob/a0b314bdfdd85e5b2216a4870b827ab080bf83fa/SKILL.md"
+    url: "https://github.com/JonathanLiu1401/Aspice/blob/39cc21b052baabd5df0a9ab8e96e163d92a7221e/SKILL.md"
   - id: activity
-    title: "Fix layout-audit misses and add regression tests"
-    url: "https://github.com/JonathanLiu1401/Aspice/commit/2a8417546d8582ef8712d995464168800865415d"
+    title: "General-purpose release reset retaining skill, diagnostics and layout-audit code"
+    url: "https://github.com/JonathanLiu1401/Aspice/commit/39cc21b052baabd5df0a9ab8e96e163d92a7221e"
   - id: development-retained
-    title: "Retained layout-audit library implementation at reviewed head"
-    url: "https://github.com/JonathanLiu1401/Aspice/blob/a0b314bdfdd85e5b2216a4870b827ab080bf83fa/lib/layaudit.py"
-  - id: earlier
-    title: "Fix PDK corner attribution and Spectre device classification"
-    url: "https://github.com/JonathanLiu1401/Aspice/commit/c69597599b8a173ce7d1862ec6c7a8e301cb1a83"
+    title: "Retained layout-audit library implementation on reset main"
+    url: "https://github.com/JonathanLiu1401/Aspice/blob/39cc21b052baabd5df0a9ab8e96e163d92a7221e/lib/layaudit.py"
+  - id: audit-tests
+    title: "Retained layout-audit regression tests on reset main"
+    url: "https://github.com/JonathanLiu1401/Aspice/blob/39cc21b052baabd5df0a9ab8e96e163d92a7221e/scripts/test_layaudit.py"
 ---
 
 ### Scope and limits
@@ -42,11 +42,11 @@ The released `SKILL.md` workflow directs an agent through transistor-level CMOS 
 
 ### Maintenance evidence
 
-September 3, 2026 fixed PDK corner attribution and Spectre device classification, and October 22, 2026 repaired layout-audit detection gaps (including unwired pins) with regression tests on `main`. [Corner and Spectre fix](#source-earlier) · [Layout-audit fix](#source-activity).
+On December 14, 2026 (21:49:07 UTC), the repository reset `main` to a single general-purpose release commit (`39cc21b052baabd5df0a9ab8e96e163d92a7221e`, 271 files) superseding the earlier unanchored history while retaining `SKILL.md`, `lib/layaudit.py`, `scripts/layout_audit.py`, `scripts/layout_search.py` and `scripts/test_layaudit.py`, followed the same day by README and `contrib/fasteval` documentation notes. All pinned source links were re-anchored to the current reset `main` tree. [General-purpose release commit](#source-activity) · [Retained audit tests](#source-audit-tests).
 
 ### Development provenance
 
-Commit `2a841754` credits Claude Code (`Co-Authored-By: Claude Code`) for executable updates in `lib/layaudit.py`, `scripts/layout_audit.py`, `scripts/layout_search.py` and `scripts/test_layaudit.py`, retained at head `a0b314bd`. [Attributed commit](#source-activity) · [Retained library](#source-development-retained).
+Commit `39cc21b052baabd5df0a9ab8e96e163d92a7221e` explicitly carries `Co-Authored-By: Claude Opus 5.5` on the integrated executable Python toolkit, including `lib/layaudit.py`, `scripts/layout_audit.py`, `scripts/layout_search.py` and `scripts/test_layaudit.py` retained on current `main`. [Attributed release commit](#source-activity) · [Retained library](#source-development-retained) · [Retained tests](#source-audit-tests).
 
 ### Selection boundary
 
