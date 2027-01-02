@@ -1,0 +1,53 @@
+{
+  "id": "analog-devices-ibm-2026-11-slic-rl-analog-circuit-optimization",
+  "when": {
+    "start": "2026-11-10",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "analog-devices",
+    "ibm"
+  ],
+  "people": [
+    "xin-zhang"
+  ],
+  "headline": "Analog Devices, IBM Research, and MIT publish SLIC reinforcement fine-tuning framework and 41-topology benchmark",
+  "fact": "A November 10, 2026 arXiv preprint accepted at NeurIPS 2026 (poster December 11, 2026) by MIT, Analog Devices (Wenjie Lu and Tao Yu), and IBM Research (Ching-Yun Ko, Zhang-Wei Hong, and Xin Zhang) introduces SLIC, a simulator-interactive multi-turn RL framework and open benchmark for locally deployable 4B-scale analog optimization models intended to keep proprietary PDK data local. SLIC pairs XML circuit representations, discretized relative updates, gated multi-objective rewards, and Reward-Guided Rollout Steering across 41 amplifier topologies (35 training, 6 held-out). Trained on 65 nm CMOS PTM models in ngspice, the authors report 87.1% in-distribution four-specification Pass@1 (8 turns), 72.6% on held-out topologies, transfer across five unseen PTM nodes, and 49.9% held-out Pass@1 (83.2% at 32 turns) in Cadence Spectre on a commercial TSMC 65 nm PDK. These are author-reported fixed-topology optimization results, not topology synthesis or production deployment.",
+  "sources": [
+    {
+      "title": "SLIC: Reinforcement Fine-Tuning Small LMs for Multi-Turn Analog Circuit Optimization (arXiv:2611.13452)",
+      "url": "https://arxiv.org/abs/2611.13452",
+      "kind": "paper",
+      "dateBasis": "published",
+      "checkedAt": "2027-01-02",
+      "status": "available",
+      "summary": "arXiv abstract record dated November 10, 2026 (accepted at NeurIPS 2026) describing SLIC's 4B locally deployable RL framework, 41-amplifier-topology benchmark, ngspice PTM training, and commercial TSMC 65 nm CMOS PDK evaluation in Cadence Spectre."
+    },
+    {
+      "title": "NeurIPS 2026 Poster — SLIC: Reinforcement Fine-Tuning Small LMs for Multi-Turn Analog Circuit Optimization",
+      "url": "https://neurips.cc/virtual/2026/loc/atlanta/poster/153101",
+      "kind": "proceedings",
+      "checkedAt": "2027-01-02",
+      "status": "available",
+      "summary": "Official NeurIPS 2026 poster session listing for Friday, December 11, 2026 in Atlanta confirming conference presentation by Yan Xu, Zhengqi Gao, Ching-Yun Ko, Zhang-Wei Hong, Wenjie Lu, Tao Yu, Xin Zhang, Duane S. Boning, and Ruonan Han."
+    },
+    {
+      "title": "SLIC official code repository (slic-agent/slic-agent)",
+      "url": "https://github.com/slic-agent/slic-agent",
+      "kind": "repository",
+      "checkedAt": "2027-01-02",
+      "status": "available",
+      "summary": "Public GitHub repository linked from the SLIC project page providing code and benchmark artifacts."
+    },
+    {
+      "title": "SLIC project page",
+      "url": "https://slic-agent.github.io/",
+      "kind": "other",
+      "checkedAt": "2027-01-02",
+      "status": "available",
+      "summary": "Project page confirming MIT EECS, Analog Devices, and IBM Research author affiliations and linking the paper, code, Hugging Face datasets/models, and NeurIPS 2026 poster."
+    }
+  ],
+  "addedAt": "2027-01-02"
+}

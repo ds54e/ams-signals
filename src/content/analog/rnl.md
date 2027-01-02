@@ -1,6 +1,6 @@
 ---
 name: RNL
-description: "Constraint-aware schematic notation embedded in SPICE/Spectre netlists. Rust tools and the browser viewer solve placement and routing constraints; browser solves use WebAssembly, not an electrical simulator. The 0.6 series reads RNL 0.4; older 0.2/0.3 files need the legacy viewer or conversion with core 0.5.7."
+description: "Constraint-aware schematic notation embedded in SPICE/Spectre netlists, with Rust tools and unified 0.7.x viewers (Desktop, Local and VS Code extension) solving placement and routing constraints via native or WebAssembly workers, plus structured comment review bundles and an opt-in loopback agent bridge. The 0.7.x series reads RNL 0.4; older 0.2/0.3 files need the legacy viewer or conversion with core 0.5.7."
 scope:
   design:
     ai: true
@@ -11,7 +11,7 @@ developmentEvidence:
   reviewedAt: '2026-11-24'
 access: "Public Rust, WASM and web-viewer code. The browser viewer loads a separate solver for schematic solving. MIT covers the implementation; specifications, data and fonts have separate licenses."
 addedAt: "2026-10-20"
-reviewedAt: "2026-11-28"
+reviewedAt: "2027-01-02"
 sources:
   - id: code
     title: Canonical RNL implementation
@@ -117,6 +117,15 @@ sources:
   - id: review-20261128-unplaced-tests
     title: "Retained explicit solve and unplaced-view behavior tests"
     url: "https://github.com/rich-netlist/rnl/blob/25a7c9f2cf81374839bae59db116ac9b2d0555cd/tests/viewer/specs/unplaced-bar.spec.js"
+  - id: release-core-0-7-1
+    title: "RNL Core 0.7.1 release with structured comment review bundles"
+    url: "https://github.com/rich-netlist/rnl/releases/tag/core-v0.7.1"
+  - id: release-viewer-0-7-2
+    title: "RNL Viewer 0.7.2 release unifying Desktop, Local and VS Code with loopback agent bridge"
+    url: "https://github.com/rich-netlist/rnl/releases/tag/viewer-v0.7.2"
+  - id: maintenance-20270101
+    title: "Add local PlainAnalog ecosystem badge to Viewer About dialog (PR 1307)"
+    url: "https://github.com/rich-netlist/rnl/commit/981f24a3d19681a9498746c309eeda7a1aa0dadc"
 ---
 
 ### Implementation
@@ -148,6 +157,8 @@ Reviewed November 19, 2026. Core and Viewer 0.6.0 were reviewed. The Viewer load
 The November 24 retention review distinguishes the surviving executable package-path assertion from superseded optional-package expectations. The retained contribution supports AI-ASSISTED under the same isolated-test standard used elsewhere; it does not claim that every historical test or package still ships. [Credited package/test change](#source-development-implementation) · [Current library-publication test](#source-development-retained).
 
 Viewer 0.6.3 reports faster opening of large multifile designs by drawing from a smaller initial response, reusing readings and avoiding duplicate reads; its timing measurements are author-reported. The November 25 web-viewer fix prevents a removed include from being solved or saved with a reopened entry. Current main displays a Not drawn control and a separate Solve (F9) action for unplaced objects, without asking on file open; the November 28 integration distinguishes the solve control in executable tests. This solves authored schematic constraints, not general aesthetic placement from an arbitrary unannotated electrical netlist. The later localization change remains the raw head. Existing Design and development provenance remain unchanged; tests were not independently executed. The Viewer 0.6.3 release establishes only its documented released capabilities. [Release](#source-review-20261128-release) · [Include correction](#source-review-20261128-include) · [Solve action](#source-review-20261128-activity) · [Tests](#source-review-20261128-unplaced-tests).
+
+Reviewed January 2, 2027. Development advanced through the 0.7.x series with `core-v0.7.1` (published 2026-12-31T06:34:15Z, supporting RNL 0.4 revision 4, structured comment review bundles via `rnl comments` and shared comment rendering) and `viewer-v0.7.2` (published 2026-12-31T06:50:10Z, unifying Desktop, Local and VS Code extension releases with an opt-in temporary loopback agent bridge and synchronized comment/image exports). The latest reviewed first-parent `main` checkpoint is `981f24a3d19681a9498746c309eeda7a1aa0dadc` (2027-01-01T06:40:06Z, PR 1307 updating the Viewer About dialog, already captured in the stored activity head). Existing AI Design and AI-assisted development classifications remain unchanged; tests and viewer builds were not independently executed. [Core 0.7.1 release](#source-release-core-0-7-1) · [Viewer 0.7.2 release](#source-release-viewer-0-7-2) · [Latest main commit](#source-maintenance-20270101).
 
 ### Development provenance
 

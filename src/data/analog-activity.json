@@ -1,6 +1,6 @@
 {
   "reviewedAt": "2027-01-02",
-  "capturedAt": "2027-01-02T00:40:14.256Z",
+  "capturedAt": "2027-01-02T09:44:41.465Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-02",
@@ -949,8 +949,8 @@
         1
       ],
       "lastCommitAt": "2027-01-01",
-      "lastMeaningfulCommitAt": "2026-11-28",
-      "lastMeaningfulCommitSha": "d9b0b70aa87c7f52d5b3f914ed709b136919b193"
+      "lastMeaningfulCommitAt": "2027-01-01",
+      "lastMeaningfulCommitSha": "981f24a3d19681a9498746c309eeda7a1aa0dadc"
     },
     "cace": {
       "kind": "github",
@@ -1738,9 +1738,9 @@
       "kind": "github",
       "repository": "striderZA/Tiny-RF-Simulator",
       "repositoryId": 1228312320,
-      "capturedAt": "2027-01-02T00:40:14.256Z",
+      "capturedAt": "2027-01-02T09:44:41.465Z",
       "defaultBranch": "master",
-      "headSha": "fc6f7e9937090b4d1cd9ce0d0f63bc705fc7cdc7",
+      "headSha": "547a1976f451eb5c0cbee0485e5730543ab2fbaa",
       "commits": [
         0,
         0,
@@ -1753,11 +1753,11 @@
         120,
         88,
         217,
-        16
+        19
       ],
       "lastCommitAt": "2027-01-02",
-      "lastMeaningfulCommitAt": "2026-11-12",
-      "lastMeaningfulCommitSha": "3167a43baa63277d937f67dc4c63842e248980ee"
+      "lastMeaningfulCommitAt": "2027-01-02",
+      "lastMeaningfulCommitSha": "033cdc3bc7033bc313f81812ce16b5902a64cd16"
     },
     "qucsator-rf": {
       "kind": "github",
@@ -4015,9 +4015,9 @@
       "kind": "github",
       "repository": "ds54e/zams",
       "repositoryId": 1492004501,
-      "capturedAt": "2027-01-02T00:40:14.256Z",
+      "capturedAt": "2027-01-02T09:44:41.465Z",
       "defaultBranch": "main",
-      "headSha": "d2ce975ca20992bb98ae44572ff03907680bb8d6",
+      "headSha": "f413b8932e3c04f0a9100fac36c8bab82b5e866f",
       "commits": [
         0,
         0,
@@ -4030,11 +4030,11 @@
         0,
         0,
         816,
-        137
+        250
       ],
       "lastCommitAt": "2027-01-01",
       "lastMeaningfulCommitAt": "2027-01-01",
-      "lastMeaningfulCommitSha": "d2ce975ca20992bb98ae44572ff03907680bb8d6"
+      "lastMeaningfulCommitSha": "1a43b26849c89cfa10bc9fc4306444ccd6d4de77"
     },
     "zpdk45": {
       "kind": "github",
@@ -4533,8 +4533,8 @@
         4
       ],
       "lastCommitAt": "2027-01-01",
-      "lastMeaningfulCommitAt": "2026-12-20",
-      "lastMeaningfulCommitSha": "34a99567a78801e9a3f516c2fefc3e70f9d1ce73"
+      "lastMeaningfulCommitAt": "2027-01-01",
+      "lastMeaningfulCommitSha": "baa5cecc0271b1dcaac701379df4fb076c346872"
     },
     "josephsoncircuits": {
       "kind": "github",
@@ -5040,9 +5040,9 @@
       "kind": "github",
       "repository": "CyberdyneCorp/ohmic",
       "repositoryId": 1511958452,
-      "capturedAt": "2027-01-02T00:40:14.256Z",
+      "capturedAt": "2027-01-02T09:44:41.465Z",
       "defaultBranch": "main",
-      "headSha": "d41ba8010d94bab4a75a25e053b8cd2ff6c6cf38",
+      "headSha": "053bafae83540b930145bd024b7b5d3f3a7879c4",
       "commits": [
         0,
         0,
@@ -5055,11 +5055,11 @@
         0,
         0,
         123,
-        14
+        18
       ],
       "lastCommitAt": "2027-01-02",
-      "lastMeaningfulCommitAt": "2027-01-01",
-      "lastMeaningfulCommitSha": "ebb515329ab1ce7245e2a056893d3cf033fee880"
+      "lastMeaningfulCommitAt": "2027-01-02",
+      "lastMeaningfulCommitSha": "053bafae83540b930145bd024b7b5d3f3a7879c4"
     },
     "pexengine": {
       "kind": "github",
@@ -5160,6 +5160,106 @@
       "lastCommitAt": "2027-01-01",
       "lastMeaningfulCommitAt": "2027-01-01",
       "lastMeaningfulCommitSha": "9137619942b0256abb413c8d515087f8e51b94eb"
+    },
+    "gerber2ems": {
+      "kind": "github",
+      "repository": "antmicro/gerber2ems",
+      "repositoryId": 719551090,
+      "capturedAt": "2027-01-02T09:44:41.465Z",
+      "defaultBranch": "main",
+      "headSha": "487f5478ff29cb54a08aacdbd948753000ba0773",
+      "commits": [
+        1,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        6,
+        40,
+        8,
+        11,
+        0
+      ],
+      "lastCommitAt": "2026-12-28",
+      "lastMeaningfulCommitAt": "2026-12-28",
+      "lastMeaningfulCommitSha": "487f5478ff29cb54a08aacdbd948753000ba0773"
+    },
+    "gplugins": {
+      "kind": "github",
+      "repository": "gdsfactory/gplugins",
+      "repositoryId": 673340588,
+      "capturedAt": "2027-01-02T09:44:41.465Z",
+      "defaultBranch": "main",
+      "headSha": "b447ddac68a314085706e72b96ea0ded026c7665",
+      "commits": [
+        7,
+        3,
+        7,
+        20,
+        8,
+        6,
+        22,
+        16,
+        10,
+        12,
+        8,
+        0
+      ],
+      "lastCommitAt": "2026-12-31",
+      "lastMeaningfulCommitAt": "2026-12-31",
+      "lastMeaningfulCommitSha": "b447ddac68a314085706e72b96ea0ded026c7665"
+    },
+    "ngspice-augmentation": {
+      "kind": "github",
+      "repository": "sawmacharles/ngspice_augmentation-src",
+      "repositoryId": 1410639997,
+      "capturedAt": "2027-01-02T09:44:41.465Z",
+      "defaultBranch": "main",
+      "headSha": "c7663eae55804251d6cfb50e5f880e30439724ab",
+      "commits": [
+        115,
+        44,
+        106,
+        32,
+        2,
+        50,
+        130,
+        34,
+        168,
+        123,
+        46,
+        3
+      ],
+      "lastCommitAt": "2027-01-02",
+      "lastMeaningfulCommitAt": "2027-01-02",
+      "lastMeaningfulCommitSha": "4c3642cf5d7412b9893521d1c0646a5d83cbd107"
+    },
+    "simsalabim": {
+      "kind": "github",
+      "repository": "kostergroup/SIMsalabim",
+      "repositoryId": 260133333,
+      "capturedAt": "2027-01-02T09:44:41.465Z",
+      "defaultBranch": "master",
+      "headSha": "cb60f4de75ac3945d47f48a10339b19840ada8c3",
+      "commits": [
+        3,
+        1,
+        1,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "lastCommitAt": "2026-10-21",
+      "lastMeaningfulCommitAt": "2026-10-21",
+      "lastMeaningfulCommitSha": "cb60f4de75ac3945d47f48a10339b19840ada8c3"
     }
   }
 }

@@ -1,0 +1,35 @@
+{
+  "id": "samsung-2026-11-craft-dex-llm-analog-design",
+  "when": {
+    "start": "2026-11-19",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "samsung"
+  ],
+  "people": [],
+  "headline": "Samsung Electronics and SNU publish CRAFT and DeX lookup-table CAD workflow for reasoning-LLM analog design",
+  "fact": "A November 19, 2026 arXiv preprint by five Samsung Electronics researchers (Hyunjun Park, Soohyun Kim, Inwoo Nam, Sunmin Kim, and Wooyoung Choi) and Seoul National University introduces CRAFT and DeX (Device eXplorer) for reasoning-LLM analog design without SPICE in the loop. DeX provides 5-D gm/ID lookup tables from a commercial 28 nm process and a Newton-Raphson netlist solver for DC operating points, small-signal AC, and pole-zero analysis. Using DeX alone with no initial sizing, the agent calculates device sizes on a given topology and verifies each final design independently in HSPICE, including transient metrics. Across four 28 nm circuits up to a 37-transistor three-stage amplifier (53 variables, 20 specs, 74 constraints), the authors report 20/20 passes with Claude Opus 5.5 and 10/10 versus 6/10 against HSPICE-in-the-loop at 2.0x faster median runtime. These are author-reported preprint results on fixed topologies, not topology synthesis or tapeout.",
+  "sources": [
+    {
+      "title": "CRAFT: Analog Circuit Design by Reasoning LLM Agents from Pre-Computed Lookup Tables (arXiv:2611.25908)",
+      "url": "https://arxiv.org/abs/2611.25908",
+      "kind": "paper",
+      "dateBasis": "published",
+      "checkedAt": "2027-01-02",
+      "status": "available",
+      "summary": "arXiv abstract record dated November 19, 2026 introducing CRAFT and the DeX pre-computed lookup-table and netlist-solver service verified independently in HSPICE on four commercial 28 nm circuits."
+    },
+    {
+      "title": "CRAFT full text (arXiv:2611.25908v1)",
+      "url": "https://arxiv.org/html/2611.25908v1",
+      "kind": "paper",
+      "dateBasis": "published",
+      "checkedAt": "2027-01-02",
+      "status": "available",
+      "summary": "Full HTML manuscript confirming Samsung Electronics, Republic of Korea affiliations for five authors, DeX 5-D gm/ID table queries and DC/AC/pole-zero solver architecture, and commercial 28 nm HSPICE verification results."
+    }
+  ],
+  "addedAt": "2027-01-02"
+}

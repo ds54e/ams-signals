@@ -1,0 +1,43 @@
+{
+  "id": "embedding-labs-2026-12-agenteda-bench-analog-design",
+  "when": {
+    "start": "2026-12-27",
+    "precision": "day"
+  },
+  "kind": "technical",
+  "companies": [
+    "embedding-labs"
+  ],
+  "people": [],
+  "headline": "Embedding Labs and UTokyo publish AgentEDA-Bench with 24 analog and mixed-signal design tasks",
+  "fact": "A December 27, 2026 arXiv preprint by Hejia Geng, Congxing Cai, and Roger Luo (Embedding Labs) with Yimin Gu (The University of Tokyo) introduces AgentEDA-Bench, evaluating eight AI agent systems across 140 hardware and EDA tasks. Twenty-four tasks target analog and mixed-signal blocks—voltage references, regulators, charge-pump PLLs on GF180, IHP SG13G2, and SKY130, clock recovery, a 1 GS/s 10-bit DAC, a GF180 ADC, amplifiers, an oscillator, a differential transmitter, and a radio front end—mostly from transistors to layout. Independent verifiers run layout checks, parasitic extraction, and circuit simulation across process, supply, and temperature; in the GF180 ADC case, three failing submissions passed DRC and LVS while simulation exposed missing behavior. Reported analog passes span 23 of 24 (Opus 5.6 and Astra 6.3) down to 3 of 24 (GPT-6 Luna). This is an author-reported preprint benchmark, not independent reproduction or silicon validation.",
+  "sources": [
+    {
+      "title": "AgentEDA-Bench: Evaluating the Professional Knowledge and Reasoning of AI Agents in Chip Design (arXiv:2612.44003)",
+      "url": "https://arxiv.org/abs/2612.44003",
+      "kind": "paper",
+      "dateBasis": "published",
+      "checkedAt": "2027-01-02",
+      "status": "available",
+      "summary": "arXiv abstract record dating v1 submission to December 27, 2026 by Hejia Geng, Yimin Gu, Congxing Cai, and Roger Luo."
+    },
+    {
+      "title": "AgentEDA-Bench full text (arXiv:2612.44003v1)",
+      "url": "https://arxiv.org/html/2612.44003v1",
+      "kind": "paper",
+      "dateBasis": "published",
+      "checkedAt": "2027-01-02",
+      "status": "available",
+      "summary": "Full HTML manuscript confirming Embedding Labs and University of Tokyo affiliations, the 24 analog and mixed-signal transistor-to-layout tasks with PVT simulation verification, Appendix A.3 GF180 ADC verification, and Table B2 pass counts."
+    },
+    {
+      "title": "Embedding (embedding.studio)",
+      "url": "https://embedding.studio/",
+      "kind": "company-page",
+      "checkedAt": "2027-01-02",
+      "status": "available",
+      "summary": "Official domain matching the corresponding author address (hejia@embedding.studio) identifying Embedding as a Palo Alto AI venture and builder organization."
+    }
+  ],
+  "addedAt": "2027-01-02"
+}

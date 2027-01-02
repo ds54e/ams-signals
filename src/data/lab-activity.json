@@ -1,6 +1,6 @@
 {
   "reviewedAt": "2027-01-02",
-  "capturedAt": "2027-01-02T00:43:21.150Z",
+  "capturedAt": "2027-01-02T09:44:48.579Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-02",
@@ -890,8 +890,8 @@
         5
       ],
       "lastCommitAt": "2027-01-01",
-      "lastMeaningfulCommitAt": "2026-11-24",
-      "lastMeaningfulCommitSha": "9340460d483b76f420338a9fc1bad72f60329437"
+      "lastMeaningfulCommitAt": "2027-01-01",
+      "lastMeaningfulCommitSha": "e852c72092ee0494472cdafecd37c2d1cf0ef10e"
     },
     "openfpgaloader": {
       "kind": "github",
@@ -1040,8 +1040,8 @@
         0
       ],
       "lastCommitAt": "2026-12-30",
-      "lastMeaningfulCommitAt": "2026-10-19",
-      "lastMeaningfulCommitSha": "87b809f871fa51750fbf25456077d0b17dfa8da0"
+      "lastMeaningfulCommitAt": "2026-12-30",
+      "lastMeaningfulCommitSha": "c7396250f1629fdaa313fa5e8a4d730d58bf9913"
     },
     "pypicosdk": {
       "kind": "github",
@@ -3290,8 +3290,8 @@
         32
       ],
       "lastCommitAt": "2027-01-01",
-      "lastMeaningfulCommitAt": "2026-12-25",
-      "lastMeaningfulCommitSha": "a1b966ca6c5b11db2a89a4d466546c09b1c20a5d"
+      "lastMeaningfulCommitAt": "2027-01-01",
+      "lastMeaningfulCommitSha": "a78a59f10fabd9406697b5b4481db5e862f86d77"
     },
     "nanovna-saver": {
       "kind": "github",
@@ -3640,8 +3640,8 @@
         0
       ],
       "lastCommitAt": "2026-12-31",
-      "lastMeaningfulCommitAt": "2026-12-24",
-      "lastMeaningfulCommitSha": "02ac70f8c3518129c71540dc6d3e33b4146c1873"
+      "lastMeaningfulCommitAt": "2026-12-31",
+      "lastMeaningfulCommitSha": "18ad6120ad2224440bb7baafb69310a7d573f904"
     },
     "chipscopy": {
       "kind": "github",
@@ -4167,6 +4167,81 @@
       "lastCommitAt": "2027-01-01",
       "lastMeaningfulCommitAt": "2027-01-01",
       "lastMeaningfulCommitSha": "2df1e097cd2e42108c3215f831718f51c172831d"
+    },
+    "bladerf": {
+      "kind": "github",
+      "repository": "Nuand/bladeRF",
+      "repositoryId": 8283085,
+      "capturedAt": "2027-01-02T09:44:48.579Z",
+      "defaultBranch": "master",
+      "headSha": "35174c30b009cdb335800c411f3c14d45283f12b",
+      "commits": [
+        0,
+        8,
+        0,
+        11,
+        0,
+        2,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lastCommitAt": "2026-08-20",
+      "lastMeaningfulCommitAt": "2026-08-18",
+      "lastMeaningfulCommitSha": "2a7211ac16f3fd40b5075fe51caac17b92792042"
+    },
+    "librepcb": {
+      "kind": "github",
+      "repository": "LibrePCB/LibrePCB",
+      "repositoryId": 37735755,
+      "capturedAt": "2027-01-02T09:44:48.579Z",
+      "defaultBranch": "master",
+      "headSha": "eb4d5b664a59543afd8f3ac6f36bf26c393a50f0",
+      "commits": [
+        25,
+        31,
+        46,
+        32,
+        23,
+        7,
+        6,
+        7,
+        20,
+        43,
+        11,
+        3
+      ],
+      "lastCommitAt": "2027-01-01",
+      "lastMeaningfulCommitAt": "2027-01-01",
+      "lastMeaningfulCommitSha": "eb4d5b664a59543afd8f3ac6f36bf26c393a50f0"
+    },
+    "sil-kit": {
+      "kind": "github",
+      "repository": "vectorgrp/sil-kit",
+      "repositoryId": 507843898,
+      "capturedAt": "2027-01-02T09:44:48.579Z",
+      "defaultBranch": "main",
+      "headSha": "c9afb184568c28f9b33ad411b56f4c0eed3cd6a9",
+      "commits": [
+        3,
+        13,
+        5,
+        10,
+        41,
+        14,
+        17,
+        4,
+        19,
+        5,
+        23,
+        0
+      ],
+      "lastCommitAt": "2026-12-22",
+      "lastMeaningfulCommitAt": "2026-12-22",
+      "lastMeaningfulCommitSha": "c9afb184568c28f9b33ad411b56f4c0eed3cd6a9"
     }
   }
 }

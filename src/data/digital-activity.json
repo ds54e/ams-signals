@@ -1,6 +1,6 @@
 {
   "reviewedAt": "2027-01-02",
-  "capturedAt": "2027-01-02T00:42:18.395Z",
+  "capturedAt": "2027-01-02T09:44:44.728Z",
   "method": "first-parent-committer-utc",
   "months": [
     "2026-02",
@@ -440,8 +440,8 @@
         0
       ],
       "lastCommitAt": "2026-12-31",
-      "lastMeaningfulCommitAt": "2026-12-18",
-      "lastMeaningfulCommitSha": "7d60f2113ff16b216d417a26e42e5d53fb7500e8"
+      "lastMeaningfulCommitAt": "2026-12-31",
+      "lastMeaningfulCommitSha": "511bd9bb11bb78e20f9702ecd882fdf86e6fc98a"
     },
     "uhdm2rtlil": {
       "kind": "github",
@@ -465,8 +465,8 @@
         61
       ],
       "lastCommitAt": "2027-01-02",
-      "lastMeaningfulCommitAt": "2026-10-11",
-      "lastMeaningfulCommitSha": "cae3a36517cae5bc47f0f551fcf158d665e71d49"
+      "lastMeaningfulCommitAt": "2027-01-02",
+      "lastMeaningfulCommitSha": "cbc8d27346fa7d8fd88c3cb5a7c096a81db3aa66"
     },
     "verible": {
       "kind": "github",
@@ -1378,8 +1378,8 @@
         3
       ],
       "lastCommitAt": "2027-01-01",
-      "lastMeaningfulCommitAt": "2026-11-19",
-      "lastMeaningfulCommitSha": "dd7167c56dba6af6c41653d0169dc98053c88321"
+      "lastMeaningfulCommitAt": "2027-01-01",
+      "lastMeaningfulCommitSha": "cb5ea2a83dbfa00b34797644c7f7f9bc979b58f7"
     },
     "spire-hdl": {
       "kind": "github",
@@ -4284,8 +4284,8 @@
         50
       ],
       "lastCommitAt": "2027-01-01",
-      "lastMeaningfulCommitAt": "2026-12-14",
-      "lastMeaningfulCommitSha": "fa42e2eb509f58b1f5201befa653f59f2377c4f1"
+      "lastMeaningfulCommitAt": "2027-01-01",
+      "lastMeaningfulCommitSha": "cc56e033401a8ec2a0807f7fa9eaf8cbc578966e"
     },
     "weft": {
       "kind": "github",
@@ -4761,6 +4761,81 @@
       "lastCommitAt": "2027-01-01",
       "lastMeaningfulCommitAt": "2027-01-01",
       "lastMeaningfulCommitSha": "cb7691c551ed937c6807f0e64711c844a3230d7e"
+    },
+    "prjoxide": {
+      "kind": "github",
+      "repository": "gatecat/prjoxide",
+      "repositoryId": 227140568,
+      "capturedAt": "2027-01-02T09:44:44.728Z",
+      "defaultBranch": "main",
+      "headSha": "ea3fe12094dec200afcecdf9ed3306f82e6e3eb2",
+      "commits": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lastCommitAt": "2026-07-19",
+      "lastMeaningfulCommitAt": "2026-07-19",
+      "lastMeaningfulCommitSha": "ea3fe12094dec200afcecdf9ed3306f82e6e3eb2"
+    },
+    "switchboard": {
+      "kind": "github",
+      "repository": "zeroasiccorp/switchboard",
+      "repositoryId": 499681779,
+      "capturedAt": "2027-01-02T09:44:44.728Z",
+      "defaultBranch": "main",
+      "headSha": "63cd7cb177ea8075e3f1e3479a10f76dd170628e",
+      "commits": [
+        2,
+        8,
+        1,
+        0,
+        1,
+        7,
+        0,
+        3,
+        0,
+        2,
+        1,
+        0
+      ],
+      "lastCommitAt": "2026-12-22",
+      "lastMeaningfulCommitAt": "2026-12-22",
+      "lastMeaningfulCommitSha": "63cd7cb177ea8075e3f1e3479a10f76dd170628e"
+    },
+    "vcml": {
+      "kind": "github",
+      "repository": "machineware-gmbh/vcml",
+      "repositoryId": 118441719,
+      "capturedAt": "2027-01-02T09:44:44.728Z",
+      "defaultBranch": "main",
+      "headSha": "b0a4ac8419a9f2b0eba55fcf2968f5ab9f1468e6",
+      "commits": [
+        18,
+        11,
+        10,
+        9,
+        14,
+        18,
+        26,
+        30,
+        28,
+        85,
+        32,
+        0
+      ],
+      "lastCommitAt": "2026-12-29",
+      "lastMeaningfulCommitAt": "2026-12-29",
+      "lastMeaningfulCommitSha": "b0a4ac8419a9f2b0eba55fcf2968f5ab9f1468e6"
     }
   }
 }

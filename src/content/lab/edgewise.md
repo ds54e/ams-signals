@@ -1,7 +1,7 @@
 ---
 name: "Edgewise"
 aliases: []
-description: "Logic-analyzer workspace for physical FX2 capture, stacked native Rust protocol decoding, timing checks and trace comparison, paired with a read-only WASM web viewer. Its native USB driver feeds deterministic desktop and browser analysis; mixed-signal storage and rendering do not establish analog acquisition on every supported device."
+description: "Logic-analyzer workspace for physical FX2 USB and native OLS/SUMP serial capture, stacked native Rust protocol decoding, timing checks and trace comparison, paired with a read-only WASM web viewer. Its native USB and serial drivers feed deterministic desktop and browser analysis; mixed-signal storage and rendering do not establish analog acquisition on every supported device."
 scope:
   control:
     ai: false
@@ -16,9 +16,9 @@ developmentEvidence:
     - ai-credit-commit
     - ai-retained-impl
   reviewedAt: '2026-12-21'
-access: "MIT project code; compatible FX2 hardware, device firmware and USB access are required for physical capture, with separate external firmware and decoder terms."
+access: "MIT project code with signed and notarized macOS desktop builds and code-signed Windows desktop builds; compatible FX2 USB or OLS/SUMP serial hardware, device firmware and host port access are required for physical capture, with separate external firmware and decoder terms."
 addedAt: '2026-12-21'
-reviewedAt: '2026-12-25'
+reviewedAt: '2027-01-02'
 sources:
   - id: code
     title: "Canonical public implementation"
@@ -63,19 +63,28 @@ sources:
   - id: release-beta-10
     title: "Version 1.0.0-beta.10 release notes and decoder additions"
     url: "https://github.com/mtharrison/edgewise/releases/tag/v1.0.0-beta.10"
+  - id: ols-sump-driver
+    title: "PR #247 native OLS/SUMP serial logic analyzer driver and Connect Serial Device UI"
+    url: "https://github.com/mtharrison/edgewise/commit/c1a97d968acae84618196bc229d4212fb3972326"
+  - id: release-1-0-0-beta-12
+    title: "Version 1.0.0-beta.12 signed/notarized desktop builds and SUMP/JTAGulator fixes"
+    url: "https://github.com/mtharrison/edgewise/releases/tag/v1.0.0-beta.12"
+  - id: maintenance-20261231
+    title: "PR #252 JTAGulator macOS HUPCL reset fix, SUMP readiness/triggers and diagnostics"
+    url: "https://github.com/mtharrison/edgewise/commit/18ad6120ad2224440bb7baafb69310a7d573f904"
 ---
 
 ### Scope and limits
 
-Physical capture requires supported FX2 hardware and device firmware. Analog sample storage and mixed-signal rendering are implemented, but do not imply analog capture through every physical driver. The browser viewer is read-only for recorded traces, and external sigrok decoders and firmware retain their own installation and licensing requirements. [Project guide](#source-readme) · [License](#source-license) · [Mixed-signal integration](#source-activity).
+Physical capture requires supported FX2 USB or OLS/SUMP serial hardware and compatible device firmware. Analog sample storage and mixed-signal rendering are implemented, but do not imply analog capture through every physical driver. The browser viewer is read-only for recorded traces, and external sigrok decoders and firmware retain their own installation and licensing requirements. [Project guide](#source-readme) · [License](#source-license) · [Mixed-signal integration](#source-activity) · [OLS/SUMP serial driver](#source-ols-sump-driver).
 
 ### Implementation
 
-The FX2 driver configures sample rate, starts acquisition and receives bulk USB sample payloads for Control and Acquisition. Native Rust protocol decoders now support native-to-native stacking across the core library, WASM target, CLI and UI, covering I2C alongside USB LS/FS, JTAG, Modbus RTU, SD Card, SWD, LIN, MDIO and timing or jitter decoders, plus custom MIT JavaScript decoders in a browser Web Worker alongside timing-contract evaluation and trace comparison for Analysis. These conventional operations do not establish a separate bench Test procedure. [Capture driver](#source-fx2-capture) · [I2C decoder](#source-protocol-decoder) · [SWD, LIN and MDIO decoders](#source-maintenance-20261224) · [Timing checks](#source-timing-contracts) · [Trace comparison](#source-capture-diff).
+The FX2 USB driver and native OLS/SUMP serial logic-analyzer driver (`PR #247`) configure sample rate, triggers and port settings, start acquisition and receive bulk USB or serial sample payloads for Control and Acquisition. Native Rust protocol decoders support native-to-native stacking across the core library, WASM target, CLI and UI, covering I2C alongside USB LS/FS, JTAG, Modbus RTU, SD Card, SWD, LIN, MDIO and timing or jitter decoders, plus custom MIT JavaScript decoders in a browser Web Worker alongside timing-contract evaluation and trace comparison for Analysis. These conventional operations do not establish a separate bench Test procedure. [Capture driver](#source-fx2-capture) · [OLS/SUMP driver](#source-ols-sump-driver) · [I2C decoder](#source-protocol-decoder) · [SWD, LIN and MDIO decoders](#source-maintenance-20261224) · [Timing checks](#source-timing-contracts) · [Trace comparison](#source-capture-diff).
 
 ### Maintenance evidence
 
-Releases v1.0.0-beta.5 through v1.0.0-beta.10 (December 23–24, 2026) ship signed macOS and Windows beta builds, the read-only WASM web viewer, Linux AppImage firmware extraction fixes for Saleae Logic, native-to-native stacked Rust decoders and the custom JavaScript Web Worker runner. Author-reported parity across sigrok-dumps-0.1.0 is not independently reproduced. The latest meaningful first-parent checkpoint on December 24, 2026 adds SWD, LIN and MDIO Rust decoders with CLI and stacking tests, skipping later website-analytics, release-bump and documentation commits; this advances past the December 21 mixed-signal integration and November 30 timing-contract corrections. Dates use UTC commit history. [December decoder checkpoint](#source-maintenance-20261224) · [Beta 10 release](#source-release-beta-10) · [Beta 7 release](#source-release-beta-7) · [December 21 integration](#source-activity) · [November corrections](#source-earlier-maintenance).
+Releases `v1.0.0-beta.11` (December 29, 2026) and `v1.0.0-beta.12` (December 31, 2026) build on `v1.0.0-beta.5` through `v1.0.0-beta.10` (December 23–24, 2026) with signed and notarized macOS desktop builds, code-signed Windows desktop builds, native OLS/SUMP serial logic-analyzer capture (`PR #247`, `c1a97d968acae84618196bc229d4212fb3972326`), and `PR #252` (`18ad6120ad2224440bb7baafb69310a7d573f904` on December 31, 2026) fixing JTAGulator macOS HUPCL reset handling, SUMP readiness/triggers and built-in diagnostics. Author-reported parity across `sigrok-dumps-0.1.0` is not independently reproduced. Dates use UTC commit and release history. [December 31 checkpoint](#source-maintenance-20261231) · [Beta 12 release](#source-release-1-0-0-beta-12) · [OLS/SUMP driver](#source-ols-sump-driver) · [December 24 decoder checkpoint](#source-maintenance-20261224) · [Beta 10 release](#source-release-beta-10) · [Beta 7 release](#source-release-beta-7) · [December 21 integration](#source-activity) · [November corrections](#source-earlier-maintenance).
 
 ### Development provenance
 

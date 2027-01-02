@@ -1,7 +1,7 @@
 ---
 name: "ADCToolbox"
 aliases: []
-description: "Python and MATLAB tools for ADC waveform evaluation, spectral figures of merit, sine fitting and linearity analysis. The Python implementation also fits optional supervised MLP foreground corrections to ADC records using user-supplied training references and separate validation data; fitted models correct recorded samples without online adaptation."
+description: "Python and MATLAB tools for ADC waveform evaluation, spectral figures of merit with passband noise estimation, sine fitting, linearity analysis, oversampled weight calibration and time-interleaved background INL/LUT/DWA/split-ADC calibration. The Python package also fits optional supervised VarPro/MLP foreground corrections on user-supplied training and validation data without online adaptation."
 scope:
   analysis: { ai: true }
   aiDevelopment: assisted
@@ -11,7 +11,7 @@ developmentEvidence:
   reviewedAt: "2026-11-24"
 access: "MIT with an academic citation notice; synthetic checks do not require an ADC."
 addedAt: "2026-11-24"
-reviewedAt: "2026-11-28"
+reviewedAt: "2027-01-02"
 sources:
   - id: website
     title: "Official project website or documentation"
@@ -45,18 +45,20 @@ sources:
   - id: review-20261128-tests
     title: "Executable calibration regression tests"
     url: "https://github.com/Arcadia-1/ADCToolbox/blob/9340460d483b76f420338a9fc1bad72f60329437/python/tests/unit/calibration/test_verify_lstsq_solver.py"
+  - id: release-0-9-4
+    title: "Release v0.9.4 audited Python/MATLAB fixes, passband noise and calibration upgrades"
+    url: "https://github.com/Arcadia-1/ADCToolbox/releases/tag/v0.9.4"
+  - id: maintenance-20270101
+    title: "PR #165 foreground MLP calibration upgrade to Variable Projection (VarPro)"
+    url: "https://github.com/Arcadia-1/ADCToolbox/commit/e852c72092ee0494472cdafecd37c2d1cf0ef10e"
 ---
 
 ### Scope and limits
 
-The reviewed Python chained-jitter repair follows the v0.9.3 tag, although source still displays that version. The method uses the generator's known carrier and is not arbitrary-waveform resampling or automatic separation of measured jitter sources.
+The reviewed Python chained-jitter repair followed `v0.9.3`; subsequent work is captured in `v0.9.4` and the January 2027 foreground-calibration refactor. The chained-jitter method uses the generator's known carrier and is not arbitrary-waveform resampling or automatic separation of measured jitter sources. [Reviewed upstream implementation](#source-implementation) · [Historical v0.9.3 release](#source-release) · [Release v0.9.4](#source-release-0-9-4).
 
-[Reviewed upstream implementation](#source-implementation).
-
-Additional context: [Public v0.9.3 predates the reviewed change](#source-release).
-
-Analysis includes the optional learned correction implemented by `fit_calibration_mlp` and `apply_calibration`. The MLP learns a residual to a fixed affine baseline and selects an iterate on separate validation records. Its coefficients are digital correction parameters, not identified physical ADC parameters; correction quality depends on reference quality and training coverage. This capability is verified in the pinned Python source, not inferred from the older release label. [Foreground calibration](#source-foreground-calibration).
+Analysis includes the optional learned foreground correction implemented by `fit_calibration_mlp` and `apply_calibration`, upgraded on January 1, 2027 to Variable Projection (VarPro) optimization. The fitted model learns a residual correction and selects an iterate on separate validation records. Its coefficients are digital correction parameters, not identified physical ADC parameters; correction quality depends on reference quality and training coverage, with no online adaptation or physical acquisition. [Foreground calibration](#source-foreground-calibration) · [VarPro upgrade](#source-maintenance-20270101).
 
 ### Maintenance evidence
 
-Reviewed November 28, 2026. The November 24 integration audits algorithms across Python and MATLAB. The calibration least-squares path now excludes identically zero harmonic columns, including out-of-band harmonics masked for oversampling, and restores the coefficient vector after fitting. The regression exercises sine-basis selection with a residual bound; MATLAB spectrum input validation also accepts zero cutoff. This improves existing Analysis rather than adding physical acquisition or online adaptation. The integration is newer than the previous captured head, not a new release claim; source and tests were inspected without independent execution. [Integration](#source-review-20261128-activity) · [Solver](#source-review-20261128-solver) · [Tests](#source-review-20261128-tests).
+Release `v0.9.4` (published December 31, 2026) consolidates the November 24 Python/MATLAB algorithm audit fixes (including zero-harmonic-column handling and MATLAB zero-cutoff validation), passband noise estimation above the cutoff, upgraded oversampled weight calibration, and time-interleaved background INL/LUT/DWA/split-ADC calibration routines. On January 1, 2027, `PR #165` (`e852c72092ee0494472cdafecd37c2d1cf0ef10e`) upgrades the Python foreground MLP calibration path to Variable Projection (VarPro). All updates deepen existing recorded-waveform Analysis without adding live hardware acquisition or online adaptation; source and tests were inspected without independent execution. Dates use UTC commit and release history. [January 1 VarPro checkpoint](#source-maintenance-20270101) · [Release v0.9.4](#source-release-0-9-4) · [November audit integration](#source-review-20261128-activity) · [Solver](#source-review-20261128-solver) · [Tests](#source-review-20261128-tests).

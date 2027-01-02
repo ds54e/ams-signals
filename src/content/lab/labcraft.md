@@ -1,7 +1,7 @@
 ---
 name: "LabCraft"
 aliases: []
-description: "Graphical dataflow environment for authoring and running typed measurement programs across TCP, serial and simulated instrument transports, with concurrent multi-loop execution and real-time run replay. Programs configure instruments, read measurements and report verdicts; optional external model skills generate test procedures, select test cases and interpret execution reports."
+description: "Graphical dataflow IDE for authoring and running typed measurement programs across TCP, serial and simulated instrument transports, with dockable views, detached function windows, concurrent multi-loop execution and real-time run replay. Programs configure instruments, read measurements and report verdicts; optional external model skills generate test procedures, select test cases and interpret execution reports."
 scope:
   control:
     ai: false
@@ -18,7 +18,7 @@ developmentEvidence:
   reviewedAt: '2026-12-14'
 access: "MIT OR Apache-2.0; hardware operation requires compatible TCP SOCKET or serial instruments, desktop installers remain unsigned, and AI testing requires an external model host."
 addedAt: '2026-12-14'
-reviewedAt: '2026-12-25'
+reviewedAt: '2027-01-02'
 sources:
   - id: code
     title: "Canonical project source"
@@ -75,19 +75,25 @@ sources:
   - id: release-v0-8-0
     title: "Version 0.8.0 direct graphical diagram authoring release"
     url: "https://github.com/corail-labs/labcraft/releases/tag/v0.8.0"
+  - id: release-0-9-0
+    title: "Version 0.9.0 fixed dockable IDE layout, detached windows and validation release"
+    url: "https://github.com/corail-labs/labcraft/releases/tag/v0.9.0"
+  - id: maintenance-20270101
+    title: "PR #1500 dialog keyboard Tab navigation fix"
+    url: "https://github.com/corail-labs/labcraft/commit/a78a59f10fabd9406697b5b4481db5e862f86d77"
 ---
 
 ### Scope and limits
 
-Ordinary control, acquisition and dataflow program execution are deterministic. Built-in VISA routes cover raw TCP SOCKET and serial transports rather than general GPIB, USBTMC, VXI-11 or HiSLIP stacks, and desktop installers remain unsigned as of v0.8.0. Simulator run replay and simulation reports are not physical hardware measurements, and generating a test program does not establish hardware Design. [VISA routing](#source-file-6) · [Version 0.8.0 notes](#source-release-v0-8-0) · [MIT license](#source-file-1) · [Apache license](#source-file-2).
+Ordinary control, acquisition and dataflow program execution are deterministic. Built-in VISA routes cover raw TCP SOCKET and serial transports rather than general GPIB, USBTMC, VXI-11 or HiSLIP stacks, and desktop installers remain unsigned as of v0.9.0. Simulator run replay and simulation reports are not physical hardware measurements, and generating a test program does not establish hardware Design. [VISA routing](#source-file-6) · [Version 0.9.0 notes](#source-release-0-9-0) · [Version 0.8.0 notes](#source-release-v0-8-0) · [MIT license](#source-file-1) · [Apache license](#source-file-2).
 
 ### Implementation
 
-The voltage examples write source settings, query measured values and return pass/fail verdicts over native TCP, serial or simulated routes, supporting Control, Acquisition and Test. Version 0.7.0 adds concurrent multi-loop execution communicating through typed queue and notifier handles plus real-time recorded run replay on the simulator, and v0.8.0 adds direct mouse-driven diagram authoring with obstacle-routing wires and form-based type editing. The delivered testing and writing skills connect an external hosted model to test-case selection, program checking and run-report interpretation through embedded engine guides, supporting optional model-driven Test. [Voltage control](#source-file-4) · [Voltage check](#source-file-5) · [Testing skill](#source-file-7) · [Writing skill](#source-file-8) · [Engine guide](#source-file-9) · [Run engine](#source-file-10) · [Version 0.7.0](#source-release-v0-7-0) · [Version 0.8.0](#source-release-v0-8-0).
+The voltage examples write source settings, query measured values and return pass/fail verdicts over native TCP, serial or simulated routes, supporting Control, Acquisition and Test. Version 0.7.0 adds concurrent multi-loop execution communicating through typed queue and notifier handles plus real-time recorded run replay on the simulator, v0.8.0 adds direct mouse-driven diagram authoring with obstacle-routing wires and form-based type editing, and v0.9.0 adds a fixed dockable IDE view layout, detached per-function windows, contextual F1 help, seven built-in examples and stricter `check` validation. The delivered testing and writing skills connect an external hosted model to test-case selection, program checking and run-report interpretation through embedded engine guides, supporting optional model-driven Test. [Voltage control](#source-file-4) · [Voltage check](#source-file-5) · [Testing skill](#source-file-7) · [Writing skill](#source-file-8) · [Engine guide](#source-file-9) · [Run engine](#source-file-10) · [Version 0.7.0](#source-release-v0-7-0) · [Version 0.8.0](#source-release-v0-8-0) · [Version 0.9.0](#source-release-0-9-0).
 
 ### Maintenance evidence
 
-Version 0.7.0 (December 16, 2026) and v0.8.0 (December 24, 2026) deliver concurrent multi-loop execution, real-time recorded run replay and direct graphical canvas authoring beyond the December 12 queue/notifier rendering fix and November 29 VISA routing implementation. The latest meaningful first-parent checkpoint on December 25, 2026 rejects unorderable cyclic bodies across the checker, editor, formatter and CLI acceptance suite, skipping the later documentation-only head commit. Dates use UTC commit history. [December 25 checkpoint](#source-maintenance-20261225) · [Version 0.8.0](#source-release-v0-8-0) · [Version 0.7.0](#source-release-v0-7-0) · [December 12 fix](#source-activity) · [November VISA implementation](#source-maintenance-earlier).
+Version 0.9.0 (December 30, 2026) builds on v0.7.0 (December 16, 2026) and v0.8.0 (December 24, 2026) with a fixed dockable IDE layout, detached per-function windows, contextual F1 help, seven built-in examples and stricter `check` validation, while desktop installers remain unsigned. First-parent development continues through January 1, 2027 (`PR #1500`, `a78a59f10fabd9406697b5b4481db5e862f86d77`, fixing left-to-right Tab traversal across dialog action rows), advancing past the December 25 cyclic-body rejection checkpoint, December 12 queue/notifier fix and November 29 VISA routing implementation. Dates use UTC commit and release history. [January 1 checkpoint](#source-maintenance-20270101) · [Version 0.9.0](#source-release-0-9-0) · [December 25 checkpoint](#source-maintenance-20261225) · [Version 0.8.0](#source-release-v0-8-0) · [Version 0.7.0](#source-release-v0-7-0) · [December 12 fix](#source-activity) · [November VISA implementation](#source-maintenance-earlier).
 
 ### Development provenance
 

@@ -1,0 +1,26 @@
+{
+  "id": "marvell-2026-12-optical-phy-analog-verification-hiring",
+  "when": {
+    "start": "2026-12-23",
+    "precision": "day"
+  },
+  "kind": "organizational",
+  "companies": [
+    "marvell"
+  ],
+  "people": [],
+  "headline": "Marvell Optical PHY posts Senior Staff Analog Verification role assigning Verilog/SV models and AMS simulations",
+  "fact": "Marvell posted requisition 2605795 (\"Analog Verification, Sr. Staff\") in Santa Clara, California on December 23, 2026 for its Optical PHY (CE-OPHY) team, which designs high-speed optical transceivers for long-haul, metro, and datacenter infrastructure. Assigned responsibilities include creating Verilog and SystemVerilog behavioral models of analog circuits, creating programming sequences to verify analog circuit behaviors, supporting analog model users during model bring-up, and running AMS simulations to verify leaf-cell functionality. Required qualifications specify an MS in Computer or Electrical Engineering with 5+ years of experience, CMOS analog circuit knowledge, Verilog/SystemVerilog functional behavioral modeling of analog circuits, hands-on mixed-signal verification with Cadence tools including Virtuoso, and Python scripting. These are advertised job responsibilities and requirements, not evidence of completed internal results.",
+  "sources": [
+    {
+      "title": "Marvell — Analog Verification, Sr. Staff (Requisition 2605795, Santa Clara, CA)",
+      "url": "https://marvell.wd1.myworkdayjobs.com/en-US/MarvellCareers/job/Santa-Clara-CA/Analog-Verification--Sr-Staff_2605795",
+      "kind": "job-posting",
+      "dateBasis": "posted",
+      "checkedAt": "2027-01-02",
+      "status": "available",
+      "summary": "Official Marvell Workday posting (requisition 2605795, Santa Clara, CA; startDate 2026-12-23 in Workday job JSON) for the Optical PHY (CE-OPHY) team assigning Verilog/SystemVerilog analog behavioral modeling, verification sequences, model bring-up support, and leaf-cell AMS simulations."
+    }
+  ],
+  "addedAt": "2027-01-02"
+}

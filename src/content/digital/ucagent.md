@@ -1,7 +1,7 @@
 ---
 name: UCAgent
 aliases: []
-description: AI agent framework for hardware unit tests, coverage-driven verification and optional RTL development workflows. Its installable DesignWithPPA plugin generates or repairs Verilog/Chisel modules, checks them against shared Python reference tests, and iterates from fixed Yosys/OpenSTA pre-layout PPA measurements; model decisions, measurements and acceptance gates remain distinct.
+description: AI agent framework for hardware verification, specification extraction (rtl2spec), coverage-driven ToffeeUT/UniUVM testbenches and optional RTL development workflows. Its installable DesignWithPPA plugin generates or repairs Verilog/Chisel modules against reference tests using fixed Yosys/OpenSTA pre-layout measurements, while ToffeeUT and UniUVM support waveform predicate search, WaveDiff comparison and SystemVerilog UVM verification.
 scope:
   design:
     ai: true
@@ -18,7 +18,7 @@ developmentEvidence:
   reviewedAt: '2026-10-22'
 access: Public distribution under Apache-2.0 AND MPL-2.0, including bundled ToffeeUT/ucv4xs materials. Direct model and external coding-agent backends are supported. The separately installed DesignWithPPA plugin needs picker, Yosys, OpenSTA and a Liberty library; Chisel mode additionally needs JDK/Mill.
 addedAt: '2026-09-05'
-reviewedAt: '2026-12-20'
+reviewedAt: '2027-01-02'
 sources:
 - id: code
   title: Canonical UCAgent repository
@@ -103,6 +103,15 @@ sources:
 - id: release-v250
   title: UCAgent v2.5.0 published release
   url: https://github.com/XS-MLVP/UCAgent/releases/tag/v2.5.0
+- id: release-2-11-1
+  title: UCAgent v2.11.1 published release
+  url: https://github.com/XS-MLVP/UCAgent/releases/tag/v2.11.1
+- id: uniuvm-20261231
+  title: "December 31 PR #230 adding UniUVM SystemVerilog UVM verification workflow"
+  url: https://github.com/XS-MLVP/UCAgent/commit/a0a8f3b940a6cf7b9babb3d44640a9fa771561c5
+- id: maintenance-20261231
+  title: "December 31 PR #227 adding cycle-accurate waveform predicate search and WaveDiff comparison"
+  url: https://github.com/XS-MLVP/UCAgent/commit/511bd9bb11bb78e20f9702ecd882fdf86e6fc98a
 ---
 
 ### Scope and limits
@@ -136,6 +145,8 @@ Reviewed November 25, 2026. November 18 extends ACT4 with a XiangShan Kunminghu 
 Source inspection only; no EDA or model experiment was independently reproduced.
 
 On December 18, 2026 UTC, ToffeeUT added focused waveform views attached to CASE reports and replays, with simulation and report tests. These views ground failure review in captured simulation evidence while model diagnosis remains a separate operation. Version v2.5.0 was published later that day; its final documentation reorganization does not replace the executable checkpoint. [Waveform integration](#source-toffee-waveform-views) · [View implementation](#source-waveform-view-implementation) · [Release](#source-release-v250).
+
+On December 31, 2026 UTC, `v2.11.0` and `v2.11.1` shipped on `main` following earlier `rtl2spec` integration: PR #230 (`a0a8f3b940a6cf7b9babb3d44640a9fa771561c5`) added the `UniUVM` SystemVerilog UVM verification application, and PR #227 (`511bd9bb11bb78e20f9702ecd882fdf86e6fc98a`) added cycle-accurate waveform predicate search and `WaveDiff` comparison in ToffeeUT, establishing the reviewed meaningful checkpoint. [UniUVM workflow](#source-uniuvm-20261231) · [Waveform search and WaveDiff](#source-maintenance-20261231) · [v2.11.1 release](#source-release-2-11-1).
 
 ### Development provenance
 
